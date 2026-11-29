@@ -2,8 +2,9 @@
   "collectedAt": "2026-11-29",
   "collectionMethod": "Contributor's own paid (not gifted) legacy Kimi membership (Allegretto, CNY 199 tier). Controlled probes against the Kimi Code API (https://api.kimi.com/coding/v1, streaming chat completions), polling GET /coding/v1/usages after every request until two consecutive readings agree, then logging the 5-hour and 7-day Code-window used_ratio (4 decimals). Each model gets three orthogonal request types: (1) uncached input: a fresh random prefix of N x 256 tokens plus a short question, 32 output tokens; (2) cache hits: the same prefix re-sent H times, 16 output tokens; (3) long output: a short prompt, 2048 output tokens. Token counts come from the API usage fields, never from a tokenizer estimate. Fit: a linear program (HiGHS) with one constraint per checkpoint, |u0 + sum(cumulative tokens x coefficient) - reading| <= 0.5e-4, one free starting value u0 per contiguous log segment, giving a central solution and a strict feasible interval per coefficient with no prior on the input / cache / output ratios. A closed-form fit over the 5-hour and 7-day readings together gives the overall scale against the stated coefficients. The account was not used for anything else while probing. Default sequence: prefix 160 blocks (~41K tokens), 2 cache hits, 1 long output. Research-only: no adopted row is generated and no adopted value is changed.",
   "sources": [
-    "Contributor probe logs, JSON Lines, one record per request (model, prompt / cached / completion / reasoning tokens, 5-hour and 7-day used_ratio before and after, window reset times). 11 logs from 2026-11-03 to 2026-11-28 (Beijing time). Private originals; representative steps are reproduced under observed.representativeSteps.",
-    "Contributor initial calibration of k3.1-pro on 2026-10-25 on the same account, from the same /usages 4-decimal readings. Only the summary was kept, not the raw log. It gave the stated coefficients below.",
+    "Contributor probe logs, JSON Lines, one record per request (model, prompt / cached / completion / reasoning tokens, 5-hour and 7-day used_ratio before and after, window reset times). 11 logs from 2026-11-03 to 2026-11-28 (Beijing time). Raw logs are private; representative steps are reproduced under observed.representativeSteps.",
+    "Contributor initial calibration of k3.1-pro on 2026-10-25 on the same account, from the same /usages 4-decimal readings. It gave the stated coefficients below and is published in floor 20 of the Linux Do Allegretto thread (https://linux.do/t/topic/3071240/20); the raw log was not kept.",
+    "Linux Do thread recording the same Allegretto measurements: https://linux.do/t/topic/3071240. It has the 2026-10-25 calibration, the dated retests from 2026-11-03 to 11-21 with per-date fits, the K2.8 Preview half-price period and the probe tool. Last updated 2026-11-21; the 2026-11-28 list-price result is in this file.",
     "Linux Do forum post with Allegro measurements by the same LP method, 2026-10-24/25: https://linux.do/t/topic/3070992. The contributor's 2026-10-25 k3.1-pro coefficients fall inside the forum's corrected Allegro feasible intervals x 3 on all three items (input [0.2805, 0.2819], cache read [0.001398, 0.001440], output [2.246, 2.261]).",
     "Cross-checked against this repository's own evidence: kimi-allegretto-quota-round2-2026-10-27.json, kimi199-k31-pro-highspeed-local-round1-2026-10-24.json, kimi-k31-pro-highspeed-local-round2-2026-11-02.json, kimi-allegro-weekly-panel-x-2026-11-02.json (issue 182)."
   ],
@@ -590,7 +591,7 @@
   },
   "calculation": {
     "formula": "monthly tokens = 25 / (0.025 x input + 0.97 x cacheRead + 0.005 x output) x 1M, using the standardTokenMix in conventions.json",
-    "windowMultiplier": "25 = 5 five-hour windows per 7-day pool (measured here: 5-hour / 7-day ratio [4.97, 5.06]) x 5 seven-day pools per month (project convention for Kimi, CONVENTIONS.md section 2; 5.005 on the maintainer's 2026-10-27 tiles). The monthly window itself is not exposed by /usages and was not re-measured here.",
+    "windowMultiplier": "25 = 5 five-hour windows per 7-day pool (measured here: 5-hour / 7-day ratio [4.97, 5.06]) x 5 seven-day pools per month (the Kimi subscription panel shows the 7-day limit as 20% of the monthly quota; CONVENTIONS.md section 2; 5.005 on the maintainer's 2026-10-27 tiles).",
     "relationToProjectConvention": "The project converts a token-breakdown sample to list-price worth, divides by the percentage, and divides by the standard-mix blended list price. For a sample that happens to sit exactly at the standard mix, that gives the same number as this formula. The coefficients are the pool's own burn rates, so this route needs no list price and does not depend on the sample's own mix. Kimi's in-plan weights differ from its API list price: cache read is input / 200 in the plan and input / 10 at list price.",
     "results": {
       "k3.1-pro": {
@@ -728,11 +729,10 @@
     }
   ],
   "whatWouldUpgradeThisSample": [
-    "A monthly-window reading on the same account, so month = 5 x 7-day is measured rather than taken from the project convention.",
     "Probes with more cache hits to pin the cache-read coefficient directly instead of through the input / 200 structure.",
     "A probe above 256K context."
   ],
-  "confidence": "high candidate for the k3.1-pro and K2.8 Preview per-token coefficients (8 probe dates each); Highspeed rests on one probe date plus two archived local samples; the monthly figures also rely on the Kimi month = 5 x 7-day convention. Maintainer to grade.",
+  "confidence": "high candidate for the k3.1-pro and K2.8 Preview per-token coefficients (8 probe dates each); Highspeed rests on one probe date plus two archived local samples. Maintainer to grade.",
   "basis": "contributor_controlled_probe + api_usage_readings",
   "redaction": "No API key, account identifier, prompt or response text. Probe prompts are random filler. Only token counts, timestamps and window used ratios are reproduced."
 }
