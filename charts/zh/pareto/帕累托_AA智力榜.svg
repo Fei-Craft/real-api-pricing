@@ -602,10 +602,10 @@
 <text x="741.140" y="245.883" font-size="14" fill="#566150" text-anchor="start" font-weight="400" class="number">$0.01413</text>
 </g>
 <g class="front-label" data-model="claude-opus-5.5">
-<path d="M879.292,274.285Q879.292,258.794 886.770,258.794" stroke="#C4CDC3" stroke-width=".8" fill="none"/>
-<text x="892.770" y="239.794" font-size="16" fill="#343C34" text-anchor="start" font-weight="400" class="label-name">Claude Opus 5.5 · max</text>
-<text x="892.770" y="259.794" font-size="11.5" fill="#8B9487" text-anchor="start" font-weight="400" >Max 5x · 9/14+</text>
-<text x="892.770" y="279.794" font-size="14" fill="#566150" text-anchor="start" font-weight="400" class="number">$0.00545</text>
+<path d="M876.024,302.436Q876.024,314.794 878.770,314.794" stroke="#C4CDC3" stroke-width=".8" fill="none"/>
+<text x="872.770" y="327.794" font-size="16" fill="#343C34" text-anchor="end" font-weight="400" class="label-name">Claude Opus 5.5 · max</text>
+<text x="872.770" y="347.794" font-size="11.5" fill="#8B9487" text-anchor="end" font-weight="400" >Max 5x · 9/14+</text>
+<text x="872.770" y="367.794" font-size="14" fill="#566150" text-anchor="end" font-weight="400" class="number">$0.00545</text>
 </g>
 <g class="front-label" data-model="claude-sonnet-5.5">
 <path d="M978.393,308.089Q978.393,298.478 986.632,298.478" stroke="#C4CDC3" stroke-width=".8" fill="none"/>
@@ -614,10 +614,10 @@
 <text x="992.632" y="319.478" font-size="14" fill="#566150" text-anchor="start" font-weight="400" class="number">$0.00273</text>
 </g>
 <g class="front-label" data-model="claude-haiku-5.5">
-<path d="M1278.934,430.618Q1278.934,403.813 1269.781,403.813" stroke="#C4CDC3" stroke-width=".8" fill="none"/>
-<text x="1275.781" y="384.813" font-size="16" fill="#343C34" text-anchor="middle" font-weight="400" class="label-name">Claude Haiku 5.5 · max</text>
-<text x="1275.781" y="404.813" font-size="11.5" fill="#8B9487" text-anchor="middle" font-weight="400" >Max 5x · 9/14+</text>
-<text x="1275.781" y="424.813" font-size="14" fill="#566150" text-anchor="middle" font-weight="400" class="number">$0.00028</text>
+<path d="M1269.770,439.456Q1269.770,431.813 1249.781,431.813" stroke="#C4CDC3" stroke-width=".8" fill="none"/>
+<text x="1243.781" y="444.813" font-size="16" fill="#343C34" text-anchor="end" font-weight="400" class="label-name">Claude Haiku 5.5 · max</text>
+<text x="1243.781" y="464.813" font-size="11.5" fill="#8B9487" text-anchor="end" font-weight="400" >Max 5x · 9/14+</text>
+<text x="1243.781" y="484.813" font-size="14" fill="#566150" text-anchor="end" font-weight="400" class="number">$0.00028</text>
 </g>
 <rect x="57" y="826" width="8" height="8" fill="#16A34A"/>
 <text x="74.000" y="834.000" font-size="12" fill="#687168" text-anchor="start" font-weight="400" >OpenAI</text>
