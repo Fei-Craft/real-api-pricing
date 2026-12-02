@@ -172,6 +172,22 @@ DEVIN_PRO_OPUS55_SEGMENT = {"cache_read": 13_374_805, "input": 849_951, "output"
 DEVIN_PRO_OPUS55_USED_TOKENS = 14_307_644
 DEVIN_PRO_OPUS55_WEEKLY_FRACTION = 0.28
 assert sum(DEVIN_PRO_OPUS55_SEGMENT.values()) == DEVIN_PRO_OPUS55_USED_TOKENS
+# Devin Pro $20 × Gemini 4 Neon (XHigh) —— 维护者 Devin CLI 两段连续 /usage 检查点（2026-11-26，同一周窗）：
+#   ①会话开始 Daily 0% / Weekly 42%（周条 Nov 29 11:00 AM UTC+3 重置），结束 Daily 12% / Weekly 48%；
+#   in 233,424 / out 13,529 / cache_read 1,913,565 = 2,160,518 tok（Tokens by model：Neon XHigh 2.2M 100%）。
+#   ②紧接第二段 Daily 12%→76% / Weekly 48%→81%；in 792,467 / out 126,708 / cache_read 13,566,967
+#   = 14,486,142 tok（Neon XHigh 15M 99%、Compactor (Luna) 95k 1%）。两段合计 39pp，合并缓存读取 93.0%。
+#   按现行 Gemini 90% 负载档（conventions.geminiTokenMix，$0.495/MTok）折算为 1.55 亿/月（PR #266 review 修订）。
+DEVIN_PRO_NEON_1_SEGMENT = {"cache_read": 1_913_565, "input": 233_424, "output": 13_529}
+DEVIN_PRO_NEON_1_USED_TOKENS = 2_160_518
+DEVIN_PRO_NEON_1_WEEKLY_PP = 6
+DEVIN_PRO_NEON_2_SEGMENT = {"cache_read": 13_566_967, "input": 792_467, "output": 126_708}
+DEVIN_PRO_NEON_2_USED_TOKENS = 14_486_142
+DEVIN_PRO_NEON_2_WEEKLY_PP = 33
+DEVIN_PRO_NEON_WEEKLY_FRACTION = (DEVIN_PRO_NEON_1_WEEKLY_PP + DEVIN_PRO_NEON_2_WEEKLY_PP) / 100
+DEVIN_PRO_NEON_USED_TOKENS = DEVIN_PRO_NEON_1_USED_TOKENS + DEVIN_PRO_NEON_2_USED_TOKENS
+assert sum(DEVIN_PRO_NEON_1_SEGMENT.values()) == DEVIN_PRO_NEON_1_USED_TOKENS
+assert sum(DEVIN_PRO_NEON_2_SEGMENT.values()) == DEVIN_PRO_NEON_2_USED_TOKENS
 # Droid Max × Opus 5.5 —— 维护者 Factory Droid 本机 /limits 周窗（7-day rolling）已用 1%→9% 两段增量直测：
 #   1→5（xhigh）+35,598,616 tok、5→9（high，新会话 47f9711d）+36,567,946 tok，合计 72,166,562 tok ÷ 8pp；
 #   段内 auto 0 增量、glm-5.3-flash +50,317（占 0.14%，Droid Core 免费池不进 Opus 速率）；
@@ -656,6 +672,32 @@ def devin_pro_opus55_monthly_yi() -> float:
         * MONTH_WEEKS / blended_anthropic(OPUS55_LIST[0], ANTHROPIC_CACHE_WRITE_5M["claude-opus-5.5"], OPUS55_LIST[2]) / 100,
         2,
     )
+
+
+def devin_pro_neon_raw_monthly_yi() -> float:
+    return round(
+        DEVIN_PRO_NEON_USED_TOKENS / DEVIN_PRO_NEON_WEEKLY_FRACTION
+        * MONTH_WEEKS / YI,
+        2,
+    )
+
+
+def devin_pro_neon_segment_worth_usd() -> float:
+    return (worth_usd(DEVIN_PRO_NEON_1_SEGMENT, GEMINI_NEON_LIST)
+            + worth_usd(DEVIN_PRO_NEON_2_SEGMENT, GEMINI_NEON_LIST))
+
+
+def _devin_pro_neon_monthly_yi_raw() -> float:
+    # 两段 worth 合计 ÷39pp ×4周 ÷ Gemini 90% 负载档混合价 $0.495/MTok（未舍入原值，防灵敏度区间双重舍入）
+    return (devin_pro_neon_segment_worth_usd() / DEVIN_PRO_NEON_WEEKLY_FRACTION
+            * MONTH_WEEKS / blended_gemini(*GEMINI_NEON_LIST) / 100)
+
+
+def devin_pro_neon_monthly_yi() -> float:
+    return round(_devin_pro_neon_monthly_yi_raw(), 2)
+
+
+assert devin_pro_neon_monthly_yi() == 1.55
 
 
 def droid_max_opus55_raw_monthly_yi() -> float:
@@ -1615,6 +1657,59 @@ def aliyun_token_rows() -> list[tuple]:
     return rows
 
 
+# OpenDesign Go：官方 $10/月 = 月度 $60 基础 Coding Plan credits（7 天窗 $15、5 小时窗 $5），
+# 每模型按官方 credit multiplier 扣 credits：0.5× 模型同一份 credits 换 2 倍用量，4× 模型换 1/4。
+# 饱和使用口径：单模型打满整月 credits → 月 token = min($220, $60 ÷ multiplier) ÷ 标准负载混合价。
+# 卡片上的 $220 / $55 / $18 是 0.27×（Eco）档的等效上限：60÷0.27≈222→220、15÷0.27≈55、5÷0.27≈18，
+# 不能再除以倍率（2026-11-24 维护者裁定；旧口径误把 $220 当基础池再除倍率，全部虚高 3.67×）。
+# multiplier 与模型清单：https://open-design.ai/model-credits/（2026-11-23 抓取，11 款全量收录）。
+# 列价（cached/input/output，USD/MTok）取 OpenDesign 云端目录价（2026-11-18 抓取、2026-11-23 逐行复核；
+# GLM-5.3 Flash 在其目录为厂商价的一半），只用于把 credits 折成 token，不另作按量 API 行。
+OPEN_DESIGN_PLAN = ("opendesign_go", "OpenDesign Go", 10, "USD", 60.0)
+OPEN_DESIGN_CAP_USD = 220.0
+OPEN_DESIGN_MODELS = (
+    # (model, multiplier, cached, input, output, 采用说明)
+    ("deepseek-v4.1-flash", 0.5, 0.006, 0.30, 1.20, "0.25× 谷价活动已于 2026-10-27 18:00（UTC+8）结束，按常设 0.5× 计"),
+    ("deepseek-v4.1-flash-eco", 0.27, 0.006, 0.30, 1.20, "Eco 独立档 0.27×，三段价与 V4.1 Flash 相同"),
+    ("minimax-m3.1-flash", 1.0, 0.015, 0.15, 0.60, "1× 基准"),
+    ("mimo-v2.6-pro", 4.0, 0.0036, 0.435, 0.87, "4× 倍率，2026-11-18 由 1× 上调"),
+    ("mimo-v2.6-flash", 4.0, 0.0028, 0.14, 0.28, "4× 倍率，2026-11-18 由 1× 上调"),
+    ("deepseek-v4-pro", 1.0, 0.044, 1.32, 3.96, "1× 基准；DeepSeek 标准（峰时）价"),
+    ("deepseek-v4-flash", 1.0, 0.014, 0.44, 1.32, "1× 基准；DeepSeek 标准（峰时）价"),
+    ("glm-5.3-flash", 1.0, 0.015, 0.075, 0.25, "1× 基准；按 OpenDesign 目录价（$0.075/$0.25，为厂商价一半）"),
+    ("kimi-k2.7-code", 1.0, 0.19, 0.95, 4.00, "1× 基准"),
+    ("hy4-preview", 1.0, 0.042, 0.834, 2.501, "1× 基准"),
+    ("deepseek-v4-flash-vision-exp", 1.0, 0.014, 0.44, 1.32, "1× 基准；V4 Flash 的实验视觉行"),
+)
+OPEN_DESIGN_SOURCE = (
+    "https://open-design.ai/pricing/ 官方 $10/月、月度基础 $60 Coding Plan credits（7 天窗 $15、5 小时窗 $5），"
+    "卡片 $220/$55/$18 为 0.27× 档的等效上限；https://open-design.ai/model-credits/ 官方 11 款模型 credit "
+    "multiplier 与窗口规则；https://open-design.ai/cloud/workspace/models 云端目录（50 款，2026-11-23）；"
+    "opendesign-go-round1-2026-11-23.json"
+)
+
+
+def open_design_rows() -> list[tuple]:
+    rows = []
+    pid, name, price, cur, credits = OPEN_DESIGN_PLAN
+    for model, mult, cached, inp, out, extra in OPEN_DESIGN_MODELS:
+        raw_usd = credits / mult
+        usage_usd = min(OPEN_DESIGN_CAP_USD, raw_usd)
+        blend = blended(cached, inp, out)
+        yi = round(usage_usd / blend / 100, 3)
+        cap_note = (f"（60÷{mult:g}={raw_usd:.2f}，触卡片上限 $220，按 220 计）"
+                    if raw_usd > OPEN_DESIGN_CAP_USD else "")
+        rows.append((
+            pid, name, price, cur, model, yi, "medium", OPEN_DESIGN_SOURCE,
+            f"新增{yi:g}亿：月基础池 ${credits:g} Coding Plan credits ÷ {mult:g}× 倍率 = "
+            f"${raw_usd:g} 等效目录用量{cap_note} ÷ 统一标准负载混合价 ${blend:.6f}/MTok。"
+            f"Go 是单一共享池（7 天窗 $15、5 小时窗 $5）；卡片上的 $220/$55/$18 是 0.27× 档的等效上限"
+            f"（60÷0.27≈222→220、15÷0.27≈55、5÷0.27≈18），不能再除以倍率。{extra}。"
+            f"证据：opendesign-go-round1-2026-11-23.json（2026-11-24 按维护者裁定校正池口径）"
+        ))
+    return rows
+
+
 # ---- 订阅：(plan_id, plan_name, price, currency, served_model, monthly_yi, confidence, source, decision_note)
 SUBS = [
     # OpenAI —— Sol 为 Terra/5.5 基准；Luna 改用 Plus 维护者面板实测，Pro 档按官方 10x/20x 推算（$100 档 2026-10-30 起由 5x 提为 10x）
@@ -1678,6 +1773,10 @@ SUBS = [
     ("devin_pro", "Devin Pro", 20, "USD", "claude-opus-5.5", devin_pro_opus55_monthly_yi(), "high",
      "维护者 Devin CLI /usage + /session-stats 双检查点（2026-11-01，新周窗）：开始 Daily 0%/Weekly 0%（限流已重置），结束 Daily 56%/Weekly 28%；同一会话 in 849,951/out 82,888/cache_read 13,374,805 = 14,307,644 tok（Tokens by model：Opus 5.5 High 15M 100%）；devin-pro-opus55-round1-2026-11-01.json；https://docs.devin.ai/admin/billing/self-serve Pro $20/月；https://platform.claude.com/docs/en/about-claude/pricing",
      f"新增{devin_pro_opus55_monthly_yi():g}亿（2026-11-01，Anthropic 档；Devin Pro × Opus 5.5 首个零起点样本）：段 worth ${devin_pro_opus55_segment_worth_usd():.4f}（cache读13.375M×$0.2＋非缓存输入0.850M×$5＋输出0.083M×$20；非缓存输入按 Anthropic 档 5 分钟写价计）÷28%×{MONTH_WEEKS:g}周＝月${devin_pro_opus55_segment_worth_usd()/0.28*4:.2f} list-worth ÷ Anthropic 档混合价${blended_anthropic(OPUS55_LIST[0], ANTHROPIC_CACHE_WRITE_5M['claude-opus-5.5'], OPUS55_LIST[2]):.3f}/MTok；周窗 0%→28%（28pp）为项目最大单段信号之一，±0.5pp对应约{devin_pro_opus55_monthly_yi()*28/28.5:.2f}~{devin_pro_opus55_monthly_yi()*28/27.5:.2f}亿；raw total 口径 {devin_pro_opus55_raw_monthly_yi():g}亿留作对照；Daily 0%→56%（56pp）反推日池×7=周池×3.5，与 2026-10-31 四段（3.23/3.50/3.50/3.64）同结构→周池绑定；池 worth 互证：本段 ${devin_pro_opus55_segment_worth_usd()/0.28:.2f}/周，落在其余四段 $29.44~33.73 区间中部；零起点、100% 单模型、28pp → high"),
+    # Devin Pro ($20) × Gemini 4 Neon —— 2026-11-26 两段连续 /usage 检查点（周 42%→48%→81%、日 0%→12%→76%），按 Gemini 90% 档折算
+    ("devin_pro", "Devin Pro", 20, "USD", "gemini-4-neon", devin_pro_neon_monthly_yi(), "medium",
+     "维护者 Devin CLI /usage + /session-stats 两段连续双检查点（2026-11-26，同一周窗）：①Daily 0%→12%、Weekly 42%→48%（6pp），in 233,424/out 13,529/cache_read 1,913,565 = 2,160,518 tok；②紧接 Daily 12%→76%、Weekly 48%→81%（33pp），in 792,467/out 126,708/cache_read 13,566,967 = 14,486,142 tok（Neon XHigh 99%、Compactor (Luna) 95k 1%）；devin-pro-neon-round1-2026-11-26.json、devin-pro-neon-round2-2026-11-26.json；https://docs.devin.ai/admin/billing/self-serve Pro $20/月；https://ai.google.dev/gemini-api/docs/pricing",
+     f"新增{devin_pro_neon_monthly_yi():g}亿（2026-11-26 采、2026-12-02 迁入 Gemini 90% 负载档，medium；原低缓存 85% 档 1.21 亿留作对照）：两段同周窗样本按百分点合并，list-worth 合计 ${devin_pro_neon_segment_worth_usd():.6f}（①读1.914M×$0.15＋入0.233M×$3＋出0.014M×$15＝$1.190242/6pp；②读13.567M×$0.15＋入0.792M×$3＋出0.127M×$15＝$6.313066/33pp）÷39pp×{MONTH_WEEKS:g}周＝月${devin_pro_neon_segment_worth_usd()/DEVIN_PRO_NEON_WEEKLY_FRACTION*MONTH_WEEKS:.2f} ÷ Gemini 90% 档混合价${blended_gemini(*GEMINI_NEON_LIST):.3f}/MTok；每 pp 两段 $0.19837 与 $0.19131（差3.6%），合并池 worth ${devin_pro_neon_segment_worth_usd()/DEVIN_PRO_NEON_WEEKLY_FRACTION:.2f}/周、两段可复现；周窗 42%→48%→81%（39pp），未舍入原值 ±1pp 对应约{_devin_pro_neon_monthly_yi_raw()*39/40:.2f}~{_devin_pro_neon_monthly_yi_raw()*39/38:.2f}亿；Daily 0%→12%→76%（76pp）反推日池×7=周池×3.59，与既有四段（3.23/3.50/3.50/3.64）同结构→周池绑定；两段合并缓存读取 93.0%（88.6% 与 93.7%），归入 Gemini 90% 负载档；第二段 Compactor (Luna) 95k（0.66%）按 Neon 价计入，对结果影响<0.7%；池 worth 仍低于同账号 Anthropic 四段 $29.44~33.73/周（约0.6~0.65×），指向 Devin 对 Gemini 折扣扣减或另有模型权重，按标价折算是保守下限，待官方费率确认；raw total 口径 {devin_pro_neon_raw_monthly_yi():g}亿留作对照；两段连续、约 99.4% Neon（含 95k Luna 压缩）、非零起点 39pp 且存在池 worth 差异 → medium"),
     # Factory Droid —— 维护者Max账号 /limits 周窗 1%→9% 两段增量直测；月＝2×周（30 天窗绑定）；Pro 另挂社区口述点（low），Plus 不派生
     ("droid_max", "Droid Max", 200, "USD", "claude-opus-5.5", droid_max_opus55_monthly_yi(), "medium", "维护者Factory Droid本机实测：周额度（7-day rolling）已用1%→5%段（xhigh）+35,598,616 tok、5%@08:13→9%@12:40段（high，新会话47f9711d）+36,567,946 tok，合计+72,166,562 tok全为claude-opus-5-5（auto 0增量；glm-5.3-flash +50,317 属Droid Core免费池不计）；合计分拆 in 793,017/out 375,172/cache_create 3,640,056/cache_read 67,311,924/thinking 46,393；droid-opus55-max-round1-2026-09-29.json；https://factory.ai/pricing Max $200/月", f"首个Factory Droid点，按devin_max×opus-5.5同口径折算：1→9合计负载 cache读93.27%/cache写5.04%/输入1.10%/输出0.52%/thinking0.06%（hit 93.82%）偏离标准档；按Opus 5.5标价 cached$0.2/写5m $5/in$4/out$20（thinking 46,393不计费，裁定；与factoryCredits 16,935,482≈worth÷$4×1.6对账一致）折段 worth ${droid_max_opus55_segment_worth_usd():.2f} ÷8%×{DROID_MONTH_WEEKS:g}（Factory 30天窗＝2×7天窗，2026-10-03裁定；原按×4周为50.52亿）＝月${droid_max_opus55_segment_worth_usd()/0.08*DROID_MONTH_WEEKS:.2f} list-worth ÷ Anthropic档混合价${blended_anthropic(0.2,5.0,20.0):.3f}/MTok＝{droid_max_opus55_monthly_yi():g}亿；1%/9%为取整读数，Δpp∈[7,9]对应约22.46~28.87亿；cache写按1h $8敏感性26.96亿不采；原始total口径72,166,562÷8%×{DROID_MONTH_WEEKS:g}＝{droid_max_opus55_raw_monthly_yi():g}亿（周池902,082,025 raw）留作对照；factoryCredits 16,935,482≈2.12亿credits/周；两段4pp各8.90M/9.14M tok每pp（差2.7%），effort仅影响速率；Factory另有5h与30天滚动窗，月额度以30天窗（＝2×周池）为绑定约束；Pro $20/Plus $100官方仅写约1/10、1/5 Max用量，不派生"),
     ("droid_pro", "Droid Pro", 20, "USD", "claude-opus-5.5", droid_pro_opus55_monthly_yi(), "low", "X @SnowyWar36965 社区口述（2026-09-28，维护者转交截图）：Droid Pro $20 跑 Claude Opus 5.5 小动画用掉 5h 窗约70%，帖主按等价 API 消耗折算 5h≈$15.4、周≈$45、月≈$160（Max 10x≈$154/$450/$1,600，约合 1.76/5.1/18 亿 token）；droid-pro-opus55-community-round1-2026-09-29.json；https://factory.ai/pricing Pro $20/月", f"帖主周 list-worth ${DROID_PRO_OPUS55_COMMUNITY_WORTH_USD['week']:g}×{DROID_MONTH_WEEKS:g}（Factory 30天窗＝2×7天窗，2026-10-03裁定）＝${DROID_PRO_OPUS55_COMMUNITY_WORTH_USD['week']*DROID_MONTH_WEEKS:g} ÷ Anthropic档混合价${blended_anthropic(0.2,5.0,20.0):.3f}/MTok＝{droid_pro_opus55_monthly_yi():g}亿（同 droid_max×opus-5.5 口径；帖主自带 token 列 18亿/$1,600≈$0.89/MTok 为其自身负载，不采）；帖主月值 ${DROID_PRO_OPUS55_COMMUNITY_WORTH_USD['month']:g}（{DROID_PRO_OPUS55_COMMUNITY_WORTH_USD['month']/blended_anthropic(0.2,5.0,20.0)/100:.2f}亿，原采用值）约为其周值3.56×，与30天窗＝2×周不符，不采；弱点：口述估算、无面板截图与 token 分拆、n=1、5h/周/月换算过程未公开 → low；对照：本机实测 Droid Max 月 worth ${droid_max_opus55_segment_worth_usd()/0.08*DROID_MONTH_WEEKS:,.2f} ÷ 官方约10× ＝ Pro 约${droid_max_opus55_segment_worth_usd()/0.08*DROID_MONTH_WEEKS/10:.2f}（{droid_max_opus55_segment_worth_usd()/0.08*DROID_MONTH_WEEKS/10/blended_anthropic(0.2,5.0,20.0)/100:.2f}亿），帖主值约为其 {DROID_PRO_OPUS55_COMMUNITY_WORTH_USD['week']*DROID_MONTH_WEEKS/(droid_max_opus55_segment_worth_usd()/0.08*DROID_MONTH_WEEKS/10):.2f}×"),
@@ -1795,6 +1894,8 @@ SUBS = [
     *mimo_rows(),
     # 千问/阿里云百炼 Token Plan 个人版国内站 —— 官方月度 Credits（1 Credit=¥0.01，#247 遥测逐位闭环）× 人民币实时三段价。
     *aliyun_token_rows(),
+    # OpenDesign Go —— 官方 $10/月共享 $60 credits（卡片 $220 为 0.27× 等效上限）× 官方 11 款 credit multiplier × 目录三段价。
+    *open_design_rows(),
 ]
 
 # ---- 不计额度（unmetered）订阅点：月费 ÷ 无界可用量 → $0/MTok。无 token 分母，图上用专用刻度位，不进对数换算。
@@ -2003,6 +2104,11 @@ DATA_DATES = {
     ("stepfun_plus_cn_offpeak", "step-5"): ("2026-12-01~2026-12-02", "sample"),
     ("stepfun_plus_cn_peak", "step-5"): ("2026-12-01~2026-12-02", "sample"),
     ("aliyun_token_lite_cn", "deepseek-v4.1-flash"): ("2026-11-19", "sample"),
+    # OpenDesign Go：官方定价页与 model-credits 页于 2026-11-23 核对；目录列价为 console 2026-11-18 抓取、2026-11-23 云端目录全量复核。
+    **{("opendesign_go", m): ("2026-11-23", "official")
+       for m in ("deepseek-v4.1-flash", "deepseek-v4.1-flash-eco", "minimax-m3.1-flash", "mimo-v2.6-pro",
+                 "mimo-v2.6-flash", "deepseek-v4-pro", "deepseek-v4-flash", "glm-5.3-flash",
+                 "kimi-k2.7-code", "hy4-preview", "deepseek-v4-flash-vision-exp")},
     ("minimax_m_plan_go_cn", "minimax-m3.1-flash-preview"): ("2026-10-01", "sample"),
     ("chatgpt_plus", "gpt-5.6-sol"): ("2026-07-30", "sample"),
     ("chatgpt_pro_20x", "gpt-5.6-sol"): ("2026-06-10~2026-09-06", "sample"),
@@ -2018,6 +2124,7 @@ DATA_DATES = {
     ("devin_pro", "muse-wonder"): ("2026-10-31", "sample"),
     ("devin_pro", "claude-fable-5.1"): ("2026-10-31", "sample"),
     ("devin_pro", "claude-opus-5.5"): ("2026-11-01", "sample"),
+    ("devin_pro", "gemini-4-neon"): ("2026-11-26", "sample"),
     ("droid_max", "claude-opus-5.5"): ("2026-09-29", "sample"),
     ("droid_pro", "claude-opus-5.5"): ("2026-09-28", "sample"),
     ("google_ai_pro_us", "gemini-3.8-flash"): ("2026-09-12~2026-09-27", "sample"),
@@ -2198,7 +2305,7 @@ def workload_of(pid: str, billing: str, model: str = "") -> str:
         return "standard"
     if pid.startswith("stepfun_") or (pid, model) == ("google_ai_pro_us", "gemini-3.6-flash"):
         return "lowCache"
-    if pid.startswith("google_") or (pid, model) in (("devin_max", "gemini-4-carbon"), ("devin_max", "gemini-4-neon")):
+    if pid.startswith("google_") or (pid, model) in (("devin_max", "gemini-4-carbon"), ("devin_max", "gemini-4-neon"), ("devin_pro", "gemini-4-neon")):
         return "gemini"
     if pid in ("supergrok", "supergrok_plus", "supergrok_heavy"):
         return "standard"
@@ -2211,7 +2318,7 @@ def workload_of(pid: str, billing: str, model: str = "") -> str:
         return "standard"
     if pid == "kimi_allegretto_cn" and model in ("kimi-k3.1-pro", "kimi-k3.1-pro-highspeed", "kimi-k2.8"):
         return "standard"
-    if pid.startswith(("opencode_", "command_code_", "ollama_", "glm_coding_", "mimo_token_", "aliyun_token_")):
+    if pid.startswith(("opencode_", "command_code_", "ollama_", "glm_coding_", "mimo_token_", "aliyun_token_", "opendesign_")):
         return "standard"
     return "measured"
 
