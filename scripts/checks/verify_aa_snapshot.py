@@ -18,7 +18,12 @@ for name, row in current_score_records(archives):
     raw = raw_archives[name]["rawRecords"]["aa_intelligence_index" if row["boardId"] == "aa_terminal_bench_4" else row["boardId"]]
     if row["boardId"] == "aa_terminal_bench_4":
         source = next(r for r in raw if (r.get("id") == secondary["modelId"] if "modelId" in secondary else r["slug"] == secondary["slug"]))
-        tb4 = source["terminalBench40"] if "terminalBench40" in source else source["scores"]["terminalbench-4-0"]
+        if "terminalBench40" in source:
+            tb4 = source["terminalBench40"]
+        elif "terminalbench-4-1" in source.get("scores", {}) and "terminalBench41Fraction" in secondary:
+            tb4 = source["scores"]["terminalbench-4-1"]
+        else:
+            tb4 = source["scores"]["terminalbench-4-0"]
         expected = tb4 * 100
         assert secondary["agentHarness"] == "Artificial Analysis"
         assert row["variantLabel"] == "Artificial Analysis - " + (source.get("shortName") or source["name"])

@@ -148,6 +148,9 @@
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.22321429" data-score="58.1586" data-x="361.811" data-y="280.714" transform="translate(361.811 280.714)"><title>Claude Opus 5.5 · Cursor Ultra (Other Models) · $0.22321/MTok · 58.1586 · mediumClaude Code - Claude Opus 5.5 (Max, Default Fallback) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#FACC15" opacity=".68" stroke="#AA8B0E" stroke-width=".9"/>
 </g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.030612245" data-score="48.638" data-x="635.909" data-y="398.970" transform="translate(635.909 398.970)"><title>Kimi K3.1 Pro (v1) · Kimi Allegretto · $39 / CN ¥199 · $0.03061/MTok · 48.638 · highKimi Code CLI - Kimi K3.1 Pro · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#0EA5E9" opacity=".68"/>
+</g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.084502269" data-score="40.1176" data-x="495.823" data-y="504.802" transform="translate(495.823 504.802)"><title>GLM 5.3 (v3) · GLM Lite (v3 ¥118) peak · $0.0845/MTok · 40.1176 · highOpenCode - GLM-5.3 (Max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#1E1E1E" opacity=".68"/>
 </g>
@@ -214,7 +217,7 @@
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.01546073" data-score="40.1176" data-x="730.152" data-y="504.802" transform="translate(730.152 504.802)"><title>GLM 5.3 · OpenCode Go · $0.01546/MTok · 40.1176 · mediumOpenCode - GLM-5.3 (Max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#0F766E" opacity=".68"/>
 </g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.19607843" data-score="48.638" data-x="379.694" data-y="398.970" transform="translate(379.694 398.970)"><title>Kimi K3.1 Pro · OpenCode Go · $0.19608/MTok · 48.638 · mediumKimi Code CLI - Kimi K3.1 Pro · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.04899559" data-score="48.638" data-x="571.020" data-y="398.970" transform="translate(571.020 398.970)"><title>Kimi K3.1 Pro · OpenCode Go · $0.049/MTok · 48.638 · mediumKimi Code CLI - Kimi K3.1 Pro · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#0F766E" opacity=".68"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.21505376" data-score="32.7277" data-x="366.950" data-y="596.593" transform="translate(366.950 596.593)"><title>Qwen3.8 Max · OpenCode Go · $0.21505/MTok · 32.7277 · mediumClaude Code - Qwen3.8 Max · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
@@ -223,9 +226,6 @@
 <g class="point" data-billing="subscription" data-frontier="true" data-price="0.00096599691" data-score="36.8337" data-x="1112.712" data-y="545.592" transform="translate(1112.712 545.592)"><title>DeepSeek V4.1 Flash · OpenCode Go · $0.00097/MTok · 36.8337 · mediumDeepSeek Harness - DeepSeek V4.1 Flash 1017 (Max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-11" y="-11" width="22" height="22" rx="6" fill="#FFF" stroke="#0F766E" stroke-width="1.35"/>
 <circle r="4" fill="#0F766E"/>
-</g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.090334237" data-score="35.7862" data-x="486.616" data-y="558.603" transform="translate(486.616 558.603)"><title>Step 5 Preview · OpenCode Go · $0.09033/MTok · 35.7862 · mediumClaude Code - Step 5 Preview · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
-<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#0F766E" opacity=".68"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.0013799956" data-score="36.8337" data-x="1063.504" data-y="545.592" transform="translate(1063.504 545.592)"><title>DeepSeek V4.1 Flash · Command Code GOAT · $0.00138/MTok · 36.8337 · mediumDeepSeek Harness - DeepSeek V4.1 Flash 1017 (Max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#DBA6FA" opacity=".68" stroke="#9571AA" stroke-width=".9"/>
@@ -248,9 +248,6 @@
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.099009901" data-score="36.7706" data-x="473.964" data-y="546.376" transform="translate(473.964 546.376)"><title>Muse Spark 1.3 · Command Code GOAT · $0.09901/MTok · 36.7706 · mediumMuse Code - Muse Spark 1.3 (Max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#DBA6FA" opacity=".68" stroke="#9571AA" stroke-width=".9"/>
 </g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.043497173" data-score="35.7862" data-x="587.443" data-y="558.603" transform="translate(587.443 558.603)"><title>Step 5 Preview · Command Code GOAT · $0.0435/MTok · 35.7862 · mediumClaude Code - Step 5 Preview · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
-<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#DBA6FA" opacity=".68" stroke="#9571AA" stroke-width=".9"/>
-</g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.19685039" data-score="56.3315" data-x="379.152" data-y="303.409" transform="translate(379.152 303.409)"><title>Claude Sonnet 5.5 · Command Code GOAT · $0.19685/MTok · 56.3315 · mediumClaude Code - Claude Sonnet 5.5 (Max, Default Fallback) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#DBA6FA" opacity=".68" stroke="#9571AA" stroke-width=".9"/>
 </g>
@@ -268,18 +265,6 @@
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.10307153" data-score="40.1176" data-x="468.417" data-y="504.802" transform="translate(468.417 504.802)"><title>GLM 5.3 · Ollama Max · $0.10307/MTok · 40.1176 · mediumOpenCode - GLM-5.3 (Max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#FC8EA7" opacity=".68"/>
-</g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.025524451" data-score="35.7862" data-x="660.986" data-y="558.603" transform="translate(660.986 558.603)"><title>Step 5 Preview · Step Plan Mini (¥49) · $0.02552/MTok · 35.7862 · mediumClaude Code - Step 5 Preview · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
-<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#00F4E5" opacity=".68" stroke="#00A69C" stroke-width=".9"/>
-</g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.012893591" data-score="35.7862" data-x="755.202" data-y="558.603" transform="translate(755.202 558.603)"><title>Step 5 Preview · Step Plan Plus (¥99) · $0.01289/MTok · 35.7862 · highClaude Code - Step 5 Preview · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
-<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#00F4E5" opacity=".68" stroke="#00A69C" stroke-width=".9"/>
-</g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0051833009" data-score="35.7862" data-x="880.927" data-y="558.603" transform="translate(880.927 558.603)"><title>Step 5 Preview · Step Plan Pro (¥199) · $0.00518/MTok · 35.7862 · mediumClaude Code - Step 5 Preview · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
-<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#00F4E5" opacity=".68" stroke="#00A69C" stroke-width=".9"/>
-</g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0036413211" data-score="35.7862" data-x="929.642" data-y="558.603" transform="translate(929.642 558.603)"><title>Step 5 Preview · Step Plan Max (¥699) · $0.00364/MTok · 35.7862 · mediumClaude Code - Step 5 Preview · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
-<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#00F4E5" opacity=".68" stroke="#00A69C" stroke-width=".9"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.055641349" data-score="32.7277" data-x="553.472" data-y="596.593" transform="translate(553.472 596.593)"><title>Qwen3.8 Max · Alibaba Cloud Token Plan Lite (¥39) · $0.05564/MTok · 32.7277 · mediumClaude Code - Qwen3.8 Max · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#C0142F" opacity=".68"/>
@@ -397,13 +382,13 @@
 <g class="point" data-billing="metered" data-frontier="false" data-price="0.197" data-score="49.7854" data-x="379.047" data-y="384.718" transform="translate(379.047 384.718)"><title>GPT-6.2 Sol · GPT-6.2 Sol API · $0.197/MTok · 49.7854 · highCodex - GPT-6.2 Sol (Xhigh) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <path d="M0 -5.5L5.5 0 0 5.5 -5.5 0Z" fill="white" stroke="#16A34A" stroke-width="1.5" opacity=".68"/>
 </g>
-<g class="point" data-billing="metered" data-frontier="false" data-price="0.197" data-score="55.4659" data-x="379.047" data-y="314.160" transform="translate(379.047 314.160)"><title>Gemini 4 Carbon · Gemini 4 Carbon API · intro until Nov 30 · $0.197/MTok · 55.4659 · highAntigravity CLI - Gemini 4 Carbon (High) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<g class="point" data-billing="metered" data-frontier="false" data-price="0.394" data-score="55.4659" data-x="283.418" data-y="314.160" transform="translate(283.418 314.160)"><title>Gemini 4 Carbon · Gemini 4 Carbon API · $0.394/MTok · 55.4659 · highAntigravity CLI - Gemini 4 Carbon (High) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <path d="M0 -5.5L5.5 0 0 5.5 -5.5 0Z" fill="white" stroke="#84CC16" stroke-width="1.5" opacity=".68"/>
 </g>
 <g class="point" data-billing="metered" data-frontier="false" data-price="0.2955" data-score="58.6396" data-x="323.107" data-y="274.740" transform="translate(323.107 274.740)"><title>Gemini 4 Neon · Gemini 4 Neon API · $0.2955/MTok · 58.6396 · highAntigravity CLI - Gemini 4 Neon (Xhigh) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <path d="M0 -5.5L5.5 0 0 5.5 -5.5 0Z" fill="white" stroke="#84CC16" stroke-width="1.5" opacity=".68"/>
 </g>
-<g class="point" data-billing="metered" data-frontier="false" data-price="0.197" data-score="45.4992" data-x="379.047" data-y="437.957" transform="translate(379.047 437.957)"><title>Gemini 4 Argon · Gemini 4 Argon API · intro until Nov 30 · $0.197/MTok · 45.4992 · highAntigravity CLI - Gemini 4 Argon (High) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<g class="point" data-billing="metered" data-frontier="false" data-price="0.394" data-score="45.4992" data-x="283.418" data-y="437.957" transform="translate(283.418 437.957)"><title>Gemini 4 Argon · Gemini 4 Argon API · $0.394/MTok · 45.4992 · highAntigravity CLI - Gemini 4 Argon (High) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <path d="M0 -5.5L5.5 0 0 5.5 -5.5 0Z" fill="white" stroke="#84CC16" stroke-width="1.5" opacity=".68"/>
 </g>
 <g class="point" data-billing="metered" data-frontier="false" data-price="0.14775" data-score="52.3167" data-x="418.737" data-y="353.277" transform="translate(418.737 353.277)"><title>Gemini 4 Hydrogen · Gemini 4 Hydrogen API · $0.14775/MTok · 52.3167 · highAntigravity CLI - Gemini 4 Hydrogen (Xhigh) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
@@ -428,10 +413,10 @@
 <text x="997.525" y="329.409" font-size="14" fill="#566150" text-anchor="start" font-weight="400" class="number">$0.00273</text>
 </g>
 <g class="front-label" data-model="deepseek-v4.1-flash">
-<path d="M1100.899,554.836Q1100.899,570.776 1080.528,570.776" stroke="#C4CDC3" stroke-width=".8" fill="none"/>
-<text x="1074.528" y="583.776" font-size="16" fill="#343C34" text-anchor="end" font-weight="400" class="label-name">DeepSeek Harness · DeepSeek V4.1 Flash · max</text>
-<text x="1074.528" y="603.776" font-size="11.5" fill="#8B9487" text-anchor="end" font-weight="400" >OpenCode Go</text>
-<text x="1074.528" y="623.776" font-size="14" fill="#566150" text-anchor="end" font-weight="400" class="number">$0.00097</text>
+<path d="M1100.342,554.076Q1100.342,560.876 1090.428,560.876" stroke="#C4CDC3" stroke-width=".8" fill="none"/>
+<text x="1084.428" y="573.876" font-size="16" fill="#343C34" text-anchor="end" font-weight="400" class="label-name">DeepSeek Harness · DeepSeek V4.1 Flash · max</text>
+<text x="1084.428" y="593.876" font-size="11.5" fill="#8B9487" text-anchor="end" font-weight="400" >OpenCode Go</text>
+<text x="1084.428" y="613.876" font-size="14" fill="#566150" text-anchor="end" font-weight="400" class="number">$0.00097</text>
 </g>
 <g class="front-label" data-model="claude-haiku-5.5">
 <path d="M1273.112,642.154Q1273.112,646.554 1265.912,646.554" stroke="#C4CDC3" stroke-width=".8" fill="none"/>
@@ -447,32 +432,32 @@
 <text x="243.520" y="834.000" font-size="12" fill="#687168" text-anchor="start" font-weight="400" >SpaceXAI</text>
 <rect x="325.2" y="826" width="8" height="8" fill="#FACC15"/>
 <text x="342.200" y="834.000" font-size="12" fill="#687168" text-anchor="start" font-weight="400" >Cursor</text>
-<rect x="409.96" y="826" width="8" height="8" fill="#1E1E1E"/>
-<text x="426.960" y="834.000" font-size="12" fill="#687168" text-anchor="start" font-weight="400" >GLM</text>
-<rect x="473.84" y="826" width="8" height="8" fill="#C0142F"/>
-<text x="490.840" y="834.000" font-size="12" fill="#687168" text-anchor="start" font-weight="400" >Alibaba</text>
-<rect x="565.56" y="826" width="8" height="8" fill="#0F766E"/>
-<text x="582.560" y="834.000" font-size="12" fill="#687168" text-anchor="start" font-weight="400" >OpenCode</text>
-<rect x="664.2399999999999" y="826" width="8" height="8" fill="#DBA6FA"/>
-<text x="681.240" y="834.000" font-size="12" fill="#687168" text-anchor="start" font-weight="400" >Command Code</text>
-<rect x="790.7599999999999" y="826" width="8" height="8" fill="#FC8EA7"/>
-<text x="807.760" y="834.000" font-size="12" fill="#687168" text-anchor="start" font-weight="400" >Ollama</text>
-<rect x="875.5199999999999" y="826" width="8" height="8" fill="#4D6BFE"/>
-<text x="892.520" y="834.000" font-size="12" fill="#687168" text-anchor="start" font-weight="400" >DeepSeek</text>
-<rect x="974.1999999999998" y="826" width="8" height="8" fill="#84CC16"/>
-<text x="991.200" y="834.000" font-size="12" fill="#687168" text-anchor="start" font-weight="400" >Google</text>
-<rect x="1058.9599999999998" y="826" width="8" height="8" fill="#00F4E5"/>
-<text x="1075.960" y="834.000" font-size="12" fill="#687168" text-anchor="start" font-weight="400" >StepFun</text>
-<path transform="translate(1150.22 824.77) scale(0.0910)" d="M0 38.6518V14.8349C7.06768e-06 13.7882 0.545676 12.821 1.43146 12.2977L21.5811 0.392519C22.4669 -0.13084 23.5583 -0.13084 24.444 0.392519L44.5937 12.2977C45.4795 12.821 46.0252 13.7882 46.0252 14.835V26.9983C46.1136 31.0401 48.201 34.9385 51.8723 37.1076C55.5435 39.2767 59.8863 39.1775 63.3509 37.2349L73.6442 31.1533C74.53 30.6299 75.6213 30.6299 76.5071 31.1533L96.6568 43.0584C97.5426 43.5818 98.0882 44.549 98.0882 45.5957V69.406C98.0882 70.4527 97.5426 71.4199 96.6568 71.9433L76.5071 83.8485C75.6213 84.3718 74.53 84.3718 73.6442 83.8485L63.4342 77.816C59.9562 75.8284 55.5738 75.7095 51.8732 77.8959C48.202 80.065 46.1146 83.9633 46.0262 88.005V100.165C46.0262 101.212 45.4805 102.179 44.5947 102.702L24.445 114.607C23.5592 115.131 22.4679 115.131 21.5821 114.607L1.43243 102.702C0.546645 102.179 0.000975341 101.212 0.000975341 100.165V76.3547C0.000982408 75.308 0.546652 74.3408 1.43244 73.8175L21.5821 61.9123C22.4679 61.3889 23.5592 61.3889 24.445 61.9123L34.7616 68.0077C38.2221 69.9367 42.5526 70.0305 46.215 67.8666C49.9155 65.6802 52.0061 61.7367 52.063 57.6605C51.9747 53.6187 49.8872 49.3025 46.216 47.1334C42.5447 44.9643 38.202 45.0635 34.7374 47.0061L24.3967 53.1502C23.5071 53.6788 22.4087 53.6783 21.5196 53.1489L1.42323 41.1841C0.542079 40.6595 -7.06754e-06 39.695 0 38.6518Z" fill="#A1A1AA" opacity="1.0"/>
-<text x="1167.680" y="834.000" font-size="12" fill="#687168" text-anchor="start" font-weight="400" >Devin</text>
-<rect x="1228.4799999999998" y="826" width="8" height="8" fill="#0A0ABF"/>
-<text x="1245.480" y="834.000" font-size="12" fill="#687168" text-anchor="start" font-weight="400" >Factory</text>
+<rect x="409.96" y="826" width="8" height="8" fill="#0EA5E9"/>
+<text x="426.960" y="834.000" font-size="12" fill="#687168" text-anchor="start" font-weight="400" >Kimi</text>
+<rect x="480.79999999999995" y="826" width="8" height="8" fill="#1E1E1E"/>
+<text x="497.800" y="834.000" font-size="12" fill="#687168" text-anchor="start" font-weight="400" >GLM</text>
+<rect x="544.68" y="826" width="8" height="8" fill="#C0142F"/>
+<text x="561.680" y="834.000" font-size="12" fill="#687168" text-anchor="start" font-weight="400" >Alibaba</text>
+<rect x="636.4" y="826" width="8" height="8" fill="#0F766E"/>
+<text x="653.400" y="834.000" font-size="12" fill="#687168" text-anchor="start" font-weight="400" >OpenCode</text>
+<rect x="735.0799999999999" y="826" width="8" height="8" fill="#DBA6FA"/>
+<text x="752.080" y="834.000" font-size="12" fill="#687168" text-anchor="start" font-weight="400" >Command Code</text>
+<rect x="861.5999999999999" y="826" width="8" height="8" fill="#FC8EA7"/>
+<text x="878.600" y="834.000" font-size="12" fill="#687168" text-anchor="start" font-weight="400" >Ollama</text>
+<rect x="946.3599999999999" y="826" width="8" height="8" fill="#4D6BFE"/>
+<text x="963.360" y="834.000" font-size="12" fill="#687168" text-anchor="start" font-weight="400" >DeepSeek</text>
+<rect x="1045.04" y="826" width="8" height="8" fill="#84CC16"/>
+<text x="1062.040" y="834.000" font-size="12" fill="#687168" text-anchor="start" font-weight="400" >Google</text>
+<path transform="translate(1129.34 824.77) scale(0.0910)" d="M0 38.6518V14.8349C7.06768e-06 13.7882 0.545676 12.821 1.43146 12.2977L21.5811 0.392519C22.4669 -0.13084 23.5583 -0.13084 24.444 0.392519L44.5937 12.2977C45.4795 12.821 46.0252 13.7882 46.0252 14.835V26.9983C46.1136 31.0401 48.201 34.9385 51.8723 37.1076C55.5435 39.2767 59.8863 39.1775 63.3509 37.2349L73.6442 31.1533C74.53 30.6299 75.6213 30.6299 76.5071 31.1533L96.6568 43.0584C97.5426 43.5818 98.0882 44.549 98.0882 45.5957V69.406C98.0882 70.4527 97.5426 71.4199 96.6568 71.9433L76.5071 83.8485C75.6213 84.3718 74.53 84.3718 73.6442 83.8485L63.4342 77.816C59.9562 75.8284 55.5738 75.7095 51.8732 77.8959C48.202 80.065 46.1146 83.9633 46.0262 88.005V100.165C46.0262 101.212 45.4805 102.179 44.5947 102.702L24.445 114.607C23.5592 115.131 22.4679 115.131 21.5821 114.607L1.43243 102.702C0.546645 102.179 0.000975341 101.212 0.000975341 100.165V76.3547C0.000982408 75.308 0.546652 74.3408 1.43244 73.8175L21.5821 61.9123C22.4679 61.3889 23.5592 61.3889 24.445 61.9123L34.7616 68.0077C38.2221 69.9367 42.5526 70.0305 46.215 67.8666C49.9155 65.6802 52.0061 61.7367 52.063 57.6605C51.9747 53.6187 49.8872 49.3025 46.216 47.1334C42.5447 44.9643 38.202 45.0635 34.7374 47.0061L24.3967 53.1502C23.5071 53.6788 22.4087 53.6783 21.5196 53.1489L1.42323 41.1841C0.542079 40.6595 -7.06754e-06 39.695 0 38.6518Z" fill="#A1A1AA" opacity="1.0"/>
+<text x="1146.800" y="834.000" font-size="12" fill="#687168" text-anchor="start" font-weight="400" >Devin</text>
+<rect x="1207.6" y="826" width="8" height="8" fill="#0A0ABF"/>
+<text x="1224.600" y="834.000" font-size="12" fill="#687168" text-anchor="start" font-weight="400" >Factory</text>
 <path d="M66 854h22" stroke="#303630" stroke-width="1.65"/>
 <text x="96.000" y="858.000" font-size="12" fill="#687168" text-anchor="start" font-weight="400" >Pareto frontier</text>
 <path d="M231.39999999999998 849l5 5-5 5-5-5Z" fill="none" stroke="#8B958D" stroke-width="1.2"/>
 <text x="245.400" y="858.000" font-size="12" fill="#687168" text-anchor="start" font-weight="400" >Metered API</text>
 <text x="56.000" y="898.000" font-size="12" fill="#727B72" text-anchor="start" font-weight="400" >Default month = 4 weeks; Kimi pool = 5×, Droid = 2× weekly · Dollar/credit: 97% cache / 2.5% input / 0.5% output · Direct totals unchanged</text>
-<text x="1384.000" y="898.000" font-size="12" fill="#727B72" text-anchor="end" font-weight="400" >103 subscription positions / 14 API positions / 5 frontier positions</text>
+<text x="1384.000" y="898.000" font-size="12" fill="#727B72" text-anchor="end" font-weight="400" >98 subscription positions / 14 API positions / 5 frontier positions</text>
 <text x="56.000" y="922.000" font-size="11" fill="#929A90" text-anchor="start" font-weight="400" >Highest archived configuration reference; harness and effort shown. Product/quota alignment unverified, not channel measurements.</text>
 <text x="56.000" y="943.000" font-size="11" fill="#929A90" text-anchor="start" font-weight="400" >Subscriptions and metered APIs share one frontier; line segments are visual guides, not purchasable plans.</text>
 <text x="1384.000" y="943.000" font-size="11" fill="#929A90" text-anchor="end" font-weight="400" >artificialanalysis.ai/agents/coding-agents</text>

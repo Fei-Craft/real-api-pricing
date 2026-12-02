@@ -100,6 +100,7 @@ def plan_name(plan, language):
                 .replace(" (老客 ¥149)", " · existing ¥149")
                 .replace(" (老客 ¥49)", " · existing ¥49")
                 .replace(" (老客 ¥469)", " · existing ¥469")
+                .replace(" (老客 ¥699)", " · existing ¥699")
                 .replace(" (新客 ¥118)", " · new ¥118")
                 .replace(" (新客 ¥538)", " · new ¥538")
                 .replace(" (新客 ¥1078)", " · new ¥1078")

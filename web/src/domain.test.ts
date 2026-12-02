@@ -206,13 +206,20 @@ test("DeepSeek V4.1 Flash uses official USD off-peak and peak API prices", () =>
 test("Step Plan CN uses official Credit pools and CNY list prices", () => {
   const mini35 = data.points.find((p) => p.id === "stepfun_mini_cn::step-3.5-flash")!;
   const max37 = data.points.find((p) => p.id === "stepfun_max_cn::step-3.7-flash")!;
+  const maxOld37 = data.points.find((p) => p.id === "stepfun_max_old_cn::step-3.7-flash")!;
+  const plusStep5Off = data.points.find((p) => p.id === "stepfun_plus_cn_offpeak::step-5")!;
+  const plusStep5Peak = data.points.find((p) => p.id === "stepfun_plus_cn_peak::step-5")!;
   // Low-cache mix 85/14.5/0.5 × ¥0.14/¥0.70/¥2.10 = ¥0.231/MTok against the ¥400 credit pool.
   assert.equal(mini35.monthly_yi, 17.316);
   // ¥49 ÷ 6.7787 = $7.2285 over 1,731.6 MTok, stored at full precision, shown short.
   assert.equal(mini35.real_usd_per_mtok, 0.0041744772);
   assert.equal(price(mini35.real_usd_per_mtok), "$0.00417");
   assert.equal(mini35.channel, "StepFun");
-  assert.equal(max37.monthly_yi, 858.83);
+  assert.equal(max37.monthly_yi, 429.415);
+  assert.equal(maxOld37.monthly_yi, 858.83);
+  // Step 5 uses standard mix 97/2.5/0.5 × ¥0.70/¥7/¥20 = ¥0.954/MTok (peak = 2x burn).
+  assert.equal(plusStep5Off.monthly_yi, 16.771);
+  assert.equal(plusStep5Peak.monthly_yi, 8.386);
   assert.equal(accessLine(mini35), "StepFun");
 });
 test("Devin Pro SWE-2 is an unmetered $0 point that joins and leads the TB4 frontier on a dedicated slot", () => {
@@ -259,9 +266,10 @@ test("OpenCode Go DeepSeek V4.1 Flash uses the $100 per-model limit", () => {
 test("OpenCode Go includes paid Kimi and MiniMax models at standard workload", () => {
   const kimi = data.points.find((p) => p.id === "opencode_go::kimi-k3.1-pro")!;
   const minimax = data.points.find((p) => p.id === "opencode_go::minimax-m3.1-flash")!;
-  assert.equal(kimi.monthly_yi, 0.51);
+  // $60 / ($0.20*0.97 + $2.0*0.025 + $10.0*0.005) = 204.08M -> 2.041 亿.
+  assert.equal(kimi.monthly_yi, 2.041);
   assert.equal(minimax.monthly_yi, 9.39);
-  assert.equal(kimi.real_usd_per_mtok, 0.19607843);
+  assert.equal(kimi.real_usd_per_mtok, 0.04899559);
   assert.equal(minimax.real_usd_per_mtok, 0.010649627);
 });
 test("Command Code GOAT DeepSeek V4.1 Flash uses $80 credits capped by the $70 shared pool", () => {
