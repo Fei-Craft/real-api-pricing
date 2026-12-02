@@ -3,6 +3,11 @@
 本地 `AGENTS.md`（不入库）只放 Agent 工作流程；口径与规则见 [`CONVENTIONS.md`](CONVENTIONS.md)；本文件记录每条采用值的取舍（旧值 → 新值 → 依据 → 未采来源）。
 最权威的表述仍在 `scripts/build_adopted.py` 的 `decision_note` 和 `data/research/` 证据文件里；本文件是按时间的索引摘要。改数只能改 `build_adopted.py`，改完在这里同步记一笔。
 
+## 2026-12-02 · 合入 OpenDesign Go 新渠道（11 款模型，#257）与 Devin Pro × Gemini 4 Neon（1.55 亿/月，#266 按 Gemini 90% 档重算）
+
+- **Devin Pro × Gemini 4 Neon（#266，按现行 Gemini 90% 负载档重算）**：新增 `devin_pro × gemini-4-neon` = **1.55 亿/月 medium**（`$0.12903/MTok`，Gemini 90% 档 `$0.495/MTok`）。维护者 Devin CLI `/usage` + `/session-stats` 同一周窗两段连续检查点（① Daily 0%→12% / Weekly 42%→48% 6pp，2,160,518 tok，worth `$1.190242`；② 紧接 Daily 12%→76% / Weekly 48%→81% 33pp，14,486,142 tok，worth `$6.313066`，含 95k Compactor Luna 0.66%），两段合并 **39pp**、list-worth `$7.503308`（合并缓存读取 **93.0%**，故从原 PR 的 85% 低缓存档 1.21 亿迁入现行 Gemini 90% 档）→ 周池 `$19.24/周` × 4 周 = 月 `$76.96` ÷ `$0.495/MTok` = 未舍入 1.5547 亿 → `round(..., 2)` 存 **1.55 亿**（未舍入原值 ±1pp 区间 **1.52~1.60 亿**，修正了原 PR 的双重舍入）。两段 worth/pp 差 3.6%，Daily 76pp 反推日池×7 = 周池×3.59 印证周池绑定；但周池 worth `$19.24` 仍低于同账号 Anthropic 四段 `$29.44~33.73/周`（0.59~0.65×），按官方标价折算为保守下限，结合非零起点 39pp 及池 worth 差异定为 **medium**（对齐 #248/#258/#263）。证据：`devin-pro-neon-round1-2026-11-26.json`、`devin-pro-neon-round2-2026-11-26.json`。
+- **新增渠道 OpenDesign Go（#257，11 款 Coding Plan 模型）**：$10/月，月度基础池 **$60 Coding Plan credits**（7 天窗 $15、5 小时窗 $5；卡片 `$220/$55/$18` 为 0.27× Eco 档等效上限，经 2026-11-24 review 校正，不再重复除倍率）。单模型月度等效用量 = `min($220, $60 ÷ multiplier)` ÷ 标准负载混合价，11 款全量采用（medium）：`deepseek-v4.1-flash-eco`（0.27×，$220 封顶 → **113.872 亿**）、`deepseek-v4.1-flash`（0.5×，$120 → **62.112 亿**）、`glm-5.3-flash`（**33.946 亿**）、`minimax-m3.1-flash`（**28.169 亿**）、`mimo-v2.6-flash`（4× → **19.695 亿**）、`deepseek-v4-flash` / `deepseek-v4-flash-vision-exp`（**19.243 亿**）、`hy4-preview`（**8.098 亿**）、`mimo-v2.6-pro`（4× → **8.014 亿**）、`deepseek-v4-pro`（**6.284 亿**）、`kimi-k2.7-code`（**2.631 亿**）。配色 `#087599`（ΔE2000 ≥ 15）、官网 mono 徽标入库。证据：`opendesign-go-round1-2026-11-23.json`。
+
 ## 2026-12-02 · Step 5 正式版全套更新（#276 + AA v5.0.2/TB 4.1）、OpenCode Go 目录更新与下架清理、Kimi Allegretto 探针三模型及 Gemini 4 API 12/1 恢复常设价
 
 - **Step 5 正式版 & 阶跃国内站 Step Plan 全面更新（#276、PR #272、PR #273）**：

@@ -53,7 +53,7 @@
     "output": 0.005,
     "labelZh": "Gemini 负载：缓存读取90% / 普通输入9.5% / 输出0.5%",
     "labelEn": "Gemini workload: 90% cache reads / 9.5% fresh input / 0.5% output",
-    "note": "2026-11-24 裁定从 85% 低缓存档独立，用于 Gemini 订阅实测与共享池换算（当前：Google AI Pro/Ultra 除即将下架的 3.6 Flash 外全部行，以及 Devin Max × Gemini 4 Carbon / Neon；Gemini 按量 API 仍保持标准档 97% 横向标尺）。锚点：维护者本机 2026-10~11 全量 Gemini 汇总 73.73 亿 raw tokens（35,589 次调用，Antigravity + Devin）实测 89.88%/9.52%/0.60%（命中率 90.42%；其中 Gemini 4 Neon 49.23 亿为 91.93%/7.50%/0.57%、Hydrogen 10.05 亿 89.06%、Devin Argon/Carbon 88–89%），统一取 90% 档；输出占比 0.5% 跟随标准档、余量归输入。证据：gemini-token-mix-round1-2026-11-24.json。"
+    "note": "2026-11-24 裁定从 85% 低缓存档独立，用于 Gemini 订阅实测与共享池换算（当前：Google AI Pro/Ultra 除即将下架的 3.6 Flash 外全部行，以及 Devin Max × Gemini 4 Carbon / Neon、Devin Pro × Gemini 4 Neon；Gemini 按量 API 仍保持标准档 97% 横向标尺）。锚点：维护者本机 2026-10~11 全量 Gemini 汇总 73.73 亿 raw tokens（35,589 次调用，Antigravity + Devin）实测 89.88%/9.52%/0.60%（命中率 90.42%；其中 Gemini 4 Neon 49.23 亿为 91.93%/7.50%/0.57%、Hydrogen 10.05 亿 89.06%、Devin Argon/Carbon 88–89%），统一取 90% 档；输出占比 0.5% 跟随标准档、余量归输入。证据：gemini-token-mix-round1-2026-11-24.json。"
   },
   "anthropicTokenMix": {
     "cache": 0.97,

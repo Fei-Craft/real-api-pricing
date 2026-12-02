@@ -15,7 +15,7 @@
 3. **每个点 = (订阅套餐, 实际服务模型)**，Y 轴按实际服务模型查分。
 4. **负载折算**：凡是美元额度、credits 额度、三段价、模型间价格比换算成 token 的，统一按 `conventions.json` 的负载档折算，这是比较基准，不代表任何平台的实测负载。
    - **标准档** `standardTokenMix`：默认。
-   - **Gemini 档** `geminiTokenMix`：用于经 2026-11-24 裁定的 Gemini 订阅实测与共享池换算（当前 Google AI Pro/Ultra 除即将下架的 3.6 Flash 外全部行，以及 Devin Max × Gemini 4 Carbon / Neon；Gemini 按量 API 行保持标准档横比）。缓存固定，输出占比跟随标准档，余量归输入。
+   - **Gemini 档** `geminiTokenMix`：用于经 2026-11-24 裁定的 Gemini 订阅实测与共享池换算（当前 Google AI Pro/Ultra 除即将下架的 3.6 Flash 外全部行，以及 Devin Max × Gemini 4 Carbon / Neon、Devin Pro × Gemini 4 Neon；Gemini 按量 API 行保持标准档横比）。缓存固定，输出占比跟随标准档，余量归输入。
    - **低缓存档** `lowCacheTokenMix`：只用于经裁定、实测缓存仍显著偏低的渠道（当前为暂无新缓存实测的 Step 3.5/3.7 Flash 与即将下架的 Google AI Pro × Gemini 3.6 Flash；2026-12-02 依据 #276 实测 97.6% 缓存命中，Step Plan × `step-5` 迁回标准档）。缓存固定，输出占比跟随标准档，余量归输入。
    - **Anthropic 档** `anthropicTokenMix`：Anthropic 单独收缓存写入费、未命中输入几乎全部走缓存写，故标准档的普通输入份额按 5 分钟缓存写入价计；用于 Anthropic 按量 API 行，以及经裁定折算的 Anthropic 面板实测。
    - 不为单个渠道或单个用户样本另设专用负载档。某家实测缓存偏低时，先区分是渠道本身的属性还是客户端 harness 的问题。
