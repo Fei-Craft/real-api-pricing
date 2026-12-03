@@ -33,7 +33,9 @@ jobs:
           fetch-depth: 2
 
       - name: Source PR contains no generated outputs
-        if: github.event_name == 'pull_request' && github.head_ref != 'bot/rebuild-artifacts'
+        if: >-
+          github.event_name == 'pull_request' &&
+          !(github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'bot/rebuild-artifacts')
         run: python3 scripts/checks/verify_no_generated_in_pr.py
 
       - uses: actions/setup-python@v7
@@ -73,17 +75,25 @@ jobs:
           python scripts/compute.py > /dev/null
 
       - name: Snapshot date advanced with adopted data
-        if: github.event_name == 'pull_request' && github.head_ref == 'bot/rebuild-artifacts'
+        if: >-
+          github.event_name == 'pull_request' &&
+          github.event.pull_request.head.repo.full_name == github.repository &&
+          github.head_ref == 'bot/rebuild-artifacts'
         run: |
           git fetch --no-tags --depth=1 origin "${{ github.base_ref }}"
           python scripts/checks/verify_snapshot_date.py --base FETCH_HEAD
 
       - name: README statistics are current (rebuild PR)
-        if: github.event_name == 'pull_request' && github.head_ref == 'bot/rebuild-artifacts'
+        if: >-
+          github.event_name == 'pull_request' &&
+          github.event.pull_request.head.repo.full_name == github.repository &&
+          github.head_ref == 'bot/rebuild-artifacts'
         run: python scripts/readme_stats.py --check
 
       - name: Validate and refresh README statistics (source PR / push)
-        if: github.event_name != 'pull_request' || github.head_ref != 'bot/rebuild-artifacts'
+        if: >-
+          github.event_name != 'pull_request' ||
+          !(github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'bot/rebuild-artifacts')
         run: python scripts/readme_stats.py
 
       - name: Data checks
@@ -116,7 +126,10 @@ jobs:
         run: python scripts/checks/verify_label_overlap.py --advisory
 
       - name: Committed outputs match the pipeline (rebuild PR)
-        if: github.event_name == 'pull_request' && github.head_ref == 'bot/rebuild-artifacts'
+        if: >-
+          github.event_name == 'pull_request' &&
+          github.event.pull_request.head.repo.full_name == github.repository &&
+          github.head_ref == 'bot/rebuild-artifacts'
         run: |
           # The repository stores LF; normalise the working tree the same way before comparing.
           paths=(data derived charts

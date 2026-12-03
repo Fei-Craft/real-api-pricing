@@ -7,7 +7,6 @@ on:
       - "web/**"
       - "data/adopted.csv"
       - "data/conventions.json"
-      - "data/i18n/**"
       - "derived/**"
       - "config/**"
       - "vercel.json"

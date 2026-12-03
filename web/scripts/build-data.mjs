@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import { readFile, writeFile, mkdir, copyFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
@@ -7,6 +8,15 @@ import { buildSiteData } from "../../scripts/lib/build-site-data.mjs";
 const root = fileURLToPath(new URL("../", import.meta.url));
 const repo = path.resolve(root, "..");
 const out = path.join(root, "public/data");
+
+// Hosting preview/production builds (Vercel, Cloudflare Workers/Pages) may run
+// on source-only PRs whose committed adopted.csv / derived/* lag behind source
+// changes (e.g. replaced i18n keys). Rebuild them from stdlib Python first.
+if (process.env.VERCEL || process.env.CF_PAGES || process.env.WORKERS_CI) {
+  execFileSync("python3", ["scripts/build_adopted.py"], { cwd: repo, stdio: "inherit" });
+  execFileSync("python3", ["scripts/compute.py"], { cwd: repo, stdio: "inherit" });
+}
+
 const read = async (p) =>
   JSON.parse(await readFile(path.join(repo, p), "utf8"));
 const { data, evidenceToCopy } = await buildSiteData({ repo, parseCsv: parse });

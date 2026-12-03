@@ -29,10 +29,6 @@ permissions:
   contents: write
   pull-requests: write
 
-concurrency:
-  group: rebuild-artifacts
-  cancel-in-progress: true
-
 jobs:
   rebuild:
     name: Rebuild artifacts PR
@@ -40,6 +36,9 @@ jobs:
       github.event_name == 'workflow_dispatch' ||
       (!startsWith(github.event.head_commit.message, 'Chore: rebuild derived data') &&
        !contains(github.event.head_commit.message, 'bot/rebuild-artifacts'))
+    concurrency:
+      group: rebuild-artifacts
+      cancel-in-progress: true
     runs-on: ubuntu-latest
     timeout-minutes: 25
     env:
@@ -49,8 +48,11 @@ jobs:
       BOT_BRANCH: bot/rebuild-artifacts
       GH_TOKEN: ${{ secrets.ARTIFACTS_BOT_TOKEN || github.token }}
     steps:
+      # Always check out `main` explicitly so manual dispatches from a feature
+      # branch can never sweep unmerged commits into the rolling artifact PR.
       - uses: actions/checkout@v7
         with:
+          ref: main
           fetch-depth: 2
           token: ${{ secrets.ARTIFACTS_BOT_TOKEN || github.token }}
 
@@ -157,9 +159,12 @@ jobs:
         if: steps.diff.outputs.should_publish != 'true'
         run: |
           echo "No generated outputs need publishing."
-          pr_num=$(gh pr list --head "$BOT_BRANCH" --base main --state open --json number --jq '.[0].number // empty')
+          source_sha=$(git rev-parse --short HEAD)
+          pr_num=$(gh pr list --head "$BOT_BRANCH" --base main --state open \
+            --json number,isCrossRepository \
+            --jq '[.[] | select(.isCrossRepository == false)][0].number // empty')
           if [ -n "$pr_num" ]; then
-            gh pr close "$pr_num" --comment "Closing: committed outputs on main are already up to date with ${GITHUB_SHA::7}." || true
+            gh pr close "$pr_num" --comment "Closing: committed outputs on main are already up to date with ${source_sha}." || true
           fi
 
       - name: Push rolling rebuild branch and open or update PR
@@ -168,6 +173,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
+          source_sha=$(git rev-parse --short HEAD)
           git checkout -B "$BOT_BRANCH"
           git add -A -- data/adopted.csv data/conventions.json derived charts README.md README.zh.md data/README.md
 
@@ -176,13 +182,12 @@ jobs:
             exit 0
           fi
 
-          short_sha="${GITHUB_SHA::7}"
           summary=$(git diff --cached --shortstat)
-          git commit -m "Chore: rebuild derived data and charts for ${short_sha}"
+          git commit -m "Chore: rebuild derived data and charts for ${source_sha}"
           git push --force origin "$BOT_BRANCH"
 
           pr_body=$(cat <<EOF
-          Automated post-merge rebuild of derived data, charts, and README statistics from \`main\` (\`${short_sha}\`).
+          Automated post-merge rebuild of derived data, charts, and README statistics from \`main\` (\`${source_sha}\`).
 
           - Changes: ${summary}
           - Triggered by: \`${GITHUB_EVENT_NAME}\` (${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID})
@@ -191,7 +196,9 @@ jobs:
           EOF
           )
 
-          existing_url=$(gh pr list --head "$BOT_BRANCH" --base main --state open --json url --jq '.[0].url // empty')
+          existing_url=$(gh pr list --head "$BOT_BRANCH" --base main --state open \
+            --json url,isCrossRepository \
+            --jq '[.[] | select(.isCrossRepository == false)][0].url // empty')
           if [ -n "$existing_url" ]; then
             gh pr edit "$existing_url" --title "Chore: rebuild derived data and charts" --body "$pr_body"
             pr_url="$existing_url"

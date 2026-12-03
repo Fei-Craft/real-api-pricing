@@ -32,19 +32,21 @@ def _git(*args: str) -> subprocess.CompletedProcess[str]:
 
 
 def changed_files(base: str | None) -> list[str]:
+    # Use -z so Git emits raw NUL-delimited UTF-8 paths without quoting
+    # non-ASCII filenames (such as Chinese chart names under charts/zh/).
     if base:
-        proc = _git("diff", "--name-only", f"{base}...HEAD")
+        proc = _git("diff", "--name-only", "-z", f"{base}...HEAD")
         if proc.returncode != 0:
-            proc = _git("diff", "--name-only", base, "HEAD")
+            proc = _git("diff", "--name-only", "-z", base, "HEAD")
     elif _git("rev-parse", "--verify", "--quiet", "HEAD^2").returncode == 0:
         # GitHub Actions pull_request checkouts use a synthetic merge commit
         # whose first parent is the base branch and second parent is the PR head.
-        proc = _git("diff", "--name-only", "HEAD^1", "HEAD")
+        proc = _git("diff", "--name-only", "-z", "HEAD^1", "HEAD")
     else:
-        proc = _git("diff", "--name-only", "origin/main...HEAD")
+        proc = _git("diff", "--name-only", "-z", "origin/main...HEAD")
     if proc.returncode != 0:
         sys.exit(f"verify_no_generated_in_pr: git diff failed: {proc.stderr.strip()}")
-    return [line.strip() for line in proc.stdout.splitlines() if line.strip()]
+    return [path for path in proc.stdout.split("\0") if path]
 
 
 def main() -> None:
