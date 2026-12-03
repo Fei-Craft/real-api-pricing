@@ -1,0 +1,210 @@
+name: Rebuild derived data and charts
+
+# Runs after source changes land on main (or on manual dispatch). Rebuilds all
+# generated outputs with Noto Sans CJK installed, resets the rolling
+# `bot/rebuild-artifacts` branch onto latest main, opens/updates a PR, and
+# enables auto-merge when supported.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/**"
+      - "data/conventions.json"
+      - "data/i18n/**"
+      - "data/research/**"
+      - "config/**"
+      - "README.md"
+      - "README.zh.md"
+      - "data/README.md"
+      - ".github/workflows/rebuild-artifacts.yml"
+  workflow_dispatch:
+    inputs:
+      force_visual_refresh:
+        description: "Open a rebuild PR even if only raster/matplotlib chart files changed"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: rebuild-artifacts
+  cancel-in-progress: true
+
+jobs:
+  rebuild:
+    name: Rebuild artifacts PR
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (!startsWith(github.event.head_commit.message, 'Chore: rebuild derived data') &&
+       !contains(github.event.head_commit.message, 'bot/rebuild-artifacts'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      PYTHONIOENCODING: utf-8
+      MPLBACKEND: Agg
+      CHART_FONT_FALLBACK: "0"
+      BOT_BRANCH: bot/rebuild-artifacts
+      GH_TOKEN: ${{ secrets.ARTIFACTS_BOT_TOKEN || github.token }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+          token: ${{ secrets.ARTIFACTS_BOT_TOKEN || github.token }}
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Install dependencies
+        run: |
+          python -m pip install -r requirements.txt
+          npm ci
+
+      - name: Install CJK font
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-noto-cjk
+          family=$(fc-match -f '%{family}' 'Noto Sans CJK SC')
+          echo "resolved family: $family"
+          case "$family" in
+            *CJK*) ;;
+            *) echo "Noto Sans CJK SC missing (fc-match fell back to '$family')"; exit 1 ;;
+          esac
+          font=$(fc-match -f '%{file}' 'Noto Sans CJK SC')
+          echo "resolved font: $font"
+          test -f "$font"
+          echo "CHART_LABEL_FONT=$font" >> "$GITHUB_ENV"
+
+      - name: Run full pipeline
+        run: |
+          mkdir -p _build
+          python scripts/build_adopted.py > /dev/null
+          python scripts/bump_snapshot_date.py
+          python scripts/compute.py > /dev/null
+          python scripts/readme_stats.py
+          python scripts/checks/verify_i18n.py
+          python scripts/checks/verify_benchmark_configs.py
+          python scripts/checks/verify_aa_snapshot.py
+          python scripts/checks/verify_deepswe.py
+          python scripts/checks/verify_palette.py
+          python scripts/plot_svg.py > /dev/null
+          node scripts/render_svg.cjs > /dev/null
+          python scripts/build_html.py > /dev/null
+          python scripts/plot_quotas.py > _build/plot_quotas.rebuild.log 2>&1 || { tail -n 60 _build/plot_quotas.rebuild.log; exit 1; }
+          python scripts/publish_charts.py
+          node scripts/checks/verify_configuration_html.cjs
+          python scripts/checks/verify_fee_bands.py
+          python scripts/checks/verify_chart_labels.py
+          python scripts/checks/verify_svg.py
+          python scripts/checks/verify_four_boards.py > /dev/null
+          python scripts/checks/verify_publication.py
+          python scripts/checks/verify_label_overlap.py --advisory
+
+      - name: Check whether generated outputs need publishing
+        id: diff
+        run: |
+          all_paths=(data/adopted.csv data/conventions.json derived charts README.md README.zh.md data/README.md)
+          text_paths=(
+            data/adopted.csv data/conventions.json derived charts README.md README.zh.md data/README.md
+            ':(exclude,glob)**/*.png'
+            ':(exclude,glob)charts/*/overview/*.svg'
+            ':(exclude,glob)charts/*/frontier/*.svg'
+          )
+
+          has_text_diff=false
+          if ! git -c core.autocrlf=input diff --quiet -- "${text_paths[@]}" || \
+             [ -n "$(git status --porcelain --untracked-files=all -- data/adopted.csv derived charts | grep '^??' || true)" ]; then
+            has_text_diff=true
+          fi
+
+          has_any_diff=false
+          if ! git -c core.autocrlf=input diff --quiet -- "${all_paths[@]}" || \
+             [ -n "$(git status --porcelain --untracked-files=all -- "${all_paths[@]}" | grep '^??' || true)" ]; then
+            has_any_diff=true
+          fi
+
+          visual_code_changed=false
+          if [ "${{ github.event_name }}" = "push" ] && git rev-parse --verify --quiet HEAD~1 >/dev/null; then
+            if ! git diff --quiet HEAD~1 HEAD -- scripts/plot_quotas.py scripts/render_svg.cjs config/channel-colors.json; then
+              visual_code_changed=true
+            fi
+          fi
+
+          should_publish=false
+          if [ "$has_text_diff" = "true" ]; then
+            should_publish=true
+          elif [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.force_visual_refresh }}" = "true" ] && [ "$has_any_diff" = "true" ]; then
+            should_publish=true
+          elif [ "$visual_code_changed" = "true" ] && [ "$has_any_diff" = "true" ]; then
+            should_publish=true
+          fi
+
+          echo "has_text_diff=$has_text_diff"
+          echo "has_any_diff=$has_any_diff"
+          echo "visual_code_changed=$visual_code_changed"
+          echo "should_publish=$should_publish" >> "$GITHUB_OUTPUT"
+
+      - name: Close stale rebuild PR when outputs are already current
+        if: steps.diff.outputs.should_publish != 'true'
+        run: |
+          echo "No generated outputs need publishing."
+          pr_num=$(gh pr list --head "$BOT_BRANCH" --base main --state open --json number --jq '.[0].number // empty')
+          if [ -n "$pr_num" ]; then
+            gh pr close "$pr_num" --comment "Closing: committed outputs on main are already up to date with ${GITHUB_SHA::7}." || true
+          fi
+
+      - name: Push rolling rebuild branch and open or update PR
+        if: steps.diff.outputs.should_publish == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git checkout -B "$BOT_BRANCH"
+          git add -A -- data/adopted.csv data/conventions.json derived charts README.md README.zh.md data/README.md
+
+          if git diff --cached --quiet; then
+            echo "Nothing staged after git add; exiting."
+            exit 0
+          fi
+
+          short_sha="${GITHUB_SHA::7}"
+          summary=$(git diff --cached --shortstat)
+          git commit -m "Chore: rebuild derived data and charts for ${short_sha}"
+          git push --force origin "$BOT_BRANCH"
+
+          pr_body=$(cat <<EOF
+          Automated post-merge rebuild of derived data, charts, and README statistics from \`main\` (\`${short_sha}\`).
+
+          - Changes: ${summary}
+          - Triggered by: \`${GITHUB_EVENT_NAME}\` (${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID})
+
+          This PR is maintained automatically by \`.github/workflows/rebuild-artifacts.yml\`.
+          EOF
+          )
+
+          existing_url=$(gh pr list --head "$BOT_BRANCH" --base main --state open --json url --jq '.[0].url // empty')
+          if [ -n "$existing_url" ]; then
+            gh pr edit "$existing_url" --title "Chore: rebuild derived data and charts" --body "$pr_body"
+            pr_url="$existing_url"
+          else
+            pr_url=$(gh pr create \
+              --base main \
+              --head "$BOT_BRANCH" \
+              --title "Chore: rebuild derived data and charts" \
+              --body "$pr_body")
+          fi
+          echo "Rebuild PR: $pr_url"
+
+          # Enable auto-merge if repository auto-merge is turned on.
+          if ! gh pr merge --auto --squash "$pr_url"; then
+            echo "::notice::Could not enable auto-merge automatically. Enable 'Allow auto-merge' in repository settings and configure secret ARTIFACTS_BOT_TOKEN for hands-free CI + auto-merge."
+          fi

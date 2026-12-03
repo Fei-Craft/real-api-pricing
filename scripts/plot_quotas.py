@@ -49,8 +49,10 @@ def fee_band_rows(rows: list[dict], band: dict) -> list[dict]:
 
 if os.path.isfile("C:/Windows/Fonts/msyh.ttc"):
     font_manager.fontManager.addfont("C:/Windows/Fonts/msyh.ttc")
+if os.environ.get("CHART_LABEL_FONT") and os.path.isfile(os.environ["CHART_LABEL_FONT"]):
+    font_manager.fontManager.addfont(os.environ["CHART_LABEL_FONT"])
 available = {f.name for f in font_manager.fontManager.ttflist}
-cjk_candidates = ["Microsoft YaHei", "Noto Sans CJK SC"]
+cjk_candidates = ["Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans CJK JP"]
 plt.rcParams["font.family"] = [n for n in cjk_candidates if n in available] + ["DejaVu Sans"]
 if not any(n in available for n in cjk_candidates) and os.environ.get("CHART_FONT_FALLBACK") != "1":
     sys.exit("找不到中文字体（Microsoft YaHei 或 Noto Sans CJK SC），图表中文会渲染成方块；"

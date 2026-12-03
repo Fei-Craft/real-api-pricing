@@ -28,14 +28,15 @@ python scripts/checks/verify_publication.py
 python scripts/checks/verify_palette.py
 ```
 
-CI (`.github/workflows/ci.yml`) checks the committed outputs against a fresh run:
+CI (`.github/workflows/ci.yml`) and post-merge publishing (`.github/workflows/rebuild-artifacts.yml`) separate source edits from generated outputs so concurrent PRs do not conflict on derived data and charts:
 
-- It runs the pipeline above on Ubuntu for every PR and every push to `main`, then fails if the committed `data/`, `derived/` or text-comparable `charts/` outputs (tables, interactive HTML, hand-written Pareto SVGs) differ from a fresh run.
-- `python scripts/readme_stats.py --check` fails on stale README statistics; it now also covers `data/README.md`.
-- On pull requests the data job runs `python scripts/checks/verify_snapshot_date.py --base FETCH_HEAD`, which fails when `data/adopted.csv` changed without `conventions.json` `updatedAt` advancing past the base branch — or being equal to today's date when the base is already today.
-- PNGs and matplotlib SVGs depend on the rendering machine's fonts, so CI rebuilds them only to feed the checks; render and commit them locally.
-- `verify_label_overlap.py` measures real glyph boxes and therefore needs the chart fonts (Microsoft YaHei / Noto Sans CJK SC); it prints a SKIP line and passes under `CHART_FONT_FALLBACK=1`.
-- A second job runs the website's `npm test` and `npm run build`.
+- **Source PRs** must **not** commit generated outputs (`data/adopted.csv`, `derived/**`, `charts/**`); `scripts/checks/verify_no_generated_in_pr.py` enforces this on every non-bot PR. You also do not need to hand-edit README stat markers or bump `conventions.json` `updatedAt`.
+- On every PR and push to `main`, CI installs `fonts-noto-cjk` and runs the full pipeline above in a clean workspace, plus `web` and `cli` tests built from the freshly generated `data/adopted.csv` and `derived/`.
+- After a source PR merges into `main`, `.github/workflows/rebuild-artifacts.yml` runs the pipeline on Ubuntu with `fonts-noto-cjk`, advances `conventions.json` `updatedAt` via `scripts/bump_snapshot_date.py` when `data/adopted.csv` changed, refreshes README statistics, and opens or updates the rolling `bot/rebuild-artifacts` PR.
+- On `bot/rebuild-artifacts` PRs, CI enforces `scripts/checks/verify_snapshot_date.py --base FETCH_HEAD`, `scripts/readme_stats.py --check`, and exact matching of committed `data/`, `derived/`, and text-comparable `charts/` outputs against a fresh run.
+- `verify_label_overlap.py` measures real glyph boxes and therefore needs CJK fonts (Microsoft YaHei or Noto Sans CJK SC); locally without CJK fonts it prints a SKIP line and passes under `CHART_FONT_FALLBACK=1`.
+- Separate CI jobs run the website (`web/`) and CLI (`cli/`) tests and builds.
+- See [CONTRIBUTING.md](CONTRIBUTING.md) for the English-only GitHub contribution policy and PR checklist.
 
 On Windows, set `PYTHONIOENCODING=utf-8` if the console cannot print Chinese filenames. `plot_static.py` is a compatibility entry point for `plot_svg.py`.
 

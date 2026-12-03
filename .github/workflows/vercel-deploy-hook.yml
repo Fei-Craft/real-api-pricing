@@ -3,6 +3,14 @@ name: Trigger Vercel Deploy Hook
 on:
   push:
     branches: [main]
+    paths:
+      - "web/**"
+      - "data/adopted.csv"
+      - "data/conventions.json"
+      - "data/i18n/**"
+      - "derived/**"
+      - "config/**"
+      - "vercel.json"
   workflow_dispatch:
 
 permissions: {}
