@@ -1,9 +1,10 @@
 name: CI
 
-# Every PR and every push to main re-runs the data pipeline and fails when the
-# committed outputs no longer match it. Raster charts and matplotlib SVGs depend
-# on the fonts of the machine that renders them (Microsoft YaHei on Windows), so
-# they are rebuilt here only to feed the checks, never compared byte for byte.
+# Source PRs must not commit generated outputs (data/adopted.csv, derived/**,
+# charts/**). CI runs the full pipeline in a fresh workspace on every PR and
+# push to main to validate all data, chart, website, and CLI checks.
+# Automated artifact-rebuild PRs (head branch `bot/rebuild-artifacts`) commit
+# the rebuilt outputs and are verified byte-for-byte on text-comparable files.
 
 on:
   pull_request:
@@ -25,9 +26,18 @@ jobs:
     env:
       PYTHONIOENCODING: utf-8
       MPLBACKEND: Agg
-      CHART_FONT_FALLBACK: "1"
+      CHART_FONT_FALLBACK: "0"
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+
+      - name: Source PR contains no generated outputs
+        if: >-
+          github.event_name == 'pull_request' &&
+          !(github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'bot/rebuild-artifacts')
+        run: python3 scripts/checks/verify_no_generated_in_pr.py
+
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
@@ -42,19 +52,49 @@ jobs:
           python -m pip install -r requirements.txt
           npm ci
 
+      # Install Noto Sans CJK before plotting so chart generation and the
+      # Pillow-based label-collision check both use real CJK glyphs.
+      - name: Install CJK font
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-noto-cjk
+          family=$(fc-match -f '%{family}' 'Noto Sans CJK SC')
+          echo "resolved family: $family"
+          case "$family" in
+            *CJK*) ;;
+            *) echo "Noto Sans CJK SC missing (fc-match fell back to '$family')"; exit 1 ;;
+          esac
+          font=$(fc-match -f '%{file}' 'Noto Sans CJK SC')
+          echo "resolved font: $font"
+          test -f "$font"
+          echo "CHART_LABEL_FONT=$font" >> "$GITHUB_ENV"
+
       - name: Rebuild adopted data and derived points
         run: |
           python scripts/build_adopted.py > /dev/null
           python scripts/compute.py > /dev/null
 
       - name: Snapshot date advanced with adopted data
-        if: github.event_name == 'pull_request'
+        if: >-
+          github.event_name == 'pull_request' &&
+          github.event.pull_request.head.repo.full_name == github.repository &&
+          github.head_ref == 'bot/rebuild-artifacts'
         run: |
           git fetch --no-tags --depth=1 origin "${{ github.base_ref }}"
           python scripts/checks/verify_snapshot_date.py --base FETCH_HEAD
 
-      - name: README statistics are current
+      - name: README statistics are current (rebuild PR)
+        if: >-
+          github.event_name == 'pull_request' &&
+          github.event.pull_request.head.repo.full_name == github.repository &&
+          github.head_ref == 'bot/rebuild-artifacts'
         run: python scripts/readme_stats.py --check
+
+      - name: Validate and refresh README statistics (source PR / push)
+        if: >-
+          github.event_name != 'pull_request' ||
+          !(github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'bot/rebuild-artifacts')
+        run: python scripts/readme_stats.py
 
       - name: Data checks
         run: |
@@ -82,32 +122,14 @@ jobs:
           python scripts/checks/verify_four_boards.py > /dev/null
           python scripts/checks/verify_publication.py
 
-      # BUILD.md lists verify_label_overlap.py in the chart pipeline but CI never
-      # ran it, so label collisions were invisible. The check measures real glyph
-      # boxes with Pillow, which needs a CJK font: this step fails loudly when the
-      # font cannot be resolved, and the check below only warns (--advisory) until
-      # the baseline reaches zero.
-      - name: CJK font for the label-collision check
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq fonts-noto-cjk
-          family=$(fc-match -f '%{family}' 'Noto Sans CJK SC')
-          echo "resolved family: $family"
-          case "$family" in
-            *CJK*) ;;
-            *) echo "Noto Sans CJK SC missing (fc-match fell back to '$family')"; exit 1 ;;
-          esac
-          font=$(fc-match -f '%{file}' 'Noto Sans CJK SC')
-          echo "resolved font: $font"
-          test -f "$font"
-          echo "CHART_LABEL_FONT=$font" >> "$GITHUB_ENV"
-
       - name: Label collisions in Pareto charts (advisory)
-        env:
-          CHART_FONT_FALLBACK: "0"
         run: python scripts/checks/verify_label_overlap.py --advisory
 
-      - name: Committed outputs match the pipeline
+      - name: Committed outputs match the pipeline (rebuild PR)
+        if: >-
+          github.event_name == 'pull_request' &&
+          github.event.pull_request.head.repo.full_name == github.repository &&
+          github.head_ref == 'bot/rebuild-artifacts'
         run: |
           # The repository stores LF; normalise the working tree the same way before comparing.
           paths=(data derived charts
@@ -117,7 +139,7 @@ jobs:
           if ! git -c core.autocrlf=input diff --quiet -- "${paths[@]}"; then
             git -c core.autocrlf=input diff --stat -- "${paths[@]}"
             git -c core.autocrlf=input diff -- "${paths[@]}" | head -n 120
-            echo "::error::Committed data/derived/charts differ from a fresh pipeline run. Re-run BUILD.md locally and commit the results (adopted.csv must never be edited by hand)."
+            echo "::error::Committed data/derived/charts differ from a fresh pipeline run."
             exit 1
           fi
           untracked=$(git status --porcelain --untracked-files=all -- data derived charts | grep '^??' || true)
@@ -136,6 +158,11 @@ jobs:
         working-directory: web
     steps:
       - uses: actions/checkout@v7
+      - name: Rebuild adopted and derived data from source
+        working-directory: .
+        run: |
+          python3 scripts/build_adopted.py > /dev/null
+          python3 scripts/compute.py > /dev/null
       - uses: actions/setup-node@v7
         with:
           node-version: 22
@@ -154,6 +181,11 @@ jobs:
         working-directory: cli
     steps:
       - uses: actions/checkout@v7
+      - name: Rebuild adopted and derived data from source
+        working-directory: .
+        run: |
+          python3 scripts/build_adopted.py > /dev/null
+          python3 scripts/compute.py > /dev/null
       - uses: actions/setup-node@v7
         with:
           node-version: 22
