@@ -11,9 +11,16 @@ const out = path.join(root, "public/data");
 
 // Hosting preview/production builds (Vercel, Cloudflare Workers/Pages) may run
 // on source-only PRs whose committed adopted.csv / derived/* lag behind source
-// changes (e.g. replaced i18n keys). Rebuild them from stdlib Python first.
+// changes (e.g. replaced i18n keys). Rebuild them from stdlib Python first, and
+// advance conventions.json updatedAt if adopted.csv changed.
 if (process.env.VERCEL || process.env.CF_PAGES || process.env.WORKERS_CI) {
+  const adoptedPath = path.join(repo, "data/adopted.csv");
+  const beforeAdopted = (await readFile(adoptedPath, "utf8")).replaceAll("\r\n", "\n");
   execFileSync("python3", ["scripts/build_adopted.py"], { cwd: repo, stdio: "inherit" });
+  const afterAdopted = (await readFile(adoptedPath, "utf8")).replaceAll("\r\n", "\n");
+  if (afterAdopted !== beforeAdopted) {
+    execFileSync("python3", ["scripts/bump_snapshot_date.py", "--force"], { cwd: repo, stdio: "inherit" });
+  }
   execFileSync("python3", ["scripts/compute.py"], { cwd: repo, stdio: "inherit" });
 }
 
