@@ -237,15 +237,27 @@ GOOGLE_PRO_NEON_RAW_TOKENS = 55_958_318
 GOOGLE_PRO_NEON_WEEKLY_PP = 37
 GEMINI_NEON_LIST = (0.15, 3.0, 15.0)  # Gemini Developer API，2026-11-18：cache read $0.15 / input $3 / output $15；无显式 cache write，本段写 0
 assert sum(GOOGLE_PRO_NEON_SEGMENT.values()) == GOOGLE_PRO_NEON_RAW_TOKENS
-# Google AI Ultra 5x × Gemini 4 Neon —— 维护者本机 T3Code ACP 独立账号（issue #263）：
-#   2026-11-23 19:46:12–11-25 01:49:40 PT，01:57 读数周剩 64%（36pp，5d 17h 倒计时锁定起点），
-#   1,904 次纯 MODEL 调用（Neon 1,838 次占 98.89% worth + Hydrogen 66 次占 1.11% worth），raw 447,625,207（命中 94.17%），段 worth $191.835760 → 周 $532.88。
+# Google AI Ultra 5x × Gemini 4 Neon —— 维护者本机三段截屏核验样本按百分点加权合并（共 208pp）：
+#   1) #263（2026-11-23 19:46:12–11-25 01:49:40 PT，36pp，1,904 次纯 MODEL 调用，raw 447,625,207，命中 94.17%，worth $191.835760 → 周 $532.88）；
+#   2) round6 样本 A（2026-11-30 22:04:27–12-03 08:12:34 PT，周表打空 100pp，6,920 次纯 MODEL 调用，raw 1,750,779,487，命中 96.68%，worth $529.317607 → 周 $529.32）；
+#   3) round6 样本 B（2026-12-01 02:06:30–12-05 00:04:37 PT，周表剩 28%＝72pp，4,621 次纯 MODEL 调用，raw 817,828,862，命中 92.08%，worth $394.031176 → 周 $547.27）。
+#   三段合池 worth $1,115.184542 ÷ 208pp ＝ $536.14641/周（6.27× Pro Neon）。
 GEMINI_HYDROGEN_LIST = (0.075, 1.5, 7.5)  # Gemini Developer API，2026-11-18：cache read $0.075 / input $1.5 / output $7.5
 GOOGLE_ULTRA5X_NEON_SEGMENT = {"cache_read": 414_414_874, "input": 25_178_425, "output": 3_466_798}
 GOOGLE_ULTRA5X_HYDROGEN_SEGMENT = {"cache_read": 3_750_380, "input": 709_245, "output": 105_485}
-GOOGLE_ULTRA5X_NEON_RAW_TOKENS = 447_625_207
-GOOGLE_ULTRA5X_NEON_WEEKLY_PP = 36
-assert sum(GOOGLE_ULTRA5X_NEON_SEGMENT.values()) + sum(GOOGLE_ULTRA5X_HYDROGEN_SEGMENT.values()) == GOOGLE_ULTRA5X_NEON_RAW_TOKENS
+GOOGLE_ULTRA5X_R5_WEEKLY_PP = 36
+GOOGLE_ULTRA5X_R6A_NEON_SEGMENT = {"cache_read": 1_686_053_445, "input": 57_873_420, "output": 6_852_622}
+GOOGLE_ULTRA5X_R6A_WEEKLY_PP = 100
+GOOGLE_ULTRA5X_R6B_NEON_SEGMENT = {"cache_read": 747_619_887, "input": 64_270_536, "output": 5_938_439}
+GOOGLE_ULTRA5X_R6B_WEEKLY_PP = 72
+GOOGLE_ULTRA5X_NEON_RAW_TOKENS = 3_016_233_556
+GOOGLE_ULTRA5X_NEON_WEEKLY_PP = GOOGLE_ULTRA5X_R5_WEEKLY_PP + GOOGLE_ULTRA5X_R6A_WEEKLY_PP + GOOGLE_ULTRA5X_R6B_WEEKLY_PP
+assert (
+    sum(GOOGLE_ULTRA5X_NEON_SEGMENT.values())
+    + sum(GOOGLE_ULTRA5X_HYDROGEN_SEGMENT.values())
+    + sum(GOOGLE_ULTRA5X_R6A_NEON_SEGMENT.values())
+    + sum(GOOGLE_ULTRA5X_R6B_NEON_SEGMENT.values())
+) == GOOGLE_ULTRA5X_NEON_RAW_TOKENS
 # Google AI Ultra 20x × Gemini 4 Neon —— 维护者本机 Antigravity 主端 + T3Code ACP 同一账号（issue #258）：
 #   2026-11-23 17:20:51–11-25 01:57:27 PT 五次面板读数（22:53 剩 85% / 01:42 剩 79% / 05:59 剩 72% / 19:42 剩 64% / 01:57 剩 61%）累计 39pp，
 #   6,941 次纯 MODEL 调用（High 1,386 / XHigh 5,555），raw 1,648,332,608（命中 93.68%），段 worth $683.172576 → 周 $1,751.72。
@@ -817,12 +829,16 @@ def google_ai_pro_neon_raw_week_tokens() -> int:
 
 
 def google_ai_ultra_5x_neon_worth_usd() -> float:
-    return (worth_usd(GOOGLE_ULTRA5X_NEON_SEGMENT, GEMINI_NEON_LIST)
-            + worth_usd(GOOGLE_ULTRA5X_HYDROGEN_SEGMENT, GEMINI_HYDROGEN_LIST))
+    return (
+        worth_usd(GOOGLE_ULTRA5X_NEON_SEGMENT, GEMINI_NEON_LIST)
+        + worth_usd(GOOGLE_ULTRA5X_HYDROGEN_SEGMENT, GEMINI_HYDROGEN_LIST)
+        + worth_usd(GOOGLE_ULTRA5X_R6A_NEON_SEGMENT, GEMINI_NEON_LIST)
+        + worth_usd(GOOGLE_ULTRA5X_R6B_NEON_SEGMENT, GEMINI_NEON_LIST)
+    )
 
 
 def google_ai_ultra_5x_neon_weekly_worth_usd() -> float:
-    # 段 worth $191.835760 ÷36pp → $532.87711/周（6.23× Pro Neon）。
+    # 三段合池 worth $1,115.184542 ÷208pp → $536.14641/周（6.27× Pro Neon）。
     return google_ai_ultra_5x_neon_worth_usd() / GOOGLE_ULTRA5X_NEON_WEEKLY_PP * 100
 
 
@@ -835,7 +851,7 @@ def google_ai_ultra_5x_neon_monthly_tokens() -> int:
 
 
 def google_ai_ultra_5x_neon_monthly_yi() -> float:
-    # 未舍入周 worth ×4周 ÷ Gemini 90% 负载档 $0.495/MTok → 43.061 亿 → 43.06 亿。
+    # 未舍入周 worth ×4周 ÷ Gemini 90% 负载档 $0.495/MTok → 43.325 亿 → 43.32 亿。
     return round(
         google_ai_ultra_5x_neon_weekly_worth_usd() * MONTH_WEEKS
         / blended_gemini(*GEMINI_NEON_LIST) * 1e6 / YI,
@@ -904,7 +920,7 @@ assert google_ai_pro_monthly_yi() == 31.34
 assert google_ai_pro_36_monthly_yi() == 24.89
 assert google_ai_pro_argon_monthly_yi() == 0.85
 assert google_ai_pro_neon_monthly_yi() == 6.91
-assert google_ai_ultra_5x_neon_monthly_yi() == 43.06
+assert google_ai_ultra_5x_neon_monthly_yi() == 43.32
 assert google_ai_ultra_20x_neon_monthly_yi() == 141.55
 assert devin_max_carbon_weekly_tokens() == 606_060_606
 assert devin_max_carbon_monthly_tokens() == 2_424_242_424
@@ -1790,9 +1806,9 @@ SUBS = [
      "维护者本机 Antigravity，新 Google AI Pro（与 Ultra 5x、已采用 Argon 行分开）：2026-11-20 7:51 AM PT 各表 100%，6:40 PM PT Gemini 周剩余 63%（37pp，刷新约 2026-11-27 7:40 AM PT）；Neon 277 次，7:51:44 AM–6:40:38 PM PT（入 6,657,933 / 出 287,026 / 缓存读 49,013,359 / 缓存写 0，raw 55,958,318，命中 88.04%）；High 234 次 raw 35,353,418，XHigh 43 次 raw 20,604,900；issue #248；local-samples-round2-2026-11-20.json；gemini-token-mix-round1-2026-11-24.json",
      f"5.36→{google_ai_pro_neon_monthly_yi():g}亿（2026-11-24 裁定迁入 Gemini 90% 负载档，medium；原低缓存 85% 口径 5.36 亿留作对照）：首个 Google AI Pro × Gemini 4 Neon 采用点。段 worth ${google_ai_pro_neon_worth_usd():.6f}（读 {GOOGLE_PRO_NEON_SEGMENT['cache_read']/1e6:.6f}M×$0.15＋入 {GOOGLE_PRO_NEON_SEGMENT['input']/1e6:.6f}M×$3＋出 {GOOGLE_PRO_NEON_SEGMENT['output']/1e6:.6f}M×$15；Gemini Developer API 2026-11-18 公布，High 与 XHigh 同价，缓存写 0）÷{GOOGLE_PRO_NEON_WEEKLY_PP:g}pp＝${google_ai_pro_neon_weekly_worth_usd():.5f}/周。Gemini 90% 负载档混合价 ${blended_gemini(*GEMINI_NEON_LIST):.3f}/MTok（{GEMINI_MIX['cache']:.2f}×$0.15＋{GEMINI_MIX['input']:.3f}×$3＋{GEMINI_MIX['output']:.3f}×$15）。周 {google_ai_pro_neon_weekly_tokens():,} token（{google_ai_pro_neon_weekly_tokens()/YI:.3f}亿）×{MONTH_WEEKS:g}周＝{round(google_ai_pro_neon_weekly_worth_usd()*MONTH_WEEKS/blended_gemini(*GEMINI_NEON_LIST)*1e6):,} token，未舍入 {google_ai_pro_neon_weekly_worth_usd()*MONTH_WEEKS/blended_gemini(*GEMINI_NEON_LIST)*1e6/YI:.3f}亿，round(..., 2) 存 {google_ai_pro_neon_monthly_yi():g}亿。没有上一条 Pro Neon 样本可并，这 {GOOGLE_PRO_NEON_WEEKLY_PP:g}pp 就是全部权重；不替换 google_ai_pro_us × gemini-4-argon（{google_ai_pro_argon_monthly_yi():g}亿）。Ultra 5x × Neon（issue #263）与 Ultra 20x × Neon（issue #258）均另由独立实测采用。raw 周 {google_ai_pro_neon_raw_week_tokens():,}（{GOOGLE_PRO_NEON_RAW_TOKENS/GOOGLE_PRO_NEON_WEEKLY_PP*100/YI:.3f}亿）留作对照不采。5h 反推 $26.01 不采：当天跨过不止一个 5h 窗，该切片只约占当前窗 1 小时。50% 周帽不套。n=1、整数读数 → medium。证据：local-samples-round2-2026-11-20.json；gemini-token-mix-round1-2026-11-24.json；issue #248。"),
     ("google_ai_ultra_5x_us", "Google AI Ultra 5x", 99.99, "USD", "gemini-3.8-flash", round(google_ai_pro_monthly_yi() * 5, 2), "low", "官方：Ultra $100 = 5× Pro token worth（antigravity.google/blog 2026-05-19）；gemini-token-mix-round1-2026-11-24.json", f"129.05→{google_ai_pro_monthly_yi()*5:g}亿（2026-11-24 随 Pro 3.8 Flash 迁入 Gemini 90% 负载档 25.81→{google_ai_pro_monthly_yi():g}亿联动）：Pro采用值×官方worth倍率5；LLMDevs Ultra~5.0B/周同量级旁证；非独立实测"),
-    ("google_ai_ultra_5x_us", "Google AI Ultra 5x", 99.99, "USD", "gemini-4-neon", google_ai_ultra_5x_neon_monthly_yi(), "medium",
-     "维护者本机 T3Code Antigravity ACP 独立账号（Google AI Ultra 5x $99.99/月，未在其他设备登录，与 Pro #248 及 Ultra 20x #258 分开）：2026-11-23 19:46:12–11-25 01:49:40 PT，01:57 面板读数 Gemini 周剩余 64%（36pp，5d 17h 倒计时锁定起点，已排除上一周窗 11 次 $1.67）、5h 剩余 96%（4pp，3h 49m）；1,904 次纯 MODEL 调用（Neon 1,838 次占 98.89% worth：High 1,396 次 raw 318,256,342 / XHigh 442 次 raw 124,803,755；另含 Hydrogen 66 次 raw 4,565,110 占 1.11% worth；合计入 25,887,670 / 出 3,572,283 / 缓存读 418,165,254 / 缓存写 0，raw 447,625,207，命中 94.17%）；issue #263；local-samples-round5-2026-11-25.json；gemini-token-mix-round1-2026-11-24.json",
-     f"新增{google_ai_ultra_5x_neon_monthly_yi():.2f}亿（2026-11-25，Gemini 90% 负载档，medium）：首个 Google AI Ultra 5x × Gemini 4 Neon 独立实测采用点。段 worth ${google_ai_ultra_5x_neon_worth_usd():.6f}（Neon 读 {GOOGLE_ULTRA5X_NEON_SEGMENT['cache_read']/1e6:.6f}M×$0.15＋入 {GOOGLE_ULTRA5X_NEON_SEGMENT['input']/1e6:.6f}M×$3＋出 {GOOGLE_ULTRA5X_NEON_SEGMENT['output']/1e6:.6f}M×$15＝$189.699476 占 98.89%，加同池 Hydrogen 66 次 $2.136283 占 1.11%，按官方价 $0.075/$1.5/$7.5 计）÷{GOOGLE_ULTRA5X_NEON_WEEKLY_PP:g}pp＝${google_ai_ultra_5x_neon_weekly_worth_usd():.5f}/周（{google_ai_ultra_5x_neon_weekly_worth_usd()/google_ai_pro_neon_weekly_worth_usd():.2f}× Pro Neon 周 ${google_ai_pro_neon_weekly_worth_usd():.2f}）。Gemini 90% 负载档混合价 ${blended_gemini(*GEMINI_NEON_LIST):.3f}/MTok（{GEMINI_MIX['cache']:.2f}×$0.15＋{GEMINI_MIX['input']:.3f}×$3＋{GEMINI_MIX['output']:.3f}×$15）。周 {google_ai_ultra_5x_neon_weekly_tokens():,} token（{google_ai_ultra_5x_neon_weekly_tokens()/YI:.3f}亿）×{MONTH_WEEKS:g}周＝{google_ai_ultra_5x_neon_monthly_tokens():,} token，未舍入 {google_ai_ultra_5x_neon_monthly_tokens()/YI:.3f}亿，round(..., 2) 存 {google_ai_ultra_5x_neon_monthly_yi():.2f}亿。36pp 整数读数 ±0.5pp 对应 {google_ai_ultra_5x_neon_monthly_tokens()/YI*36/36.5:.2f}~{google_ai_ultra_5x_neon_monthly_tokens()/YI*36/35.5:.2f}亿/月。不含 7 次 SYSTEM/CHECKPOINT 压缩调用（若计入 +$1.32，周 $536.54 / 月 43.36亿）；5h 窗实测 4pp（43 次纯 Neon High，worth $5.67）推 $141.67/5h（5.45× Pro 5h）作旁证不入主值；同账号 Claude/GPT 周剩余 68% 属独立池不合池。对照不采：剔除 Hydrogen 仅计 Neon 42.58亿、原低缓存 85% 口径 33.44亿、raw 周 {google_ai_ultra_5x_neon_raw_week_tokens():,}（月 {google_ai_ultra_5x_neon_raw_week_tokens()*MONTH_WEEKS/YI:.2f}亿）、标准 97% 口径 72.13亿。n=1 单账号、整数读数 36pp → medium。证据：local-samples-round5-2026-11-25.json；gemini-token-mix-round1-2026-11-24.json；issue #263。"),
+    ("google_ai_ultra_5x_us", "Google AI Ultra 5x", 99.99, "USD", "gemini-4-neon", google_ai_ultra_5x_neon_monthly_yi(), "high",
+     "维护者本机三段截屏核验实测按百分点加权合并（共 208pp、13,445 次纯 MODEL 调用、raw 3,016,233,556，跨两个独立 Google AI Ultra 5x $99.99/月账号，与 Pro #248 及 Ultra 20x #258 分开）：(1) #263（2026-11-23–11-25，36pp，1,904 次，raw 447,625,207，命中 94.17%，worth $191.84）；(2) round6 样本 A（2026-11-30 22:04–12-03 08:12 PT，周表打空 100pp，6,920 次，raw 1,750,779,487，命中 96.68%，worth $529.32）；(3) round6 样本 B（2026-12-01 02:06–12-05 00:04 PT，周表剩 28%＝72pp，4,621 次，raw 817,828,862，命中 92.08%，worth $394.03）；issue #263；local-samples-round5-2026-11-25.json；local-samples-round6-2026-12-05.json；gemini-token-mix-round1-2026-11-24.json",
+     f"43.06→{google_ai_ultra_5x_neon_monthly_yi():.2f}亿（2026-12-05 合并 round6 两个独立账号 100pp+72pp 至 208pp，Gemini 90% 负载档，medium→high；原 #263 单段 36pp 43.06亿留作历史）：三段截屏核验样本按百分点加权合池，总 worth ${google_ai_ultra_5x_neon_worth_usd():,.6f}（#263 36pp $191.835760 → 周 $532.88；round6 样本 A 打空 100pp $529.317607 → 周 $529.32，已按 429 重置倒计时剔除重置前 30 分钟 $22.30；round6 样本 B 72pp $394.031176 → 周 $547.27）÷{GOOGLE_ULTRA5X_NEON_WEEKLY_PP:g}pp＝${google_ai_ultra_5x_neon_weekly_worth_usd():.5f}/周（{google_ai_ultra_5x_neon_weekly_worth_usd()/google_ai_pro_neon_weekly_worth_usd():.2f}× Pro Neon 周 ${google_ai_pro_neon_weekly_worth_usd():.2f}）。Gemini 90% 负载档混合价 ${blended_gemini(*GEMINI_NEON_LIST):.3f}/MTok（{GEMINI_MIX['cache']:.2f}×$0.15＋{GEMINI_MIX['input']:.3f}×$3＋{GEMINI_MIX['output']:.3f}×$15）。周 {google_ai_ultra_5x_neon_weekly_tokens():,} token（{google_ai_ultra_5x_neon_weekly_tokens()/YI:.3f}亿）×{MONTH_WEEKS:g}周＝{google_ai_ultra_5x_neon_monthly_tokens():,} token，未舍入 {google_ai_ultra_5x_neon_monthly_tokens()/YI:.3f}亿，round(..., 2) 存 {google_ai_ultra_5x_neon_monthly_yi():.2f}亿。三段整数读数合并误差 ±1pp 对应 {google_ai_ultra_5x_neon_monthly_tokens()/YI*208/209:.2f}~{google_ai_ultra_5x_neon_monthly_tokens()/YI*208/207:.2f}亿/月。按美元计池实证：样本 A 命中 96.68% 跑出 17.51亿 raw、样本 B 命中 92.08% 折整周仅 11.36亿 raw（raw 差 +54%），但周 API 等价仅差 3.4%（$529.32 vs $547.27）。不含 43 次 SYSTEM/CHECKPOINT 压缩调用（若计入 +$9.83，周 $540.87 / 月 43.71亿）；5h 旁证：#263 4pp 推 $141.67/5h，round6 样本 A 两次完整 5h 打空实测 $125.38 与 $142.11/5h（4.82×/5.46× Pro 5h），均不入主值。对照不采：仅 round6 172pp 43.38亿、补入 11-29~30 无截屏 100pp 打空（$502.38/周）308pp 合池 42.44亿、原低缓存 85% 口径 33.64亿、raw 周 {google_ai_ultra_5x_neon_raw_week_tokens():,}（月 {google_ai_ultra_5x_neon_raw_week_tokens()*MONTH_WEEKS/YI:.2f}亿）、标准 97% 口径 72.57亿。跨两账号三段 208pp（含 100pp 完整打空）、段间收敛 CV < 2% → high。证据：local-samples-round5-2026-11-25.json；local-samples-round6-2026-12-05.json；gemini-token-mix-round1-2026-11-24.json；issue #263。"),
     ("google_ai_ultra_20x_us", "Google AI Ultra 20x", 199.99, "USD", "gemini-3.8-flash", round(google_ai_pro_monthly_yi() * 20, 2), "low", "官方：Ultra $200 = 20× Pro token worth（antigravity.google/blog 2026-05-19）；gemini-token-mix-round1-2026-11-24.json", f"516.2→{google_ai_pro_monthly_yi()*20:g}亿（2026-11-24 随 Pro 3.8 Flash 迁入 Gemini 90% 负载档 25.81→{google_ai_pro_monthly_yi():g}亿联动）：Pro采用值×官方worth倍率20；非独立实测"),
     ("google_ai_ultra_20x_us", "Google AI Ultra 20x", 199.99, "USD", "gemini-4-neon", google_ai_ultra_20x_neon_monthly_yi(), "medium",
      "维护者本机 Antigravity 主端 + T3Code Antigravity ACP（同一 Google AI Ultra 20x 账号，与 Pro #248 及 Ultra 5x #263 分开）：2026-11-23 17:20:51 PT 起新周窗，五次面板读数 11-23 22:53 PT 剩 85%（15pp）/ 11-24 01:42 PT 剩 79%（21pp）/ 11-24 05:59 PT 剩 72%（28pp）/ 11-24 19:42 PT 剩 64%（36pp）/ 11-25 01:57 PT 剩 61%（累计 39pp，Claude/GPT 全程 100% 未动）；6,941 次纯 MODEL 调用（High 1,386 次 raw 281,459,338 / XHigh 5,555 次 raw 1,366,873,270；入 103,568,240 / 出 9,478,330 / 缓存读 1,535,286,038 / 缓存写 0，raw 1,648,332,608，命中 93.68%）；issue #258；local-samples-round4-2026-11-23.json；gemini-token-mix-round1-2026-11-24.json",
@@ -2131,7 +2147,7 @@ DATA_DATES = {
     ("google_ai_pro_us", "gemini-3.6-flash"): ("2026-09-13~2026-09-27", "sample"),
     ("google_ai_pro_us", "gemini-4-argon"): ("2026-10-16", "sample"),
     ("google_ai_pro_us", "gemini-4-neon"): ("2026-11-20", "sample"),
-    ("google_ai_ultra_5x_us", "gemini-4-neon"): ("2026-11-23~2026-11-25", "sample"),
+    ("google_ai_ultra_5x_us", "gemini-4-neon"): ("2026-11-23~2026-12-05", "sample"),
     ("google_ai_ultra_20x_us", "gemini-4-neon"): ("2026-11-23~2026-11-25", "sample"),
     ("claude_pro", "claude-opus-5"): ("2026-09-14~2026-09-22", "sample"),
     ("claude_max_20x", "claude-opus-5"): ("2026-08", "sample"),
