@@ -6,7 +6,7 @@ These files are the public redacted edition. Original local evidence is backed u
 
 当前采用数据共<!-- stat:points_total -->410<!-- /stat -->条“套餐 × 模型”：<!-- stat:points_subscription -->382<!-- /stat -->条订阅（<!-- stat:points_allowance -->381<!-- /stat -->条有月额度，另1条不计额度点 Devin Pro × SWE-2，≈$0/MTok，桌面与CLI常设免费）、<!-- stat:points_metered -->28<!-- /stat -->条按量API，包括OpenCode Go <!-- stat:plans_opencode_go -->29<!-- /stat -->个模型、Command Code GOAT <!-- stat:plans_command_code_goat -->66<!-- /stat -->个模型、Ollama <!-- stat:plans_ollama -->22<!-- /stat -->个点、Step Plan 国内站<!-- stat:plans_step_plan -->20<!-- /stat -->个点、MiMo Token Plan <!-- stat:plans_mimo_token -->32<!-- /stat -->个点。所有采用数据都参与对应的全量输出；缺榜单分数的模型不进入该榜帕累托图，但仍保留在额度和单价数据中。
 
-美元/credits 额度与三段价换算统一按 `conventions.json` 的标准负载（缓存读取 97%、普通输入 2.5%、输出 0.5%）折算；直接给出 total tokens 的面板、日志与跑满实测不重复归一。Anthropic 档、Gemini 90% 档与低缓存 85% 档等其余负载口径见 [CONVENTIONS.md](../CONVENTIONS.md) 第 2 节；逐样本负载审计见 [`token-mix-audit-round2-2026-09-07.json`](research/token-mix-audit-round2-2026-09-07.json) 与 [`gemini-token-mix-round1-2026-11-24.json`](research/gemini-token-mix-round1-2026-11-24.json)。
+美元/credits 额度与三段价换算统一按 `conventions.json` 的标准负载（缓存读取 97%、普通输入 2.5%、输出 0.5%）折算；直接给出 total tokens 的面板、日志与跑满实测不重复归一。Anthropic 档、Gemini 94% 档与低缓存 85% 档等其余负载口径见 [CONVENTIONS.md](../CONVENTIONS.md) 第 2 节；逐样本负载审计见 [`token-mix-audit-round2-2026-09-07.json`](research/token-mix-audit-round2-2026-09-07.json) 与 [`gemini-token-mix-round2-2026-11-27.json`](research/gemini-token-mix-round2-2026-11-27.json)。
 
 | Board / 榜单 | Scored rows / 有分行 | Unscored rows / 缺分行 |
 |---|---:|---:|

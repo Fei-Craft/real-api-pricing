@@ -15,7 +15,7 @@
 3. **每个点 = (订阅套餐, 实际服务模型)**，Y 轴按实际服务模型查分。
 4. **负载折算**：凡是美元额度、credits 额度、三段价、模型间价格比换算成 token 的，统一按 `conventions.json` 的负载档折算，这是比较基准，不代表任何平台的实测负载。
    - **标准档** `standardTokenMix`：默认。
-   - **Gemini 档** `geminiTokenMix`：用于经 2026-11-24 裁定的 Gemini 订阅实测与共享池换算（当前 Google AI Pro/Ultra 除即将下架的 3.6 Flash 外全部行，以及 Devin Max × Gemini 4 Carbon / Neon、Devin Pro × Gemini 4 Neon；Gemini 按量 API 行保持标准档横比）。缓存固定，输出占比跟随标准档，余量归输入。
+   - **Gemini 档** `geminiTokenMix`：用于经 2026-11-24 独立、2026-11-27 修订至 94% 档的 Gemini 订阅实测与共享池换算（当前 Google AI Pro/Ultra 除即将下架的 3.6 Flash 外全部行，以及 Devin Max × Gemini 4 Carbon / Neon、Devin Pro × Gemini 4 Neon；Gemini 按量 API 行保持标准档横比）。缓存固定，输出占比跟随标准档，余量归输入。
    - **低缓存档** `lowCacheTokenMix`：只用于经裁定、实测缓存仍显著偏低的渠道（当前为暂无新缓存实测的 Step 3.5/3.7 Flash 与即将下架的 Google AI Pro × Gemini 3.6 Flash；2026-12-02 依据 #276 实测 97.6% 缓存命中，Step Plan × `step-5` 迁回标准档）。缓存固定，输出占比跟随标准档，余量归输入。
    - **Anthropic 档** `anthropicTokenMix`：Anthropic 单独收缓存写入费、未命中输入几乎全部走缓存写，故标准档的普通输入份额按 5 分钟缓存写入价计；用于 Anthropic 按量 API 行，以及经裁定折算的 Anthropic 面板实测。
    - 不为单个渠道或单个用户样本另设专用负载档。某家实测缓存偏低时，先区分是渠道本身的属性还是客户端 harness 的问题。
@@ -51,7 +51,7 @@
 - **Kimi**：月池 = 周池 × 5，不套通用的 4 周。¥49 档无 K3 调用权限，只排除该档的 K3 点；K2.7 Standard 所有会员可用。
 - **GLM Coding Plan**：按官方周积分和三段积分系数套标准负载。忙时 1×、中间值 1.5×、闲时 2× 是三个独立情景点，不互相替代。
 - **Step Plan**：按阶跃国内站官方月度 Credit 池（1M Credit = ¥1）经人民币三段价折算；2026-11-20 起在售档为 Plus ¥99 (1,600M) / Pro ¥199 (8,000M) / Max ¥399 (20,000M)，停售的 Mini (老客 ¥49) 与老 Max (老客 ¥699) 保留并标老客。调用 `step-5` 实行峰谷分时段扣减（工作日 09:00–12:00、14:00–18:00 北京时间 2×，其余 1×），仿照 GLM 拆为闲时（1×）与忙时（2×）两个独立情景点，并依据 #276 实测 97.6% 缓存命中改套标准档 `standardTokenMix`；`step-3.5-flash` / `step-3.7-flash` 暂保持 `lowCacheTokenMix` 单点。国际站美元牌价不同，不采用；旧 Coding Plan 的 Prompt/5h 口径仅留作证据。
-- **Google**：Antigravity 额度按 API worth 合池扣减（官方机制，段内已实证）。实测样本按 Gemini 标价折 worth 后用 Gemini 负载档 `geminiTokenMix` 换算（2026-11-24 裁定由原 85% 低缓存档调高至 90%，覆盖 Gemini 4 全系与 3.8 Flash，即将下架的 3.6 Flash 留低缓存档；Gemini 按量 API 仍用标准档）；Ultra 20x × Gemini 4 Neon 为本机直测（medium），Ultra 5x/20x × 3.8 Flash 按官方 worth 倍率派生（low）。
+- **Google**：Antigravity 额度按 API worth 合池扣减（官方机制，段内已实证）。实测样本按 Gemini 标价折 worth 后用 Gemini 负载档 `geminiTokenMix` 换算（2026-11-24 由原 85% 低缓存档调高至 90%，2026-11-27 进一步上调至 94%，覆盖 Gemini 4 全系与 3.8 Flash，即将下架的 3.6 Flash 留低缓存档；Gemini 按量 API 仍用标准档）；Ultra 5x × Gemini 4 Neon（208pp，high）与 Ultra 20x × Gemini 4 Neon（39pp，medium）均为本机直测，Ultra 5x/20x × 3.8 Flash 按官方 worth 倍率派生（low）。
 - **汇率**：取 `conventions.json` 的 `usdPerCny`（历史字段名，实际方向为 CNY/USD），来源日期在 `exchangeRate`。不改历史 research 文件里的旧汇率。
 - **促销**：促销口径必须标截止日，到期后复核。订阅内明确不计额度的模型，真实单价记为 ≈$0，用专用刻度位表示。
 - **数据快照日期**：`data/conventions.json` 的 `updatedAt` 是网页与 README 显示的快照日期（经 compute.py 写入 `derived/points.json` 的 generatedAt）；改采用值或口径时同步改为当天；CI 会在 adopted.csv 变化而 updatedAt 未推进过 base 分支时报错；base 已是当天时，updatedAt 与 base 相同且为今天（UTC 或 UTC+8 任一）也算通过（`scripts/checks/verify_snapshot_date.py`）。
