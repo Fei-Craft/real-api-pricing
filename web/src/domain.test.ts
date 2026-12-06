@@ -117,18 +117,18 @@ test("Anthropic workload line prices the input share as cache writes", () => {
   assert.equal(api?.workload, "anthropic");
   assert.ok(workloadLine(api!, data.conventions, "zh").includes("缓存写"));
 });
-test("Gemini workload line applies 90% cache mix to active Gemini subscriptions while leaving APIs standard and 3.6 Flash lowCache", () => {
+test("Gemini workload line applies 94% cache mix to active Gemini subscriptions while leaving APIs standard and 3.6 Flash lowCache", () => {
   const m = data.conventions.geminiTokenMix!;
   assert.ok(m);
   assert.equal(m.cache + m.input + m.output, 1);
   const p = { workload: "gemini" } as Point;
   assert.equal(
     workloadLine(p, data.conventions, "zh"),
-    "Gemini 负载：缓存读 90% / 输入 9.5% / 输出 0.5%",
+    "Gemini 负载：缓存读 94% / 输入 5.5% / 输出 0.5%",
   );
   assert.equal(
     workloadLine(p, data.conventions, "en"),
-    "Gemini workload: 90% cache reads / 9.5% input / 0.5% output",
+    "Gemini workload: 94% cache reads / 5.5% input / 0.5% output",
   );
   const ultraNeon = data.points.find((q) => q.id === "google_ai_ultra_20x_us::gemini-4-neon");
   assert.equal(ultraNeon?.workload, "gemini");
