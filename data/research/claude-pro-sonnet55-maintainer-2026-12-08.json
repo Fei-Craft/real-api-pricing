@@ -187,7 +187,64 @@
         "weekWorth5mUsd": 271.67,
         "note": "与同账号 W3（95% → $298.88/周）、W4（98% → $299.72/周）及 adopted.csv（$297.8/周）高度一致。"
       }
+    },
+    {
+      "id": "claude-pro-opus55-week-post-control-2026-12-08",
+      "planId": "claude_pro",
+      "plan": "Claude Pro",
+      "priceUsd": 20,
+      "model": "claude-opus-5.5",
+      "client": "Claude Desktop (100% Claude Code)",
+      "window": {
+        "timezone": "America/Los_Angeles",
+        "weekReset": "Sunday 06:00",
+        "calls": 168,
+        "callRangePt": "2026-12-08 02:41:57–2026-12-08 04:35:51",
+        "readingsPt": [
+          {
+            "at": "2026-12-08 01:36",
+            "source": "Claude Desktop usage bar screenshot",
+            "sessionUsedPct": 10,
+            "weekUsedPct": 31
+          },
+          {
+            "at": "2026-12-08 05:08",
+            "source": "Claude Desktop usage bar screenshot (Pro, post-04:50 session reset)",
+            "sessionUsedPct": 0,
+            "weekUsedPct": 36
+          }
+        ],
+        "weekPp": 5,
+        "weekPpRoundingRange": [
+          4.5,
+          5.5
+        ]
+      },
+      "tokens": {
+        "input": 356,
+        "output": 161224,
+        "cacheRead": 46189416,
+        "cacheWrite5m": 0,
+        "cacheWrite1h": 373610,
+        "total": 46724606,
+        "hitRate": 0.992,
+        "note": "100% 纯 claude-opus-5-5（严格限定 04:50 重置前，不含 05:08 新会话起点的后续调用）。"
+      },
+      "listWorthUsd": 15.452691,
+      "listWorth5mUsd": 14.331861,
+      "pools": {
+        "weekTokens": 934492120,
+        "weekYi": 9.345,
+        "weekWorthUsd": 309.05,
+        "weekWorthUsdRoundingRange": [
+          280.96,
+          343.39
+        ],
+        "weekWorth5mUsd": 286.64,
+        "standardMonthYi": 29.5,
+        "note": "A-B-A 后对照实锤：与同周前对照 A1（+9pp → $299.68/周）合并 14pp 均值为 $303.03/周（28.93 亿/月），排除 2026-12-06 后 Pro 全线降额假说，确认 Sonnet 5.5 存在约 1.5×/USD 的独立配额权重。"
+      }
     }
   ],
-  "nextStep": "在当前周期内用 claude-opus-5-5 跑一轮 5h 抽测（+5%~10% sessionUsedPct）：若 Opus 5.5 100% 5h 仍维持 ~$42，则实锤为 Sonnet 5.5 独立 ~1.5x/USD 计费权重；若同样降至 ~$25–$28，则为 2026-12-06 后 Claude Pro 整体降额。"
+  "conclusion": "同周 A-B-A 三段对照闭合：A1（Opus 5.5 +9pp → $299.68/周）、B（Sonnet 5.5 +22pp → $200.40/周，已采纳为 38.26 亿/月）、A2（Opus 5.5 +5pp → $309.05/周）；Opus 5.5 合并 14pp 为 $303.03/周，未发生全线缩水，确认 Claude Pro 上 Sonnet 5.5 的每美元配额权重约为 Opus 5.5 的 1.5×。"
 }
