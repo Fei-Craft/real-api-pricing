@@ -176,6 +176,9 @@
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.0065659882" data-score="1350" data-x="881.588" data-y="322.905" transform="translate(881.588 322.905)"><title>Claude Opus 5.5 · Pro · $0.00657/MTok · 1350 · highClaude Opus 5.5 (Max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#CC5A2E" opacity=".68"/>
 </g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0052273915" data-score="1284" data-x="910.905" data-y="372.352" transform="translate(910.905 372.352)"><title>Claude Sonnet 5.5 · Pro · $0.00523/MTok · 1284 · mediumClaude Sonnet 5.5 (Max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#CC5A2E" opacity=".68"/>
+</g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.0099166997" data-score="1350" data-x="828.570" data-y="322.905" transform="translate(828.570 322.905)"><title>Claude Opus 5.5 · Team Premium · $0.00992/MTok · 1350 · lowClaude Opus 5.5 (Max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#CC5A2E" opacity=".68"/>
 </g>
@@ -667,9 +670,6 @@
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#CC5A2E" opacity=".68"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.11575414" data-score="1274" data-x="512.600" data-y="379.844" transform="translate(512.600 379.844)"><title>Claude Fable 5.1 · Max 5x · from Sep 14 · $0.11575/MTok · 1274 · lowClaude Fable 5.1 (Max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
-<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#CC5A2E" opacity=".68"/>
-</g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0032743942" data-score="1284" data-x="971.055" data-y="372.352" transform="translate(971.055 372.352)"><title>Claude Sonnet 5.5 · Pro · $0.00327/MTok · 1284 · lowClaude Sonnet 5.5 (Max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#CC5A2E" opacity=".68"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.00033533247" data-score="1098" data-x="1264.074" data-y="511.705" transform="translate(1264.074 511.705)"><title>Claude Haiku 5.5 · Pro · $0.00034/MTok · 1098 · lowClaude Haiku 5.5 (High) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>

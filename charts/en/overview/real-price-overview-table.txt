@@ -52,40 +52,40 @@ No.  Plan                                         Monthly fee             Served
 43   OpenCode Go                                  USD 10                  LongCat 2.5                    3.1056              0.00322   medium
 44   Ollama Pro                                   USD 20                  DeepSeek V4.1 Flash            6.2112              0.00322   medium
 45   Ollama Max                                   USD 100                 DeepSeek V4.1 Flash            31.0559             0.00322   medium
-46   Claude Pro                                   USD 20                  Claude Sonnet 5.5              6.108               0.00327   low
-47   Alibaba Cloud CN Token Plan Standard (¥139)  CNY 139                 DeepSeek V4.1 Flash            6.2112              0.0033    medium
-48   Alibaba Cloud CN Token Plan Essential (¥79)  CNY 79                  DeepSeek V4.1 Flash            3.4938              0.00334   medium
-49   Alibaba Cloud CN Token Plan Standard (¥139)  CNY 139                 Qwen3.8 Flash                  6.1303              0.00334   medium
-50   Alibaba Cloud CN Token Plan Essential (¥79)  CNY 79                  Qwen3.8 Flash                  3.4483              0.00338   medium
-51   Step Plan Pro (¥199) Off-peak                CNY 199                 Step 5                         8.3857              0.0035    medium
-52   OpenDesign Go                                USD 10                  MiniMax M3.1 Flash             2.8169              0.00355   medium
-53   MiniMax M Plan Build (CN)                    CNY 469.0               MiniMax M3.1 Flash Preview     19.1764             0.00361   low
-54   Command Code GOAT                            USD 10                  Qwen3.7 Flash                  2.7701              0.00361   medium
-55   MiniMax M Plan Explore (CN)                  CNY 119.0               MiniMax M3.1 Flash Preview     4.7941              0.00366   low
-56   Alibaba Cloud CN Token Plan Lite (¥39)       CNY 39                  DeepSeek V4.1 Flash            1.5528              0.00371   high
-57   Command Code GOAT                            USD 10                  DeepSeek V4.1 Flash Fast       2.6762              0.00374   medium
-58   Alibaba Cloud CN Token Plan Lite (¥39)       CNY 39                  Qwen3.8 Flash                  1.5326              0.00375   medium
-59   MiniMax M Plan Go (CN Annual)                CNY 40.833333333333336  MiniMax M3.1 Flash Preview     1.598               0.00377   low
-60   Command Code GOAT                            USD 10                  MiMo V2.6 Flash                2.6261              0.00381   medium
-61   Command Code GOAT                            USD 10                  LongCat 2.0                    2.588               0.00386   medium
-62   GLM Coding Pro (v2 ¥149) Midpoint            CNY 149                 GLM 5.3 Flash                  5.619               0.00391   high
-63   GLM Coding Max (v2 ¥469) Off-peak            CNY 469                 GLM 5.3 Flash                  17.481              0.00396   high
-64   Droid Max                                    USD 200                 GPT 5.6 Luna                   50.52               0.00396   medium
-65   Command Code GOAT                            USD 10                  Hy4 Flash                      2.4732              0.00404   medium
-66   Step Plan Mini (Existing ¥49)                CNY 49                  Step 3.5 Flash                 1.7316              0.00417   medium
-67   Step Plan Plus (¥99)                         CNY 99                  Step 3.7 Flash                 3.4353              0.00425   medium
-68   Command Code GOAT                            USD 10                  Muse Ember                     2.2523              0.00444   medium
-69   MiniMax M Plan Go (CN)                       CNY 49.0                MiniMax M3.1 Flash Preview     1.598               0.00452   medium
-70   Command Code GOAT                            USD 10                  DeepSeek V4 Flash Vision Exp   2.0704              0.00483   medium
-71   Step Plan Max (Existing ¥699) Peak           CNY 699                 Step 5                         20.9644             0.00492   medium
-72   Command Code GOAT                            USD 10                  GLM 5.3 Flash                  1.9802              0.00505   medium
-73   OpenDesign Go                                USD 10                  MiMo V2.6 Flash                1.9695              0.00508   medium
-74   Claude Max 20x (9/14+)                       USD 200                 Claude Sonnet 5                39.25               0.0051    medium
-75   Claude Max 5x (9/14+)                        USD 100                 Claude Sonnet 5                19.625              0.0051    low
-76   Ollama Max                                   USD 100                 DeepSeek V4 Flash              19.2431             0.0052    medium
-77   Ollama Pro                                   USD 20                  DeepSeek V4 Flash              3.8486              0.0052    medium
-78   OpenDesign Go                                USD 10                  DeepSeek V4 Flash              1.9243              0.0052    medium
-79   OpenDesign Go                                USD 10                  DeepSeek V4 Flash Vision Exp   1.9243              0.0052    medium
+46   Alibaba Cloud CN Token Plan Standard (¥139)  CNY 139                 DeepSeek V4.1 Flash            6.2112              0.0033    medium
+47   Alibaba Cloud CN Token Plan Essential (¥79)  CNY 79                  DeepSeek V4.1 Flash            3.4938              0.00334   medium
+48   Alibaba Cloud CN Token Plan Standard (¥139)  CNY 139                 Qwen3.8 Flash                  6.1303              0.00334   medium
+49   Alibaba Cloud CN Token Plan Essential (¥79)  CNY 79                  Qwen3.8 Flash                  3.4483              0.00338   medium
+50   Step Plan Pro (¥199) Off-peak                CNY 199                 Step 5                         8.3857              0.0035    medium
+51   OpenDesign Go                                USD 10                  MiniMax M3.1 Flash             2.8169              0.00355   medium
+52   MiniMax M Plan Build (CN)                    CNY 469.0               MiniMax M3.1 Flash Preview     19.1764             0.00361   low
+53   Command Code GOAT                            USD 10                  Qwen3.7 Flash                  2.7701              0.00361   medium
+54   MiniMax M Plan Explore (CN)                  CNY 119.0               MiniMax M3.1 Flash Preview     4.7941              0.00366   low
+55   Alibaba Cloud CN Token Plan Lite (¥39)       CNY 39                  DeepSeek V4.1 Flash            1.5528              0.00371   high
+56   Command Code GOAT                            USD 10                  DeepSeek V4.1 Flash Fast       2.6762              0.00374   medium
+57   Alibaba Cloud CN Token Plan Lite (¥39)       CNY 39                  Qwen3.8 Flash                  1.5326              0.00375   medium
+58   MiniMax M Plan Go (CN Annual)                CNY 40.833333333333336  MiniMax M3.1 Flash Preview     1.598               0.00377   low
+59   Command Code GOAT                            USD 10                  MiMo V2.6 Flash                2.6261              0.00381   medium
+60   Command Code GOAT                            USD 10                  LongCat 2.0                    2.588               0.00386   medium
+61   GLM Coding Pro (v2 ¥149) Midpoint            CNY 149                 GLM 5.3 Flash                  5.619               0.00391   high
+62   GLM Coding Max (v2 ¥469) Off-peak            CNY 469                 GLM 5.3 Flash                  17.481              0.00396   high
+63   Droid Max                                    USD 200                 GPT 5.6 Luna                   50.52               0.00396   medium
+64   Command Code GOAT                            USD 10                  Hy4 Flash                      2.4732              0.00404   medium
+65   Step Plan Mini (Existing ¥49)                CNY 49                  Step 3.5 Flash                 1.7316              0.00417   medium
+66   Step Plan Plus (¥99)                         CNY 99                  Step 3.7 Flash                 3.4353              0.00425   medium
+67   Command Code GOAT                            USD 10                  Muse Ember                     2.2523              0.00444   medium
+68   MiniMax M Plan Go (CN)                       CNY 49.0                MiniMax M3.1 Flash Preview     1.598               0.00452   medium
+69   Command Code GOAT                            USD 10                  DeepSeek V4 Flash Vision Exp   2.0704              0.00483   medium
+70   Step Plan Max (Existing ¥699) Peak           CNY 699                 Step 5                         20.9644             0.00492   medium
+71   Command Code GOAT                            USD 10                  GLM 5.3 Flash                  1.9802              0.00505   medium
+72   OpenDesign Go                                USD 10                  MiMo V2.6 Flash                1.9695              0.00508   medium
+73   Claude Max 20x (9/14+)                       USD 200                 Claude Sonnet 5                39.25               0.0051    medium
+74   Claude Max 5x (9/14+)                        USD 100                 Claude Sonnet 5                19.625              0.0051    low
+75   Ollama Max                                   USD 100                 DeepSeek V4 Flash              19.2431             0.0052    medium
+76   Ollama Pro                                   USD 20                  DeepSeek V4 Flash              3.8486              0.0052    medium
+77   OpenDesign Go                                USD 10                  DeepSeek V4 Flash              1.9243              0.0052    medium
+78   OpenDesign Go                                USD 10                  DeepSeek V4 Flash Vision Exp   1.9243              0.0052    medium
+79   Claude Pro                                   USD 20                  Claude Sonnet 5.5              3.826               0.00523   medium
 80   GLM Coding Max (v2 ¥469) Midpoint            CNY 469                 GLM 5.3 Flash                  13.111              0.00528   high
 81   Google AI Pro                                USD 19.99               Gemini 3.8 Flash               3.783               0.00528   high
 82   Google AI Ultra 5x                           USD 99.99               Gemini 3.8 Flash               18.915              0.00529   low
