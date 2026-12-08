@@ -1082,6 +1082,45 @@ def claude_pro_opus55_monthly_yi() -> float:
     )
 
 
+# Sonnet 5.5 × Pro —— 维护者本机 Claude Desktop（100% Claude Code）2026-12-06 19:09–12-08 00:26 PT 实测：
+#   plan-usage-history.json 12-06 19:09 周进度 9% → 12-08 01:36 截图周进度 31%（+22pp），
+#   930 次调用（929 次 Sonnet 5.5 + 1 次 Opus 5.5 占 $0.215338 / 0.50%），写入全为 1h TTL（$4/MTok）。
+#   同周前半段（12-06 06:17–19:09，+9pp，271 次 Opus 5.5 + 1 次 Sonnet 5.5）反推周池 $299.68 与 adopted 一致；
+#   当前 5h 窗（12-07 23:50–12-08 00:26，10pp，55 次纯 Sonnet 5.5）反推 $24.76/5h 独立交叉印证。
+CLAUDE_PRO_SONNET55_SEGMENT = {"cache_read": 202_249_114, "cache_write": 3_315_176, "input": 1_908, "output": 1_038_366}
+CLAUDE_PRO_SONNET55_OPUS_EXTRA_SEGMENT = {"cache_read": 37_548, "cache_write": 25_730, "input": 2, "output": 99}
+CLAUDE_PRO_SONNET55_WEEKLY_PP = 22.0
+CLAUDE_SONNET55_CACHE_WRITE_1H = 4.0
+
+
+def claude_pro_sonnet55_segment_worth_usd(write_price: float = CLAUDE_SONNET55_CACHE_WRITE_1H, include_opus: bool = True) -> float:
+    s = CLAUDE_PRO_SONNET55_SEGMENT
+    w = (s["cache_read"] * SONNET55_LIST[0] + s["cache_write"] * write_price
+         + s["input"] * SONNET55_LIST[1] + s["output"] * SONNET55_LIST[2]) / 1e6
+    if include_opus:
+        o = CLAUDE_PRO_SONNET55_OPUS_EXTRA_SEGMENT
+        ow = CLAUDE_OPUS55_CACHE_WRITE_1H if write_price == CLAUDE_SONNET55_CACHE_WRITE_1H else ANTHROPIC_CACHE_WRITE_5M["claude-opus-5.5"]
+        w += (o["cache_read"] * OPUS55_LIST[0] + o["cache_write"] * ow
+              + o["input"] * OPUS55_LIST[1] + o["output"] * OPUS55_LIST[2]) / 1e6
+    return w
+
+
+def claude_pro_sonnet55_monthly_yi(pp: float = CLAUDE_PRO_SONNET55_WEEKLY_PP,
+                                   write_price: float = CLAUDE_SONNET55_CACHE_WRITE_1H,
+                                   include_opus: bool = True) -> float:
+    # 段 worth ÷ 22pp × 100 × 4周 ÷ Anthropic 档混合价 $0.2095/MTok
+    return round(
+        claude_pro_sonnet55_segment_worth_usd(write_price, include_opus) / pp * 100
+        * MONTH_WEEKS / blended_anthropic(SONNET55_LIST[0], ANTHROPIC_CACHE_WRITE_5M["claude-sonnet-5.5"], SONNET55_LIST[2]) / 100,
+        2,
+    )
+
+
+def claude_pro_sonnet55_raw_monthly_yi() -> float:
+    tot = sum(CLAUDE_PRO_SONNET55_SEGMENT.values()) + sum(CLAUDE_PRO_SONNET55_OPUS_EXTRA_SEGMENT.values())
+    return round(tot / CLAUDE_PRO_SONNET55_WEEKLY_PP * 100 * MONTH_WEEKS / YI, 2)
+
+
 # Fable 5.2 官方三段价（Devin Max 派生与按量 API 共用）；
 # 原 Claude Pro × Fable 5.2 仅在 2026-11-09~11-16 发布周促销期计入主周池，已于 2026-12-03 下架移除
 # （历史单段实测仍保留于 data/research/local-samples-round1-2026-11-09.json）。
@@ -1829,6 +1868,8 @@ SUBS = [
     ("claude_max_5x", "Claude Max 5x (9/14+)", 100, "USD", "claude-opus-5.5", claude_max5x_opus55_monthly_yi(), "medium", "社区截图（维护者提供，2026-10-03）：Claude Code /usage 单会话 claude-opus-5-5 in 23.0k/out 3.0m/cache读 1.3b/cache写 5.6m（CC 标 $366.96）＝周额度（all models）19%，Fable 周 0%；claude-max5x-opus55-round1-2026-10-03.json", f"157.69→{claude_max5x_opus55_monthly_yi():g}亿（2026-10-03 直测替换借 20x÷2 派生，low→medium，Anthropic 档）：段 worth ${claude_max5x_opus55_segment_worth_usd():.2f}（读1.3B×$0.2＋1h写5.6M×$8＋入0.023M×$4＋出3.0M×$20，按实际写档计）÷19%×{MONTH_WEEKS:g}周＝月${claude_max5x_opus55_segment_worth_usd()/0.19*4:.2f} ÷ Anthropic 档混合价${blended_anthropic(0.2,5.0,20.0):.3f}/MTok；社区截图来源未确认，19% 是否全归本会话未知——若周内另有用量则 Opus 实占 pp 更少、周池更大，本值偏保守；19% 为整数读数，18.5~19.5% 对应 {claude_max5x_opus55_monthly_yi(0.195):g}~{claude_max5x_opus55_monthly_yi(0.185):g}亿；1.3b 仅两位有效数字（±0.05b 约 ±3.7%）；截图为 1h TTL、CC 标 $366.96 即按 1h 写闭合；cache 写按 5m $5 折 {claude_max5x_opus55_monthly_yi(write_price=ANTHROPIC_CACHE_WRITE_5M['claude-opus-5.5']):g}亿留作对照；原始 total 口径 {claude_max5x_opus55_raw_monthly_yi():g}亿留作对照；haiku-4-5（$0.06）不计；张力：按 20x 周池＝5x×2 推 20x 约 {claude_max5x_opus55_monthly_yi()*2:g}亿，比 20x 采用值 {CLAUDE_OPUS55_MAX20X_MONTHLY_YI:g}亿 高 {claude_max5x_opus55_monthly_yi()*2/CLAUDE_OPUS55_MAX20X_MONTHLY_YI-1:.0%}，20x 暂不改，5x/20x 不再同价并点"),
     # Opus 5.5 × Pro —— round10 Reddit 满窗样本（2026-09-25 裁定 worth 口径，替换借权重派生值36.09亿）
     ("claude_pro", "Claude Pro", 20, "USD", "claude-opus-5.5", claude_pro_opus55_monthly_yi(), "high", "issue #52（NTRYourWaifu）：两个 Pro 账号轮询 /api/oauth/usage seven_day %、按 message.id 去重，Opus 5.5 ≥95% 区段 1,396.81M raw = 周 +183pp；community-issues-round1-2026-09-29.json；另与 Reddit r/ClaudeCode 帖满窗段（grok_report 条目#1：151,193,723 raw = 周 13.333%）及维护者 2026-11-07 满 5h 窗（508 次，周份额 12.5%）按百分点合并；claude-adoption-round10-2026-09-25.json；local-samples-round1-2026-11-09.json", f"30.54→{claude_pro_opus55_monthly_yi():g}亿（2026-11-10，Anthropic 档）：维护者满 5h 窗 worth ${claude_pro_opus55_maintainer_worth_usd():.3f}（读 133.1M×$0.2＋写 924.8K×$5＋出 359K×$20；写入是 1h，仍按 5 分钟 $5）/12.5pp，与 #52 ${CLAUDE_PRO_OPUS55_ISSUE52_WORTH_USD:.2f}/183pp、Reddit 段 ${claude_pro_opus55_segment_worth_usd():.2f}/13.333pp 合并＝${(claude_pro_opus55_segment_worth_usd()+CLAUDE_PRO_OPUS55_ISSUE52_WORTH_USD+claude_pro_opus55_maintainer_worth_usd())/(CLAUDE_PRO_OPUS55_5H_WEEKLY_FRACTION*100+CLAUDE_PRO_OPUS55_ISSUE52_WEEKLY_PP+CLAUDE_PRO_OPUS55_MAINTAINER_WEEKLY_PP):.5f}/pp → 月 ${(claude_pro_opus55_segment_worth_usd()+CLAUDE_PRO_OPUS55_ISSUE52_WORTH_USD+claude_pro_opus55_maintainer_worth_usd())/(CLAUDE_PRO_OPUS55_5H_WEEKLY_FRACTION*100+CLAUDE_PRO_OPUS55_ISSUE52_WEEKLY_PP+CLAUDE_PRO_OPUS55_MAINTAINER_WEEKLY_PP)*100*MONTH_WEEKS:.2f} ÷$0.419/MTok。本窗单独 {claude_pro_opus55_maintainer_worth_usd()/CLAUDE_PRO_OPUS55_MAINTAINER_WEEKLY_PP*100*MONTH_WEEKS/blended_anthropic(OPUS55_LIST[0], ANTHROPIC_CACHE_WRITE_5M['claude-opus-5.5'], OPUS55_LIST[2])/100:.2f}亿 不替换旧样本。写改按 1h $8 的合并 {((claude_pro_opus55_segment_worth_usd()+CLAUDE_PRO_OPUS55_ISSUE52_WORTH_USD+claude_pro_opus55_maintainer_worth_usd(8.0))/(CLAUDE_PRO_OPUS55_5H_WEEKLY_FRACTION*100+CLAUDE_PRO_OPUS55_ISSUE52_WEEKLY_PP+CLAUDE_PRO_OPUS55_MAINTAINER_WEEKLY_PP)*100*MONTH_WEEKS/blended_anthropic(OPUS55_LIST[0], ANTHROPIC_CACHE_WRITE_5M['claude-opus-5.5'], OPUS55_LIST[2])/100):.2f}亿 不采。面板整数 13% 的三源合并 30.39 亿不采。Max 20x 的 Pro 腿仍是 #52+Reddit，不并入本窗。证据：local-samples-round1-2026-11-09.json。以下为原 30.54 决策——28.99→30.54亿，2026-09-29 裁定：issue #52（两个 Pro 账号，每 5 分钟轮询 seven_day %，按 message.id 去重，只计 Opus 5.5 占 95% 以上区段）1,396.81M raw = 周 +183 个百分点，标价 worth $587.52（读 $0.2 / 1h 写 $8 / 5m 写 $5 / 入 $4 / 出 $20）；与原 Reddit 5h 段（worth $40.48 / 周 13.333%）按百分点合并：($40.48+$587.52)÷(13.333+183)＝$3.19865/pp → 月 $1,279.46 ÷ Anthropic 档 $0.419/MTok＝30.54亿。单看 #52 为 30.65、Reddit 段 28.98；raw total 口径 30.53，写全按 5m 价 27.39 不采。high/xhigh 每 1% 标价美元均约 $3.2，effort 只影响速率。互证（仅记录不入权，2026-09-30 裁定关闭 PR #77）：X @kanzakichiya ccusage 两周 478.15M raw＝周 22%+47%（口述），缓存写全为 1h，按实际写价 worth $208.25 → $3.018/pp → 28.81 亿，与 #52 $3.210/pp、Reddit 段 $3.036/pp 差 <7%；三源按百分点合并为 30.09 亿、写按 5m 为 24.52 亿，均不采（claude-adoption-round11-2026-09-30.json）。证据：community-issues-round1-2026-09-29.json。"),
+    # Sonnet 5.5 × Pro —— 维护者本机 Claude Desktop（100% Claude Code）2026-12-06~12-08 实测（替换按 Opus 5.5 × 2.0 派生值 61.08 亿）
+    ("claude_pro", "Claude Pro", 20, "USD", "claude-sonnet-5.5", claude_pro_sonnet55_monthly_yi(), "medium", "维护者本机 Claude Desktop（100% Claude Code，按 message.id 去重）：2026-12-06 19:09–12-08 00:26 PT 周进度 9%→31%（+22pp），930 次调用（929 次 Sonnet 5.5 + 1 次 Opus 5.5，raw 206.67M，读 202.29M/1h写 3.34M/入 1.9K/出 1.04M，命中 98.37%）；plan-usage-history.json + 2026-12-08 01:36 PT 截图；claude-pro-sonnet55-maintainer-2026-12-08.json", f"61.08→{claude_pro_sonnet55_monthly_yi():g}亿（2026-12-08 实测替换 Opus 5.5 × 2.0 派生，low→medium，Anthropic 档）：段 worth ${claude_pro_sonnet55_segment_worth_usd():.2f}（含 1 次 Opus 5.5 $0.22，写入全为 1h 按实际 $4/MTok 计）÷22pp×100＝周 ${claude_pro_sonnet55_segment_worth_usd()/0.22:.2f} ×{MONTH_WEEKS:g}周＝月 ${claude_pro_sonnet55_segment_worth_usd()/0.22*MONTH_WEEKS:.2f} ÷ Anthropic 档混合价 ${blended_anthropic(SONNET55_LIST[0], ANTHROPIC_CACHE_WRITE_5M['claude-sonnet-5.5'], SONNET55_LIST[2]):.4f}/MTok。22pp 整数读数误差 ±1pp 对应 {claude_pro_sonnet55_monthly_yi(23.0):g}~{claude_pro_sonnet55_monthly_yi(21.0):g}亿/月；纯 Sonnet 5.5 口径（剔除 1 次 Opus）{claude_pro_sonnet55_monthly_yi(include_opus=False):g}亿、写按 5m $2.5 敏感性 {claude_pro_sonnet55_monthly_yi(write_price=ANTHROPIC_CACHE_WRITE_5M['claude-sonnet-5.5']):g}亿、raw 口径 {claude_pro_sonnet55_raw_monthly_yi():g}亿 均留对照不采。同账号 5h 窗（12-07 23:50–12-08 00:26，55 次纯 Sonnet 5.5，10pp → $24.76/5h）独立交叉印证约 Opus 5.5 美元池的 0.60×–0.67×；同周前半段 Opus 5.5 对照（+9pp → 周 $299.68）与 adopted 一致。Max 5x/20x Sonnet 5.5 暂维持派生不变。证据：claude-pro-sonnet55-maintainer-2026-12-08.json。"),
     # Claude Team Premium 席 × Opus 5.5 —— X @leo114119 推文面板直测（relay 7d 满打周池）
     ("claude_team", "Claude Team Premium", 125, "USD", "claude-opus-5.5", claude_team_opus55_monthly_yi(), "low", "X @leo114119 推文（维护者提供截图）：Claude Team「6.25x」席第三方 relay 使用统计，7d 窗 Opus 5.5 共 4,091,470,718 raw（12,836 次请求；命中读 40.29亿/创建写 4923.9万/新增输入 2.6万/输出 1341.6万，hit 98.8%），帖主称整周用满；面板总成本 $1,320.3794；https://claude.com/pricing（Premium 席 $125/月付、$100/月年付）；claude-team-opus55-round1-2026-10-06.json", f"新增{claude_team_opus55_monthly_yi():g}亿（2026-10-06，Anthropic 档；2026-10-08 裁定 medium→low）：面板分项按 Opus 5.5 标价逐项闭合（写按 5m $5：读×$0.2＋写×$5＋入×$4＋出×$20＝${claude_team_opus55_segment_worth_usd():.2f}≈面板 $1,320.3794）→ 采面板 worth 为周 list-worth，×{MONTH_WEEKS:g}周＝月${CLAUDE_TEAM_OPUS55_WEEK_WORTH_USD * MONTH_WEEKS:,.2f} ÷ Anthropic 档混合价${blended_anthropic(OPUS55_LIST[0], ANTHROPIC_CACHE_WRITE_5M['claude-opus-5.5'], OPUS55_LIST[2]):.3f}/MTok；raw 口径 {claude_team_opus55_raw_monthly_yi():g}亿（周 {CLAUDE_TEAM_OPUS55_WEEK_TOKENS / YI:.2f}亿 raw）留作对照；写全按 1h $8 敏感性 {claude_team_opus55_monthly_yi_1h():g}亿 不采（面板按 5m 闭合）。档位：claude.com/pricing（2026-10-08 核对）Premium 席 $125/月付、$100/月年付，官方写 5× Standard 席用量，Standard 席仅写「多于 Pro」、无具体倍数（倍数按 5 小时会话计）；「6.25× Pro」为社区按 Standard≈1.25× Pro 推的说法，非官方口径；挂月付价 $125。自洽（按周 list-worth，采用值×${blended_anthropic(OPUS55_LIST[0], ANTHROPIC_CACHE_WRITE_5M['claude-opus-5.5'], OPUS55_LIST[2]):.3f}÷{MONTH_WEEKS:g}）：本周 ${CLAUDE_TEAM_OPUS55_WEEK_WORTH_USD:,.2f} = Pro × Opus 5.5 周 ${claude_pro_opus55_monthly_yi() * 100 * blended_anthropic(OPUS55_LIST[0], ANTHROPIC_CACHE_WRITE_5M['claude-opus-5.5'], OPUS55_LIST[2]) / MONTH_WEEKS:,.2f} 的 {CLAUDE_TEAM_OPUS55_WEEK_WORTH_USD / (claude_pro_opus55_monthly_yi() * 100 * blended_anthropic(OPUS55_LIST[0], ANTHROPIC_CACHE_WRITE_5M['claude-opus-5.5'], OPUS55_LIST[2]) / MONTH_WEEKS):.2f}×、Max 5x 直测周 ${claude_max5x_opus55_monthly_yi() * 100 * blended_anthropic(OPUS55_LIST[0], ANTHROPIC_CACHE_WRITE_5M['claude-opus-5.5'], OPUS55_LIST[2]) / MONTH_WEEKS:,.2f} 的 {CLAUDE_TEAM_OPUS55_WEEK_WORTH_USD / (claude_max5x_opus55_monthly_yi() * 100 * blended_anthropic(OPUS55_LIST[0], ANTHROPIC_CACHE_WRITE_5M['claude-opus-5.5'], OPUS55_LIST[2]) / MONTH_WEEKS):.0%}；若 Premium 真为 6.25× Pro 月额应约 {claude_pro_opus55_monthly_yi() * 6.25:.2f}亿，本值仅其 {claude_team_opus55_monthly_yi() / (claude_pro_opus55_monthly_yi() * 6.25):.0%}；初稿「帖主称≈Max 5x、差 4~8%」系 Team raw 比 Max 5x 折算值，单位不同，作废。弱点 → low：n=1 推文、「用满」为帖主口述且面板无额度百分比；第三方 relay 面板非官方 /usage、车头共享席位，7d 滚动窗未对齐官方周重置；官方席位池与 Pro/Max 是否同权重未证；与 6.25× Pro 说法差 34%。Team Standard 席（$20年付/$25月付）无额度样本不画"),
     # xAI —— 面板周额度（维护者面板：Super $25 / Plus $100 / Heavy $250）是 Grok 自己的额度美元，不等于公开标价美元
@@ -1997,7 +2038,6 @@ DERIVED = [
     # Sonnet 5.5 / Haiku 5.5（2026-10-08 Haiku 发布日入）：X @1kartikkabadi1 推算图，全部按同套餐 Opus 5.5 锚
     #   × 标价混合价比派生，非实测（池权重=价格比假设，Haiku ~19.5× 外推敏感 → 全档 low）；
     #   Haiku 按 90/10 分段混合（2026-10-08 裁定），纯 ≤100K 与 50/50 留注；5x 锚同套餐 Opus 5.5 直测行（2026-10-08 裁定，不再借 20x÷2）
-    ("claude_pro", "claude-opus-5.5", "claude-sonnet-5.5", RATIO_SONNET55, "low", f"新增{CLAUDE_PRO_OPUS55_PRICE_RATIO_ANCHOR_YI*RATIO_SONNET55:.2f}亿：Pro Opus5.5 实测锚 {CLAUDE_PRO_OPUS55_PRICE_RATIO_ANCHOR_YI:g}亿 × 混合价比 {RATIO_SONNET55:g}（Sonnet5.5 降价后 $0.2095 vs Opus5.5 $0.419）；发布价 $0.3065 口径 {CLAUDE_PRO_OPUS55_PRICE_RATIO_ANCHOR_YI*blended_anthropic(0.2,5.0,20.0)/blended_anthropic(0.2,2.5,10.0):.2f}亿 留对照；X @1kartikkabadi1 推算图 + 官方价表；claude-haiku55-round1-2026-10-08.json", True),
     ("claude_pro", "claude-opus-5.5", "claude-haiku-5.5", RATIO_HAIKU55, "low", f"新增{CLAUDE_PRO_OPUS55_PRICE_RATIO_ANCHOR_YI*RATIO_HAIKU55:.2f}亿：Pro Opus5.5 实测锚 {CLAUDE_PRO_OPUS55_PRICE_RATIO_ANCHOR_YI:g}亿 × 混合价比 {RATIO_HAIKU55:.4f}（Opus5.5 $0.419 vs Haiku5.5 90/10 分段混合 ${HAIKU55_BLEND:.6f}：≤100K 档 $0.015325 占 90%、>100K 档 $0.076625 占 10%，2026-10-08 裁定按 token 近似 90% 落 ≤100K；社区说法为约 90% 请求 <100K，按请求数折 token 会低估 >100K 份额）；不采：纯 ≤100K 档 {CLAUDE_PRO_OPUS55_PRICE_RATIO_ANCHOR_YI*RATIO_HAIKU55_LE100K:.2f}亿、50/50 {CLAUDE_PRO_OPUS55_PRICE_RATIO_ANCHOR_YI*RATIO_HAIKU55_5050:.2f}亿；X @1kartikkabadi1 推算图；claude-haiku55-round1-2026-10-08.json", True),
     ("claude_max_20x", "claude-opus-5.5", "claude-sonnet-5.5", RATIO_SONNET55, "low", f"新增{CLAUDE_OPUS55_MAX20X_MONTHLY_YI*RATIO_SONNET55:.2f}亿：20x Opus5.5 采用值 {CLAUDE_OPUS55_MAX20X_MONTHLY_YI:g}亿 × 混合价比 {RATIO_SONNET55:g}，同 Pro 口径派生非实测；claude-haiku55-round1-2026-10-08.json", True),
     ("claude_max_20x", "claude-opus-5.5", "claude-haiku-5.5", RATIO_HAIKU55, "low", f"新增{CLAUDE_OPUS55_MAX20X_MONTHLY_YI*RATIO_HAIKU55:.2f}亿：20x Opus5.5 采用值 {CLAUDE_OPUS55_MAX20X_MONTHLY_YI:g}亿 × 混合价比 {RATIO_HAIKU55:.4f}（Haiku5.5 90/10 分段混合），同 Pro 口径派生非实测；外推幅度大，若池权重偏离价格比须重推；不采：纯 ≤100K {CLAUDE_OPUS55_MAX20X_MONTHLY_YI*RATIO_HAIKU55_LE100K:.2f}亿、50/50 {CLAUDE_OPUS55_MAX20X_MONTHLY_YI*RATIO_HAIKU55_5050:.2f}亿；claude-haiku55-round1-2026-10-08.json", True),
@@ -2161,7 +2201,7 @@ DATA_DATES = {
     ("claude_max_20x", "claude-opus-5.5"): ("2026-09-22~2026-09-27", "sample"),
     ("claude_max_5x", "claude-opus-5.5"): ("2026-09-29~2026-10-03", "sample"),
     ("claude_pro", "claude-opus-5.5"): ("2026-09-22~2026-11-07", "sample"),
-    ("claude_pro", "claude-sonnet-5.5"): ("2026-09-22~2026-09-27", "derived", "Claude Pro · claude-opus-5.5"),
+    ("claude_pro", "claude-sonnet-5.5"): ("2026-12-06~2026-12-08", "sample"),
     ("claude_pro", "claude-haiku-5.5"): ("2026-09-22~2026-09-27", "derived", "Claude Pro · claude-opus-5.5"),
     ("claude_team", "claude-opus-5.5"): ("2026-09-30~2026-10-06", "sample"),
     ("supergrok", "grok-4.6"): ("2026-08-23~2026-09-20", "sample"),
@@ -2391,7 +2431,7 @@ def main() -> None:
     for pid, bmodel, model, ratio, conf, how, main_ in DERIVED:
         b = base[(pid, bmodel)]
         anchor_yi = b["monthly_yi"]
-        if (pid, model) in {("claude_pro", "claude-sonnet-5.5"), ("claude_pro", "claude-haiku-5.5")}:
+        if (pid, model) == ("claude_pro", "claude-haiku-5.5"):
             anchor_yi = CLAUDE_PRO_OPUS55_PRICE_RATIO_ANCHOR_YI
         rows.append(sub_row(pid, b["plan_name"], b["price"], b["currency"], model, anchor_yi * ratio, conf,
                             f"由同套餐 {bmodel} {anchor_yi} 亿 × {ratio}", how, "main" if main_ and is_main(pid, bmodel) else "full"))
