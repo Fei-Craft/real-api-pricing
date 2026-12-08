@@ -3,6 +3,11 @@
 本地 `AGENTS.md`（不入库）只放 Agent 工作流程；口径与规则见 [`CONVENTIONS.md`](CONVENTIONS.md)；本文件记录每条采用值的取舍（旧值 → 新值 → 依据 → 未采来源）。
 最权威的表述仍在 `scripts/build_adopted.py` 的 `decision_note` 和 `data/research/` 证据文件里；本文件是按时间的索引摘要。改数只能改 `build_adopted.py`，改完在这里同步记一笔。
 
+## 2026-12-08 · 采纳 Claude Pro × Sonnet 5.5 维护者本机实测（61.08 → 38.26 亿/月，low → medium）
+
+- **Claude Pro × `claude-sonnet-5.5`（直测替换 Opus 5.5 × 2.0 派生，`low → medium`）**：61.08 → **38.26 亿/月**（`$0.00523/MTok`，Anthropic 档 `$0.2095/MTok`）。维护者本机 Claude Desktop（100% Claude Code，无 Chat/Web/Mobile 用量，按 `message.id` 去重）2026-12-06 19:09 → 12-08 00:26 PT 周进度 `9% → 31%`（**+22pp**），930 次调用（929 次 Sonnet 5.5 + 1 次 Opus 5.5 占 `$0.22`，raw `206.67M`，命中 `98.37%`，写入全为 1h TTL 按 `$4/MTok` 计），段 worth **`$44.09`** → 周池 **`$200.40`** × 4 周 = 月 **`$801.61`** ÷ `$0.2095/MTok` = **38.26 亿/月**（±1pp 整数舍入区间 `36.60–40.08 亿/月`；纯 Sonnet 5.5 `38.07 亿`、5m 缓存写敏感性 `33.88 亿`、raw `37.58 亿` 均留对照）。
+- **交叉印证与对照组**：同账号 5h 会话窗（12-07 23:50–12-08 00:26，55 次纯 Sonnet 5.5，10pp → `$24.76/5h`）独立印证 Sonnet 5.5 美元池约为 Opus 5.5 的 `0.60×–0.67×`；同周前半段 Opus 5.5 对照（+9pp → 周 `$299.68`）与 `adopted.csv` 一致。`claude_max_5x` / `claude_max_20x` × `claude-sonnet-5.5` 暂维持派生不变。证据：`data/research/claude-pro-sonnet55-maintainer-2026-12-08.json`。
+
 ## 2026-12-08 · OpenCode Go 下架清理 `hy3` / `hy4-preview`（PR #292；Step 5 限时提额留 research-only）
 
 - **下架清理 `opencode_go × hy3` 与 `opencode_go × hy4-preview`**：2026-12-08 OpenCode Go models API（38 → 36）、落地页（32 → 30）与文档隐私表均已移除 `hy3` 与 `hy4-preview`；从 `OPENCODE_GO_MODELS` 移除这两条已下架行（其他渠道如 Command Code GOAT / OpenDesign Go 的 `hy3` / `hy4-preview` 不受影响）。

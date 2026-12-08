@@ -1,6 +1,6 @@
 {
   "collectedAt": "2026-12-08",
-  "adoptionStatus": "research-only (pending Opus 5.5 spot-check to distinguish Sonnet 5.5 ~1.5x per-dollar metering vs post-2026-12-06 global Pro quota reduction). Not yet adopted into data/adopted.csv.",
+  "adoptionStatus": "Adopted 2026-12-08 into scripts/build_adopted.py for claude_pro x claude-sonnet-5.5 (61.08 -> 38.26 亿/月, low -> medium, replacing the Opus 5.5 x 2.0 price-ratio derivation). Max 5x/20x x claude-sonnet-5.5 remain derived until independently measured.",
   "scopeNote": "维护者本机 Claude Desktop（100% Claude Code，无 Chat/Web/Mobile 用量）2026-12-06 至 2026-12-08 实测样本。日志来源 ~/.claude/projects/**/*.jsonl（按 message.id 去重，全部为 standard tier / standard speed / 单轮 iterations / 无 server_tool_use），进度条来源 plan-usage-history.json 与维护者 2026-12-08 01:36 PT 截图（原图不入库）。",
   "method": "CONVENTIONS.md §2.4：带分项的样本按该模型标价折 list-worth（1h 缓存写按 1h 标价，$4/MTok for Sonnet 5.5、$8/MTok for Opus 5.5），÷ 段占额度的百分点。月 = 周 worth × 4。标准基准混合价（anthropicTokenMix：97% cacheRead / 2.5% cacheWrite5m / 0.5% output）：Opus 5.5 = $0.419/MTok，Sonnet 5.5 = $0.2095/MTok。",
   "samples": [
