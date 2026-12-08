@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowDown,
   ArrowUp,
@@ -6,16 +6,15 @@ import {
   ChartBar,
   ChartScatter,
   Check,
-  CheckSquare,
   CaretDown,
   Coins,
   DownloadSimple,
-  FunnelSimple,
   GithubLogo,
   Info,
   LinkSimple,
   MagnifyingGlass,
   Moon,
+  Scales,
   SlidersHorizontal,
   Storefront,
   Sun,
@@ -32,6 +31,9 @@ import { unpackData } from "./loadData";
 import Ranking from "./Ranking";
 import AllowanceCards from "./AllowanceCards";
 import AllowanceCompare from "./AllowanceCompare";
+import FloatingWorkbench from "./FloatingWorkbench";
+import SelectionCompareBar from "./SelectionCompareBar";
+import "./glass.css";
 import ResizeHandle from "./ResizeHandle";
 import { useIncremental } from "./useIncremental";
 import ProviderLogo, { BrandMarks } from "./ProviderLogo";
@@ -58,7 +60,9 @@ import { dotColors, FALLBACK_COLOR } from "./palette";
 import {
   accessLine,
   allowance,
+  applyCacheRate,
   barAxis,
+  cacheScaleFactor,
   color,
   colors,
   csv,
@@ -67,10 +71,13 @@ import {
   displayPlan,
   filterKeys,
   groups,
+  isCacheAdjustable,
   manufacturer,
+  modelFamilyLabel,
   number,
   options,
   pareto,
+  pointMappingsIndex,
   price,
   priceExact,
   restore,
@@ -114,6 +121,7 @@ const boardZh: Record<string, string> = {
   deepswe_1_1: "DeepSWE v1.1",
 };
 const filterLabels: Record<FilterKey, [string, string]> = {
+  models: ["Model", "模型"],
   vendors: ["Model developer", "模型厂商"],
   channels: ["Access channel", "订阅渠道"],
   plans: ["Plan", "套餐"],
@@ -193,6 +201,132 @@ function CheckBox({
     />
   );
 }
+const TableRowItem = memo(function TableRowItem({
+  row,
+  rank,
+  lang,
+  dark,
+  isFrontier,
+  isPicked,
+  onTogglePick,
+  onOpenDetail,
+}: {
+  row: Row;
+  rank: number;
+  lang: Lang;
+  dark: boolean;
+  isFrontier: boolean;
+  isPicked: boolean;
+  onTogglePick: (id: string) => void;
+  onOpenDetail: (row: Row) => void;
+}) {
+  const zh = lang === "zh";
+  const p = row.point;
+  const planName = displayPlan(p.plan, lang);
+  const config = row.mapping
+    ? [
+        row.mapping.agent_harness,
+        effortLabel(row.mapping.reasoning_effort, lang),
+        row.mapping.service_mode,
+      ]
+        .filter(Boolean)
+        .join(" · ")
+    : "";
+  const billingText =
+    p.billing === "subscription"
+      ? zh
+        ? "订阅"
+        : "Subscription"
+      : p.billing === "metered"
+        ? zh
+          ? "按量 API"
+          : "Metered API"
+        : p.billing;
+  const confText =
+    (zh
+      ? { high: "高", medium: "中", low: "低" }
+      : { high: "High", medium: "Medium", low: "Low" })[p.confidence] ??
+    p.confidence;
+  const rowClass = [
+    isFrontier ? "frontier-row" : "",
+    isPicked ? "is-picked" : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
+
+  return (
+    <tr onClick={() => onOpenDetail(row)} className={rowClass || undefined}>
+      <td className="pick-col" onClick={(e) => e.stopPropagation()}>
+        <button
+          type="button"
+          className="table-check-btn"
+          role="checkbox"
+          aria-checked={isPicked}
+          aria-label={`${zh ? "对比选择" : "Select"} ${p.model_display} · ${planName}`}
+          onClick={() => onTogglePick(p.id)}
+        >
+          <span className={`ui-check${isPicked ? " is-checked" : ""}`} aria-hidden="true">
+            {isPicked && <Check size={11} weight="bold" />}
+          </span>
+        </button>
+      </td>
+      <td className="row-number">{rank}</td>
+      <td>
+        <button
+          type="button"
+          className="model-cell"
+          onClick={(e) => {
+            e.stopPropagation();
+            onOpenDetail(row);
+          }}
+        >
+          <BrandMarks point={p} size={24} />
+          <span>
+            <strong>{p.model_display}</strong>
+            {config && <small>{config}</small>}
+          </span>
+        </button>
+      </td>
+      <td>
+        <strong className="plan-name">{planName}</strong>
+        <small className="channel-line">
+          <i
+            className="vendor-dot"
+            style={{ background: dotColors(color(p), dark).fill }}
+          />
+          {accessLine(p)} · {billingText}
+        </small>
+      </td>
+      <td className="numeric real-price">
+        {price(p.real_usd_per_mtok)}
+        {isFrontier && (
+          <small className="frontier-tag">{zh ? "前沿" : "Frontier"}</small>
+        )}
+      </td>
+      <td className="numeric">
+        {p.billing === "metered" ? "—" : price(p.price_usd)}
+        {p.currency === "CNY" && <small>¥{p.original_price}</small>}
+      </td>
+      <td className="numeric">{allowance(p, lang)}</td>
+      <td className="numeric">
+        {number(row.score, lang, 2)}
+        {row.mapping?.score_is_estimated && (
+          <small>{zh ? "AA 估计值" : "AA estimate"}</small>
+        )}
+        {row.mapping?.score_is_self_reported && (
+          <small>{zh ? "厂商自报" : "vendor self-report"}</small>
+        )}
+      </td>
+      <td>
+        <span className={`confidence ${p.confidence}`}>
+          <i />
+          {confText}
+        </span>
+      </td>
+    </tr>
+  );
+});
+
 /** Channel legend clamped to one line; a toggle reveals the wrapped rest. */
 function OneLineLegend({
   label,
@@ -364,13 +498,28 @@ function Explorer({
   >(null);
   const [detail, setDetail] = useState<Row[] | null>(null);
   const [modelSearch, setModelSearch] = useState("");
+  const [onlyPicked, setOnlyPicked] = useState(false);
   const tableScroll = useRef<HTMLDivElement>(null);
   const [toast, setToast] = useState("");
   const chart = useRef<ChartHandle | null>(null);
   const zh = state.lang === "zh";
   const t = (en: string, cn: string) => (zh ? cn : en);
-  const patch = (update: Partial<State>) =>
-    setState((s) => ({ ...s, ...update }));
+  const patch = useCallback(
+    (update: Partial<State>) => setState((s) => ({ ...s, ...update })),
+    [],
+  );
+  const openSingleRow = useCallback((r: Row) => setDetail([r]), []);
+  useEffect(() => {
+    if (!state.picked.length && onlyPicked) setOnlyPicked(false);
+  }, [state.picked.length, onlyPicked]);
+  const {
+    data: activeData,
+    adjustedCount,
+    totalCount,
+  } = useMemo(
+    () => applyCacheRate(data, state.cacheRate),
+    [data, state.cacheRate],
+  );
   useEffect(() => {
     document.documentElement.lang = state.lang === "zh" ? "zh-CN" : "en";
     document.title = zh
@@ -379,12 +528,12 @@ function Explorer({
     saveLanguage(state.lang);
   }, [state.lang, zh]);
   useEffect(() => {
-    // Debounced: typing in a search box must not flood the History API.
+    // Debounced: typing in a search box or dragging a slider must not flood the History API.
     const timer = setTimeout(() => {
       const hash = serialize(state);
       if (location.hash !== hash)
         history.replaceState(null, "", location.pathname + location.search + hash);
-    }, 200);
+    }, 240);
     return () => clearTimeout(timer);
   }, [state]);
   useEffect(() => {
@@ -401,32 +550,44 @@ function Explorer({
     const timer = setTimeout(() => setToast(""), 5000);
     return () => clearTimeout(timer);
   }, [toast]);
-  // Keyed on the fields each derivation reads, so typing in a search box does
-  // not rebuild the rows (and with them the whole chart) on every keystroke.
   const {
     board, harness, effort, modes, configuration, view, selected,
-    vendors, channels, plans, billing, confidence, feeBand,
+    models: selectedModels, vendors, channels, plans, billing, confidence, feeBand,
   } = state;
+  // Pre-index the 2,469 benchmark mappings once per board/config change so
+  // dragging the cache-rate slider or toggling model/plan filters skips it.
+  const indexedMappings = useMemo(
+    () => pointMappingsIndex(data, { board, harness, effort, modes, configuration }),
+    [data, board, harness, effort, modes, configuration],
+  );
   const rows = useMemo(
-    () => rowsFor(data, state),
+    () => rowsFor(activeData, state, indexedMappings),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [data, board, harness, effort, modes, configuration, view, selected,
-      vendors, channels, plans, billing, confidence, feeBand],
+    [activeData, indexedMappings, view, selected,
+      selectedModels, vendors, channels, plans, billing, confidence, feeBand],
   );
   const shown = useMemo(
     () => tableRows(rows, state),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [rows, state.query, state.sort, state.direction, state.lang],
   );
-  const pts = useMemo(
-    () => visiblePoints(data, state),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [data, view, selected, vendors, channels, plans, billing, confidence, feeBand],
+  const pickedSet = useMemo(() => new Set(state.picked), [state.picked]);
+  const tableShown = useMemo(
+    () =>
+      onlyPicked && pickedSet.size > 0
+        ? shown.filter((r) => pickedSet.has(r.point.id))
+        : shown,
+    [shown, onlyPicked, pickedSet],
   );
-  const axis = useMemo(() => barAxis(data, view), [data, view]);
+  const pts = useMemo(
+    () => visiblePoints(activeData, state),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [activeData, view, selected, selectedModels, vendors, channels, plans, billing, confidence, feeBand],
+  );
+  const axis = useMemo(() => barAxis(activeData, view), [activeData, view]);
   const allowancePoints = useMemo(
-    () => data.points.filter((p) => p.billing !== "metered" && p.monthly_yi !== null),
-    [data],
+    () => activeData.points.filter((p) => p.billing !== "metered" && p.monthly_yi !== null),
+    [activeData],
   );
   // Only slots with both a plan and a model count as compared items.
   const completeCompare = state.compare.filter((v) =>
@@ -447,7 +608,7 @@ function Explorer({
       counts.set(p.channel, (counts.get(p.channel) ?? 0) + 1);
     return [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [data, view, selected, vendors, plans, billing, confidence, feeBand]);
+  }, [data, view, selected, selectedModels, vendors, plans, billing, confidence, feeBand]);
   const opts = useMemo(() => options(data), [data]);
   const selectedIds = useMemo(
     () => new Set(state.selected ?? data.points.map((p) => p.id)),
@@ -455,11 +616,17 @@ function Explorer({
   );
   const models = useMemo(() => {
     const map = new Map<string, Point[]>();
-    for (const p of data.points)
+    for (const p of activeData.points)
       map.set(p.model, [...(map.get(p.model) || []), p]);
     return [...map].sort((a, b) =>
       a[1][0].model_display.localeCompare(b[1][0].model_display),
     );
+  }, [activeData]);
+  const modelNameBySlug = useMemo(() => {
+    const map = new Map<string, string>();
+    for (const p of data.points)
+      if (!map.has(p.model)) map.set(p.model, modelFamilyLabel(p));
+    return map;
   }, [data]);
   const noScore = useMemo(() => {
     const scored = new Set(rows.filter((r) => r.score !== null).map((r) => r.point.id));
@@ -468,45 +635,77 @@ function Explorer({
   const activeFilters = filterKeys.flatMap((k) =>
     state[k].map((v) => ({ k, v })),
   );
+  const togglePick = useCallback((id: string) => {
+    setState((s) => ({
+      ...s,
+      picked: s.picked.includes(id)
+        ? s.picked.filter((x) => x !== id)
+        : [...s.picked, id],
+    }));
+  }, []);
+  const removePick = useCallback((id: string) => {
+    setState((s) => ({ ...s, picked: s.picked.filter((x) => x !== id) }));
+  }, []);
+  const clearPicked = useCallback(() => {
+    setState((s) => ({ ...s, picked: [] }));
+    setOnlyPicked(false);
+  }, []);
+  const viewPickedInChart = useCallback(() => {
+    setState((s) => {
+      if (!s.picked.length) return s;
+      return {
+        ...s,
+        selected: [...s.picked],
+        models: [],
+        plans: [],
+        view: "pareto",
+      };
+    });
+    setOnlyPicked(false);
+  }, []);
   const changeSelection = (ids: string[], checked: boolean) => {
     const next = new Set(selectedIds);
     for (const id of ids) checked ? next.add(id) : next.delete(id);
     patch({ selected: next.size === data.points.length ? null : [...next] });
   };
-  const toggleFilter = (k: FilterKey, v: string) =>
-    patch({
-      [k]: state[k].includes(v)
-        ? state[k].filter((x) => x !== v)
-        : [...state[k], v],
-    });
-  const reset = () => {
-    setState({
+  const toggleFilter = useCallback((k: FilterKey, v: string) => {
+    setState((s) => ({
+      ...s,
+      [k]: s[k].includes(v) ? s[k].filter((x) => x !== v) : [...s[k], v],
+    }));
+  }, []);
+  const reset = useCallback(() => {
+    setState((s) => ({
       ...defaultState(),
-      lang: state.lang,
-      view: state.view,
-      board: state.board,
-      layout: state.layout,
-      compare: state.compare,
-      cards: state.cards,
-    });
+      lang: s.lang,
+      view: s.view,
+      board: s.board,
+      layout: s.layout,
+      compare: s.compare,
+      cards: s.cards,
+      picked: s.picked,
+    }));
+    setOnlyPicked(false);
     setWarning(false);
-  };
+  }, []);
   const filterValue = (v: string, key?: FilterKey) =>
-    key === "effort" && v !== "unknown"
-      ? (effortLabel(v, state.lang) ?? v)
-      : v === "unknown"
-      ? t("Unknown / unreported", "未知 / 未报告")
-      : v === "subscription"
-        ? t("Subscription", "订阅")
-        : v === "metered"
-          ? t("Metered API", "按量 API")
-          : v === "high"
-            ? t("High", "高")
-            : v === "medium"
-              ? t("Medium", "中")
-              : v === "low"
-                ? t("Low", "低")
-                : displayPlan(v, state.lang);
+    key === "models"
+      ? (modelNameBySlug.get(v) ?? v)
+      : key === "effort" && v !== "unknown"
+        ? (effortLabel(v, state.lang) ?? v)
+        : v === "unknown"
+          ? t("Unknown / unreported", "未知 / 未报告")
+          : v === "subscription"
+            ? t("Subscription", "订阅")
+            : v === "metered"
+              ? t("Metered API", "按量 API")
+              : v === "high"
+                ? t("High", "高")
+                : v === "medium"
+                  ? t("Medium", "中")
+                  : v === "low"
+                    ? t("Low", "低")
+                    : displayPlan(v, state.lang);
   // Built from state, not location.href: the hash is written on a debounce.
   const shareUrl = location.origin + location.pathname + location.search + serialize(state);
   const copy = async () => {
@@ -569,7 +768,6 @@ function Explorer({
     },
   ];
   const scored = state.view === "pareto" || state.view === "table";
-  const [chartSlot, setChartSlot] = useState<HTMLDivElement | null>(null);
   const sort = (key: string) =>
     patch({
       sort: key,
@@ -601,16 +799,18 @@ function Explorer({
       </button>
     </th>
   );
-  const rowSignature = shown.map((row) => row.key).join("|");
+  // Reset table scroll ONLY when switching view, leaderboard, or explicit column sort —
+  // never when toggling subscriptions/models, sliding cache rate, or picking rows!
+  const tableSortKey = `${state.view}|${state.board}|${state.sort}|${state.direction}`;
   useEffect(() => {
     if (tableScroll.current) tableScroll.current.scrollTop = 0;
-  }, [rowSignature]);
+  }, [tableSortKey]);
   const { limit: tableLimit, sentinel: tableSentinel } = useIncremental(
-    shown.length,
-    rowSignature,
+    tableShown.length,
+    `${state.view}|${state.board}`,
     tableScroll,
   );
-  const boardInfo = data.boards[state.board];
+  const boardInfo = activeData.boards[state.board];
   const boardVersion = boardInfo.name.match(/\bv\d+(?:\.\d+)+/)?.[0];
   return (
     <>
@@ -627,8 +827,11 @@ function Explorer({
               patch({ view: "pareto" });
             }}
           >
-            <ChartScatter size={24} weight="bold" />
+            <ChartScatter size={22} weight="bold" />
             <span>Real API Pricing</span>
+            <small className="brand-tagline">
+              {t("Monthly fee ÷ usable tokens", "订阅月费 ÷ 实际可用 token")}
+            </small>
           </a>
           <nav aria-label={t("Main navigation", "主导航")}>
             <button
@@ -647,6 +850,10 @@ function Explorer({
             </button>
           </nav>
           <div className="header-actions">
+            <span className="header-snapshot">
+              <b>{data.points.length}</b> {t("points", "组合")} ·{" "}
+              {String(data.generatedAt).slice(0, 10)}
+            </span>
             <button
               className="header-contribute header-providers"
               onClick={() => setPanel("providers")}
@@ -717,43 +924,8 @@ function Explorer({
           />
         ) : (
           <>
-            <section className="intro">
-              <div className="intro-copy">
-                <h1>
-                  {zh ? (
-                    <>
-                      看清能力背后的
-                      <br className="mobile-break" />
-                      真实价格。
-                    </>
-                  ) : (
-                    "The cost behind the capability."
-                  )}
-                </h1>
-                <p className="lede">
-                  {t(
-                    "Monthly subscription fee ÷ the tokens you can actually use, set against independent leaderboards.",
-                    "订阅月费 ÷ 每月实际可用 token，对照独立榜单的能力分数。",
-                  )}
-                </p>
-              </div>
-              <dl className="intro-stats">
-                <div>
-                  <dt>{t("Plan × model points", "套餐 × 模型")}</dt>
-                  <dd>{data.points.length}</dd>
-                </div>
-                <div>
-                  <dt>{t("Leaderboards", "独立榜单")}</dt>
-                  <dd>{Object.keys(data.boards).length}</dd>
-                </div>
-                <div>
-                  <dt>{t("Snapshot", "数据快照")}</dt>
-                  <dd>{String(data.generatedAt).slice(0, 10)}</dd>
-                </div>
-              </dl>
-            </section>
             <section
-              className="workspace"
+              className="workspace workspace-solo"
               id="workspace"
               tabIndex={-1}
               aria-label={t("Data explorer", "数据浏览器")}
@@ -784,497 +956,464 @@ function Explorer({
                     </button>
                   ))}
                 </div>
-                <div className="chart-actions">
-                  <button
-                    className="icon-button"
-                    title={t("Copy a link to this view", "复制当前视图链接")}
-                    aria-label={t("Copy a link to this view", "复制当前视图链接")}
-                    onClick={() => void copy()}
-                  >
-                    <LinkSimple size={18} />
-                  </button>
-                  <button
-                    className="icon-button"
-                    title={t("Download", "下载")}
-                    aria-label={t("Download", "下载")}
-                    onClick={() => setPanel("download")}
-                  >
-                    <DownloadSimple size={18} />
-                  </button>
-                  {state.view === "pareto" && (
+
+                <div className="workspace-controls">
+                  <FloatingWorkbench
+                    baseData={data}
+                    activeData={activeData}
+                    state={state}
+                    theme={theme}
+                    opts={opts}
+                    adjustedCount={adjustedCount}
+                    totalCount={totalCount}
+                    selectedCount={selectedIds.size}
+                    onPatch={patch}
+                    onToggleFilter={toggleFilter}
+                    onOpenExactModal={() => setPanel("models")}
+                    onResetAll={reset}
+                  />
+
+                  <div className="chart-actions">
+                    {state.view !== "pareto" && (
+                      <label className="search toolbar-search">
+                        <MagnifyingGlass size={15} />
+                        <input
+                          type="search"
+                          aria-label={t("Search", "搜索")}
+                          placeholder={t("Filter rows…", "过滤列表…")}
+                          value={state.query}
+                          onChange={(e) => patch({ query: e.target.value })}
+                        />
+                        {state.query && (
+                          <button
+                            className="icon-button"
+                            onClick={() => patch({ query: "" })}
+                            aria-label={t("Clear search", "清空搜索")}
+                          >
+                            <X size={13} />
+                          </button>
+                        )}
+                      </label>
+                    )}
+                    <span className="results-count">
+                      {state.view === "pareto" ? (
+                        <>
+                          <b>{pts.length}</b> {t("pts", "点")}
+                        </>
+                      ) : state.view === "allowance" && state.layout === "cards" ? (
+                        <>
+                          <b>{state.cards.length}</b> {t("cards", "项")}
+                        </>
+                      ) : state.view === "allowance" && state.layout === "compare" ? (
+                        <>
+                          <b>{completeCompare}</b> {t("cmp", "项")}
+                        </>
+                      ) : (
+                        <>
+                          <b>{state.view === "table" ? tableShown.length : shown.length}</b>{" "}
+                          {t("rows", "条")}
+                        </>
+                      )}
+                    </span>
                     <button
                       className="icon-button"
-                      title={t("Chart settings", "图表设置")}
-                      aria-label={t("Chart settings", "图表设置")}
-                      onClick={() => setPanel("display")}
+                      title={t("Copy a link to this view", "复制当前视图链接")}
+                      aria-label={t("Copy a link to this view", "复制当前视图链接")}
+                      onClick={() => void copy()}
                     >
-                      <SlidersHorizontal size={18} />
+                      <LinkSimple size={17} />
                     </button>
-                  )}
+                    <button
+                      className="icon-button"
+                      title={t("Download", "下载")}
+                      aria-label={t("Download", "下载")}
+                      onClick={() => setPanel("download")}
+                    >
+                      <DownloadSimple size={17} />
+                    </button>
+                    {state.view === "pareto" && (
+                      <button
+                        className="icon-button"
+                        title={t("Chart settings", "图表设置")}
+                        aria-label={t("Chart settings", "图表设置")}
+                        onClick={() => setPanel("display")}
+                      >
+                        <SlidersHorizontal size={17} />
+                      </button>
+                    )}
+                  </div>
                 </div>
               </div>
-              {scored && (
-                <div className="board-tabs" role="group" aria-label={t("Leaderboards", "榜单")}>
-                  {Object.keys(data.boards).map((id) => (
-                    <button
-                      key={id}
-                      className={state.board === id ? "board-tab selected" : "board-tab"}
-                      aria-pressed={state.board === id}
-                      onClick={() => patch({ board: id })}
-                    >
-                      {(zh ? boardZh : boardLabels)[id] || data.boards[id].name}
-                    </button>
-                  ))}
-                </div>
-              )}
-              <p className="view-context">
-                {scored ? (
-                  <>
-                    <span>
-                      {metricLabel(boardInfo.metric, state.lang)}
-                      {boardVersion ? ` ${boardVersion}` : ""}
-                      {state.board === "arena_code" ? t(" · WebDev Overall", " · 网页开发 Overall") : ""}
-                    </span>
-                    <span>
-                      {t("Snapshot", "快照")} {boardInfo.snapshot}
-                    </span>
-                    <a href={boardInfo.url} target="_blank" rel="noreferrer">
-                      {t("Source", "来源")}
-                      <ArrowUpRight size={12} />
-                    </a>
-                  </>
-                ) : state.view === "price" ? (
-                  <span>
-                    {t(
-                      "Monthly subscription fee ÷ usable tokens. Metered APIs use the project workload (Anthropic models price the input share as cache writes).",
-                      "订阅月费 ÷ 可用 token；按量 API 采用项目统一负载（Anthropic 档以缓存写替代普通输入份额）。",
-                    )}
-                  </span>
-                ) : (
-                  <span>
-                    {t(
-                      "Saturated use · all token types · subscription plans only",
-                      "饱和使用 · 全口径 token · 仅订阅套餐",
-                    )}
-                  </span>
-                )}
-              </p>
-              <div className="toolbar">
-                <button className="select-models" onClick={() => setPanel("models")}>
-                  <CheckSquare size={17} />
-                  <span>{t("Models & plans", "模型与套餐")}</span>
-                  <span className="count">
-                    {selectedIds.size} / {data.points.length}
-                  </span>
-                  <CaretDown size={13} />
-                </button>
-                <button
-                  className={activeFilters.length ? "filter-button has-filters" : "filter-button"}
-                  onClick={() => setPanel("filters")}
-                >
-                  <FunnelSimple size={16} />
-                  {t("Filters", "筛选")}
-                  {activeFilters.length > 0 && <span className="count">{activeFilters.length}</span>}
-                </button>
+
                 {scored && (
-                  <label
-                    className="config-select"
-                    title={t(
-                      "Scores are reference mappings from public leaderboards, not measurements of each plan.",
-                      "分数是公开榜单的参考映射，并非对各套餐的实测。",
-                    )}
-                  >
-                    <span className="sr-only">{t("Benchmark configurations", "评测配置")}</span>
-                    <select
-                      value={state.configuration}
-                      onChange={(e) =>
-                        patch({ configuration: e.target.value as State["configuration"] })
-                      }
-                    >
-                      <option value="summary">
-                        {t("Best score per model", "每个模型取最高分")}
-                      </option>
-                      <option value="all">
-                        {t("All configurations", "全部评测配置")}
-                      </option>
-                    </select>
-                  </label>
-                )}
-                {state.view === "allowance" && (
-                  <div className="fee-bands" role="group" aria-label={t("Monthly subscription fee", "订阅月费分档")}>
-                    <span className="fee-label">{t("Monthly fee", "月费")}</span>
-                    <div className="segmented">
-                      <button aria-pressed={state.feeBand === "all"} onClick={() => patch({ feeBand: "all" })}>
-                        {t("All", "全部")}
-                      </button>
-                      {feeBands.map((b) => (
+                  <div className="workspace-subbar">
+                    <div className="board-tabs" role="group" aria-label={t("Leaderboards", "榜单")}>
+                      {Object.keys(activeData.boards).map((id) => (
                         <button
-                          key={b.id}
-                          aria-pressed={state.feeBand === b.id}
-                          title={zh ? b.labelZh : b.labelEn}
-                          onClick={() => patch({ feeBand: b.id })}
+                          key={id}
+                          className={state.board === id ? "board-tab selected" : "board-tab"}
+                          aria-pressed={state.board === id}
+                          onClick={() => patch({ board: id })}
                         >
-                          {b.label}
+                          {(zh ? boardZh : boardLabels)[id] || activeData.boards[id].name}
                         </button>
                       ))}
                     </div>
-                    <span
-                      className="fee-note"
-                      tabIndex={0}
-                      role="note"
-                      title={t(
-                        "USD per month · CNY plans use the project exchange rate. All includes plans over $300.",
-                        "美元 / 月 · 人民币套餐按项目汇率折算；全部包含超过 $300 的套餐。",
-                      )}
-                      aria-label={t(
-                        "USD per month · CNY plans use the project exchange rate. All includes plans over $300.",
-                        "美元 / 月 · 人民币套餐按项目汇率折算；全部包含超过 $300 的套餐。",
-                      )}
-                    >
-                      <Info size={15} />
-                    </span>
-                  </div>
-                )}
-                {state.view === "allowance" && (
-                  <div className="layout-switch segmented" role="group" aria-label={t("Layout", "展示方式")}>
-                    {(
-                      [
-                        ["list", <Rows size={15} />, "Ranking", "排行"],
-                        ["cards", <SquaresFour size={15} />, "Cards", "卡片"],
-                        ["compare", <Stack size={15} />, "Compare", "对比"],
-                      ] as const
-                    ).map(([layout, icon, en, cn]) => (
-                      <button
-                        key={layout}
-                        aria-pressed={state.layout === layout}
-                        onClick={() => patch({ layout })}
-                      >
-                        {icon}
-                        <span>{t(en, cn)}</span>
-                      </button>
-                    ))}
-                  </div>
-                )}
-                <span className="toolbar-space" />
-                <div className="chart-tools-slot" ref={setChartSlot} />
-                {state.view !== "pareto" && (
-                  <label className="search toolbar-search">
-                    <MagnifyingGlass size={16} />
-                    <input
-                      type="search"
-                      aria-label={t("Search", "搜索")}
-                      placeholder={t("Search model, plan or channel…", "搜索模型、套餐或渠道…")}
-                      value={state.query}
-                      onChange={(e) => patch({ query: e.target.value })}
-                    />
-                    {state.query && (
-                      <button
-                        className="icon-button"
-                        onClick={() => patch({ query: "" })}
-                        aria-label={t("Clear search", "清空搜索")}
-                      >
-                        <X size={14} />
-                      </button>
-                    )}
-                  </label>
-                )}
-                <span className="results-count">
-                  {state.view === "pareto" ? (
-                    <>
-                      <b>{pts.length}</b> {t("points", "个数据点")}
-                    </>
-                  ) : state.view === "allowance" && state.layout === "cards" ? (
-                    <>
-                      {t("Selected", "已选")} <b>{state.cards.length}</b>{" "}
-                      {t(state.cards.length === 1 ? "model" : "models", "个模型")}
-                    </>
-                  ) : state.view === "allowance" && state.layout === "compare" ? (
-                    <>
-                      {t("Selected", "已选")} <b>{completeCompare}</b>{" "}
-                      {t(completeCompare === 1 ? "item" : "items", "项")}
-                    </>
-                  ) : (
-                    <>
-                      <b>{shown.length}</b> {t("results", "条结果")}
-                    </>
-                  )}
-                </span>
-              </div>
-              {(activeFilters.length > 0 || state.selected !== null) && (
-                <div className="chips">
-                  {state.selected !== null && (
-                    <button onClick={() => patch({ selected: null })}>
-                      {selectedIds.size} {t("selected points", "已选数据点")}
-                      <X size={12} />
-                    </button>
-                  )}
-                  {activeFilters.map(({ k, v }) => (
-                    <button key={k + v} onClick={() => toggleFilter(k, v)}>
-                      {filterLabels[k][zh ? 1 : 0]}: {filterValue(v, k)}
-                      <X size={12} />
-                    </button>
-                  ))}
-                  <button className="clear-all" onClick={reset}>
-                    {t("Reset all", "重置全部")}
-                  </button>
-                </div>
-              )}
-              <OneLineLegend
-                label={t("Access channels", "订阅渠道")}
-                signature={legendCounts.map(([c, n]) => c + n).join("|")}
-                zh={zh}
-                trailing={
-                  state.view === "pareto" && state.frontier ? (
-                    <span className="frontier-legend">
-                      <i />
-                      {t("Frontier of current selection", "当前筛选前沿")}
-                    </span>
-                  ) : null
-                }
-              >
-                {legendCounts.map(([c, n]) => {
-                  const active = state.channels.includes(c);
-                  const muted = state.channels.length > 0 && !active;
-                  return (
-                    <button
-                      key={c}
-                      className={`legend-item${active ? " active" : ""}${muted ? " muted" : ""}`}
-                      aria-pressed={active}
-                      title={
-                        active
-                          ? t(`Stop filtering by ${c}`, `取消只看 ${c}`)
-                          : t(`Show only ${c}`, `只看 ${c}`)
-                      }
-                      onMouseEnter={() => setHighlight(c)}
-                      onMouseLeave={() => setHighlight(null)}
-                      onFocus={() => setHighlight(c)}
-                      onBlur={() => setHighlight(null)}
-                      onClick={() => {
-                        setHighlight(null);
-                        toggleFilter("channels", c);
-                      }}
-                    >
-                      <i
-                        style={{
-                          background: dotColors(colors[c] ?? FALLBACK_COLOR, theme === "dark").fill,
-                        }}
-                      />
-                      {c}
-                      <span className="legend-count">{n}</span>
-                    </button>
-                  );
-                })}
-              </OneLineLegend>
-              {(!pts.length || (state.view === "pareto" && !gs.length)) &&
-              // The allowance card/compare pickers have their own empty states
-              // and must stay reachable (and keep saved items) under filters
-              // that match nothing.
-              !(
-                state.view === "allowance" &&
-                (state.layout === "cards" || state.layout === "compare")
-              ) ? (
-                <div className="empty">
-                  <ChartScatter size={35} />
-                  <h3>{t("No points to plot", "没有可绘制的数据点")}</h3>
-                  <p>
-                    {pts.length
-                      ? t(
-                          "These models have no matching score for this benchmark configuration. Their data is still in the table.",
-                          "当前模型没有匹配的榜单配置分数，仍可在表格中查看。",
-                        )
-                      : t(
-                          "Try another selection or clear your filters.",
-                          "请调整选择或清除筛选。",
+                    <div className="subbar-right">
+                      <label
+                        className="config-select"
+                        title={t(
+                          "Scores are reference mappings from public leaderboards, not measurements of each plan.",
+                          "分数是公开榜单的参考映射，并非对各套餐的实测。",
                         )}
-                  </p>
-                  <button onClick={reset}>
-                    {t("Reset selection", "恢复全部数据")}
-                  </button>
-                </div>
-              ) : state.view === "table" ? null : state.view === "allowance" &&
-                state.layout === "cards" ? (
-                <AllowanceCards
-                  points={allowancePoints}
-                  rows={rows}
-                  state={state}
-                  axis={axis}
-                  highlight={highlight}
-                  onChange={(cards) => patch({ cards })}
-                  onSelect={setDetail}
-                />
-              ) : state.view === "allowance" && state.layout === "compare" ? (
-                <AllowanceCompare
-                  points={allowancePoints}
-                  rows={rows}
-                  state={state}
-                  onChange={(compare) => patch({ compare })}
-                  onSelect={setDetail}
-                />
-              ) : state.view !== "pareto" ? (
-                <Ranking
-                  rows={rows}
-                  state={state}
-                  axis={axis}
-                  highlight={highlight}
-                  onSelect={setDetail}
-                  handle={chart}
-                  onQuery={(query) => patch({ query })}
-                />
-              ) : (
-                <Chart
-                  rows={rows}
-                  state={state}
-                  data={data}
-                  theme={theme}
-                  highlight={highlight}
-                  onSelect={setDetail}
-                  onSearch={(find, lock) => patch({ find, lock })}
-                  handle={chart}
-                  toolsSlot={chartSlot}
-                />
-              )}
-              {state.view === "pareto" && (
-                <div className="chart-foot">
-                  {noScore.length > 0 ? (
-                    <details className="unscored">
-                      <summary>
-                        {noScore.length} {t("points without a matching score", "个数据点缺少匹配分数")}
-                      </summary>
-                      <p>
-                        {t(
-                          "No archived score matches this model and the current configuration filters. No score is inferred.",
-                          "当前模型与配置筛选没有匹配的存档分数，不推算补分。",
-                        )}
+                      >
+                        <span className="sr-only">{t("Benchmark configurations", "评测配置")}</span>
+                        <select
+                          value={state.configuration}
+                          onChange={(e) =>
+                            patch({ configuration: e.target.value as State["configuration"] })
+                          }
+                        >
+                          <option value="summary">
+                            {t("Best score per model", "每模型最高分")}
+                          </option>
+                          <option value="all">
+                            {t("All configurations", "全部评测配置")}
+                          </option>
+                        </select>
+                      </label>
+                      <p className="view-context">
+                        <span>
+                          {metricLabel(boardInfo.metric, state.lang)}
+                          {boardVersion ? ` ${boardVersion}` : ""}
+                        </span>
+                        <a href={boardInfo.url} target="_blank" rel="noreferrer" title={`${t("Snapshot", "快照")} ${boardInfo.snapshot}`}>
+                          {boardInfo.snapshot}
+                          <ArrowUpRight size={12} />
+                        </a>
                       </p>
-                      <div>
-                        {noScore.map((p) => (
+                    </div>
+                  </div>
+                )}
+
+                {state.view === "allowance" && (
+                  <div className="workspace-subbar allowance-subbar">
+                    <div className="fee-bands" role="group" aria-label={t("Monthly subscription fee", "订阅月费分档")}>
+                      <span className="fee-label">{t("Monthly fee", "月费")}</span>
+                      <div className="segmented">
+                        <button aria-pressed={state.feeBand === "all"} onClick={() => patch({ feeBand: "all" })}>
+                          {t("All", "全部")}
+                        </button>
+                        {feeBands.map((b) => (
                           <button
-                            key={p.id}
-                            onClick={() => setDetail([{ key: p.id, point: p, mapping: null, score: null }])}
+                            key={b.id}
+                            aria-pressed={state.feeBand === b.id}
+                            title={zh ? b.labelZh : b.labelEn}
+                            onClick={() => patch({ feeBand: b.id })}
                           >
-                            {p.model_display} · {displayPlan(p.plan, state.lang)}
-                            <ArrowUpRight size={12} />
+                            {b.label}
                           </button>
                         ))}
                       </div>
-                    </details>
-                  ) : (
-                    <span />
-                  )}
-                  <span className="foot-stats">
-                    {gs.length} {t("plotted coordinates", "绘制坐标")} · {front.length}{" "}
-                    {t("on the frontier", "前沿坐标")}
-                  </span>
-                </div>
-              )}
-              {state.view === "table" && pts.length > 0 && (
-                <div className="table-view">
-                  <div
-                    className="table-scroll"
-                    ref={tableScroll}
-                    role="region"
-                    tabIndex={0}
-                    aria-label={t("Scrollable data table", "可滚动数据明细表")}
-                  >
-                    <table>
-                      <thead>
-                        <tr>
-                          <th className="row-number">#</th>
-                          {sortHead("model", "Model", "模型")}
-                          {sortHead("plan", "Plan · channel", "套餐 · 渠道")}
-                          {sortHead("price", "Real price / MTok", "真实单价 / MTok", true)}
-                          {sortHead("fee", "Monthly fee", "订阅月费", true)}
-                          {sortHead("allowance", "Monthly tokens", "月 token", true)}
-                          {sortHead("score", "Score", "分数", true)}
-                          <th>{t("Quota confidence", "额度置信度")}</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {shown.slice(0, tableLimit).map((r, i) => {
-                          const config = r.mapping
-                            ? [r.mapping.agent_harness, effortLabel(r.mapping.reasoning_effort, state.lang), r.mapping.service_mode]
-                                .filter(Boolean)
-                                .join(" · ")
-                            : "";
-                          return (
-                            <tr
-                              key={r.key}
-                              onClick={() => setDetail([r])}
-                              className={frontRows.has(r.key) ? "frontier-row" : undefined}
+                      <span
+                        className="fee-note"
+                        tabIndex={0}
+                        role="note"
+                        title={t(
+                          "USD per month · CNY plans use the project exchange rate. All includes plans over $300.",
+                          "美元 / 月 · 人民币套餐按项目汇率折算；全部包含超过 $300 的套餐。",
+                        )}
+                        aria-label={t(
+                          "USD per month · CNY plans use the project exchange rate. All includes plans over $300.",
+                          "美元 / 月 · 人民币套餐按项目汇率折算；全部包含超过 $300 的套餐。",
+                        )}
+                      >
+                        <Info size={15} />
+                      </span>
+                    </div>
+                    <div className="layout-switch segmented" role="group" aria-label={t("Layout", "展示方式")}>
+                      {(
+                        [
+                          ["list", <Rows size={15} />, "Ranking", "排行"],
+                          ["cards", <SquaresFour size={15} />, "Cards", "卡片"],
+                          ["compare", <Stack size={15} />, "Compare", "分栏对比"],
+                        ] as const
+                      ).map(([layout, icon, en, cn]) => (
+                        <button
+                          key={layout}
+                          aria-pressed={state.layout === layout}
+                          onClick={() => patch({ layout })}
+                        >
+                          {icon}
+                          <span>{t(en, cn)}</span>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {(activeFilters.length > 0 || state.selected !== null || state.cacheRate !== null) && (
+                  <div className="chips">
+                    {state.cacheRate !== null && (
+                      <button onClick={() => patch({ cacheRate: null })}>
+                        {t("Cache hit", "缓存命中率")}: {Math.round(state.cacheRate * 100)}%
+                        <X size={12} />
+                      </button>
+                    )}
+                    {state.selected !== null && (
+                      <button onClick={() => patch({ selected: null })}>
+                        {selectedIds.size} {t("selected points", "已选数据点")}
+                        <X size={12} />
+                      </button>
+                    )}
+                    {activeFilters.map(({ k, v }) => (
+                      <button key={k + v} onClick={() => toggleFilter(k, v)}>
+                        {filterLabels[k][zh ? 1 : 0]}: {filterValue(v, k)}
+                        <X size={12} />
+                      </button>
+                    ))}
+                    <button className="clear-all" onClick={reset}>
+                      {t("Reset all", "重置全部")}
+                    </button>
+                  </div>
+                )}
+
+                <OneLineLegend
+                  label={t("Access channels", "订阅渠道")}
+                  signature={legendCounts.map(([c, n]) => c + n).join("|")}
+                  zh={zh}
+                  trailing={
+                    state.view === "pareto" && state.frontier ? (
+                      <span className="frontier-legend">
+                        <i />
+                        {t("Frontier", "当前前沿")}
+                      </span>
+                    ) : null
+                  }
+                >
+                  {legendCounts.map(([c, n]) => {
+                    const active = state.channels.includes(c);
+                    const muted = state.channels.length > 0 && !active;
+                    return (
+                      <button
+                        key={c}
+                        className={`legend-item${active ? " active" : ""}${muted ? " muted" : ""}`}
+                        aria-pressed={active}
+                        title={
+                          active
+                            ? t(`Stop filtering by ${c}`, `取消只看 ${c}`)
+                            : t(`Show only ${c}`, `只看 ${c}`)
+                        }
+                        onMouseEnter={() => setHighlight(c)}
+                        onMouseLeave={() => setHighlight(null)}
+                        onFocus={() => setHighlight(c)}
+                        onBlur={() => setHighlight(null)}
+                        onClick={() => {
+                          setHighlight(null);
+                          toggleFilter("channels", c);
+                        }}
+                      >
+                        <i
+                          style={{
+                            background: dotColors(colors[c] ?? FALLBACK_COLOR, theme === "dark").fill,
+                          }}
+                        />
+                        {c}
+                        <span className="legend-count">{n}</span>
+                      </button>
+                    );
+                  })}
+                </OneLineLegend>
+
+                {(!pts.length || (state.view === "pareto" && !gs.length)) &&
+                !(
+                  state.view === "allowance" &&
+                  (state.layout === "cards" || state.layout === "compare")
+                ) ? (
+                  <div className="empty">
+                    <ChartScatter size={35} />
+                    <h3>{t("No points to plot", "没有可绘制的数据点")}</h3>
+                    <p>
+                      {pts.length
+                        ? t(
+                            "These models have no matching score for this benchmark configuration. Their data is still in the table.",
+                            "当前模型没有匹配的榜单配置分数，仍可在表格中查看。",
+                          )
+                        : t(
+                            "Try another selection or clear your filters.",
+                            "请调整选择或清除筛选。",
+                          )}
+                    </p>
+                    <button onClick={reset}>
+                      {t("Reset selection", "恢复全部数据")}
+                    </button>
+                  </div>
+                ) : state.view === "table" ? null : state.view === "allowance" &&
+                  state.layout === "cards" ? (
+                  <AllowanceCards
+                    points={allowancePoints}
+                    rows={rows}
+                    state={state}
+                    axis={axis}
+                    highlight={highlight}
+                    onChange={(cards) => patch({ cards })}
+                    onSelect={setDetail}
+                  />
+                ) : state.view === "allowance" && state.layout === "compare" ? (
+                  <AllowanceCompare
+                    points={allowancePoints}
+                    rows={rows}
+                    state={state}
+                    onChange={(compare) => patch({ compare })}
+                    onSelect={setDetail}
+                  />
+                ) : state.view !== "pareto" ? (
+                  <Ranking
+                    rows={rows}
+                    state={state}
+                    axis={axis}
+                    highlight={highlight}
+                    onSelect={setDetail}
+                    handle={chart}
+                    onQuery={(query) => patch({ query })}
+                    picked={state.picked}
+                    onTogglePick={togglePick}
+                    onlyPicked={onlyPicked}
+                  />
+                ) : (
+                  <Chart
+                    rows={rows}
+                    state={state}
+                    data={activeData}
+                    theme={theme}
+                    highlight={highlight}
+                    onSelect={setDetail}
+                    onSearch={(find, lock) => patch({ find, lock })}
+                    handle={chart}
+                  />
+                )}
+
+                {state.view === "pareto" && (
+                  <div className="chart-foot">
+                    {noScore.length > 0 ? (
+                      <details className="unscored">
+                        <summary>
+                          {noScore.length} {t("points without a matching score", "个数据点缺少匹配分数")}
+                        </summary>
+                        <p>
+                          {t(
+                            "No archived score matches this model and the current configuration filters. No score is inferred.",
+                            "当前模型与配置筛选没有匹配的存档分数，不推算补分。",
+                          )}
+                        </p>
+                        <div>
+                          {noScore.map((p) => (
+                            <button
+                              key={p.id}
+                              onClick={() => setDetail([{ key: p.id, point: p, mapping: null, score: null }])}
                             >
-                              <td className="row-number">{i + 1}</td>
-                              <td>
-                                <button
-                                  className="model-cell"
-                                  onClick={(e) => {
-                                    e.stopPropagation();
-                                    setDetail([r]);
-                                  }}
-                                >
-                                  <BrandMarks point={r.point} size={24} />
-                                  <span>
-                                    <strong>{r.point.model_display}</strong>
-                                    {config && <small>{config}</small>}
-                                  </span>
-                                </button>
-                              </td>
-                              <td>
-                                <strong className="plan-name">{displayPlan(r.point.plan, state.lang)}</strong>
-                                <small className="channel-line">
-                                  <i className="vendor-dot" style={{ background: dotColors(color(r.point), theme === "dark").fill }} />
-                                  {accessLine(r.point)} · {filterValue(r.point.billing)}
-                                </small>
-                              </td>
-                              <td className="numeric real-price">
-                                {price(r.point.real_usd_per_mtok)}
-                                {frontRows.has(r.key) && (
-                                  <small className="frontier-tag">{t("Frontier", "前沿")}</small>
-                                )}
-                              </td>
-                              <td className="numeric">
-                                {r.point.billing === "metered" ? "—" : price(r.point.price_usd)}
-                                {r.point.currency === "CNY" && <small>¥{r.point.original_price}</small>}
-                              </td>
-                              <td className="numeric">{allowance(r.point, state.lang)}</td>
-                              <td className="numeric">
-                                {number(r.score, state.lang, 2)}
-                                {r.mapping?.score_is_estimated && <small>{t("AA estimate", "AA 估计值")}</small>}
-                                {r.mapping?.score_is_self_reported && <small>{t("vendor self-report", "厂商自报")}</small>}
-                              </td>
-                              <td>
-                                <span className={`confidence ${r.point.confidence}`}>
-                                  <i />
-                                  {filterValue(r.point.confidence)}
+                              {p.model_display} · {displayPlan(p.plan, state.lang)}
+                              <ArrowUpRight size={12} />
+                            </button>
+                          ))}
+                        </div>
+                      </details>
+                    ) : (
+                      <span />
+                    )}
+                    <span className="foot-stats">
+                      {gs.length} {t("plotted coordinates", "绘制坐标")} · {front.length}{" "}
+                      {t("on the frontier", "前沿坐标")}
+                    </span>
+                  </div>
+                )}
+
+                {state.view === "table" && pts.length > 0 && (
+                  <div className="table-view">
+                    <div
+                      className="table-scroll"
+                      ref={tableScroll}
+                      role="region"
+                      tabIndex={0}
+                      aria-label={t("Scrollable data table", "可滚动数据明细表")}
+                    >
+                      <table>
+                        <thead>
+                          <tr>
+                            <th className="pick-col">{t("Pick", "对比")}</th>
+                            <th className="row-number">#</th>
+                            {sortHead("model", "Model", "模型")}
+                            {sortHead("plan", "Plan · channel", "套餐 · 渠道")}
+                            {sortHead("price", "Real price / MTok", "真实单价 / MTok", true)}
+                            {sortHead("fee", "Monthly fee", "订阅月费", true)}
+                            {sortHead("allowance", "Monthly tokens", "月 token", true)}
+                            {sortHead("score", "Score", "分数", true)}
+                            <th>{t("Quota confidence", "额度置信度")}</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {tableShown.slice(0, tableLimit).map((r, i) => (
+                            <TableRowItem
+                              key={r.key}
+                              row={r}
+                              rank={i + 1}
+                              lang={state.lang}
+                              dark={theme === "dark"}
+                              isFrontier={frontRows.has(r.key)}
+                              isPicked={pickedSet.has(r.point.id)}
+                              onTogglePick={togglePick}
+                              onOpenDetail={openSingleRow}
+                            />
+                          ))}
+                          {tableLimit < tableShown.length && (
+                            <tr className="sentinel-row" aria-hidden="true">
+                              <td colSpan={9}>
+                                <span ref={(el) => void (tableSentinel.current = el)}>
+                                  {t("Loading more rows…", "正在加载更多行…")}
                                 </span>
                               </td>
                             </tr>
-                          );
-                        })}
-                        {tableLimit < shown.length && (
-                          <tr className="sentinel-row" aria-hidden="true">
-                            <td colSpan={8}>
-                              <span ref={(el) => void (tableSentinel.current = el)}>
-                                {t("Loading more rows…", "正在加载更多行…")}
-                              </span>
-                            </td>
-                          </tr>
-                        )}
-                      </tbody>
-                    </table>
-                    {!shown.length && (
-                      <div className="empty table-empty">
-                        <h3>{t("No matching rows", "没有匹配的行")}</h3>
-                        <button onClick={() => patch({ query: "" })}>{t("Clear the search", "清除搜索")}</button>
-                      </div>
-                    )}
+                          )}
+                        </tbody>
+                      </table>
+                      {!tableShown.length && (
+                        <div className="empty table-empty">
+                          <h3>{t("No matching rows", "没有匹配的行")}</h3>
+                          <button
+                            onClick={() => {
+                              patch({ query: "" });
+                              setOnlyPicked(false);
+                            }}
+                          >
+                            {t("Clear the search", "清除搜索")}
+                          </button>
+                        </div>
+                      )}
+                    </div>
+                    <ResizeHandle
+                      target={tableScroll}
+                      label={t("Drag to resize the table · double-click to reset", "拖动调整表格高度，双击恢复")}
+                    />
                   </div>
-                  <ResizeHandle
-                    target={tableScroll}
-                    label={t("Drag to resize the table · double-click to reset", "拖动调整表格高度，双击恢复")}
-                  />
-                </div>
-              )}
+                )}
             </section>
+
+            {state.picked.length > 0 && (
+              <SelectionCompareBar
+                points={activeData.points}
+                rows={rows}
+                picked={state.picked}
+                view={state.view}
+                lang={state.lang}
+                onlyPicked={onlyPicked}
+                onToggleOnlyPicked={() => setOnlyPicked((v) => !v)}
+                onRemove={removePick}
+                onClear={clearPicked}
+                onSelect={setDetail}
+                onViewInChart={viewPickedInChart}
+              />
+            )}
+
             <aside className="method-note">
               <Info size={16} />
               <p>
@@ -1373,7 +1512,7 @@ function Explorer({
               </label>
               <div className="selection-actions">
                 <span>
-                  {selectedIds.size} / {data.points.length}{" "}
+                  {selectedIds.size} / {activeData.points.length}{" "}
                   {t("selected", "已选择")}
                 </span>
                 <button onClick={() => patch({ selected: null })}>
@@ -1651,7 +1790,15 @@ function Explorer({
           onClose={() => setDetail(null)}
           closeLabel={t("Close", "关闭")}
         >
-          <Details rows={detail} data={data} lang={state.lang} />
+          <Details
+            rows={detail}
+            data={activeData}
+            baseData={data}
+            cacheRate={state.cacheRate}
+            lang={state.lang}
+            pickedSet={pickedSet}
+            onTogglePick={togglePick}
+          />
         </Modal>
       )}
     </>
@@ -1660,15 +1807,24 @@ function Explorer({
 function Details({
   rows,
   data,
+  baseData,
+  cacheRate,
   lang,
+  pickedSet,
+  onTogglePick,
 }: {
   rows: Row[];
   data: SiteData;
+  baseData: SiteData;
+  cacheRate: number | null;
   lang: Lang;
+  pickedSet: Set<string>;
+  onTogglePick: (id: string) => void;
 }) {
   const zh = lang === "zh";
   const t = (en: string, cn: string) => (zh ? cn : en);
   const points = [...new Map(rows.map((r) => [r.point.id, r.point])).values()];
+  const baseById = new Map(baseData.points.map((p) => [p.id, p]));
   return (
     <div className="details-content">
       {rows.length > 1 && (
@@ -1679,11 +1835,26 @@ function Details({
           )}
         </p>
       )}
-      {points.map((p) => (
+      {points.map((p) => {
+        const basePoint = baseById.get(p.id) ?? p;
+        const scale = cacheScaleFactor(basePoint, data.conventions, cacheRate);
+        const adjustable = isCacheAdjustable(basePoint);
+        const inCompare = pickedSet.has(p.id);
+        return (
         <article key={p.id}>
           <div className="detail-title">
             <BrandMarks point={p} />
             <h3>{p.model_display}</h3>
+            <button
+              type="button"
+              className={`detail-pick-btn${inCompare ? " is-picked" : ""}`}
+              onClick={() => onTogglePick(p.id)}
+            >
+              {inCompare ? <Check size={13} weight="bold" /> : <Scales size={13} />}
+              {inCompare
+                ? t("In compare dock", "已在对比台")
+                : t("Add to compare", "加入对比台")}
+            </button>
           </div>
           <p className="detail-sub">
             <i className="vendor-dot" style={{ background: color(p) }} />
@@ -1692,6 +1863,17 @@ function Details({
           {dataDateLine(p, lang) !== "" && (
             <p className="detail-date">
               <small>{t("Data date", "数据日期")}</small> {dataDateLine(p, lang)}
+            </p>
+          )}
+          {cacheRate !== null && (
+            <p className={adjustable ? "detail-cache-note is-adjusted" : "detail-cache-note"}>
+              {adjustable && scale !== null
+                ? zh
+                  ? `自定义缓存命中率 ${Math.round(cacheRate * 100)}%：单价为默认口径的 ${number(scale, "zh", 2)}×（原 ${priceExact(basePoint.real_usd_per_mtok)}/MTok${basePoint.monthly_yi !== null ? ` · 原月额度 ${allowance(basePoint, "zh")}` : ""}）`
+                  : `Custom ${Math.round(cacheRate * 100)}% cache hit rate: ${number(scale, "en", 2)}× default unit price (adopted ${priceExact(basePoint.real_usd_per_mtok)}/MTok${basePoint.monthly_yi !== null ? ` · adopted ${allowance(basePoint, "en")}` : ""})`
+                : zh
+                  ? "此项为未折算 raw 口径、不计额度或缺少三段标价，未随自定义缓存命中率重算。"
+                  : "Unchanged by custom cache hit rate (raw measured, unmetered, or missing 3-tier list prices)."}
             </p>
           )}
           <div className="detail-metrics">
@@ -1714,7 +1896,12 @@ function Details({
           </div>
           <div className="formula">
             {p.billing === "metered" ? (
-              p.workload === "anthropic" ? (
+              cacheRate !== null && adjustable ? (
+                t(
+                  `Metered API · public token prices re-weighted at ${Math.round(cacheRate * 100)}% cache reads.`,
+                  `按量 API · 三段公开标价按自定义 ${Math.round(cacheRate * 100)}% 缓存命中率重算。`,
+                )
+              ) : p.workload === "anthropic" ? (
                 t(
                   "Metered API · public token prices weighted by the Anthropic workload (input share at the 5-minute cache-write rate).",
                   "按量 API · 三段公开标价按 Anthropic 统一负载加权（普通输入份额按 5 分钟缓存写价计）。",
@@ -1748,15 +1935,15 @@ function Details({
             <div className="basis">
               <small>{t("Quota basis", "额度口径")}</small>
               {p.workload ? (
-                <p>{workloadLine(p, data.conventions, lang)}</p>
+                <p>{workloadLine(p, data.conventions, lang, cacheRate)}</p>
               ) : null}
               {p.list_price ? (
                 <p>
                   {listPriceLine(p, lang)}
                   {p.list_blended_usd_per_mtok != null &&
                     t(
-                      ` · standard-load blended ≈ ${price(p.list_blended_usd_per_mtok)}/MTok`,
-                      `；标准负载加权 ≈ ${price(p.list_blended_usd_per_mtok)}/MTok`,
+                      ` · ${cacheRate !== null && adjustable ? "custom-load" : "standard-load"} blended ≈ ${price(p.list_blended_usd_per_mtok)}/MTok`,
+                      `；${cacheRate !== null && adjustable ? "自定义负载" : "标准负载"}加权 ≈ ${price(p.list_blended_usd_per_mtok)}/MTok`,
                     )}
                 </p>
               ) : null}
@@ -1907,7 +2094,8 @@ function Details({
             </p>
           )}
         </article>
-      ))}
+        );
+      })}
     </div>
   );
 }

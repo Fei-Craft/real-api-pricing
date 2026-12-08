@@ -1,4 +1,4 @@
-import type { State, SiteData, Row, Point, Group, FilterKey, Lang } from "./types";
+import type { State, SiteData, Row, Point, Group, FilterKey, Lang, Mapping } from "./types";
 import feeBandDefinitions from "../../config/allowance-fee-bands.json";
 import { channelColors, FALLBACK_COLOR } from "./palette";
 export const feeBands = feeBandDefinitions;
@@ -19,6 +19,7 @@ export const PLAN_SLOT = "plan:";
 /** Shared by the pickers: plans with one name per plan_id stay apart. */
 export const planKey = (p: Point) => `${p.plan_id}|${p.plan}`;
 export const filterKeys: FilterKey[] = [
+  "models",
   "vendors",
   "channels",
   "plans",
@@ -34,10 +35,13 @@ export const defaultState = (): State => ({
   layout: "list",
   compare: [],
   cards: [],
+  picked: [],
+  cacheRate: null,
   lang: "en",
   view: "pareto",
   board: "aa_intelligence_index",
   selected: null,
+  models: [],
   vendors: [],
   channels: [],
   plans: [],
@@ -70,6 +74,7 @@ export function options(data: SiteData): Record<FilterKey, string[]> {
   const unique = (values: (string | null)[]) =>
     [...new Set(values.map((v) => v ?? "unknown"))].sort();
   return {
+    models: unique(data.points.map((p) => p.model)),
     vendors: unique(data.points.map((p) => p.vendor)),
     channels: unique(data.points.map((p) => p.channel)),
     plans: unique(data.points.map((p) => p.plan)),
@@ -85,6 +90,7 @@ export function visiblePoints(data: SiteData, s: State): Point[] {
   return data.points.filter(
     (p) =>
       (!chosen || chosen.has(p.id)) &&
+      matches(s.models, p.model) &&
       matches(s.vendors, p.vendor) &&
       matches(s.channels, p.channel) &&
       matches(s.plans, p.plan) &&
@@ -128,20 +134,41 @@ export function barWidth(
     (Math.log10(axis.high) - Math.log10(axis.low));
   return 100 * Math.min(1, Math.max(0, f));
 }
-export function rowsFor(data: SiteData, s: State): Row[] {
-  const byPoint = new Map<string, typeof data.mappings>();
-  for (const m of data.mappings)
+export function pointMappingsIndex(
+  data: SiteData,
+  s: Pick<State, "board" | "harness" | "effort" | "modes" | "configuration">,
+): Map<string, Mapping[]> {
+  const byPoint = new Map<string, Mapping[]>();
+  for (const m of data.mappings) {
     if (
       m.board === s.board &&
       matches(s.harness, m.agent_harness) &&
       matches(s.effort, m.reasoning_effort) &&
       matches(s.modes, m.service_mode)
-    )
-      byPoint.set(m.point_id, [...(byPoint.get(m.point_id) || []), m]);
+    ) {
+      const list = byPoint.get(m.point_id);
+      if (list) list.push(m);
+      else byPoint.set(m.point_id, [m]);
+    }
+  }
+  if (s.configuration === "summary") {
+    for (const [id, list] of byPoint) {
+      if (list.length > 1) {
+        byPoint.set(id, [list.reduce((a, b) => (a.score >= b.score ? a : b))]);
+      }
+    }
+  }
+  return byPoint;
+}
+
+export function rowsFor(
+  data: SiteData,
+  s: State,
+  indexedMappings?: Map<string, Mapping[]>,
+): Row[] {
+  const byPoint = indexedMappings ?? pointMappingsIndex(data, s);
   return visiblePoints(data, s).flatMap((p) => {
-    let mappings = byPoint.get(p.id) || [];
-    if (s.configuration === "summary" && mappings.length)
-      mappings = [mappings.reduce((a, b) => (a.score >= b.score ? a : b))];
+    const mappings = byPoint.get(p.id) || [];
     // The full table shares the chart's per-configuration score rows.
     if (s.view !== "pareto" && s.view !== "table") {
       const m = mappings.length
@@ -521,6 +548,8 @@ export function serialize(s: State): string {
   if (s.layout !== d.layout) p.set("layout", s.layout);
   for (const id of s.compare) p.append("cmp", id);
   for (const id of s.cards) p.append("card", id);
+  for (const id of s.picked) p.append("pick", id);
+  if (s.cacheRate !== null) p.set("cache", String(Math.round(s.cacheRate * 1000) / 10));
   if (s.query) p.set("q", s.query);
   if (s.find) p.set("find", s.find);
   if (s.lock) p.set("lock", serializeLock(s.lock));
@@ -609,6 +638,21 @@ export function restore(
     const wanted = params.getAll("card");
     state.cards = [...new Set(wanted.filter((id) => allowanceIds.has(id)))];
     if (state.cards.length !== wanted.length) warning = true;
+  }
+  if (params.has("pick")) {
+    const ids = new Set(data.points.map((p) => p.id));
+    const wanted = params.getAll("pick");
+    state.picked = [...new Set(wanted.filter((id) => ids.has(id)))];
+    if (state.picked.length !== wanted.length) warning = true;
+  }
+  const cacheParam = params.get("cache");
+  if (cacheParam !== null) {
+    const n = Number(cacheParam);
+    if (cacheParam !== "" && Number.isFinite(n) && n >= 0 && n <= 99) {
+      state.cacheRate = Math.round(n * 10) / 1000;
+    } else {
+      warning = true;
+    }
   }
   if (params.has("sel")) {
     const wanted = params.getAll("sel").filter((id) => id !== "");
@@ -716,14 +760,135 @@ export const allowance = (p: Point, lang: string) =>
     ? "—"
     : number(lang === "zh" ? p.monthly_yi : p.monthly_yi / 10, lang, 3) +
       (lang === "zh" ? " 亿" : " B");
+/** Anthropic 5-minute cache write surcharge over fresh input (platform.claude.com). */
+export const ANTHROPIC_CACHE_WRITE_FACTOR = 1.25;
+
+/** True when a point has 3-tier list prices and a workload-normalized basis. */
+export function isCacheAdjustable(p: Point): boolean {
+  if (isUnmetered(p) || !p.list_price) return false;
+  return (
+    p.workload === "standard" ||
+    p.workload === "anthropic" ||
+    p.workload === "gemini" ||
+    p.workload === "lowCache"
+  );
+}
+
+/** The adopted token mix for a point's workload, or null when not workload-normalized. */
+export function baseTokenMix(
+  p: Point,
+  conventions: SiteData["conventions"],
+): { cache: number; input: number; output: number } | null {
+  if (p.workload === "standard") return conventions.standardTokenMix;
+  if (p.workload === "gemini")
+    return conventions.geminiTokenMix ?? conventions.lowCacheTokenMix;
+  if (p.workload === "lowCache") return conventions.lowCacheTokenMix;
+  if (p.workload === "anthropic") {
+    const m = conventions.anthropicTokenMix;
+    return { cache: m.cache, input: m.cacheWrite, output: m.output };
+  }
+  return null;
+}
+
+/** Three-part workload at a custom cache-read share; output share stays fixed. */
+export function customMixParts(
+  cacheRate: number,
+  outputShare = 0.005,
+): { cache: number; input: number; output: number } {
+  const cache = Math.max(0, Math.min(1 - outputShare, cacheRate));
+  const input = Math.max(0, 1 - outputShare - cache);
+  return { cache, input, output: outputShare };
+}
+
+/**
+ * Multiplier applied to real_usd_per_mtok (and inverse to monthly allowance)
+ * when evaluating `p` at a custom cache hit rate. Returns null when `cacheRate`
+ * is null or the point cannot be rescaled (unmetered, raw measured, or missing
+ * list prices).
+ */
+export function cacheScaleFactor(
+  p: Point,
+  conventions: SiteData["conventions"],
+  cacheRate: number | null,
+): number | null {
+  if (cacheRate === null || !isCacheAdjustable(p)) return null;
+  const base = baseTokenMix(p, conventions);
+  const lp = p.list_price;
+  if (!base || !lp) return null;
+  const fresh =
+    p.workload === "anthropic" && p.vendor === "Anthropic"
+      ? lp.input * ANTHROPIC_CACHE_WRITE_FACTOR
+      : lp.input;
+  const b0 = base.cache * lp.cached + base.input * fresh + base.output * lp.output;
+  if (!(b0 > 0)) return null;
+  const next = customMixParts(cacheRate, base.output);
+  if (Math.abs(next.cache - base.cache) < 1e-12) return 1;
+  const b1 = next.cache * lp.cached + next.input * fresh + next.output * lp.output;
+  if (!(b1 > 0)) return null;
+  return b1 / b0;
+}
+
+/**
+ * Return a copy of `data` whose workload-normalized points reflect `cacheRate`.
+ * Metered APIs scale linearly with the new blended price; dollar/credit-pool
+ * subscriptions keep the same pool worth, so usable tokens scale by 1/factor
+ * and real unit price scales by factor. Unadjustable points keep their adopted
+ * values untouched.
+ */
+export function applyCacheRate(
+  data: SiteData,
+  cacheRate: number | null,
+): { data: SiteData; adjustedCount: number; totalCount: number } {
+  if (cacheRate === null) {
+    return { data, adjustedCount: 0, totalCount: data.points.length };
+  }
+  let adjustedCount = 0;
+  const points = data.points.map((p) => {
+    const factor = cacheScaleFactor(p, data.conventions, cacheRate);
+    if (factor === null) return p;
+    adjustedCount++;
+    if (Math.abs(factor - 1) < 1e-12) return p;
+    return {
+      ...p,
+      real_usd_per_mtok: Number((p.real_usd_per_mtok * factor).toPrecision(6)),
+      monthly_yi:
+        p.monthly_yi === null
+          ? null
+          : Number((p.monthly_yi / factor).toPrecision(6)),
+      monthly_tokens:
+        p.monthly_tokens === null
+          ? null
+          : Math.round(p.monthly_tokens / factor),
+      list_blended_usd_per_mtok:
+        p.list_blended_usd_per_mtok === null
+          ? null
+          : Number((p.list_blended_usd_per_mtok * factor).toPrecision(6)),
+    };
+  });
+  return {
+    data: { ...data, points },
+    adjustedCount,
+    totalCount: data.points.length,
+  };
+}
+
 /** Quota-basis line for the detail panel: which workload the capacity assumes. */
 export function workloadLine(
   p: Point,
   conventions: SiteData["conventions"],
   lang: string,
+  cacheRate: number | null = null,
 ): string {
   const zh = lang === "zh";
   const pct = (n: number) => `${+(n * 100).toFixed(2)}%`;
+  if (cacheRate !== null && isCacheAdjustable(p)) {
+    const base = baseTokenMix(p, conventions);
+    const m = customMixParts(cacheRate, base?.output ?? 0.005);
+    const isAnth = p.workload === "anthropic" && p.vendor === "Anthropic";
+    return zh
+      ? `自定义缓存命中率：缓存读 ${pct(m.cache)} / ${isAnth ? "缓存写" : "输入"} ${pct(m.input)} / 输出 ${pct(m.output)}`
+      : `Custom cache hit rate: ${pct(m.cache)} cache reads / ${pct(m.input)} ${isAnth ? "cache writes" : "input"} / ${pct(m.output)} output`;
+  }
   if (p.workload === "gemini" && conventions.geminiTokenMix) {
     const m = conventions.geminiTokenMix;
     return zh
@@ -789,8 +954,11 @@ export function listPriceLine(p: Point, lang: string): string {
 }
 const METRIC_ZH: Record<string, string> = {
   "Intelligence Index": "智力指数",
+  "Net Score": "净分",
   "Resolution Rate %": "解决率 %",
+  "FCI": "FCI 能力指数",
   "Arena Score": "Arena 分数",
+  "Agent Arena Index": "Agent Arena 指数",
   "Net Improvement %": "净提升 %",
   "Coding Agent Index": "编程 Agent 指数",
   "Average task score": "平均任务分",

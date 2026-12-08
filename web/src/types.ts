@@ -110,6 +110,7 @@ export interface SiteData {
   };
 }
 export type FilterKey =
+  | "models"
   | "vendors"
   | "channels"
   | "plans"
@@ -130,10 +131,15 @@ export interface State {
   compare: string[];
   /** Point ids shown as allowance cards, grouped by plan; empty shows none. */
   cards: string[];
+  /** Point ids checked directly inside list/table views for inline comparison. */
+  picked: string[];
+  /** Custom cache hit rate (0..0.99); null uses each point's adopted workload. */
+  cacheRate: number | null;
   lang: Lang;
   view: View;
   board: string;
   selected: string[] | null;
+  models: string[];
   vendors: string[];
   channels: string[];
   plans: string[];

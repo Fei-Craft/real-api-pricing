@@ -1,7 +1,7 @@
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { ReactNode, RefObject } from "react";
 import { createPortal } from "react-dom";
-import { CaretDown, Check, MagnifyingGlass } from "@phosphor-icons/react";
+import { CaretDown, Check, MagnifyingGlass, X } from "@phosphor-icons/react";
 import "./glass.css";
 
 export interface GlassOption {
@@ -10,6 +10,8 @@ export interface GlassOption {
   hint?: string;
   icon?: ReactNode;
   disabled?: boolean;
+  /** Extra keywords matched by search (slug, manufacturer, plan_en, etc.). */
+  searchText?: string;
 }
 export interface GlassGroup {
   label: string;
@@ -32,18 +34,18 @@ interface Box {
 }
 
 /** Fixed box under the anchor, flipping above when the space below is tight. */
-function place(anchor: HTMLElement): Box {
+function place(anchor: HTMLElement, minWidth = 240, maxMenuHeight = 320): Box {
   const r = anchor.getBoundingClientRect();
   const margin = 8;
-  const width = Math.max(r.width, 240);
+  const width = Math.min(Math.max(r.width, minWidth), window.innerWidth - margin * 2);
   const left = Math.min(
     Math.max(margin, r.left),
     Math.max(margin, window.innerWidth - width - margin),
   );
   const below = window.innerHeight - r.bottom - margin;
-  const above = below < 260;
-  const space = Math.max(96, above ? r.top - margin : below);
-  const base = { left, width, maxHeight: Math.min(320, space) };
+  const above = below < Math.min(260, maxMenuHeight);
+  const space = Math.max(120, above ? r.top - margin : below);
+  const base = { left, width, maxHeight: Math.min(maxMenuHeight, space) };
   return above
     ? { ...base, bottom: window.innerHeight - r.top + 4 }
     : { ...base, top: r.bottom + 4 };
@@ -61,11 +63,15 @@ function Popup({
   open,
   anchor,
   popRef,
+  minWidth = 240,
+  maxMenuHeight = 320,
   children,
 }: {
   open: boolean;
   anchor: HTMLElement | null;
   popRef: RefObject<PopoverDiv | null>;
+  minWidth?: number;
+  maxMenuHeight?: number;
   children: ReactNode;
 }) {
   const [box, setBox] = useState<Box | null>(null);
@@ -78,20 +84,24 @@ function Popup({
     } catch {
       /* Already showing, or no Popover support — fixed position still applies. */
     }
-    const update = () => setBox(place(anchor));
+    const update = () => setBox(place(anchor, minWidth, maxMenuHeight));
+    const onScroll = (e: Event) => {
+      if (el.contains(e.target as Node)) return;
+      update();
+    };
     update();
     window.addEventListener("resize", update);
-    window.addEventListener("scroll", update, true);
+    window.addEventListener("scroll", onScroll, true);
     return () => {
       window.removeEventListener("resize", update);
-      window.removeEventListener("scroll", update, true);
+      window.removeEventListener("scroll", onScroll, true);
       try {
         el.hidePopover?.();
       } catch {
         /* Closing an already-removed popover throws. */
       }
     };
-  }, [open, anchor, popRef]);
+  }, [open, anchor, popRef, minWidth, maxMenuHeight]);
   if (!open || !anchor) return null;
   return createPortal(
     <div
@@ -562,6 +572,272 @@ export function GlassCombobox({
             />
           ))}
         </div>
+      </Popup>
+    </span>
+  );
+}
+
+/**
+ * Searchable grouped multi-select in the same top-layer glass surface.
+ * Clicking an option toggles it without closing the popup; clicking a group
+ * header toggles the whole group; hovering reveals a one-click "Only" action.
+ */
+export function GlassMultiSelect({
+  values,
+  groups,
+  onChange,
+  label,
+  placeholder,
+  ariaLabel,
+  searchPlaceholder,
+  emptyText = "No matches",
+  zh = false,
+  icon,
+  footer,
+  className,
+}: {
+  values: string[];
+  groups: GlassGroup[];
+  onChange: (next: string[]) => void;
+  label: string;
+  placeholder: string;
+  ariaLabel: string;
+  searchPlaceholder: string;
+  emptyText?: string;
+  zh?: boolean;
+  icon?: ReactNode;
+  footer?: (close: () => void) => ReactNode;
+  className?: string;
+}) {
+  const [open, setOpen] = useState(false);
+  const [query, setQuery] = useState("");
+  const rootRef = useRef<HTMLSpanElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const popRef = useRef<PopoverDiv>(null);
+  const id = useId();
+
+  const selectedSet = useMemo(() => new Set(values), [values]);
+  const allOptions = useMemo(() => groups.flatMap((g) => g.options), [groups]);
+  const optionByValue = useMemo(
+    () => new Map(allOptions.map((o) => [o.value, o])),
+    [allOptions],
+  );
+  const tokens = useMemo(
+    () => query.trim().toLowerCase().split(/\s+/).filter(Boolean),
+    [query],
+  );
+  const filtered = useMemo(
+    () =>
+      tokens.length
+        ? groups
+            .map((g) => ({
+              ...g,
+              options: g.options.filter((o) => {
+                const hay = `${o.label} ${o.hint ?? ""} ${o.searchText ?? ""} ${g.label}`.toLowerCase();
+                return tokens.every((tk) => hay.includes(tk));
+              }),
+            }))
+            .filter((g) => g.options.length > 0)
+        : groups,
+    [groups, tokens],
+  );
+  const visibleOptions = useMemo(
+    () => filtered.flatMap((g) => g.options),
+    [filtered],
+  );
+
+  useDismiss(
+    open,
+    (n) => !!(rootRef.current?.contains(n) || popRef.current?.contains(n)),
+    (refocus) => {
+      setOpen(false);
+      if (refocus) triggerRef.current?.focus();
+    },
+  );
+
+  const toggle = (val: string) => {
+    onChange(
+      selectedSet.has(val)
+        ? values.filter((v) => v !== val)
+        : [...values, val],
+    );
+  };
+  const toggleGroup = (opts: GlassOption[]) => {
+    const vals = opts.filter((o) => !o.disabled).map((o) => o.value);
+    const allSelected = vals.length > 0 && vals.every((v) => selectedSet.has(v));
+    if (allSelected) {
+      const drop = new Set(vals);
+      onChange(values.filter((v) => !drop.has(v)));
+    } else {
+      const next = [...values];
+      for (const v of vals) if (!selectedSet.has(v)) next.push(v);
+      onChange(next);
+    }
+  };
+  const selectVisible = () => {
+    const next = [...values];
+    for (const o of visibleOptions)
+      if (!o.disabled && !selectedSet.has(o.value)) next.push(o.value);
+    onChange(next);
+  };
+
+  const firstSelected = values.length ? optionByValue.get(values[0]) : undefined;
+  const triggerText =
+    values.length === 0
+      ? placeholder
+      : values.length === 1 && firstSelected
+        ? firstSelected.label
+        : firstSelected
+          ? `${firstSelected.label} +${values.length - 1}`
+          : zh
+            ? `已选 ${values.length} 项`
+            : `${values.length} selected`;
+
+  return (
+    <span className={`gs gs-multi${className ? ` ${className}` : ""}`} ref={rootRef}>
+      <button
+        type="button"
+        ref={triggerRef}
+        className={`gs-trigger gs-multi-trigger${values.length ? " has-selection" : ""}`}
+        aria-expanded={open}
+        aria-controls={open ? `${id}-list` : undefined}
+        aria-haspopup="listbox"
+        aria-label={ariaLabel}
+        onClick={() => {
+          if (!open) setQuery("");
+          setOpen((o) => !o);
+        }}
+      >
+        <span className="gs-value">
+          {values.length === 1 && firstSelected?.icon ? firstSelected.icon : icon}
+          <span className="gs-multi-prefix">{label}</span>
+          <span className="gs-multi-summary">{triggerText}</span>
+        </span>
+        {values.length > 0 ? (
+          <span
+            role="button"
+            tabIndex={-1}
+            className="gs-clear"
+            aria-label={zh ? `清空${label}` : `Clear ${label}`}
+            title={zh ? "清空" : "Clear"}
+            onMouseDown={(e) => e.preventDefault()}
+            onClick={(e) => {
+              e.stopPropagation();
+              onChange([]);
+            }}
+          >
+            <X size={12} weight="bold" />
+          </span>
+        ) : (
+          <CaretDown className="gs-chevron" size={14} aria-hidden="true" />
+        )}
+      </button>
+      <Popup open={open} anchor={triggerRef.current} popRef={popRef} minWidth={320} maxMenuHeight={420}>
+        <div className="gs-search">
+          <MagnifyingGlass size={13} aria-hidden="true" />
+          <input
+            autoFocus
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder={searchPlaceholder}
+            aria-label={searchPlaceholder}
+          />
+          {query && (
+            <button
+              type="button"
+              className="gs-search-clear"
+              aria-label={zh ? "清空搜索" : "Clear search"}
+              onClick={() => setQuery("")}
+            >
+              <X size={12} />
+            </button>
+          )}
+        </div>
+        <div className="gs-multi-bar">
+          <span>
+            {values.length
+              ? zh
+                ? `已选 ${values.length} 项`
+                : `${values.length} selected`
+              : zh
+                ? `全部 (${allOptions.length})`
+                : `All (${allOptions.length})`}
+          </span>
+          {tokens.length > 0 && visibleOptions.length > 0 && (
+            <button type="button" onClick={selectVisible}>
+              {zh ? `全选匹配 (${visibleOptions.length})` : `Select matches (${visibleOptions.length})`}
+            </button>
+          )}
+          {values.length > 0 && (
+            <button type="button" onClick={() => onChange([])}>
+              {zh ? "清空" : "Clear"}
+            </button>
+          )}
+        </div>
+        <div className="gs-list" role="listbox" aria-multiselectable="true" id={`${id}-list`} aria-label={ariaLabel}>
+          {visibleOptions.length === 0 && <div className="gs-empty">{emptyText}</div>}
+          {filtered.map((g, gi) => {
+            const gCount = g.options.filter((o) => selectedSet.has(o.value)).length;
+            const gAll = g.options.length > 0 && gCount === g.options.length;
+            return (
+              <div key={g.label || gi} role={g.label ? "group" : undefined} aria-label={g.label || undefined}>
+                {g.label !== "" && (
+                  <button
+                    type="button"
+                    className="gs-group gs-group-btn"
+                    onClick={() => toggleGroup(g.options)}
+                    title={
+                      gAll
+                        ? zh
+                          ? `取消全选 ${g.label}`
+                          : `Deselect all ${g.label}`
+                        : zh
+                          ? `全选 ${g.label}`
+                          : `Select all ${g.label}`
+                    }
+                  >
+                    {g.icon}
+                    <span>{g.label}</span>
+                    <span className="gs-group-count">
+                      {gCount > 0 ? `${gCount}/${g.options.length}` : g.options.length}
+                    </span>
+                  </button>
+                )}
+                {g.options.map((o) => {
+                  const checked = selectedSet.has(o.value);
+                  return (
+                    <div
+                      key={o.value}
+                      role="option"
+                      aria-selected={checked}
+                      className={`gs-opt gs-multi-opt${checked ? " is-checked" : ""}`}
+                      onClick={() => toggle(o.value)}
+                    >
+                      <span className={`gs-box${checked ? " is-checked" : ""}`} aria-hidden="true">
+                        {checked && <Check size={11} weight="bold" />}
+                      </span>
+                      {o.icon && <span className="gs-ic">{o.icon}</span>}
+                      <span className="gs-label">{o.label}</span>
+                      {o.hint && <span className="gs-hint">{o.hint}</span>}
+                      <button
+                        type="button"
+                        className="gs-only"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onChange([o.value]);
+                        }}
+                        title={zh ? `只看 ${o.label}` : `Show only ${o.label}`}
+                      >
+                        {zh ? "只看" : "Only"}
+                      </button>
+                    </div>
+                  );
+                })}
+              </div>
+            );
+          })}
+        </div>
+        {footer && <div className="gs-multi-foot">{footer(() => setOpen(false))}</div>}
       </Popup>
     </span>
   );

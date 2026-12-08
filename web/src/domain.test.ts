@@ -21,6 +21,8 @@ import {
   matchesFeeBand,
   feeBands,
   allowance,
+  applyCacheRate,
+  cacheScaleFactor,
   csv,
   dataDateLine,
   defaultState,
@@ -28,6 +30,7 @@ import {
   displayPlan,
   effortLabel,
   firstUrl,
+  isCacheAdjustable,
   isThirdParty,
   manufacturer,
   mappingNoteLabel,
@@ -733,16 +736,17 @@ test("Chart search AND-matches plan, channel and model fields and dedupes points
   // Multi-token AND is order-independent: the plan tier and vendor must both hit.
   const forward = searchMatches(gs, "kimi 199", "en");
   const backward = searchMatches(gs, "199 kimi", "en");
-  assert.deepEqual(
-    forward.map((r) => r.point.id).sort(),
-    [
-      "kimi_allegretto_cn::kimi-k2.7-code",
-      "kimi_allegretto_cn::kimi-k3",
-      "kimi_allegretto_cn::kimi-k3.1-pro",
-      "kimi_pro_cn::kimi-k2.7-code",
-      "kimi_pro_cn::kimi-k3",
-    ],
-  );
+  const expectedKimi199 = [
+    ...new Set(
+      gs
+        .flatMap((g) => g.rows)
+        .filter((r) => r.point.channel === "Kimi" && r.point.plan.includes("199"))
+        .map((r) => r.point.id),
+    ),
+  ].sort();
+  assert.ok(expectedKimi199.includes("kimi_allegretto_cn::kimi-k3"));
+  assert.ok(expectedKimi199.includes("kimi_pro_cn::kimi-k3"));
+  assert.deepEqual(forward.map((r) => r.point.id).sort(), expectedKimi199);
   assert.deepEqual(
     backward.map((r) => r.point.id).sort(),
     forward.map((r) => r.point.id).sort(),
@@ -1259,4 +1263,102 @@ test("Every mapping exposes score provenance: checked date, archive file, board 
       );
     }
   }
+});
+
+test("Model filter intersects with plan filter and round-trips through the hash", () => {
+  const s = {
+    ...defaultState(),
+    models: ["claude-opus-5.5", "deepseek-v4.1-flash"],
+    plans: ["OpenCode Go", "Devin Max"],
+  };
+  const pts = visiblePoints(data, s);
+  assert.ok(pts.length > 0);
+  assert.ok(
+    pts.every(
+      (p) =>
+        s.models.includes(p.model) && s.plans.includes(p.plan),
+    ),
+  );
+  const restored = restore(serialize(s), data);
+  assert.equal(restored.warning, false);
+  assert.deepEqual(restored.state.models, s.models);
+  assert.deepEqual(restored.state.plans, s.plans);
+});
+
+test("Picked list items and custom cache hit rate round-trip through the hash and reject invalid inputs", () => {
+  const ids = [data.points[0].id, data.points[1].id];
+  const s = {
+    ...defaultState(),
+    view: "price" as const,
+    picked: ids,
+    cacheRate: 0.8,
+  };
+  const hash = serialize(s);
+  assert.ok(hash.includes("cache=80"));
+  assert.ok(hash.includes("pick="));
+  const restored = restore(hash, data);
+  assert.equal(restored.warning, false);
+  assert.deepEqual(restored.state.picked, ids);
+  assert.equal(restored.state.cacheRate, 0.8);
+
+  const badCache = restore("#cache=150&pick=missing-id", data);
+  assert.equal(badCache.warning, true);
+  assert.equal(badCache.state.cacheRate, null);
+  assert.deepEqual(badCache.state.picked, []);
+});
+
+test("Custom cache hit rate rescales workload-normalized points accurately and preserves raw/unmetered/unpriced points", () => {
+  // Null returns the original dataset unchanged.
+  const noop = applyCacheRate(data, null);
+  assert.equal(noop.data, data);
+  assert.equal(noop.adjustedCount, 0);
+
+  // At 97% cache, standard and anthropic points keep their exact adopted prices.
+  const at97 = applyCacheRate(data, 0.97);
+  assert.ok(at97.adjustedCount > 200);
+  const dsOff = data.points.find((p) => p.id === "deepseek_v41_flash_offpeak::deepseek-v4.1-flash")!;
+  const dsOff97 = at97.data.points.find((p) => p.id === dsOff.id)!;
+  assert.equal(dsOff97.real_usd_per_mtok, dsOff.real_usd_per_mtok);
+
+  const anthApi = data.points.find((p) => p.id === "anthropic_opus5_api::claude-opus-5")!;
+  const anthApi97 = at97.data.points.find((p) => p.id === anthApi.id)!;
+  assert.equal(anthApi97.real_usd_per_mtok, anthApi.real_usd_per_mtok);
+
+  // At the configured Gemini mix cache rate, Gemini workload points match their adopted value.
+  const geminiSub = data.points.find((p) => p.workload === "gemini" && p.list_price)!;
+  assert.equal(cacheScaleFactor(geminiSub, data.conventions, data.conventions.geminiTokenMix!.cache), 1);
+
+  // At 85% cache, lowCache points match their adopted value.
+  const lowSub = data.points.find((p) => p.workload === "lowCache" && p.list_price)!;
+  assert.equal(cacheScaleFactor(lowSub, data.conventions, 0.85), 1);
+
+  // At 50% cache, metered APIs scale by exact 3-tier re-weighting (preserving off-peak 0.5x discount).
+  const at50 = applyCacheRate(data, 0.5);
+  const dsOff50 = at50.data.points.find((p) => p.id === dsOff.id)!;
+  // Peak list $0.006/$0.30/$1.20 -> at 50/49.5/0.5 = 0.003 + 0.1485 + 0.006 = $0.1575; off-peak = half = $0.07875.
+  assert.ok(Math.abs(dsOff50.real_usd_per_mtok - 0.07875) < 1e-6);
+
+  // Subscription with list_price: monthly_yi shrinks by 1/factor, real_usd_per_mtok grows by factor, pool fee stays invariant.
+  const opencodeDs = data.points.find((p) => p.id === "opencode_go::deepseek-v4.1-flash")!;
+  const opencodeDs50 = at50.data.points.find((p) => p.id === opencodeDs.id)!;
+  const f = cacheScaleFactor(opencodeDs, data.conventions, 0.5)!;
+  assert.ok(f > 1);
+  assert.ok(Math.abs(opencodeDs50.real_usd_per_mtok / opencodeDs.real_usd_per_mtok - f) < 1e-4);
+  assert.ok(Math.abs(opencodeDs.monthly_yi! / opencodeDs50.monthly_yi! - f) < 1e-4);
+
+  // Raw measured, unmetered, and unpriced rows stay completely untouched.
+  const measured = data.points.find((p) => p.workload === "measured")!;
+  const unmetered = data.points.find((p) => p.unmetered)!;
+  const unpriced = data.points.find((p) => !p.list_price && !p.unmetered && p.workload === "standard")!;
+  for (const fixed of [measured, unmetered, unpriced]) {
+    assert.equal(isCacheAdjustable(fixed), false);
+    const after = at50.data.points.find((p) => p.id === fixed.id)!;
+    assert.equal(after.real_usd_per_mtok, fixed.real_usd_per_mtok);
+    assert.equal(after.monthly_yi, fixed.monthly_yi);
+  }
+
+  // Custom workloadLine reflects the active custom cache rate.
+  assert.ok(workloadLine(anthApi, data.conventions, "zh", 0.8).includes("80%"));
+  assert.ok(workloadLine(anthApi, data.conventions, "zh", 0.8).includes("缓存写"));
+  assert.ok(workloadLine(dsOff, data.conventions, "en", 0.8).includes("80%"));
 });

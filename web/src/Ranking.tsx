@@ -1,5 +1,6 @@
-import { useEffect, useRef } from "react";
-import type { Row, State } from "./types";
+import { memo, useCallback, useEffect, useMemo, useRef } from "react";
+import { Check } from "@phosphor-icons/react";
+import type { Lang, Row, State } from "./types";
 import type { ChartHandle } from "./Chart";
 import { BrandMarks } from "./ProviderLogo";
 import ResizeHandle from "./ResizeHandle";
@@ -31,7 +32,112 @@ const escape = (s: string) =>
       })[c]!,
   );
 
-export default function Ranking({
+const RankingRowItem = memo(function RankingRowItem({
+  row,
+  rank,
+  isPrice,
+  lang,
+  dark,
+  decades,
+  barPct,
+  faded,
+  isPicked,
+  hasPick,
+  onTogglePick,
+  onOpenDetail,
+}: {
+  row: Row;
+  rank: number;
+  isPrice: boolean;
+  lang: Lang;
+  dark: boolean;
+  decades: number;
+  barPct: number;
+  faded: boolean;
+  isPicked: boolean;
+  hasPick: boolean;
+  onTogglePick?: (id: string) => void;
+  onOpenDetail: (row: Row) => void;
+}) {
+  const zh = lang === "zh";
+  const p = row.point;
+  const fill = dotColors(color(p), dark).fill;
+  const val = isPrice ? p.real_usd_per_mtok : p.monthly_yi!;
+  const planName = displayPlan(p.plan, lang);
+
+  return (
+    <div
+      className={`ranking-row-wrap${hasPick ? " has-pick" : ""}${faded ? " is-faded" : ""}${isPicked ? " is-picked" : ""}`}
+    >
+      {hasPick && onTogglePick && (
+        <button
+          type="button"
+          className="rank-check-btn"
+          role="checkbox"
+          aria-checked={isPicked}
+          aria-label={`${zh ? "对比选择" : "Select to compare"} ${p.model_display} · ${planName}`}
+          title={
+            isPicked
+              ? zh
+                ? "移出对比"
+                : "Remove from comparison"
+              : zh
+                ? "加入对比"
+                : "Add to comparison"
+          }
+          onClick={() => onTogglePick(p.id)}
+        >
+          <span className={`ui-check${isPicked ? " is-checked" : ""}`} aria-hidden="true">
+            {isPicked && <Check size={11} weight="bold" />}
+          </span>
+        </button>
+      )}
+      <button
+        type="button"
+        className="ranking-row"
+        onClick={() => onOpenDetail(row)}
+      >
+        <span className="rank-number">{rank}</span>
+        <span className="rank-identity">
+          <strong className="model-with-logo">
+            <BrandMarks point={p} size={24} />
+            <span className="model-name">
+              {p.model_display}
+              <span className="rank-plan">{planName}</span>
+            </span>
+          </strong>
+          <small>
+            <i style={{ background: fill }} />
+            {accessLine(p)}
+          </small>
+        </span>
+        <span
+          className="rank-bar"
+          aria-hidden="true"
+          style={{ "--decade": `${100 / decades}%` } as React.CSSProperties}
+        >
+          <span style={{ width: `${barPct}%`, background: fill }} />
+        </span>
+        <span className="rank-value">
+          <strong>{isPrice ? price(val) : allowance(p, lang)}</strong>
+          <small>
+            {isPrice
+              ? p.billing === "metered"
+                ? zh
+                  ? "按量计费"
+                  : "Pay as you go"
+                : p.monthly_yi === null
+                  ? unmeteredNote(p, lang) + " · " + price(p.price_usd) + (zh ? " / 月" : " / mo")
+                  : allowance(p, lang) + (zh ? " token / 月" : " tokens / mo")
+              : price(p.price_usd) + (zh ? " / 月" : " / mo")}
+          </small>
+        </span>
+      </button>
+    </div>
+  );
+});
+
+export default memo(function Ranking({
   rows,
   state,
   axis,
@@ -39,6 +145,9 @@ export default function Ranking({
   onSelect,
   handle,
   onQuery,
+  picked = [],
+  onTogglePick,
+  onlyPicked = false,
 }: {
   rows: Row[];
   state: State;
@@ -47,33 +156,52 @@ export default function Ranking({
   onSelect: (rows: Row[]) => void;
   handle: React.RefObject<ChartHandle | null>;
   onQuery: (query: string) => void;
+  picked?: string[];
+  onTogglePick?: (id: string) => void;
+  onlyPicked?: boolean;
 }) {
   const zh = state.lang === "zh",
     isPrice = state.view === "price";
   const dark = useTheme() === "dark";
   const scrollRef = useRef<HTMLDivElement>(null);
-  const sorted = tableRows(rows, {
-    ...state,
-    sort: isPrice ? "price" : "allowance",
-    direction: isPrice ? "asc" : "desc",
-  });
-  const signature = sorted.map((r) => r.key).join("|");
+  const pickedSet = useMemo(() => new Set(picked), [picked]);
+  const openDetail = useCallback((r: Row) => onSelect([r]), [onSelect]);
+
+  const baseSorted = useMemo(
+    () =>
+      tableRows(rows, {
+        ...state,
+        sort: isPrice ? "price" : "allowance",
+        direction: isPrice ? "asc" : "desc",
+      }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [rows, state.query, state.lang, isPrice],
+  );
+  const sorted = useMemo(
+    () =>
+      onlyPicked && pickedSet.size > 0
+        ? baseSorted.filter((r) => pickedSet.has(r.point.id))
+        : baseSorted,
+    [baseSorted, onlyPicked, pickedSet],
+  );
+
+  // Reset scroll position ONLY when switching views (Price <-> Allowance),
+  // never when toggling subscriptions/models, adjusting cache hit rate, or picking rows.
   useEffect(() => {
     const el = scrollRef.current;
     if (!el) return;
     el.scrollTop = 0;
     el.scrollLeft = 0;
-  }, [signature, state.view]);
-  const { limit, sentinel } = useIncremental(sorted.length, signature + state.view, scrollRef, 60);
-  const value = (r: Row) =>
-    isPrice ? r.point.real_usd_per_mtok : r.point.monthly_yi!;
+  }, [state.view]);
+
+  const { limit, sentinel } = useIncremental(sorted.length, state.view, scrollRef, 80);
+  const value = (r: Row) => (isPrice ? r.point.real_usd_per_mtok : r.point.monthly_yi!);
   const bar = (r: Row) => barWidth(value(r), axis);
   const decades = Math.round(Math.log10(axis.high / axis.low));
   const scaleNote = zh ? "对数刻度 · 每格 10 倍" : "log scale · 10× per tick";
   const formatted = (r: Row) =>
     isPrice
-      ? price(value(r)) +
-        (value(r) === 0 ? " · " + unmeteredNote(r.point, state.lang) : "")
+      ? price(value(r)) + (value(r) === 0 ? " · " + unmeteredNote(r.point, state.lang) : "")
       : allowance(r.point, state.lang);
   const unit = isPrice ? "USD / MTok" : zh ? "token / 月" : "tokens / month";
   const heading = isPrice
@@ -84,16 +212,12 @@ export default function Ranking({
       ? "月额度排名"
       : "Monthly allowance ranking";
   const band = feeBands.find((b) => b.id === state.feeBand);
-  const title =
-    heading +
-    (!isPrice && band ? ` · ${zh ? "月费" : "Monthly fee"} ${band.label}` : "");
-  const regionLabel = zh
-    ? `${title}，可滚动列表`
-    : `${title}, scrollable list`;
+  const title = heading + (!isPrice && band ? ` · ${zh ? "月费" : "Monthly fee"} ${band.label}` : "");
+  const regionLabel = zh ? `${title}，可滚动列表` : `${title}, scrollable list`;
+
   useEffect(() => {
     handle.current = {
       download: async (format) => {
-        // Dense rows keep a full ~260-row PNG under common canvas height limits.
         const bg = dark ? "#15181c" : "#ffffff";
         const ink = dark ? "#eceef1" : "#16191d";
         const muted = dark ? "#a0a8b3" : "#5b636e";
@@ -131,8 +255,7 @@ export default function Ranking({
             ctx.drawImage(img, 0, 0);
             const png = await new Promise<Blob>((resolve, reject) =>
               canvas.toBlob(
-                (b) =>
-                  b ? resolve(b) : reject(new Error("PNG export failed")),
+                (b) => (b ? resolve(b) : reject(new Error("PNG export failed"))),
                 "image/png",
               ),
             );
@@ -152,6 +275,9 @@ export default function Ranking({
       handle.current = null;
     };
   });
+
+  const hasPick = Boolean(onTogglePick);
+
   return (
     <section className="web-ranking" aria-label={title}>
       <div
@@ -161,7 +287,8 @@ export default function Ranking({
         role="region"
         aria-label={regionLabel}
       >
-        <div className="ranking-columns" aria-hidden={sorted.length === 0}>
+        <div className={`ranking-columns${hasPick ? " has-pick" : ""}`} aria-hidden={sorted.length === 0}>
+          {hasPick && <span className="rank-check-head">{zh ? "对比" : "Pick"}</span>}
           <span>#</span>
           <span>{zh ? "模型 · 套餐与渠道" : "Model · plan & channel"}</span>
           <span>
@@ -179,61 +306,23 @@ export default function Ranking({
         </div>
         {sorted.length ? (
           <>
-            {sorted.slice(0, limit).map((r, i) => {
-              const fill = dotColors(color(r.point), dark).fill;
-              const faded = highlight !== null && r.point.channel !== highlight;
-              return (
-                <button
-                  className={`ranking-row${faded ? " is-faded" : ""}`}
-                  key={r.key}
-                  onClick={() => onSelect([r])}
-                >
-                  <span className="rank-number">{i + 1}</span>
-                  <span className="rank-identity">
-                    <strong className="model-with-logo">
-                      <BrandMarks point={r.point} size={24} />
-                      <span className="model-name">
-                        {r.point.model_display}
-                        <span className="rank-plan">
-                          {displayPlan(r.point.plan, state.lang)}
-                        </span>
-                      </span>
-                    </strong>
-                    <small>
-                      <i style={{ background: fill }} />
-                      {accessLine(r.point)}
-                    </small>
-                  </span>
-                  <span
-                    className="rank-bar"
-                    aria-hidden="true"
-                    style={{ "--decade": `${100 / decades}%` } as React.CSSProperties}
-                  >
-                    <span style={{ width: `${bar(r)}%`, background: fill }} />
-                  </span>
-                  <span className="rank-value">
-                    <strong>
-                      {isPrice ? price(value(r)) : allowance(r.point, state.lang)}
-                    </strong>
-                    <small>
-                      {isPrice
-                        ? r.point.billing === "metered"
-                          ? zh
-                            ? "按量计费"
-                            : "Pay as you go"
-                          : r.point.monthly_yi === null
-                            ? unmeteredNote(r.point, state.lang) +
-                              " · " +
-                              price(r.point.price_usd) +
-                              (zh ? " / 月" : " / mo")
-                            : allowance(r.point, state.lang) +
-                              (zh ? " token / 月" : " tokens / mo")
-                        : price(r.point.price_usd) + (zh ? " / 月" : " / mo")}
-                    </small>
-                  </span>
-                </button>
-              );
-            })}
+            {sorted.slice(0, limit).map((r, i) => (
+              <RankingRowItem
+                key={r.key}
+                row={r}
+                rank={i + 1}
+                isPrice={isPrice}
+                lang={state.lang}
+                dark={dark}
+                decades={decades}
+                barPct={bar(r)}
+                faded={highlight !== null && r.point.channel !== highlight}
+                isPicked={pickedSet.has(r.point.id)}
+                hasPick={hasPick}
+                onTogglePick={onTogglePick}
+                onOpenDetail={openDetail}
+              />
+            ))}
             {limit < sorted.length && (
               <div className="sentinel-row" aria-hidden="true">
                 <span ref={(el) => void (sentinel.current = el)}>
@@ -264,4 +353,4 @@ export default function Ranking({
       </small>
     </section>
   );
-}
+});
