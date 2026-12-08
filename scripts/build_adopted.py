@@ -1219,17 +1219,16 @@ OPENCODE_GO_MODELS = (
     ("deepseek-v4-pro", 15, 0.022, 0.66, 1.98, "Off-Peak；Peak 额度为其一半，保留在 research variants；OpenCode 价表未改"),
     ("hy4", 60, 0.042, 0.834, 2.501, "new official row (2026-11-05); Go monthly $60; opencode-go-hy4-round1-2026-11-05.json"),
     ("hy4-flash", 100, 0.003, 0.07, 0.281, "2026-12-01 由限时免费转为正式付费行；Go 月限额 $100（Plus $200 / Teams $105），三段价 $0.003/$0.07/$0.281；opencode-go-hy4-flash-step5-round1-2026-12-01.json"),
-    ("hy4-preview", 30, 0.042, 0.834, 2.501, "官网单档"),
-    ("hy3", 60, 0.035, 0.14, 0.58, "官网单档"),
     ("gemini-4-argon-contributor", 15, 0.20, 4.0, 20.0, "2026-12-03 models API 与落地页双双将月限额减半：Go $30→$15（Plus $120→$60 / Teams $35→$20），三段价 $0.20/$4/$20 不变；Not ZDR；opencode-go-gemini4-argon-round4-2026-12-03.json"),
     ("step-5", 15, 0.10, 1.0, 2.7, "2026-12-01 正式版替代 step-5-preview；Go 月限额 $15（Plus $60 / Teams $20）、三段价 $0.10/$1/$2.70 不变；opencode-go-hy4-flash-step5-round1-2026-12-01.json"),
+    # 2026-12-08：hy3 与 hy4-preview 已从 models API、落地页与文档下架移除；同日 Step 5 月限额 $15→$60（Plus $60→$180 / Teams $20→$65）标有 Limited time，按临时促销规则留 research-only 不改常设值（opencode-go-step5-limit-round1-2026-12-08.json）。
     # 限时免费条目（如 2026-12-06 上线的 subq-savant-1.4-free，opencode-go-subq-savant-free-round1-2026-12-06.json）按 hy4-flash / ling-3.1-flash-1019 先例暂不入 adopted.csv，留 research 证据。
 )
 
 OPENCODE_GO_OLD_YI = {
     "grok-4.6": 0.279, "gpt-5.6-luna": 5.25, "glm-5.3-flash": 4.44, "glm-5.3": 0.571,
     "kimi-k3": 0.381, "kimi-k2.7-code": 3.785, "minimax-m3": 9.072, "qwen3.7-plus": 12.461,
-    "deepseek-v4-pro": 4.318, "hy4-preview": 4.917, "mimo-v2.5-pro": 14.196,
+    "deepseek-v4-pro": 4.318, "mimo-v2.5-pro": 14.196,
 }
 
 

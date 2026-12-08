@@ -783,14 +783,6 @@
       "en": "Added 16.488B/mo: $100 per-model monthly usage / standard-workload blended price; moved from limited-time free to paid on 2026-12-01 (Go $100 / Plus $200 / Teams $105; cached/input/output $0.003/$0.07/$0.281; opencode-go-hy4-flash-step5-round1-2026-12-01.json). Official request estimates are used for cross-checks only; per-model allowances are not additive."
     },
     {
-      "zh": "旧4.917亿（请求估算）→4.049亿：模型月Usage $30 ÷ 统一标准负载加权价；官网单档。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加",
-      "en": "Old: 491.7M (request estimate)→404.9M: model monthly Usage $30 ÷ project standard-workload weighted price; single official tier. The official request counts serve only as a cross-check and are no longer the primary allowance figure; allowances of different models in the same plan are not additive"
-    },
-    {
-      "zh": "新增14.87亿：模型月Usage $60 ÷ 统一标准负载加权价；官网单档。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加",
-      "en": "Added 1.487B: model monthly Usage $60 ÷ project standard-workload weighted price; single official tier. The official request counts serve only as a cross-check and are no longer the primary allowance figure; allowances of different models in the same plan are not additive"
-    },
-    {
       "zh": "旧0.761亿→0.381亿（2026-12-03）：models API 与落地页双双将月限额减半，Go $30→$15（Plus $120→$60 / Teams $35→$20）÷ 统一标准负载加权价 $0.394/MTok；三段价 $0.20/$4/$20 不变；Not ZDR；官方请求估算 5h 283→142（Plus 1,130→566）仅作交叉检查；同套餐各模型额度不可相加。证据：opencode-go-gemini4-argon-round4-2026-12-03.json",
       "en": "Prior 76.1M→38.1M (2026-12-03): both the models API and landing page halved the monthly limit, Go $30→$15 (Plus $120→$60 / Teams $35→$20) / unified standard-workload weighted price $0.394/MTok; three-part price $0.20/$4/$20 unchanged; Not ZDR; official 5h request estimates 283→142 (Plus 1,130→566) serve only as a cross-check; allowances of different models in the same plan are not additive. Evidence: opencode-go-gemini4-argon-round4-2026-12-03.json"
     },
