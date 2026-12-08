@@ -107,7 +107,7 @@
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.18009009" data-score="50.5132" data-x="389.135" data-y="347.438" transform="translate(389.135 347.438)"><title>Gemini 4 Argon · Google AI Pro · $0.18009/MTok · 50.5132 · lowGemini 4 Argon (high) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#84CC16" opacity=".68" stroke="#5A8B0F" stroke-width=".9"/>
 </g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.022260579" data-score="61.5498" data-x="678.267" data-y="270.831" transform="translate(678.267 270.831)"><title>Gemini 4 Neon · Google AI Pro · $0.02226/MTok · 61.5498 · mediumGemini 4 Neon (xhigh) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.021657638" data-score="61.5498" data-x="682.065" data-y="270.831" transform="translate(682.065 270.831)"><title>Gemini 4 Neon · Google AI Pro · $0.02166/MTok · 61.5498 · mediumGemini 4 Neon (xhigh) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#84CC16" opacity=".68" stroke="#5A8B0F" stroke-width=".9"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.017763368" data-score="61.5498" data-x="709.478" data-y="270.831" transform="translate(709.478 270.831)"><title>Gemini 4 Neon · Google AI Ultra 5x · $0.01776/MTok · 61.5498 · highGemini 4 Neon (xhigh) · Exact served-model reference; quota-measurement effort is unverified.</title>
