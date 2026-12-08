@@ -169,12 +169,13 @@ Chinese charts count tokens in 亿 (100 million): 77.37 亿 = 7.737 billion.
 | Leaderboard | Scored points |
 |---|---:|
 | AA Intelligence | <!-- stat:scored_aa_intelligence_index -->190<!-- /stat --> |
+| AA-Omniscience v1.1 | <!-- stat:scored_aa_omniscience -->191<!-- /stat --> |
 | AA Coding Agent | <!-- stat:scored_aa_coding_agent_index -->115<!-- /stat --> |
 | Code Arena | <!-- stat:scored_arena_code -->304<!-- /stat --> |
 | Agent Arena | <!-- stat:scored_arena_agent_mode -->259<!-- /stat --> |
-| OpenDesign Arena | <!-- stat:scored_open_design_arena -->92<!-- /stat --> |
-| Terminal-Bench 4.0 | <!-- stat:scored_terminal_bench_4 -->165<!-- /stat --> |
-| Terminal-Bench 4.0 (AA) | <!-- stat:scored_aa_terminal_bench_4 -->209<!-- /stat --> |
+| Terminal-Bench 4.1 | <!-- stat:scored_terminal_bench_4 -->165<!-- /stat --> |
+| Terminal-Bench 4.1 (AA) | <!-- stat:scored_aa_terminal_bench_4 -->209<!-- /stat --> |
+| FrontierCS 2 | <!-- stat:scored_frontier_cs_2 -->137<!-- /stat --> |
 | DeepSWE v1.1 | <!-- stat:scored_deepswe_1_1 -->218<!-- /stat --> |
 
 The largest plan families are Command Code GOAT (<!-- stat:plans_command_code_goat -->70<!-- /stat --> points), MiMo Token Plan (<!-- stat:plans_mimo_token -->32<!-- /stat -->), OpenCode Go (<!-- stat:plans_opencode_go -->31<!-- /stat -->), Droid Max (<!-- stat:plans_droid_max -->27<!-- /stat -->), Ollama (<!-- stat:plans_ollama -->22<!-- /stat -->) and Step Plan (<!-- stat:plans_step_plan -->20<!-- /stat -->).

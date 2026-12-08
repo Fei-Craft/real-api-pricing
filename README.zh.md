@@ -161,12 +161,13 @@ UC Berkeley BAIR 维护的 48 题计算机科学前沿研发基准（快照 2026
 | 榜单 | 有分点 |
 |---|---:|
 | AA 智力榜 | <!-- stat:scored_aa_intelligence_index -->190<!-- /stat --> |
+| AA 全知榜（世界知识） | <!-- stat:scored_aa_omniscience -->191<!-- /stat --> |
 | AA 编程 Agent 榜 | <!-- stat:scored_aa_coding_agent_index -->115<!-- /stat --> |
 | Code Arena | <!-- stat:scored_arena_code -->304<!-- /stat --> |
 | Agent Arena | <!-- stat:scored_arena_agent_mode -->259<!-- /stat --> |
-| OpenDesign 设计榜 | <!-- stat:scored_open_design_arena -->92<!-- /stat --> |
-| Terminal-Bench 4.0 | <!-- stat:scored_terminal_bench_4 -->165<!-- /stat --> |
-| Terminal-Bench 4.0（AA） | <!-- stat:scored_aa_terminal_bench_4 -->209<!-- /stat --> |
+| Terminal-Bench 4.1 | <!-- stat:scored_terminal_bench_4 -->165<!-- /stat --> |
+| Terminal-Bench 4.1（AA） | <!-- stat:scored_aa_terminal_bench_4 -->209<!-- /stat --> |
+| FrontierCS 2 | <!-- stat:scored_frontier_cs_2 -->137<!-- /stat --> |
 | DeepSWE v1.1 | <!-- stat:scored_deepswe_1_1 -->218<!-- /stat --> |
 
 点数最多的几个套餐家族：Command Code GOAT <!-- stat:plans_command_code_goat -->70<!-- /stat --> 个、MiMo Token Plan <!-- stat:plans_mimo_token -->32<!-- /stat --> 个、OpenCode Go <!-- stat:plans_opencode_go -->31<!-- /stat --> 个、Droid Max <!-- stat:plans_droid_max -->27<!-- /stat --> 个、Ollama <!-- stat:plans_ollama -->22<!-- /stat --> 个、Step Plan <!-- stat:plans_step_plan -->20<!-- /stat --> 个。
