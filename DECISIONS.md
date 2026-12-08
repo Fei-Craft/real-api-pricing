@@ -3,6 +3,20 @@
 本地 `AGENTS.md`（不入库）只放 Agent 工作流程；口径与规则见 [`CONVENTIONS.md`](CONVENTIONS.md)；本文件记录每条采用值的取舍（旧值 → 新值 → 依据 → 未采来源）。
 最权威的表述仍在 `scripts/build_adopted.py` 的 `decision_note` 和 `data/research/` 证据文件里；本文件是按时间的索引摘要。改数只能改 `build_adopted.py`，改完在这里同步记一笔。
 
+## 2026-12-07 · 合并 Google AI Pro × Neon 社区 72pp 样本（#279/#280）并批量采纳 12/02–12/07 OpenCode Go / Command Code GOAT 官方目录更新（#281–#290）
+
+- **Google AI Pro × Gemini 4 Neon 合池至 109pp（#248 + #279/#280，medium）**：8.98 → **9.23 亿/月**（`$0.02166/MTok`，Gemini 94% 负载档 `$0.381/MTok`）。将社区提交的 72pp 实测样本（`some-du6e`，2026-12-01~12-03，周剩 `72%→0%`，881 次 Neon 占 raw 99.98%，raw `194,308,190`，命中 95.87%，worth `$64.171645` → 周 `$89.13`）与维护者 `#248` 37pp 样本（worth `$31.631193` → 周 `$85.49`，两段仅差 4.2%）按百分点合池，共 **109pp**，总 worth `$95.802838` → **`$87.89251/周`**（与 Ultra 20x 实测 `$1,751.72/周` 吻合至 **19.93×**，Ultra 5x 为 **6.10×**）。÷ `$0.381/MTok` × 4 周 = 未舍入 `9.228 亿` → `round(..., 2)` 存 **9.23 亿**（合池 ±1pp 对应 `9.14–9.31 亿`；按 #279 起点 71% 计 108pp 为 `9.31 亿`）。因 `#279` 跑至 0% 截断、无中间轮询曲线且无截图入库，置信度维持 **medium**。证据：`google-ai-pro-neon-community-issue279-2026-12-02.json`。
+- **OpenCode Go 官方目录更新（#282、#285，medium）**：
+  - `gemini-4-argon-contributor`（#282，12/03）：models API 与落地页双双将月限额减半（Go `$30 → $15`，Plus `$120 → $60`，Teams `$35 → $20`），三段价 `$0.20/$4/$20` 不变，0.761 → **0.381 亿/月**（`$0.26247/MTok`）。证据：`opencode-go-gemini4-argon-round4-2026-12-03.json`。
+  - 新增 `glm-5.4`（#285，12/04）：Go 月限额 `$15`，三段价 `$0.26/$1.40/$4.40` → **0.485 亿/月**（`$0.20619/MTok`）。
+  - 新增 `minimax-m4`（#285，12/04）：Go 月限额 `$15`，三段价 `$0.05/$0.80/$3.10` → **1.786 亿/月**（`$0.05599/MTok`）。证据：`opencode-go-glm54-m4-round1-2026-12-04.json`。
+- **Command Code GOAT 官方目录更新（12/02 `goat-ergo-round1`、#281、#284、#286，medium）**：
+  - 新增 `glm-5.4`（#281，12/03）：每模型月额 `$15`，三段价 `$0.26/$1.40/$4.40` → **0.485 亿/月**（`$0.20619/MTok`）。证据：`goat-glm54-round1-2026-12-03.json`。
+  - 新增 `minimax-m4`（#284，12/04）：每模型月额 `$20`，三段价 `$0.05/$0.80/$3.10` → **2.381 亿/月**（`$0.042/MTok`）。
+  - 新增 `inkling-2-small`（#284，12/04）：每模型月额 `$20`，三段价 `$0.03/$0.30/$1.00` → **4.808 亿/月**（`$0.0208/MTok`）。证据：`goat-inkling-m4-savant-round1-2026-12-04.json`。
+  - 新增 `ergo-1.0`（12/02 上线 + #286 12/05 取消原 `$1.25` cache write 标价）：每模型月额 `$20`，三段价 `$0.03/$1.00/$3.00` → **2.894 亿/月**（`$0.03455/MTok`）。证据：`goat-ergo-round1-2026-12-02.json`、`goat-ergo-cache-write-round2-2026-12-05.json`。
+- **暂不收录（限时免费，留 research 证据）**：`SubQ Savant 1.4` 于 12/04 在 Command Code GOAT 付费上线（#284），12/06 在 OpenCode Go 上线限时免费条目 `subq-savant-1.4-free`（#289），12/07 在 Command Code GOAT 也转为 100% 限时免费（`Free while the free tier lasts`，1000 req/天，无截止日，#290）；沿用 `hy4-flash` / `ling-3.1-flash-1019` 限时免费先例，两家均暂不入 `adopted.csv`，待恢复收费后再按正式付费行收录。证据：`opencode-go-subq-savant-free-round1-2026-12-06.json`、`goat-subq-savant-free-round1-2026-12-07.json`。
+
 ## 2026-12-05 · 上调 Gemini 负载档至 94%（重算 10 条在用 Gemini 订阅行）并合并 Ultra 5x × Neon 至 208pp（56.29 亿/月，high）
 
 - **上调 Gemini 负载档（`conventions.geminiTokenMix`：缓存读 `90% → 94%` / 普通输入 `9.5% → 5.5%` / 输出 `0.5%`）**：2026-11-24 裁定 90% 档后，本机 TokenView 11-25~11-27 新增 `43.26 亿` raw（16,217 次 `gemini-4-neon` 调用）缓存占比达 **94.67%**（输入命中率 **95.19%**）；近 7 天（11-21~11-27）合计 `87.85 亿` raw（34,806 次）缓存占比 **94.08%**（输入命中率 **94.60%**），163 个 ≥10M raw 会话中位缓存占比 **94.91%**（P10=90.83%），Antigravity 主端与 T3Code ACP 多实例一致稳定在 93–95%。维护者拍板将在用 Gemini 订阅负载档统一上调至 **94%**（混合价：Flash `$0.1575 → $0.1305/MTok`，Carbon/Argon `$0.33 → $0.254/MTok`，Neon `$0.495 → $0.381/MTok`）；待下架的 `google_ai_pro_us × gemini-3.6-flash`（24.89 亿）、StepFun 既有低缓存行仍留低缓存 85% 档；所有 Gemini 按量 API 行维持标准 97% 档不动。证据：`gemini-token-mix-round2-2026-11-27.json`。
