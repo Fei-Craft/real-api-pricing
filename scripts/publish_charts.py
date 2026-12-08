@@ -76,6 +76,13 @@ def main():
             shutil.copyfile(source, destination)
         exported.append(destination)
     destinations = {destination: source for source, destination in exports()}
+    if '--fee-bands-only' not in sys.argv:
+        for lang in ('en', 'zh'):
+            root = CHARTS / lang
+            if root.is_dir():
+                for stale in root.rglob('*'):
+                    if stale.is_file() and stale not in destinations:
+                        stale.unlink()
 
     def zh_pair(en):
         source = destinations[en]
