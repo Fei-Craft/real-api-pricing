@@ -12,7 +12,7 @@ archives = [(name, json.loads((ROOT / "data/research" / name).read_text(encoding
 raw_archives = {name: archive for name, archive in archives if "rawRecords" in archive}
 count = 0
 for name, row in current_score_records(archives):
-    if name not in raw_archives:
+    if name not in raw_archives or not row["boardId"].startswith("aa_"):
         continue
     secondary = row["secondary"]
     raw = raw_archives[name]["rawRecords"]["aa_intelligence_index" if row["boardId"] == "aa_terminal_bench_4" else row["boardId"]]
@@ -32,6 +32,12 @@ for name, row in current_score_records(archives):
         expected = source["intelligenceIndex"]
         assert secondary["intelligenceIndexIsEstimated"] == bool(source.get("intelligenceIndexIsEstimated", False))
         assert row["variantLabel"] == (source.get("shortName") or source["name"])
+    elif row["boardId"] == "aa_omniscience":
+        source = next(r for r in raw if (r.get("id") == secondary["modelId"] if "modelId" in secondary else r["slug"] == secondary["slug"]))
+        expected = source["omniscience"]
+        assert row["variantLabel"] == (source.get("shortName") or source["name"])
+        assert abs(secondary["omniscienceAccuracy"] - source["scores"]["omniscience-accuracy"] * 100) <= 0.0001
+        assert abs(secondary["omniscienceNonHallucination"] - source["scores"]["omniscience-non-hallucination"] * 100) <= 0.0001
     else:
         source = next(r for r in raw if r["id"] == secondary["hostConfigId"])
         expected = source["indexScore"] * 100

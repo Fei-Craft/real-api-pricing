@@ -17,7 +17,17 @@ CONVENTIONS = json.loads((DATA / "conventions.json").read_text(encoding="utf-8")
 STANDARD_MIX = CONVENTIONS["standardTokenMix"]
 # terminal_bench_4 只收 tbench.ai 官方 harness 行（含厂商自报附录行）；
 # AA 自家 harness 的 TB4 运行拆到 aa_terminal_bench_4（benchmark_configs.configuration 路由）。
-BOARDS = ("aa_intelligence_index", "terminal_bench_4", "aa_terminal_bench_4", "arena_code", "arena_agent_mode", "aa_coding_agent_index", "open_design_arena", "deepswe_1_1")
+BOARDS = (
+    "aa_intelligence_index",
+    "aa_omniscience",
+    "terminal_bench_4",
+    "aa_terminal_bench_4",
+    "frontier_cs_2",
+    "arena_code",
+    "arena_agent_mode",
+    "aa_coding_agent_index",
+    "deepswe_1_1",
+)
 SCORE_FILES = (
     "scores-2026-09.json",
     "scores-code-arena-round1-2026-09-06.json",
@@ -54,6 +64,11 @@ SCORE_FILES = (
     "scores-deepswe-selfreport-carry-2026-10-30.json",
     "scores-aa-round7-2026-11-21.json",
     "scores-aa-round8-2026-12-02.json",
+    "scores-aa-round9-2026-12-03.json",
+    "scores-terminal-bench41-round1-2026-12-03.json",
+    "scores-frontier-cs2-round1-2026-12-03.json",
+    "scores-code-arena-round4-2026-12-03.json",
+    "scores-agent-arena-round4-2026-12-03.json",
 )
 LIST_PRICE_FILES = (
     "list-prices-2026-09.json",
@@ -132,6 +147,8 @@ def current_score_records(archives):
                     latest[b["boardId"]], position[b["boardId"]] = name, index
 
     def current(index, name, archive, record):
+        if routed_board(record) not in BOARDS:
+            return False
         if not archive.get("supplement"):
             return latest.get(record["boardId"]) == name
         if "baseSnapshot" in archive:

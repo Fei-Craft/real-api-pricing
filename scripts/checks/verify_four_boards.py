@@ -9,12 +9,13 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "_build"
 BOARDS = {
     "arena_code": ("Code Arena · WebDev Overall", "Arena Score", "CodeArena榜"),
-    "arena_agent_mode": ("Agent Arena · Overall", "Net Improvement %", "AgentArena榜"),
+    "arena_agent_mode": ("Agent Arena · Overall", "Agent Arena Index", "AgentArena榜"),
     "aa_intelligence_index": ("Artificial Analysis Intelligence Index", "Intelligence Index", "AA智力榜"),
+    "aa_omniscience": ("AA-Omniscience v1.1", "Net Score", "AA全知榜"),
     "aa_coding_agent_index": ("Artificial Analysis Coding Agent Index", "Coding Agent Index", "AA编程Agent榜"),
-    "open_design_arena": ("OpenDesign Arena · Quality ranking", "Average task score", "OpenDesign设计榜"),
-    "terminal_bench_4": ("Terminal-Bench 4.0", "Resolution Rate %", "TB4终端榜"),
-    "aa_terminal_bench_4": ("Terminal-Bench 4.0 (AA)", "Resolution Rate %", "TB4·AA榜"),
+    "terminal_bench_4": ("Terminal-Bench 4.1", "Resolution Rate %", "TB4终端榜"),
+    "aa_terminal_bench_4": ("Terminal-Bench 4.1 (AA)", "Resolution Rate %", "TB4·AA榜"),
+    "frontier_cs_2": ("FrontierCS 2", "FCI", "FrontierCS2榜"),
     "deepswe_1_1": ("DeepSWE v1.1", "Pass@1 %", "DeepSWE榜"),
 }
 

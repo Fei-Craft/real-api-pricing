@@ -7,7 +7,7 @@ import re
 # AA 自家 harness（agentHarness=Artificial Analysis）跑的 TB4 与 tbench.ai 官方榜分开计分：
 # 同一套题、不同 agent 配置，两边分数不可互换（实测对拍中位差 ~2.6 分，Grok 4.7 差 11.8）。
 AA_TB4_BOARD = "aa_terminal_bench_4"
-AGENT_BOARDS = {"arena_code", "arena_agent_mode", "aa_coding_agent_index", "open_design_arena", "terminal_bench_4", AA_TB4_BOARD, "deepswe_1_1"}
+AGENT_BOARDS = {"arena_code", "arena_agent_mode", "aa_coding_agent_index", "terminal_bench_4", AA_TB4_BOARD, "frontier_cs_2", "deepswe_1_1"}
 OPEN_DESIGN_MODELS = {
     "GPT-6 Astra": "gpt-6-astra",
     "DeepSeek V4.1 Flash": "deepseek-v4.1-flash",

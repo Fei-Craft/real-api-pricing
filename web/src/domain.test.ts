@@ -222,7 +222,7 @@ test("Step Plan CN uses official Credit pools and CNY list prices", () => {
   assert.equal(plusStep5Peak.monthly_yi, 8.386);
   assert.equal(accessLine(mini35), "StepFun");
 });
-test("Devin Pro SWE-2 is an unmetered $0 point that joins and leads the TB4 frontier on a dedicated slot", () => {
+test("Devin Pro SWE-2 is an unmetered $0 point that joins and leads a board frontier on a dedicated slot when scored", () => {
   const p = data.points.find((p) => p.id === "devin_pro::swe-2")!;
   assert.ok(p);
   assert.equal(p.real_usd_per_mtok, 0);
@@ -231,7 +231,36 @@ test("Devin Pro SWE-2 is an unmetered $0 point that joins and leads the TB4 fron
   assert.equal(p.monthly_yi, null);
   assert.equal(p.channel, "Devin");
   assert.equal(accessLine(p), "Devin");
-  const rows = rowsFor(data, { ...defaultState(), board: "terminal_bench_4" });
+  // SWE-2 has no official TB 4.1 score yet (its prior self-report was TB 4.0), so
+  // verify the dedicated $0 frontier slot using a synthetic score mapping.
+  const synthetic = {
+    ...data,
+    mappings: [
+      ...data.mappings,
+      {
+        point_id: p.id,
+        board: "terminal_bench_4",
+        configuration_id: "synthetic:swe-2-tb41",
+        variant: "Devin - SWE-2 [synthetic]",
+        score: 27.3,
+        score_is_estimated: null,
+        score_is_self_reported: true,
+        agent_harness: "Devin",
+        reasoning_effort: null,
+        service_mode: null,
+        score_low: null,
+        score_high: null,
+        mean_cost_usd_per_task: null,
+        median_cost_usd_per_task: null,
+        source: "https://example.com/swe-2",
+        mapping_kind: "agent_configuration_reference",
+        mapping_confidence: "low",
+        mapping_note: "Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel. Vendor self-reported score, not an official leaderboard run.",
+        quota_effort_matched: null,
+      },
+    ],
+  };
+  const rows = rowsFor(synthetic, { ...defaultState(), board: "terminal_bench_4" });
   const gs = groups(rows);
   const zero = gs.find((g) => g.price === 0)!;
   assert.ok(zero, "unmetered group is plotted");
@@ -709,6 +738,7 @@ test("Chart search AND-matches plan, channel and model fields and dedupes points
     [
       "kimi_allegretto_cn::kimi-k2.7-code",
       "kimi_allegretto_cn::kimi-k3",
+      "kimi_allegretto_cn::kimi-k3.1-pro",
       "kimi_pro_cn::kimi-k2.7-code",
       "kimi_pro_cn::kimi-k3",
     ],

@@ -74,10 +74,11 @@ BOARD_CN = {
     "arena_code": "CodeArena榜",
     "arena_agent_mode": "AgentArena榜",
     "aa_intelligence_index": "AA智力榜",
+    "aa_omniscience": "AA全知榜",
     "aa_coding_agent_index": "AA编程Agent榜",
-    "open_design_arena": "OpenDesign设计榜",
     "terminal_bench_4": "TB4终端榜",
     "aa_terminal_bench_4": "TB4·AA榜",
+    "frontier_cs_2": "FrontierCS2榜",
     "deepswe_1_1": "DeepSWE榜",
 }
 

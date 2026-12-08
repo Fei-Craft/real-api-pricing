@@ -95,20 +95,22 @@ const boardLabels: Record<string, string> = {
   arena_code: "Code Arena",
   arena_agent_mode: "Agent Arena",
   aa_intelligence_index: "AA Intelligence",
+  aa_omniscience: "AA-Omniscience v1.1",
   aa_coding_agent_index: "AA Coding Agent",
-  open_design_arena: "OpenDesign Arena",
-  terminal_bench_4: "Terminal-Bench 4.0",
-  aa_terminal_bench_4: "Terminal-Bench 4.0 (AA)",
+  terminal_bench_4: "Terminal-Bench 4.1",
+  aa_terminal_bench_4: "Terminal-Bench 4.1 (AA)",
+  frontier_cs_2: "FrontierCS 2",
   deepswe_1_1: "DeepSWE v1.1",
 };
 const boardZh: Record<string, string> = {
   arena_code: "Code Arena · 网页开发",
   arena_agent_mode: "Agent Arena",
   aa_intelligence_index: "AA 智力榜",
+  aa_omniscience: "AA 全知榜（世界知识）",
   aa_coding_agent_index: "AA 编程 Agent",
-  open_design_arena: "OpenDesign 设计榜",
-  terminal_bench_4: "Terminal-Bench 4.0 终端榜",
-  aa_terminal_bench_4: "TB4（AA 实测）",
+  terminal_bench_4: "Terminal-Bench 4.1 终端榜",
+  aa_terminal_bench_4: "TB4.1（AA 实测）",
+  frontier_cs_2: "FrontierCS 2",
   deepswe_1_1: "DeepSWE v1.1",
 };
 const filterLabels: Record<FilterKey, [string, string]> = {

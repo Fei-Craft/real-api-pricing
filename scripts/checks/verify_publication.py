@@ -20,7 +20,7 @@ for p in ROOT.joinpath('data').rglob('*.json'):
     json.loads(p.read_text(encoding='utf-8-sig'))
 
 exported = list(exports())
-assert len(exported) == 163
+assert len(exported) == 179
 assert len({d for _,d in exported}) == len(exported)
 for source,destination in exported:
     assert destination.is_file(), destination
@@ -44,14 +44,14 @@ readmes={'en':(ROOT/'README.md').read_text(encoding='utf-8'),
          'zh':(ROOT/'README.zh.md').read_text(encoding='utf-8')}
 for lang,s in readmes.items():
     pictures=re.findall(r'!\[[^\]]*\]\(([^)]+)\)',s)
-    assert len(pictures)==12 and len(set(pictures))==12, (lang,pictures)
+    assert len(pictures)==13 and len(set(pictures))==13, (lang,pictures)
     assert all(p.startswith(f'charts/{lang}/') for p in pictures), (lang,pictures)
 svgs=sorted(ROOT.joinpath('charts').glob('*/pareto/*.svg'))
 svgs+=sorted(ROOT.joinpath('charts/en/overview').glob('real-price-overview.svg'))
 svgs+=sorted(ROOT.joinpath('charts/zh/overview').glob('单价总览.svg'))
 svgs+=sorted(ROOT.joinpath('charts').glob('en/overview/*fee-*.svg'))
 svgs+=sorted(ROOT.joinpath('charts').glob('zh/overview/*月费*.svg'))
-assert len(svgs)==16+2+6
+assert len(svgs)==18+2+6
 for doc,s in readmes.items():
     for svg in svgs:
         rel=svg.relative_to(ROOT).as_posix()
