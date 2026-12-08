@@ -3,6 +3,11 @@
 本地 `AGENTS.md`（不入库）只放 Agent 工作流程；口径与规则见 [`CONVENTIONS.md`](CONVENTIONS.md)；本文件记录每条采用值的取舍（旧值 → 新值 → 依据 → 未采来源）。
 最权威的表述仍在 `scripts/build_adopted.py` 的 `decision_note` 和 `data/research/` 证据文件里；本文件是按时间的索引摘要。改数只能改 `build_adopted.py`，改完在这里同步记一笔。
 
+## 2026-12-08 · OpenCode Go 下架清理 `hy3` / `hy4-preview`（PR #292；Step 5 限时提额留 research-only）
+
+- **下架清理 `opencode_go × hy3` 与 `opencode_go × hy4-preview`**：2026-12-08 OpenCode Go models API（38 → 36）、落地页（32 → 30）与文档隐私表均已移除 `hy3` 与 `hy4-preview`；从 `OPENCODE_GO_MODELS` 移除这两条已下架行（其他渠道如 Command Code GOAT / OpenDesign Go 的 `hy3` / `hy4-preview` 不受影响）。
+- **暂不采纳（限时促销）**：同日 OpenCode Go 将 `step-5` 月限额提至 `$60`（Plus `$180` / Teams `$65`），但落地页横幅与模型行均显式标明 `"Limited time"`，按临时促销规则维持常设 `$15`（`1.107 亿/月`）不动，留 `research-only` 证据待转为常设或结束后复核。证据：`opencode-go-step5-limit-round1-2026-12-08.json`。
+
 ## 2026-12-07 · 合并 Google AI Pro × Neon 社区 72pp 样本（#279/#280）并批量采纳 12/02–12/07 OpenCode Go / Command Code GOAT 官方目录更新（#281–#290）
 
 - **Google AI Pro × Gemini 4 Neon 合池至 109pp（#248 + #279/#280，medium）**：8.98 → **9.23 亿/月**（`$0.02166/MTok`，Gemini 94% 负载档 `$0.381/MTok`）。将社区提交的 72pp 实测样本（`some-du6e`，2026-12-01~12-03，周剩 `72%→0%`，881 次 Neon 占 raw 99.98%，raw `194,308,190`，命中 95.87%，worth `$64.171645` → 周 `$89.13`）与维护者 `#248` 37pp 样本（worth `$31.631193` → 周 `$85.49`，两段仅差 4.2%）按百分点合池，共 **109pp**，总 worth `$95.802838` → **`$87.89251/周`**（与 Ultra 20x 实测 `$1,751.72/周` 吻合至 **19.93×**，Ultra 5x 为 **6.10×**）。÷ `$0.381/MTok` × 4 周 = 未舍入 `9.228 亿` → `round(..., 2)` 存 **9.23 亿**（合池 ±1pp 对应 `9.14–9.31 亿`；按 #279 起点 71% 计 108pp 为 `9.31 亿`）。因 `#279` 跑至 0% 截断、无中间轮询曲线且无截图入库，置信度维持 **medium**。证据：`google-ai-pro-neon-community-issue279-2026-12-02.json`。
