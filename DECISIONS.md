@@ -3,6 +3,23 @@
 本地 `AGENTS.md`（不入库）只放 Agent 工作流程；口径与规则见 [`CONVENTIONS.md`](CONVENTIONS.md)；本文件记录每条采用值的取舍（旧值 → 新值 → 依据 → 未采来源）。
 最权威的表述仍在 `scripts/build_adopted.py` 的 `decision_note` 和 `data/research/` 证据文件里；本文件是按时间的索引摘要。改数只能改 `build_adopted.py`，改完在这里同步记一笔。
 
+## 2026-12-05 · 上调 Gemini 负载档至 94%（重算 10 条在用 Gemini 订阅行）并合并 Ultra 5x × Neon 至 208pp（56.29 亿/月，high）
+
+- **上调 Gemini 负载档（`conventions.geminiTokenMix`：缓存读 `90% → 94%` / 普通输入 `9.5% → 5.5%` / 输出 `0.5%`）**：2026-11-24 裁定 90% 档后，本机 TokenView 11-25~11-27 新增 `43.26 亿` raw（16,217 次 `gemini-4-neon` 调用）缓存占比达 **94.67%**（输入命中率 **95.19%**）；近 7 天（11-21~11-27）合计 `87.85 亿` raw（34,806 次）缓存占比 **94.08%**（输入命中率 **94.60%**），163 个 ≥10M raw 会话中位缓存占比 **94.91%**（P10=90.83%），Antigravity 主端与 T3Code ACP 多实例一致稳定在 93–95%。维护者拍板将在用 Gemini 订阅负载档统一上调至 **94%**（混合价：Flash `$0.1575 → $0.1305/MTok`，Carbon/Argon `$0.33 → $0.254/MTok`，Neon `$0.495 → $0.381/MTok`）；待下架的 `google_ai_pro_us × gemini-3.6-flash`（24.89 亿）、StepFun 既有低缓存行仍留低缓存 85% 档；所有 Gemini 按量 API 行维持标准 97% 档不动。证据：`gemini-token-mix-round2-2026-11-27.json`。
+- **合并 Google AI Ultra 5x × Gemini 4 Neon 至 208pp（`medium → high`）**：将 2026-11-30~12-05 PT 两段截屏核验的本机独立账号实测——样本 A 完整周打空 **100pp**（6,920 次纯 MODEL，raw 1,750,779,487，命中 96.68%，worth `$529.317607` → 周 `$529.32`）与样本 B **72pp**（4,621 次，raw 817,828,862，命中 92.08%，worth `$394.031176` → 周 `$547.27`）——与 `#263` 36pp（worth `$191.835760` → 周 `$532.88`）按百分点加权合并为 **208pp**（总 worth `$1,115.184542` → **`$536.14641/周`**，**6.27×** Pro Neon 周 `$85.49`，段间 CV < 2%），按 94% 档 `$0.381/MTok` 折算为 **56.29 亿/月**（`$0.01776/MTok`；原 90% 档 36pp 43.06 亿 / 208pp 43.32 亿）。同轮 Ultra 20x 62pp 实测因含约 10M–50M raw 未记录云端会话，仅在 `local-samples-round6-2026-12-05.json` 留作未缩水佐证（纯本地 `$1,766.51/周` = 185.46 亿/月，计入云端约 186.08–189.65 亿/月），不入主值，Ultra 20x 维持 `#258` 39pp 随 94% 档刷新。
+- **10 条在用 Gemini 订阅行全量重算汇总（90% 档 → 94% 档）**：
+  - `google_ai_ultra_5x_us × gemini-4-neon`（medium → **high**，36pp → 208pp）：43.06 → **56.29 亿/月**（`$0.01776/MTok`）
+  - `google_ai_ultra_20x_us × gemini-4-neon`（medium，#258 39pp）：141.55 → **183.91 亿/月**（`$0.01087/MTok`）
+  - `google_ai_pro_us × gemini-4-neon`（medium）：6.91 → **8.98 亿/月**（`$0.02226/MTok`）
+  - `google_ai_pro_us × gemini-4-argon`（low）：0.85 → **1.11 亿/月**（`$0.18009/MTok`）
+  - `google_ai_pro_us × gemini-3.8-flash`（high）：31.34 → **37.83 亿/月**（`$0.00528/MTok`）
+  - `google_ai_ultra_5x_us × gemini-3.8-flash`（low，Pro ×5）：156.7 → **189.15 亿/月**（`$0.00529/MTok`）
+  - `google_ai_ultra_20x_us × gemini-3.8-flash`（low，Pro ×20）：626.8 → **756.6 亿/月**（`$0.00264/MTok`）
+  - `devin_max × gemini-4-carbon`（medium）：24.24 → **31.5 亿/月**（`$0.06349/MTok`）
+  - `devin_max × gemini-4-neon`（low）：16.16 → **21 亿/月**（`$0.09524/MTok`）
+  - `devin_pro × gemini-4-neon`（medium）：1.55 → **2.02 亿/月**（`$0.09901/MTok`）
+- **证据**：`data/research/gemini-token-mix-round2-2026-11-27.json`、`data/research/local-samples-round6-2026-12-05.json`。
+
 ## 2026-12-02 · 合入 OpenDesign Go 新渠道（11 款模型，#257）与 Devin Pro × Gemini 4 Neon（1.55 亿/月，#266 按 Gemini 90% 档重算）
 
 - **Devin Pro × Gemini 4 Neon（#266，按现行 Gemini 90% 负载档重算）**：新增 `devin_pro × gemini-4-neon` = **1.55 亿/月 medium**（`$0.12903/MTok`，Gemini 90% 档 `$0.495/MTok`）。维护者 Devin CLI `/usage` + `/session-stats` 同一周窗两段连续检查点（① Daily 0%→12% / Weekly 42%→48% 6pp，2,160,518 tok，worth `$1.190242`；② 紧接 Daily 12%→76% / Weekly 48%→81% 33pp，14,486,142 tok，worth `$6.313066`，含 95k Compactor Luna 0.66%），两段合并 **39pp**、list-worth `$7.503308`（合并缓存读取 **93.0%**，故从原 PR 的 85% 低缓存档 1.21 亿迁入现行 Gemini 90% 档）→ 周池 `$19.24/周` × 4 周 = 月 `$76.96` ÷ `$0.495/MTok` = 未舍入 1.5547 亿 → `round(..., 2)` 存 **1.55 亿**（未舍入原值 ±1pp 区间 **1.52~1.60 亿**，修正了原 PR 的双重舍入）。两段 worth/pp 差 3.6%，Daily 76pp 反推日池×7 = 周池×3.59 印证周池绑定；但周池 worth `$19.24` 仍低于同账号 Anthropic 四段 `$29.44~33.73/周`（0.59~0.65×），按官方标价折算为保守下限，结合非零起点 39pp 及池 worth 差异定为 **medium**（对齐 #248/#258/#263）。证据：`devin-pro-neon-round1-2026-11-26.json`、`devin-pro-neon-round2-2026-11-26.json`。
