@@ -260,7 +260,7 @@ function ChartScene(p: SceneProps) {
             const isolated = p.highlight !== null && f === 1;
             return (
               <circle
-                key={g.key}
+                key={g.rows[0].key}
                 cx={x.toFixed(1)}
                 cy={y.toFixed(1)}
                 r={isolated ? 4.4 : 3.8}
@@ -321,7 +321,7 @@ function ChartScene(p: SceneProps) {
           const faded = p.highlight !== null && g.rows[0].point.channel !== p.highlight;
           const h = LOGO_SIZE / 2;
           return (
-            <g key={`badge-${g.key}`} transform={`translate(${x.toFixed(1)} ${y.toFixed(1)})`} opacity={faded ? 0.3 : 1}>
+            <g key={`badge-${g.rows[0].key}`} transform={`translate(${x.toFixed(1)} ${y.toFixed(1)})`} opacity={faded ? 0.3 : 1}>
               <g className={hover ? "chart-badge is-hovered" : "chart-badge"}>
                 {hit && (
                   <rect x={-h - 3} y={-h - 3} width={LOGO_SIZE + 6} height={LOGO_SIZE + 6} rx={9} fill={colorAlpha(g.rows[0].point, p.dark ? 0.45 : 0.3)} />
@@ -597,14 +597,38 @@ export default function Chart({
   const pointers = useRef(new Map<number, { x: number; y: number }>());
   const [grabbing, setGrabbing] = useState(false);
 
+  const prevBoard = useRef(state.board);
+  const prevHome = useRef(home);
+  const structureKey = `${state.board}|${state.configuration}|${gs.length}`;
+  const prevStructure = useRef(structureKey);
   useLayoutEffect(() => {
-    setView(home);
-    setSettled(home);
-  }, [home]);
-  // Names re-solve once a gesture settles; mid-gesture they ride along.
+    const ph = prevHome.current;
+    const wasAtHome =
+      Math.abs(view.xl - ph.xl) < 1e-6 &&
+      Math.abs(view.xr - ph.xr) < 1e-6 &&
+      Math.abs(view.yt - ph.yt) < 1e-6 &&
+      Math.abs(view.yb - ph.yb) < 1e-6;
+    const boardChanged = prevBoard.current !== state.board;
+    const allOutside =
+      gs.length > 0 &&
+      gs.every((g) => {
+        const lx = Math.log10(g.plotPrice);
+        return lx > view.xl || lx < view.xr || g.score > view.yt || g.score < view.yb;
+      });
+    prevBoard.current = state.board;
+    prevHome.current = home;
+    if (boardChanged || wasAtHome || allOutside) {
+      setView(home);
+      if (prevStructure.current !== structureKey) {
+        prevStructure.current = structureKey;
+        setSettled(home);
+      }
+    }
+  }, [home, structureKey]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Names re-solve once a gesture or continuous slider drag settles.
   useEffect(() => {
     if (gesture.current) return;
-    const t = setTimeout(() => setSettled(view), 140);
+    const t = setTimeout(() => setSettled(view), 110);
     return () => clearTimeout(t);
   }, [view]);
 

@@ -25,7 +25,7 @@ export function useIncremental(
     const io = new IntersectionObserver(
       (entries) => {
         if (entries.some((e) => e.isIntersecting))
-          setLimit((n) => Math.min(total, n + step));
+          setLimit((n) => Math.max(n, Math.min(total, n + step)));
       },
       { root: root.current, rootMargin: "600px 0px" },
     );
