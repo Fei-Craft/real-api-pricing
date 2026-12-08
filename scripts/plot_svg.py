@@ -17,10 +17,11 @@ BOARDS = {
     "arena_code": ("CodeArena榜", "Code Arena"),
     "arena_agent_mode": ("AgentArena榜", "Agent Arena"),
     "aa_intelligence_index": ("AA智力榜", "Artificial Analysis"),
+    "aa_omniscience": ("AA全知榜", "AA-Omniscience v1.1"),
     "aa_coding_agent_index": ("AA编程Agent榜", "AA Coding Agent"),
-    "open_design_arena": ("OpenDesign设计榜", "OpenDesign Arena"),
-    "terminal_bench_4": ("TB4终端榜", "Terminal-Bench 4.0"),
-    "aa_terminal_bench_4": ("TB4·AA榜", "TB4 (AA)"),
+    "terminal_bench_4": ("TB4终端榜", "Terminal-Bench 4.1"),
+    "aa_terminal_bench_4": ("TB4·AA榜", "TB4.1 (AA)"),
+    "frontier_cs_2": ("FrontierCS2榜", "FrontierCS 2"),
     "deepswe_1_1": ("DeepSWE榜", "DeepSWE v1.1"),
 }
 # 色值与 id 前缀统一来自 config/channel-colors.json；此处只定图例顺序。
@@ -624,7 +625,7 @@ def draw(board, meta, points, tier, language="zh"):
     # 不计额度（$0）点不进对数换算：在最右侧留一个专用刻度位，对数轴到 xmin 为止。
     zero_slot = 0.055 if has_zero else 0
     log_right = RIGHT - (RIGHT - LEFT) * zero_slot
-    ystep = 50 if board == "arena_code" else 5
+    ystep = 50 if board in ("arena_code", "arena_agent_mode") else (10 if board == "aa_omniscience" else 5)
     ymin = math.floor(min((p[key] for p in valid), default=0) / ystep) * ystep - ystep * .2
     ymax = math.ceil(max((p[key] for p in valid), default=10) / ystep) * ystep + ystep * .4
     def sx(v):

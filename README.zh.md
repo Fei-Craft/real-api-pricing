@@ -55,7 +55,15 @@ node cli/dist/main.js allowance --company Anthropic --fee-band 0-30
 
 [SVG](charts/zh/pareto/帕累托_AA智力榜.svg) · [PNG](charts/zh/pareto/帕累托_AA智力榜.png) · [English SVG](charts/en/pareto/pareto-aa-intelligence.svg) · [English PNG](charts/en/pareto/pareto-aa-intelligence.png) · 图见页首
 
-Artificial Analysis Intelligence Index v5.0.1。新旧版本（如 v5 与旧 v4.3）的分数不能直接比：换版后分数变低，不代表模型变差了。标 [AA estimate] 的是 AA 自己的估计值。
+Artificial Analysis Intelligence Index v5.0.2（快照 2026-12-03）。新旧版本（如 v5 与旧 v4.3）的分数不能直接比：换版后分数变低，不代表模型变差了。标 [AA estimate] 的是 AA 自己的估计值。
+
+### AA 全知榜（世界知识）
+
+[SVG](charts/zh/pareto/帕累托_AA全知榜.svg) · [PNG](charts/zh/pareto/帕累托_AA全知榜.png) · [English SVG](charts/en/pareto/pareto-aa-omniscience.svg) · [English PNG](charts/en/pareto/pareto-aa-omniscience.png)
+
+![AA 全知榜](charts/zh/pareto/帕累托_AA全知榜.svg)
+
+Artificial Analysis 知识与幻觉基准 AA-Omniscience v1.1（快照 2026-12-03）。采用主榜核心指标 Net Score（-100～100；0 表示答对与答错持平，负值表示幻觉多于答对），准确率与非幻觉率保留在配置存档中。
 
 ### AA 编程 Agent 榜
 
@@ -63,7 +71,7 @@ Artificial Analysis Intelligence Index v5.0.1。新旧版本（如 v5 与旧 v4.
 
 ![AA 编程 Agent 榜](charts/zh/pareto/帕累托_AA编程Agent榜.svg)
 
-Coding Agent Index v2.1。每个分数对应一组测过的 harness × 模型 × effort。effort 调高不改变每 token 单价，但可能让每个任务多用 token。
+Coding Agent Index v2.1（快照 2026-12-03）。每个分数对应一组测过的 harness × 模型 × effort。effort 调高不改变每 token 单价，但可能让每个任务多用 token。
 
 ### Code Arena
 
@@ -71,7 +79,7 @@ Coding Agent Index v2.1。每个分数对应一组测过的 harness × 模型 ×
 
 ![Code Arena](charts/zh/pareto/帕累托_CodeArena榜.svg)
 
-取 WebDev Overall 的 Arena Score，衡量的是做网页应用，不代表通用编程能力。
+取 WebDev Overall 的 Arena Score（快照 2026-12-02），衡量的是做网页应用，不代表通用编程能力。
 
 ### Agent Arena
 
@@ -79,29 +87,31 @@ Coding Agent Index v2.1。每个分数对应一组测过的 harness × 模型 ×
 
 ![Agent Arena](charts/zh/pareto/帕累托_AgentArena榜.svg)
 
-### OpenDesign 设计榜
+Agent Arena Overall（快照 2026-12-02）。自 2026-11-18 起官方改用 Agent Arena Index，与旧版 Net Improvement % 不可直接比较。
 
-[SVG](charts/zh/pareto/帕累托_OpenDesign设计榜.svg) · [PNG](charts/zh/pareto/帕累托_OpenDesign设计榜.png) · [English SVG](charts/en/pareto/pareto-open-design-arena.svg) · [English PNG](charts/en/pareto/pareto-open-design-arena.png)
-
-![OpenDesign 设计榜](charts/zh/pareto/帕累托_OpenDesign设计榜.svg)
-
-取 0–100 的任务平均分（需求完成度 30 + 设计质量 70），不用它混入成本和速度的推荐分。存档的 <!-- stat:configs_mapped_open_design_arena -->16<!-- /stat --> 个模型全部对上了采用点。
-
-### Terminal-Bench 4.0
+### Terminal-Bench 4.1
 
 [SVG](charts/zh/pareto/帕累托_TB4终端榜.svg) · [PNG](charts/zh/pareto/帕累托_TB4终端榜.png) · [English SVG](charts/en/pareto/pareto-terminal-bench-4.svg) · [English PNG](charts/en/pareto/pareto-terminal-bench-4.png)
 
-![Terminal-Bench 4.0](charts/zh/pareto/帕累托_TB4终端榜.svg)
+![Terminal-Bench 4.1](charts/zh/pareto/帕累托_TB4终端榜.svg)
 
-Stanford、Harbor 和 Laude Institute 维护的 66 题官方榜（快照 2026-09-03），<!-- stat:configs_terminal_bench_4 -->38<!-- /stat --> 个公开配置全部收录。官方榜还没收的模型，补上厂商自报分并标 [self-reported]，例如 Cognition 发布博客里 SWE-2 · Devin Pro 的 27.3%。
+Stanford、Harbor 和 Laude Institute 维护的 66 题 Terminal-Bench 4.1 官方榜（快照 2026-12-01），<!-- stat:configs_terminal_bench_4 -->68<!-- /stat --> 个公开配置全部收录。
 
-### Terminal-Bench 4.0（AA）
+### Terminal-Bench 4.1（AA）
 
 [SVG](charts/zh/pareto/帕累托_TB4·AA榜.svg) · [PNG](charts/zh/pareto/帕累托_TB4·AA榜.png) · [English SVG](charts/en/pareto/pareto-aa-terminal-bench-4.svg) · [English PNG](charts/en/pareto/pareto-aa-terminal-bench-4.png)
 
-![Terminal-Bench 4.0（AA）](charts/zh/pareto/帕累托_TB4·AA榜.svg)
+![Terminal-Bench 4.1（AA）](charts/zh/pareto/帕累托_TB4·AA榜.svg)
 
-同样 66 道题，由 Artificial Analysis 用自家 harness 跑（快照 2026-09-23）。两个 TB4 榜不能混用：同配置对比，中位差约 2.6 分，个别差得多，比如 Grok 4.7 xhigh 在官方榜 37.58，这里只有 25.76。
+同样 66 道 Terminal-Bench 4.1 题，由 Artificial Analysis 用自家 harness 跑（快照 2026-12-03）。两个 Terminal-Bench 榜因 harness 差异不可混用。
+
+### FrontierCS 2
+
+[SVG](charts/zh/pareto/帕累托_FrontierCS2榜.svg) · [PNG](charts/zh/pareto/帕累托_FrontierCS2榜.png) · [English SVG](charts/en/pareto/pareto-frontier-cs-2.svg) · [English PNG](charts/en/pareto/pareto-frontier-cs-2.png)
+
+![FrontierCS 2](charts/zh/pareto/帕累托_FrontierCS2榜.svg)
+
+UC Berkeley BAIR 维护的 48 题计算机科学前沿研发基准（快照 2026-12-01），<!-- stat:configs_frontier_cs_2 -->25<!-- /stat --> 个公开模型 × harness 配置全部收录。采用官网主榜指标 FCI（FrontierCS Capabilities Index），通过率与单任务成本完整保留在配置存档中。
 
 ### DeepSWE v1.1
 
@@ -109,7 +119,7 @@ Stanford、Harbor 和 Laude Institute 维护的 66 题官方榜（快照 2026-09
 
 ![DeepSWE v1.1](charts/zh/pareto/帕累托_DeepSWE榜.svg)
 
-113 题的 Pass@1，官方行统一用 mini-swe-agent 跑（快照 2026-09-03）。厂商自报分作为补充收录，标 [self-reported]。
+113 题的 Pass@1，官方行统一用 mini-swe-agent 跑（快照 2026-09-22）。厂商自报分作为补充收录，标 [self-reported]。
 
 ## 全部套餐的单价与月额度
 

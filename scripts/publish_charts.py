@@ -9,12 +9,13 @@ BUILD = ROOT / '_build'
 CHARTS = ROOT / 'charts'
 BOARDS = {
     'AA智力榜': ('aa-intelligence', 'AA Intelligence'),
+    'AA全知榜': ('aa-omniscience', 'AA-Omniscience v1.1'),
     'AA编程Agent榜': ('aa-coding-agent', 'AA Coding Agent'),
     'CodeArena榜': ('code-arena', 'Code Arena'),
     'AgentArena榜': ('agent-arena', 'Agent Arena'),
-    'OpenDesign设计榜': ('open-design-arena', 'OpenDesign Arena'),
-    'TB4终端榜': ('terminal-bench-4', 'Terminal-Bench 4.0'),
-    'TB4·AA榜': ('aa-terminal-bench-4', 'Terminal-Bench 4.0 (AA)'),
+    'TB4终端榜': ('terminal-bench-4', 'Terminal-Bench 4.1'),
+    'TB4·AA榜': ('aa-terminal-bench-4', 'Terminal-Bench 4.1 (AA)'),
+    'FrontierCS2榜': ('frontier-cs-2', 'FrontierCS 2'),
     'DeepSWE榜': ('deepswe-1-1', 'DeepSWE v1.1'),
 }
 OVERVIEWS = [

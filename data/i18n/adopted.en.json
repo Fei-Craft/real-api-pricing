@@ -331,14 +331,6 @@
       "en": "3.054B→3.046B (2026-11-10, Anthropic tier): the maintainer's full 5h window worth $38.424 (read 133.1M×$0.2 + write 924.8K×$5 + output 359K×$20; the writes were 1h and are still priced at the 5-minute $5)/12.5pp, merged with #52 $587.52/183pp and the Reddit segment $40.48/13.333pp = $3.19119/pp → monthly $1276.48 ÷ $0.419/MTok. This window alone, 2.935B, does not replace the older samples. The merge with writes repriced at the 1h $8, 3.059B, is not adopted. The three-source merge at the panel's integer 13%, 3.039B, is not adopted. Max 20x's Pro leg stays #52+Reddit and does not take this window. Evidence: local-samples-round1-2026-11-09.json. Previous 30.54 decision — 2.899B→3.054B, 2026-09-29 decision: issue #52 (two Pro accounts polling seven_day % every 5 minutes, deduplicated by message.id, only segments where Opus 5.5 exceeds 95%) 1,396.81M raw = +183 weekly percentage points, list-price worth $587.52 (read $0.2 / 1h write $8 / 5m write $5 / in $4 / out $20); merged per percentage point with the original Reddit 5h segment (worth $40.48 / 13.333% of the week): ($40.48+$587.52)÷(13.333+183) = $3.19865/pp → $1,279.46/month ÷ Anthropic tier $0.419/MTok = 3.054B. #52 alone gives 30.65, the Reddit segment 28.98; raw-total basis 30.53 — writes fully at the 5m price would be 27.39, not adopted. Both high and xhigh show about $3.2 list dollars per 1%; effort only affects rate. Corroboration (recorded only, not weighted — 2026-09-30 decision closing PR #77): X @kanzakichiya ccusage two weeks 478.15M raw = 22%+47% of weeks (verbal), cache writes all 1h, worth at actual write prices $208.25 → $3.018/pp → 2.881B, within <7% of #52's $3.210/pp and the Reddit segment's $3.036/pp; the three sources merged per pp give 3.009B, and 2.452B with writes at 5m — neither adopted (claude-adoption-round11-2026-09-30.json). Evidence: community-issues-round1-2026-09-29.json."
     },
     {
-      "zh": "维护者本机 Claude Code：2026-11-09 19:56–20:19 PT，44 次 claude-fable-5-2（入 89 / 出 60,022 / 缓存读 9,410,355 / 1h 缓存写 282,950）；同一 5h 窗 15%→64%（+49pp）、同一周条 22%→29%（+7pp）；local-samples-round1-2026-11-09.json；https://platform.claude.com/docs/en/about-claude/pricing",
-      "en": "Maintainer's local Claude Code: 2026-11-09 19:56-20:19 PT, 44 claude-fable-5-2 calls (input 89 / output 60,022 / cache read 9,410,355 / 1h cache write 282,950); the same 5h window 15%→64% (+49pp) and the same weekly bar 22%→29% (+7pp); local-samples-round1-2026-11-09.json; https://platform.claude.com/docs/en/about-claude/pricing"
-    },
-    {
-      "zh": "新增7.82亿（2026-11-10，Anthropic 档，medium）：段 worth $8.8109（读 9.410M×$0.20＋1h 写 0.283M×$16＋入 89×$8＋出 0.060M×$40）÷7pp×4周＝月$503.48 ÷ Anthropic 档 $0.644/MTok（5 分钟写价 $10）。没有上一条 Fable 5.2 样本可并，这一条就是该点的全部权重；不替换 claude_pro × claude-opus-5.5。raw 口径 5.57亿留作对照。5h 窗 +49pp 与周 +7pp 之比是 7。7pp ±0.5 对应 7.30~8.42亿。50% 周帽不套（读到的是主周条，没有单独的 Fable 子条）；若套帽为 3.91亿，不采。n=1、整数读数，且 token 日志与额度条不是同一库 → medium。",
-      "en": "New 782M (2026-11-10, Anthropic tier, medium): segment worth $8.8109 (read 9.410M×$0.20 + 1h write 0.283M×$16 + input 89×$8 + output 0.060M×$40) ÷7pp ×4 weeks = monthly $503.48 ÷ Anthropic-tier $0.644/MTok (5-minute write price $10). There is no earlier Fable 5.2 sample to merge, so this segment is the whole weight; this does not replace claude_pro × claude-opus-5.5. Raw basis 557M kept for comparison. The 5h window's +49pp over the week's +7pp is 7. 7pp ±0.5 spans 730M~842M. The 50% weekly cap is not applied (the reading is the main weekly bar, with no separate Fable sub-bar); applying the cap would be 391M, not adopted. n=1 and integer readings, and the token log is not the same store as the quota bar → medium."
-    },
-    {
       "zh": "X @leo114119 推文（维护者提供截图）：Claude Team「6.25x」席第三方 relay 使用统计，7d 窗 Opus 5.5 共 4,091,470,718 raw（12,836 次请求；命中读 40.29亿/创建写 4923.9万/新增输入 2.6万/输出 1341.6万，hit 98.8%），帖主称整周用满；面板总成本 $1,320.3794；https://claude.com/pricing（Premium 席 $125/月付、$100/月年付）；claude-team-opus55-round1-2026-10-06.json",
       "en": "X @leo114119 post (screenshot provided by maintainer): third-party relay usage stats for a Claude Team \"6.25x\" seat; 7-day window Opus 5.5 total 4,091,470,718 raw (12,836 requests; cache-read hits 4.029B / cache create-writes 49239K / new inputs 26K / outputs 13416K, hit 98.8%); poster claims the week was fully used; panel total cost $1,320.3794; https://claude.com/pricing (Premium seat $125/mo monthly, $100/mo annual); claude-team-opus55-round1-2026-10-06.json"
     },
@@ -2051,14 +2043,6 @@
       "en": "List cached 0.075/in 1.5/out 7.5 * project standard workload 97.0%/2.50%/0.50%"
     },
     {
-      "zh": "厂商自报，非 tbench.ai 官方榜运行。Cognition 博客 Coding benchmark results 表 Terminal-Bench 4 列 27.3%。同表 Astra/Sol/Grok 4.6 与官方榜一致，Fable 5.1 55.8 与官方榜 57.88 不一致。无 CI、无成本/token 数据。见 devin-swe2-round1-2026-09-12.json。",
-      "en": "Vendor self-report, not an official tbench.ai leaderboard run. The Cognition blog's Coding benchmark results table lists Terminal-Bench 4 at 27.3%. The same table's Astra/Sol/Grok 4.6 agree with the official leaderboard; Fable 5.1's 55.8 does not match the official 57.88. No CI, no cost/token data. See devin-swe2-round1-2026-09-12.json."
-    },
-    {
-      "zh": "厂商自报，非 tbench.ai 官方榜运行。HF 模型卡 Terminal-Bench 4.0 列 42.3。",
-      "en": "Vendor self-report, not an official tbench.ai leaderboard run. The HF model card lists Terminal-Bench 4.0 at 42.3."
-    },
-    {
       "zh": "官方模型卡（MIT）第 3 节 Evaluation Results 表 DeepSWE v1.1 行：Pro 71.9 / Flash 67.9 / V2.5 Pro 19.0。同一模型的 DeepSWE 数字有三个互相矛盾的口径，按只记录不择一的规矩全部登记：①模型卡 71.9（本档采用，与 DeepSeek V4.1 Flash 自报同为模型卡口径）；②官方发布页 mimo.mi.com/docs/en-US/news/latest/v2-6 记 RL 曲线 58.4→72.6；③第三方 orcarouter 读小米 Live 面板终点 72.57（面板图注 mini-swe-agent, avg@3）。差异来自 checkpoint 选取、取整与 avg@k，②③未采用。官方榜无 MiMo 行。",
       "en": "The official model card (MIT), section 3 Evaluation Results table, DeepSWE v1.1 row: Pro 71.9 / Flash 67.9 / V2.5 Pro 19.0. The same model has three mutually contradictory DeepSWE figures; per the record-all-choose-none rule all three are registered: ①the model card 71.9 (adopted for this tier — the same model-card basis as DeepSeek V4.1 Flash's self-report); ②the official release page mimo.mi.com/docs/en-US/news/latest/v2-6 records an RL curve 58.4→72.6; ③the third-party orcarouter read the Xiaomi Live panel endpoint 72.57 (panel captioned mini-swe-agent, avg@3). The differences come from checkpoint selection, rounding and avg@k; ② and ③ were not adopted. The official board has no MiMo row."
     },
@@ -2079,12 +2063,20 @@
       "en": "Artificial Analysis independent Terminal-Bench 4.1 run on AA's own harness (replacing TB 4.0 from v5.0.2; scores['terminalbench-4-1'] x 100); tracked separately from the official tbench.ai leaderboard."
     },
     {
-      "zh": "官方 Terminal-Bench 4.0 榜单行；分数属于该 harness × 模型 × effort 的具体配置。",
-      "en": "Official Terminal-Bench 4.0 leaderboard row; score belongs to this harness × model × effort configuration."
+      "zh": "AA-Omniscience v1.1 主榜核心指标为 Net Score（-100~100；0 表示正确与错误相等，负值表示错误多于正确）。score 取 models 载荷 omniscience 原始净分；secondary 中 accuracy/non-hallucination 均为 fraction×100。",
+      "en": "The main metric on AA-Omniscience v1.1 is Net Score (-100 to 100; 0 means equal correct and wrong answers, and negative values mean more wrong than correct). score uses the raw omniscience net score from the models payload; accuracy and non-hallucination in secondary are fraction x 100."
     },
     {
       "zh": "Coding Agent Index v2.1（FrontierCode v2.0 + SWE-Atlas-QnA + Terminal-Bench v4 等权）。分数属于该命名 agent/harness × 模型配置；indexScore 以百分数存储（原始小数 ×100）。",
       "en": "Coding Agent Index v2.1 (FrontierCode v2.0 + SWE-Atlas-QnA + Terminal-Bench v4 equal weight). Score belongs to this named agent/harness × model configuration; indexScore stored as percent (raw fraction × 100)."
+    },
+    {
+      "zh": "Terminal-Bench 4.1 官方榜记录；分数属于对应的 harness × 模型 × 推理强度配置。",
+      "en": "Official Terminal-Bench 4.1 leaderboard row; score belongs to this harness × model × effort configuration."
+    },
+    {
+      "zh": "FrontierCS 2 官方榜配置；分数为主榜核心指标 FCI。该记录对应具体的模型 × Agent 框架配置。",
+      "en": "Official FrontierCS 2 leaderboard configuration; score is FCI, the site’s stated main leaderboard number. The row is specific to this model × agent harness configuration."
     }
   ]
 }
