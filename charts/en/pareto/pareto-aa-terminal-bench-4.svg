@@ -8,8 +8,8 @@
 <path d="M61 147 Q197 141 343 147" stroke="#9FDDD0" stroke-width="17" stroke-linecap="round" opacity=".55" fill="none"/>
 <text x="56.000" y="146.000" font-size="44" fill="#35483E" text-anchor="start" font-weight="400" class="serif" font-style="italic">Pareto frontier</text>
 <text x="384.000" y="143.000" font-size="16" fill="#858B81" text-anchor="start" font-weight="300" >Pareto frontier · Full</text>
-<text x="1388.000" y="76.000" font-size="31" fill="#343A33" text-anchor="end" font-weight="400" class="serif">TB4 (AA)</text>
-<text x="1388.000" y="107.000" font-size="12" fill="#737771" text-anchor="end" font-weight="400" >Leaderboard snapshot  2026-12-02</text>
+<text x="1388.000" y="76.000" font-size="31" fill="#343A33" text-anchor="end" font-weight="400" class="serif">TB4.1 (AA)</text>
+<text x="1388.000" y="107.000" font-size="12" fill="#737771" text-anchor="end" font-weight="400" >Leaderboard snapshot  2026-12-03</text>
 <text x="1388.000" y="136.000" font-size="12" fill="#737771" text-anchor="end" font-weight="400" >Resolution Rate %</text>
 <rect x="40" y="184" width="1360" height="612" rx="20" fill="#FFFFFF"/>
 <path d="M1107.382 233V705" stroke="#E8EBE7" stroke-dasharray="2 7" opacity=".8"/>
@@ -125,9 +125,6 @@
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#CC5A2E" opacity=".68"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.0065659882" data-score="59.596" data-x="847.117" data-y="313.201" transform="translate(847.117 313.201)"><title>Claude Opus 5.5 · Pro · $0.00657/MTok · 59.596 · highArtificial Analysis - Claude Opus 5.5 (xhigh) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
-<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#CC5A2E" opacity=".68"/>
-</g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.025575448" data-score="61.6162" data-x="659.069" data-y="300.139" transform="translate(659.069 300.139)"><title>Claude Fable 5.2 · Pro · $0.02558/MTok · 61.6162 · mediumArtificial Analysis - Claude Fable 5.2 (max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#CC5A2E" opacity=".68"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.0099166997" data-score="59.596" data-x="790.095" data-y="313.201" transform="translate(790.095 313.201)"><title>Claude Opus 5.5 · Team Premium · $0.00992/MTok · 59.596 · lowArtificial Analysis - Claude Opus 5.5 (xhigh) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
@@ -347,6 +344,9 @@
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.012348728" data-score="37.8788" data-x="759.761" data-y="453.619" transform="translate(759.761 453.619)"><title>Hy4 · OpenCode Go · $0.01235/MTok · 37.8788 · mediumArtificial Analysis - Tencent Hy4 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#0F766E" opacity=".68"/>
 </g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0006065017" data-score="17.1717" data-x="1176.537" data-y="587.506" transform="translate(1176.537 587.506)"><title>Hy4 Flash · OpenCode Go · $0.00061/MTok · 17.1717 · mediumArtificial Analysis - Tencent Hy4 Flash · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#0F766E" opacity=".68"/>
+</g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.090334237" data-score="44.4444" data-x="484.553" data-y="411.168" transform="translate(484.553 411.168)"><title>Step 5 · OpenCode Go · $0.09033/MTok · 44.4444 · mediumArtificial Analysis - Step 5 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#0F766E" opacity=".68"/>
 </g>
@@ -384,6 +384,9 @@
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#DBA6FA" opacity=".68" stroke="#9571AA" stroke-width=".9"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.0044399059" data-score="41.9192" data-x="901.229" data-y="427.495" transform="translate(901.229 427.495)"><title>Muse Ember · Command Code GOAT · $0.00444/MTok · 41.9192 · mediumArtificial Analysis - Muse Ember (max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#DBA6FA" opacity=".68" stroke="#9571AA" stroke-width=".9"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0040433447" data-score="17.1717" data-x="914.169" data-y="587.506" transform="translate(914.169 587.506)"><title>Hy4 Flash · Command Code GOAT · $0.00404/MTok · 17.1717 · mediumArtificial Analysis - Tencent Hy4 Flash · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#DBA6FA" opacity=".68" stroke="#9571AA" stroke-width=".9"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.03705076" data-score="37.8788" data-x="607.808" data-y="453.619" transform="translate(607.808 453.619)"><title>Hy4 · Command Code GOAT · $0.03705/MTok · 37.8788 · mediumArtificial Analysis - Tencent Hy4 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
@@ -745,7 +748,7 @@
 <path d="M513.52 849l5 5-5 5-5-5Z" fill="none" stroke="#8B958D" stroke-width="1.2"/>
 <text x="527.520" y="858.000" font-size="12" fill="#687168" text-anchor="start" font-weight="400" >Metered API</text>
 <text x="56.000" y="898.000" font-size="12" fill="#727B72" text-anchor="start" font-weight="400" >Default month = 4 weeks; Kimi pool = 5×, Droid = 2× weekly · Dollar/credit: 97% cache / 2.5% input / 0.5% output · Direct totals unchanged</text>
-<text x="1384.000" y="898.000" font-size="12" fill="#727B72" text-anchor="end" font-weight="400" >186 subscription positions / 17 API positions / 4 frontier positions</text>
+<text x="1384.000" y="898.000" font-size="12" fill="#727B72" text-anchor="end" font-weight="400" >187 subscription positions / 17 API positions / 4 frontier positions</text>
 <text x="56.000" y="922.000" font-size="11" fill="#929A90" text-anchor="start" font-weight="400" >Highest archived configuration reference; harness and effort shown. Product/quota alignment unverified, not channel measurements.</text>
 <text x="56.000" y="943.000" font-size="11" fill="#929A90" text-anchor="start" font-weight="400" >Subscriptions and metered APIs share one frontier; line segments are visual guides, not purchasable plans.</text>
 <text x="1384.000" y="943.000" font-size="11" fill="#929A90" text-anchor="end" font-weight="400" >artificialanalysis.ai/leaderboards/models</text>

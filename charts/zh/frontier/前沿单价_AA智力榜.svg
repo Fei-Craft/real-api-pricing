@@ -39,8 +39,8 @@ z
    <g id="matplotlib.axis_1">
     <g id="xtick_1">
      <g id="line2d_1">
-      <path d="M 658.808553 576 
-L 658.808553 136.8 
+      <path d="M 616.608868 576 
+L 616.608868 136.8 
 " clip-path="url(#p6354b7e420)" style="fill: none; stroke: #e3e6e8; stroke-width: 0.7; stroke-linecap: square"/>
      </g>
      <g id="line2d_2">
@@ -50,12 +50,12 @@ L 0 3.5
 " style="stroke: #000000; stroke-width: 0.8"/>
       </defs>
       <g>
-       <use xlink:href="#m2b7ba54e60" x="658.808553" y="576" style="stroke: #000000; stroke-width: 0.8"/>
+       <use xlink:href="#m2b7ba54e60" x="616.608868" y="576" style="stroke: #000000; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_1">
       <!-- $\mathdefault{10^{-3}}$ -->
-      <g transform="translate(649.158553 592.4) scale(0.1 -0.1)">
+      <g transform="translate(606.958868 592.4) scale(0.1 -0.1)">
        <defs>
         <path id="NotoSansCJKsc-Regular-12" d="M 563 0 
 L 3136 0 
@@ -120,18 +120,18 @@ z
     </g>
     <g id="xtick_2">
      <g id="line2d_3">
-      <path d="M 923.323654 576 
-L 923.323654 136.8 
+      <path d="M 826.728311 576 
+L 826.728311 136.8 
 " clip-path="url(#p6354b7e420)" style="fill: none; stroke: #e3e6e8; stroke-width: 0.7; stroke-linecap: square"/>
      </g>
      <g id="line2d_4">
       <g>
-       <use xlink:href="#m2b7ba54e60" x="923.323654" y="576" style="stroke: #000000; stroke-width: 0.8"/>
+       <use xlink:href="#m2b7ba54e60" x="826.728311" y="576" style="stroke: #000000; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_2">
       <!-- $\mathdefault{10^{-2}}$ -->
-      <g transform="translate(913.673654 592.4) scale(0.1 -0.1)">
+      <g transform="translate(817.078311 592.4) scale(0.1 -0.1)">
        <defs>
         <path id="NotoSansCJKsc-Regular-13" d="M 282 0 
 L 3232 0 
@@ -158,18 +158,18 @@ z
     </g>
     <g id="xtick_3">
      <g id="line2d_5">
-      <path d="M 1187.838754 576 
-L 1187.838754 136.8 
+      <path d="M 1036.847754 576 
+L 1036.847754 136.8 
 " clip-path="url(#p6354b7e420)" style="fill: none; stroke: #e3e6e8; stroke-width: 0.7; stroke-linecap: square"/>
      </g>
      <g id="line2d_6">
       <g>
-       <use xlink:href="#m2b7ba54e60" x="1187.838754" y="576" style="stroke: #000000; stroke-width: 0.8"/>
+       <use xlink:href="#m2b7ba54e60" x="1036.847754" y="576" style="stroke: #000000; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_3">
       <!-- $\mathdefault{10^{-1}}$ -->
-      <g transform="translate(1178.188754 592.3) scale(0.1 -0.1)">
+      <g transform="translate(1027.197754 592.3) scale(0.1 -0.1)">
        <use xlink:href="#NotoSansCJKsc-Regular-12" transform="translate(0 0.392188)"/>
        <use xlink:href="#NotoSansCJKsc-Regular-11" transform="translate(55.499954 0.392188)"/>
        <use xlink:href="#NotoSansCJKsc-Regular-33f" transform="translate(111.95694 41.692188) scale(0.7)"/>
@@ -178,81 +178,122 @@ L 1187.838754 136.8
      </g>
     </g>
     <g id="xtick_4">
-     <g id="line2d_7"/>
+     <g id="line2d_7">
+      <path d="M 1246.967198 576 
+L 1246.967198 136.8 
+" clip-path="url(#p6354b7e420)" style="fill: none; stroke: #e3e6e8; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#m2b7ba54e60" x="1246.967198" y="576" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <!-- $\mathdefault{10^{0}}$ -->
+      <g transform="translate(1239.267198 592.4) scale(0.1 -0.1)">
+       <use xlink:href="#NotoSansCJKsc-Regular-12" transform="translate(0 0.484375)"/>
+       <use xlink:href="#NotoSansCJKsc-Regular-11" transform="translate(55.499954 0.484375)"/>
+       <use xlink:href="#NotoSansCJKsc-Regular-11" transform="translate(111.95694 41.784375) scale(0.7)"/>
+      </g>
+     </g>
     </g>
     <g id="xtick_5">
-     <g id="line2d_8"/>
-    </g>
-    <g id="xtick_6">
      <g id="line2d_9"/>
     </g>
-    <g id="xtick_7">
+    <g id="xtick_6">
      <g id="line2d_10"/>
     </g>
-    <g id="xtick_8">
+    <g id="xtick_7">
      <g id="line2d_11"/>
     </g>
-    <g id="xtick_9">
+    <g id="xtick_8">
      <g id="line2d_12"/>
     </g>
-    <g id="xtick_10">
+    <g id="xtick_9">
      <g id="line2d_13"/>
     </g>
-    <g id="xtick_11">
+    <g id="xtick_10">
      <g id="line2d_14"/>
     </g>
-    <g id="xtick_12">
+    <g id="xtick_11">
      <g id="line2d_15"/>
     </g>
-    <g id="xtick_13">
+    <g id="xtick_12">
      <g id="line2d_16"/>
     </g>
-    <g id="xtick_14">
+    <g id="xtick_13">
      <g id="line2d_17"/>
     </g>
-    <g id="xtick_15">
+    <g id="xtick_14">
      <g id="line2d_18"/>
     </g>
-    <g id="xtick_16">
+    <g id="xtick_15">
      <g id="line2d_19"/>
     </g>
-    <g id="xtick_17">
+    <g id="xtick_16">
      <g id="line2d_20"/>
     </g>
-    <g id="xtick_18">
+    <g id="xtick_17">
      <g id="line2d_21"/>
     </g>
-    <g id="xtick_19">
+    <g id="xtick_18">
      <g id="line2d_22"/>
     </g>
-    <g id="xtick_20">
+    <g id="xtick_19">
      <g id="line2d_23"/>
     </g>
-    <g id="xtick_21">
+    <g id="xtick_20">
      <g id="line2d_24"/>
     </g>
-    <g id="xtick_22">
+    <g id="xtick_21">
      <g id="line2d_25"/>
     </g>
-    <g id="xtick_23">
+    <g id="xtick_22">
      <g id="line2d_26"/>
     </g>
-    <g id="xtick_24">
+    <g id="xtick_23">
      <g id="line2d_27"/>
     </g>
-    <g id="xtick_25">
+    <g id="xtick_24">
      <g id="line2d_28"/>
     </g>
-    <g id="xtick_26">
+    <g id="xtick_25">
      <g id="line2d_29"/>
     </g>
-    <g id="xtick_27">
+    <g id="xtick_26">
      <g id="line2d_30"/>
     </g>
-    <g id="xtick_28">
+    <g id="xtick_27">
      <g id="line2d_31"/>
     </g>
-    <g id="text_4">
+    <g id="xtick_28">
+     <g id="line2d_32"/>
+    </g>
+    <g id="xtick_29">
+     <g id="line2d_33"/>
+    </g>
+    <g id="xtick_30">
+     <g id="line2d_34"/>
+    </g>
+    <g id="xtick_31">
+     <g id="line2d_35"/>
+    </g>
+    <g id="xtick_32">
+     <g id="line2d_36"/>
+    </g>
+    <g id="xtick_33">
+     <g id="line2d_37"/>
+    </g>
+    <g id="xtick_34">
+     <g id="line2d_38"/>
+    </g>
+    <g id="xtick_35">
+     <g id="line2d_39"/>
+    </g>
+    <g id="xtick_36">
+     <g id="line2d_40"/>
+    </g>
+    <g id="text_5">
      <!-- 真实单价（美元 / 百万 token，对数轴） -->
      <g transform="translate(773.198594 612.4) scale(0.1 -0.1)">
       <defs>
@@ -921,8 +962,8 @@ z
    </g>
    <g id="matplotlib.axis_2">
     <g id="ytick_1">
-     <g id="line2d_32"/>
-     <g id="text_5">
+     <g id="line2d_41"/>
+     <g id="text_6">
       <!-- 01. Claude Max 5x (9/14+) -->
       <g transform="translate(304.429375 189.67976) scale(0.12 -0.12)">
        <defs>
@@ -1287,8 +1328,8 @@ z
      </g>
     </g>
     <g id="ytick_2">
-     <g id="line2d_33"/>
-     <g id="text_6">
+     <g id="line2d_42"/>
+     <g id="text_7">
       <!-- 02. Step Plan Max (老客 ¥699) 闲时 -->
       <g transform="translate(257.245 257.05024) scale(0.12 -0.12)">
        <defs>
@@ -1664,8 +1705,8 @@ z
      </g>
     </g>
     <g id="ytick_3">
-     <g id="line2d_34"/>
-     <g id="text_7">
+     <g id="line2d_43"/>
+     <g id="text_8">
       <!-- 03. Claude Max 5x (9/14+) -->
       <g transform="translate(304.429375 324.818221) scale(0.12 -0.12)">
        <defs>
@@ -1744,8 +1785,8 @@ z
      </g>
     </g>
     <g id="ytick_4">
-     <g id="line2d_35"/>
-     <g id="text_8">
+     <g id="line2d_44"/>
+     <g id="text_9">
       <!-- 04. Claude Max 5x (9/14+) -->
       <g transform="translate(304.429375 392.387452) scale(0.12 -0.12)">
        <use xlink:href="#NotoSansCJKsc-Regular-f6b1"/>
@@ -1833,8 +1874,8 @@ z
      </g>
     </g>
     <g id="ytick_5">
-     <g id="line2d_36"/>
-     <g id="text_9">
+     <g id="line2d_45"/>
+     <g id="text_10">
       <!-- 05. Google AI Ultra 20x -->
       <g transform="translate(320.77375 459.632308) scale(0.12 -0.12)">
        <defs>
@@ -2034,10 +2075,10 @@ z
      </g>
     </g>
     <g id="ytick_6">
-     <g id="line2d_37"/>
-     <g id="text_10">
-      <!-- 06. Claude Pro -->
-      <g transform="translate(364.9825 527.981538) scale(0.12 -0.12)">
+     <g id="line2d_46"/>
+     <g id="text_11">
+      <!-- 06. Devin Max -->
+      <g transform="translate(369.255625 527.981538) scale(0.12 -0.12)">
        <defs>
         <path id="NotoSansCJKsc-Regular-f6b7" d="M 1920 -83 
 C 2650 -83 3264 506 3264 1376 
@@ -2057,21 +2098,48 @@ C 2720 774 2368 378 1914 378
 C 1338 378 986 851 909 1741 
 z
 " transform="scale(0.015625)"/>
+        <path id="NotoSansCJKsc-Regular-25" d="M 646 0 
+L 1843 0 
+C 3258 0 4026 877 4026 2362 
+C 4026 3859 3258 4691 1818 4691 
+L 646 4691 
+L 646 0 
+z
+M 1235 486 
+L 1235 4211 
+L 1766 4211 
+C 2874 4211 3418 3552 3418 2362 
+C 3418 1178 2874 486 1766 486 
+L 1235 486 
+z
+" transform="scale(0.015625)"/>
+        <path id="NotoSansCJKsc-Regular-57" d="M 1338 0 
+L 2022 0 
+L 3251 3475 
+L 2675 3475 
+L 2016 1498 
+C 1914 1158 1798 806 1696 474 
+L 1664 474 
+C 1562 806 1453 1158 1344 1498 
+L 691 3475 
+L 83 3475 
+L 1338 0 
+z
+" transform="scale(0.015625)"/>
        </defs>
        <use xlink:href="#NotoSansCJKsc-Regular-f6b1"/>
        <use xlink:href="#NotoSansCJKsc-Regular-f6b7" transform="translate(55.5 0)"/>
        <use xlink:href="#NotoSansCJKsc-Regular-f" transform="translate(111 0)"/>
        <use xlink:href="#NotoSansCJKsc-Regular-1" transform="translate(138.796875 0)"/>
-       <use xlink:href="#NotoSansCJKsc-Regular-24" transform="translate(161.203125 0)"/>
-       <use xlink:href="#NotoSansCJKsc-Regular-4d" transform="translate(225 0)"/>
-       <use xlink:href="#NotoSansCJKsc-Regular-42" transform="translate(253.40625 0)"/>
-       <use xlink:href="#NotoSansCJKsc-Regular-56" transform="translate(309.703125 0)"/>
-       <use xlink:href="#NotoSansCJKsc-Regular-45" transform="translate(370.40625 0)"/>
-       <use xlink:href="#NotoSansCJKsc-Regular-46" transform="translate(432.40625 0)"/>
-       <use xlink:href="#NotoSansCJKsc-Regular-1" transform="translate(487.8125 0)"/>
-       <use xlink:href="#NotoSansCJKsc-Regular-31" transform="translate(510.21875 0)"/>
-       <use xlink:href="#NotoSansCJKsc-Regular-53" transform="translate(573.515625 0)"/>
-       <use xlink:href="#NotoSansCJKsc-Regular-50" transform="translate(611.21875 0)"/>
+       <use xlink:href="#NotoSansCJKsc-Regular-25" transform="translate(161.203125 0)"/>
+       <use xlink:href="#NotoSansCJKsc-Regular-46" transform="translate(230 0)"/>
+       <use xlink:href="#NotoSansCJKsc-Regular-57" transform="translate(285.90625 0)"/>
+       <use xlink:href="#NotoSansCJKsc-Regular-4a" transform="translate(338 0)"/>
+       <use xlink:href="#NotoSansCJKsc-Regular-4f" transform="translate(365.5 0)"/>
+       <use xlink:href="#NotoSansCJKsc-Regular-1" transform="translate(426.5 0)"/>
+       <use xlink:href="#NotoSansCJKsc-Regular-2e" transform="translate(448.90625 0)"/>
+       <use xlink:href="#NotoSansCJKsc-Regular-42" transform="translate(530.109375 0)"/>
+       <use xlink:href="#NotoSansCJKsc-Regular-59" transform="translate(586.40625 0)"/>
       </g>
       <!-- Claude Fable 5.2 (max) -->
       <g transform="translate(319.33375 539.981538) scale(0.12 -0.12)">
@@ -2139,68 +2207,68 @@ z
    </g>
    <g id="patch_3">
     <path d="M 453.6 168.219692 
-L 512.282344 168.219692 
-L 512.282344 213.491077 
+L 500.214736 168.219692 
+L 500.214736 213.491077 
 L 453.6 213.491077 
 z
 " clip-path="url(#p6354b7e420)" style="fill: #cc5a2e"/>
    </g>
    <g id="patch_4">
     <path d="M 453.6 235.788923 
-L 762.186178 235.788923 
-L 762.186178 281.060308 
+L 698.727616 235.788923 
+L 698.727616 281.060308 
 L 453.6 281.060308 
 z
 " clip-path="url(#p6354b7e420)" style="fill: #00f4e5"/>
    </g>
    <g id="patch_5">
     <path d="M 453.6 303.358154 
-L 774.061164 303.358154 
-L 774.061164 348.629538 
+L 708.160595 303.358154 
+L 708.160595 348.629538 
 L 453.6 348.629538 
 z
 " clip-path="url(#p6354b7e420)" style="fill: #cc5a2e"/>
    </g>
    <g id="patch_6">
     <path d="M 453.6 370.927385 
-L 853.688142 370.927385 
-L 853.688142 416.198769 
+L 771.412849 370.927385 
+L 771.412849 416.198769 
 L 453.6 416.198769 
 z
 " clip-path="url(#p6354b7e420)" style="fill: #cc5a2e"/>
    </g>
    <g id="patch_7">
     <path d="M 453.6 438.496615 
-L 932.952783 438.496615 
-L 932.952783 483.768 
+L 834.377278 438.496615 
+L 834.377278 483.768 
 L 453.6 483.768 
 z
 " clip-path="url(#p6354b7e420)" style="fill: #84cc16"/>
    </g>
    <g id="patch_8">
     <path d="M 453.6 506.065846 
-L 1031.199062 506.065846 
-L 1031.199062 551.337231 
+L 1080.323235 506.065846 
+L 1080.323235 551.337231 
 L 453.6 551.337231 
 z
-" clip-path="url(#p6354b7e420)" style="fill: #cc5a2e"/>
+" clip-path="url(#p6354b7e420)" style="fill: #a1a1aa"/>
    </g>
    <g id="patch_9">
     <path d="M 453.6 576 
 L 1270.08 576 
 " style="fill: none; stroke: #c3c9ce; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="text_11">
+   <g id="text_12">
     <g id="patch_10">
-     <path d="M 514.687984 203.120385 
-L 597.902984 203.120385 
-L 597.902984 178.590385 
-L 514.687984 178.590385 
+     <path d="M 501.922086 203.120385 
+L 585.137086 203.120385 
+L 585.137086 178.590385 
+L 501.922086 178.590385 
 z
 " style="fill: #ffffff; opacity: 0.72"/>
     </g>
     <!-- $0.00028  AN [L] -->
-    <g style="fill: #20252b" transform="translate(515.677984 189.260385) scale(0.11 -0.11)">
+    <g style="fill: #20252b" transform="translate(502.912086 189.260385) scale(0.11 -0.11)">
      <defs>
       <path id="NotoSansCJKsc-Regular-5" d="M 1594 -787 
 L 2016 -787 
@@ -2298,7 +2366,7 @@ z
      <use xlink:href="#NotoSansCJKsc-Regular-3e" transform="translate(704.703125 0)"/>
     </g>
     <!-- 得分: 36.535 -->
-    <g style="fill: #20252b" transform="translate(515.677984 200.810385) scale(0.11 -0.11)">
+    <g style="fill: #20252b" transform="translate(502.912086 200.810385) scale(0.11 -0.11)">
      <defs>
       <path id="NotoSansCJKsc-Regular-4402" d="M 3085 3949 
 L 5203 3949 
@@ -2436,17 +2504,17 @@ z
      <use xlink:href="#NotoSansCJKsc-Regular-16" transform="translate(500 0)"/>
     </g>
    </g>
-   <g id="text_12">
+   <g id="text_13">
     <g id="patch_11">
-     <path d="M 764.591818 270.689615 
-L 848.753849 270.689615 
-L 848.753849 246.159615 
-L 764.591818 246.159615 
+     <path d="M 700.434966 270.689615 
+L 784.596998 270.689615 
+L 784.596998 246.159615 
+L 700.434966 246.159615 
 z
 " style="fill: #ffffff; opacity: 0.72"/>
     </g>
     <!-- $0.00246  SF [M] -->
-    <g style="fill: #20252b" transform="translate(765.581818 256.829615) scale(0.11 -0.11)">
+    <g style="fill: #20252b" transform="translate(701.424966 256.829615) scale(0.11 -0.11)">
      <use xlink:href="#NotoSansCJKsc-Regular-5"/>
      <use xlink:href="#NotoSansCJKsc-Regular-f6b1" transform="translate(55.5 0)"/>
      <use xlink:href="#NotoSansCJKsc-Regular-f" transform="translate(111 0)"/>
@@ -2465,7 +2533,7 @@ z
      <use xlink:href="#NotoSansCJKsc-Regular-3e" transform="translate(713.3125 0)"/>
     </g>
     <!-- 得分: 40.3986 -->
-    <g style="fill: #20252b" transform="translate(765.581818 268.379615) scale(0.11 -0.11)">
+    <g style="fill: #20252b" transform="translate(701.424966 268.379615) scale(0.11 -0.11)">
      <defs>
       <path id="NotoSansCJKsc-Regular-15" d="M 2176 0 
 L 2726 0 
@@ -2528,17 +2596,17 @@ z
      <use xlink:href="#NotoSansCJKsc-Regular-17" transform="translate(555.5 0)"/>
     </g>
    </g>
-   <g id="text_13">
+   <g id="text_14">
     <g id="patch_12">
-     <path d="M 776.466804 338.258846 
-L 859.681804 338.258846 
-L 859.681804 313.728846 
-L 776.466804 313.728846 
+     <path d="M 709.867946 338.258846 
+L 793.082946 338.258846 
+L 793.082946 313.728846 
+L 709.867946 313.728846 
 z
 " style="fill: #ffffff; opacity: 0.72"/>
     </g>
     <!-- $0.00273  AN [L] -->
-    <g style="fill: #20252b" transform="translate(777.456804 324.398846) scale(0.11 -0.11)">
+    <g style="fill: #20252b" transform="translate(710.857946 324.398846) scale(0.11 -0.11)">
      <defs>
       <path id="NotoSansCJKsc-Regular-f6b8" d="M 1267 0 
 L 1875 0 
@@ -2569,7 +2637,7 @@ z
      <use xlink:href="#NotoSansCJKsc-Regular-3e" transform="translate(704.703125 0)"/>
     </g>
     <!-- 得分: 54.7282 -->
-    <g style="fill: #20252b" transform="translate(777.456804 335.948846) scale(0.11 -0.11)">
+    <g style="fill: #20252b" transform="translate(710.857946 335.948846) scale(0.11 -0.11)">
      <defs>
       <path id="NotoSansCJKsc-Regular-18" d="M 1267 0 
 L 1875 0 
@@ -2595,17 +2663,17 @@ z
      <use xlink:href="#NotoSansCJKsc-Regular-13" transform="translate(555.5 0)"/>
     </g>
    </g>
-   <g id="text_14">
+   <g id="text_15">
     <g id="patch_13">
-     <path d="M 856.093781 405.828077 
-L 942.268469 405.828077 
-L 942.268469 381.298077 
-L 856.093781 381.298077 
+     <path d="M 773.120199 405.828077 
+L 859.294887 405.828077 
+L 859.294887 381.298077 
+L 773.120199 381.298077 
 z
 " style="fill: #ffffff; opacity: 0.72"/>
     </g>
     <!-- $0.00545  AN [M] -->
-    <g style="fill: #20252b" transform="translate(857.083781 391.968077) scale(0.11 -0.11)">
+    <g style="fill: #20252b" transform="translate(774.110199 391.968077) scale(0.11 -0.11)">
      <use xlink:href="#NotoSansCJKsc-Regular-5"/>
      <use xlink:href="#NotoSansCJKsc-Regular-f6b1" transform="translate(55.5 0)"/>
      <use xlink:href="#NotoSansCJKsc-Regular-f" transform="translate(111 0)"/>
@@ -2624,7 +2692,7 @@ z
      <use xlink:href="#NotoSansCJKsc-Regular-3e" transform="translate(731.609375 0)"/>
     </g>
     <!-- 得分: 59.125 -->
-    <g style="fill: #20252b" transform="translate(857.083781 403.518077) scale(0.11 -0.11)">
+    <g style="fill: #20252b" transform="translate(774.110199 403.518077) scale(0.11 -0.11)">
      <use xlink:href="#NotoSansCJKsc-Regular-4402"/>
      <use xlink:href="#NotoSansCJKsc-Regular-2b87" transform="translate(100 0)"/>
      <use xlink:href="#NotoSansCJKsc-Regular-1b" transform="translate(200 0)"/>
@@ -2637,17 +2705,17 @@ z
      <use xlink:href="#NotoSansCJKsc-Regular-16" transform="translate(500 0)"/>
     </g>
    </g>
-   <g id="text_15">
+   <g id="text_16">
     <g id="patch_14">
-     <path d="M 935.358423 473.397308 
-L 1020.952173 473.397308 
-L 1020.952173 448.867308 
-L 935.358423 448.867308 
+     <path d="M 836.084629 473.397308 
+L 921.678379 473.397308 
+L 921.678379 448.867308 
+L 836.084629 448.867308 
 z
 " style="fill: #ffffff; opacity: 0.72"/>
     </g>
     <!-- $0.01087  GE [M] -->
-    <g style="fill: #20252b" transform="translate(936.348423 459.537308) scale(0.11 -0.11)">
+    <g style="fill: #20252b" transform="translate(837.074629 459.537308) scale(0.11 -0.11)">
      <defs>
       <path id="NotoSansCJKsc-Regular-26" d="M 646 0 
 L 3418 0 
@@ -2683,7 +2751,7 @@ z
      <use xlink:href="#NotoSansCJKsc-Regular-3e" transform="translate(726.328125 0)"/>
     </g>
     <!-- 得分: 61.5498 -->
-    <g style="fill: #20252b" transform="translate(936.348423 471.087308) scale(0.11 -0.11)">
+    <g style="fill: #20252b" transform="translate(837.074629 471.087308) scale(0.11 -0.11)">
      <use xlink:href="#NotoSansCJKsc-Regular-4402"/>
      <use xlink:href="#NotoSansCJKsc-Regular-2b87" transform="translate(100 0)"/>
      <use xlink:href="#NotoSansCJKsc-Regular-1b" transform="translate(200 0)"/>
@@ -2697,36 +2765,51 @@ z
      <use xlink:href="#NotoSansCJKsc-Regular-19" transform="translate(555.5 0)"/>
     </g>
    </g>
-   <g id="text_16">
+   <g id="text_17">
     <g id="patch_15">
-     <path d="M 1033.604701 540.966538 
-L 1119.779389 540.966538 
-L 1119.779389 516.436538 
-L 1033.604701 516.436538 
+     <path d="M 1082.030585 540.966538 
+L 1164.377616 540.966538 
+L 1164.377616 516.436538 
+L 1082.030585 516.436538 
 z
 " style="fill: #ffffff; opacity: 0.72"/>
     </g>
-    <!-- $0.02558  AN [M] -->
-    <g style="fill: #20252b" transform="translate(1034.594701 527.106538) scale(0.11 -0.11)">
+    <!-- $0.16103  DV [L] -->
+    <g style="fill: #20252b" transform="translate(1083.020585 527.106538) scale(0.11 -0.11)">
+     <defs>
+      <path id="NotoSansCJKsc-Regular-37" d="M 1504 0 
+L 2189 0 
+L 3680 4691 
+L 3078 4691 
+L 2323 2150 
+C 2163 1600 2048 1152 1869 602 
+L 1843 602 
+C 1670 1152 1549 1600 1389 2150 
+L 627 4691 
+L 6 4691 
+L 1504 0 
+z
+" transform="scale(0.015625)"/>
+     </defs>
      <use xlink:href="#NotoSansCJKsc-Regular-5"/>
      <use xlink:href="#NotoSansCJKsc-Regular-f6b1" transform="translate(55.5 0)"/>
      <use xlink:href="#NotoSansCJKsc-Regular-f" transform="translate(111 0)"/>
-     <use xlink:href="#NotoSansCJKsc-Regular-f6b1" transform="translate(138.796875 0)"/>
-     <use xlink:href="#NotoSansCJKsc-Regular-f6b3" transform="translate(194.296875 0)"/>
-     <use xlink:href="#NotoSansCJKsc-Regular-f6b6" transform="translate(249.796875 0)"/>
-     <use xlink:href="#NotoSansCJKsc-Regular-f6b6" transform="translate(305.296875 0)"/>
-     <use xlink:href="#NotoSansCJKsc-Regular-f6b9" transform="translate(360.796875 0)"/>
+     <use xlink:href="#NotoSansCJKsc-Regular-f6b2" transform="translate(138.796875 0)"/>
+     <use xlink:href="#NotoSansCJKsc-Regular-f6b7" transform="translate(194.296875 0)"/>
+     <use xlink:href="#NotoSansCJKsc-Regular-f6b2" transform="translate(249.796875 0)"/>
+     <use xlink:href="#NotoSansCJKsc-Regular-f6b1" transform="translate(305.296875 0)"/>
+     <use xlink:href="#NotoSansCJKsc-Regular-f6b4" transform="translate(360.796875 0)"/>
      <use xlink:href="#NotoSansCJKsc-Regular-1" transform="translate(416.296875 0)"/>
      <use xlink:href="#NotoSansCJKsc-Regular-1" transform="translate(438.703125 0)"/>
-     <use xlink:href="#NotoSansCJKsc-Regular-22" transform="translate(461.109375 0)"/>
-     <use xlink:href="#NotoSansCJKsc-Regular-2f" transform="translate(521.90625 0)"/>
-     <use xlink:href="#NotoSansCJKsc-Regular-1" transform="translate(594.203125 0)"/>
-     <use xlink:href="#NotoSansCJKsc-Regular-3c" transform="translate(616.609375 0)"/>
-     <use xlink:href="#NotoSansCJKsc-Regular-2e" transform="translate(650.40625 0)"/>
-     <use xlink:href="#NotoSansCJKsc-Regular-3e" transform="translate(731.609375 0)"/>
+     <use xlink:href="#NotoSansCJKsc-Regular-25" transform="translate(461.109375 0)"/>
+     <use xlink:href="#NotoSansCJKsc-Regular-37" transform="translate(528.8125 0)"/>
+     <use xlink:href="#NotoSansCJKsc-Regular-1" transform="translate(586.3125 0)"/>
+     <use xlink:href="#NotoSansCJKsc-Regular-3c" transform="translate(608.71875 0)"/>
+     <use xlink:href="#NotoSansCJKsc-Regular-2d" transform="translate(642.515625 0)"/>
+     <use xlink:href="#NotoSansCJKsc-Regular-3e" transform="translate(696.8125 0)"/>
     </g>
     <!-- 得分: 64.7656 -->
-    <g style="fill: #20252b" transform="translate(1034.594701 538.656538) scale(0.11 -0.11)">
+    <g style="fill: #20252b" transform="translate(1083.020585 538.656538) scale(0.11 -0.11)">
      <use xlink:href="#NotoSansCJKsc-Regular-4402"/>
      <use xlink:href="#NotoSansCJKsc-Regular-2b87" transform="translate(100 0)"/>
      <use xlink:href="#NotoSansCJKsc-Regular-1b" transform="translate(200 0)"/>
@@ -2740,7 +2823,7 @@ z
      <use xlink:href="#NotoSansCJKsc-Regular-17" transform="translate(555.5 0)"/>
     </g>
    </g>
-   <g id="text_17">
+   <g id="text_18">
     <!-- 01–06  |  单价从低到高 -->
     <g transform="translate(453.6 122.8) scale(0.11 -0.11)">
      <defs>
@@ -2949,7 +3032,7 @@ z
     </g>
    </g>
   </g>
-  <g id="text_18">
+  <g id="text_19">
    <!-- 最高配置参考前沿 · 真实单价总览 · 订阅与 API 统一对比 -->
    <g transform="translate(413.998594 31.68) scale(0.18 -0.18)">
     <defs>
@@ -4084,8 +4167,8 @@ z
     <use xlink:href="#NotoSansCJKsc-Bold-5943" transform="translate(2500.015625 0)"/>
    </g>
   </g>
-  <g id="text_19">
-   <!-- Artificial Analysis Intelligence Index v5.0.2 | Intelligence Index | 2026-12-02 -->
+  <g id="text_20">
+   <!-- Artificial Analysis Intelligence Index v5.0.2 | Intelligence Index | 2026-12-03 -->
    <g style="fill: #505a64" transform="translate(477.629687 54) scale(0.1 -0.1)">
     <defs>
      <path id="NotoSansCJKsc-Regular-e65f" d="M 2669 0 
@@ -4148,19 +4231,6 @@ C 1254 -698 1011 -1018 621 -1018
 C 525 -1018 422 -986 352 -960 
 L 237 -1427 
 C 346 -1472 486 -1498 646 -1498 
-z
-" transform="scale(0.015625)"/>
-     <path id="NotoSansCJKsc-Regular-57" d="M 1338 0 
-L 2022 0 
-L 3251 3475 
-L 2675 3475 
-L 2016 1498 
-C 1914 1158 1798 806 1696 474 
-L 1664 474 
-C 1562 806 1453 1158 1344 1498 
-L 691 3475 
-L 83 3475 
-L 1338 0 
 z
 " transform="scale(0.015625)"/>
      <path id="NotoSansCJKsc-Regular-e" d="M 294 1568 
@@ -4248,10 +4318,10 @@ z
     <use xlink:href="#NotoSansCJKsc-Regular-f6b3" transform="translate(3206.203125 0)"/>
     <use xlink:href="#NotoSansCJKsc-Regular-e" transform="translate(3261.703125 0)"/>
     <use xlink:href="#NotoSansCJKsc-Regular-f6b1" transform="translate(3296.40625 0)"/>
-    <use xlink:href="#NotoSansCJKsc-Regular-f6b3" transform="translate(3351.90625 0)"/>
+    <use xlink:href="#NotoSansCJKsc-Regular-f6b4" transform="translate(3351.90625 0)"/>
    </g>
   </g>
-  <g id="text_20">
+  <g id="text_21">
    <!-- 前沿按全量订阅/API（含不计额度的 ≈$0 促销点，与帕累托图一致）的单价与得分筛选，非额度排名；同价同分套餐均保留；缺分模型不参与，估算不确定性未纳入筛选。 -->
    <g style="fill: #505a64" transform="translate(346.06375 637.2) scale(0.08 -0.08)">
     <defs>
@@ -6781,7 +6851,7 @@ z
     <use xlink:href="#NotoSansCJKsc-Regular-576" transform="translate(7448.40625 0)"/>
    </g>
   </g>
-  <g id="text_21">
+  <g id="text_22">
    <!-- 同套餐各模型额度不可相加。Claude Max (9/14+)：2026-09-14起永久额度估算，非当前活动期上限。数据：adopted.csv。 -->
    <g style="fill: #505a64" transform="translate(429.20375 658.8) scale(0.08 -0.08)">
     <defs>
@@ -7498,7 +7568,7 @@ z
     <use xlink:href="#NotoSansCJKsc-Regular-576" transform="translate(5369.90625 0)"/>
    </g>
   </g>
-  <g id="text_22">
+  <g id="text_23">
    <!-- 颜色 = 套餐/API 提供方；置信度 [H] 高 / [M] 中 / [L] 低；编号为排序序号，同值依次列出，不代表模型能力排名。 -->
    <g style="fill: #505a64" transform="translate(448.638125 680.4) scale(0.08 -0.08)">
     <defs>
@@ -8586,7 +8656,7 @@ z
     <use xlink:href="#NotoSansCJKsc-Regular-576" transform="translate(4884.046875 0)"/>
    </g>
   </g>
-  <g id="text_23">
+  <g id="text_24">
    <!-- 汇率：1 USD = 6.7787 CNY（2026-09-04，中国外汇交易中心中间价，新华社转载）；人民币月费 ÷ 汇率换算美元（Kimi 同名并点档除外，按国际版美元标价）。 -->
    <g style="fill: #505a64" transform="translate(360.5075 702) scale(0.08 -0.08)">
     <defs>
@@ -8686,21 +8756,6 @@ L 6022 4800
 L 3642 4800 
 C 3552 4986 3398 5235 3251 5421 
 L 2784 5299 
-z
-" transform="scale(0.015625)"/>
-     <path id="NotoSansCJKsc-Regular-25" d="M 646 0 
-L 1843 0 
-C 3258 0 4026 877 4026 2362 
-C 4026 3859 3258 4691 1818 4691 
-L 646 4691 
-L 646 0 
-z
-M 1235 486 
-L 1235 4211 
-L 1766 4211 
-C 2874 4211 3418 3552 3418 2362 
-C 3418 1178 2874 486 1766 486 
-L 1235 486 
 z
 " transform="scale(0.015625)"/>
      <path id="NotoSansCJKsc-Regular-3a" d="M 1402 0 
@@ -9959,16 +10014,16 @@ z
   </g>
   <g id="legend_1">
    <g id="patch_16">
-    <path d="M 495.778906 88.380312 
-L 513.378906 88.380312 
-L 513.378906 80.680312 
-L 495.778906 80.680312 
+    <path d="M 448.736719 88.380312 
+L 466.336719 88.380312 
+L 466.336719 80.680312 
+L 448.736719 80.680312 
 z
 " style="fill: #cc5a2e; stroke: #cc5a2e; stroke-linejoin: miter"/>
    </g>
-   <g id="text_24">
+   <g id="text_25">
     <!-- AN  Anthropic -->
-    <g transform="translate(522.178906 88.380312) scale(0.11 -0.11)">
+    <g transform="translate(475.136719 88.380312) scale(0.11 -0.11)">
      <use xlink:href="#NotoSansCJKsc-Regular-22"/>
      <use xlink:href="#NotoSansCJKsc-Regular-2f" transform="translate(60.796875 0)"/>
      <use xlink:href="#NotoSansCJKsc-Regular-1" transform="translate(133.09375 0)"/>
@@ -9985,16 +10040,16 @@ z
     </g>
    </g>
    <g id="patch_17">
-    <path d="M 612.038594 88.380312 
-L 629.638594 88.380312 
-L 629.638594 80.680312 
-L 612.038594 80.680312 
+    <path d="M 564.996406 88.380312 
+L 582.596406 88.380312 
+L 582.596406 80.680312 
+L 564.996406 80.680312 
 z
 " style="fill: #84cc16; stroke: #84cc16; stroke-linejoin: miter"/>
    </g>
-   <g id="text_25">
+   <g id="text_26">
     <!-- GE  Gemini -->
-    <g transform="translate(638.438594 88.380312) scale(0.11 -0.11)">
+    <g transform="translate(591.396406 88.380312) scale(0.11 -0.11)">
      <use xlink:href="#NotoSansCJKsc-Regular-28"/>
      <use xlink:href="#NotoSansCJKsc-Regular-26" transform="translate(68.90625 0)"/>
      <use xlink:href="#NotoSansCJKsc-Regular-1" transform="translate(127.8125 0)"/>
@@ -10008,16 +10063,16 @@ z
     </g>
    </g>
    <g id="patch_18">
-    <path d="M 713.847031 88.380312 
-L 731.447031 88.380312 
-L 731.447031 80.680312 
-L 713.847031 80.680312 
+    <path d="M 666.804844 88.380312 
+L 684.404844 88.380312 
+L 684.404844 80.680312 
+L 666.804844 80.680312 
 z
 " style="fill: #00f4e5; stroke: #00f4e5; stroke-linejoin: miter"/>
    </g>
-   <g id="text_26">
+   <g id="text_27">
     <!-- SF  StepFun -->
-    <g transform="translate(740.247031 88.380312) scale(0.11 -0.11)">
+    <g transform="translate(693.204844 88.380312) scale(0.11 -0.11)">
      <use xlink:href="#NotoSansCJKsc-Regular-34"/>
      <use xlink:href="#NotoSansCJKsc-Regular-27" transform="translate(59.59375 0)"/>
      <use xlink:href="#NotoSansCJKsc-Regular-1" transform="translate(114.796875 0)"/>
@@ -10029,6 +10084,28 @@ z
      <use xlink:href="#NotoSansCJKsc-Regular-27" transform="translate(370.109375 0)"/>
      <use xlink:href="#NotoSansCJKsc-Regular-56" transform="translate(423.515625 0)"/>
      <use xlink:href="#NotoSansCJKsc-Regular-4f" transform="translate(484.21875 0)"/>
+    </g>
+   </g>
+   <g id="patch_19">
+    <path d="M 772.978906 88.380312 
+L 790.578906 88.380312 
+L 790.578906 80.680312 
+L 772.978906 80.680312 
+z
+" style="fill: #a1a1aa; stroke: #a1a1aa; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_28">
+    <!-- DV  Devin -->
+    <g transform="translate(799.378906 88.380312) scale(0.11 -0.11)">
+     <use xlink:href="#NotoSansCJKsc-Regular-25"/>
+     <use xlink:href="#NotoSansCJKsc-Regular-37" transform="translate(67.703125 0)"/>
+     <use xlink:href="#NotoSansCJKsc-Regular-1" transform="translate(125.203125 0)"/>
+     <use xlink:href="#NotoSansCJKsc-Regular-1" transform="translate(147.609375 0)"/>
+     <use xlink:href="#NotoSansCJKsc-Regular-25" transform="translate(170.015625 0)"/>
+     <use xlink:href="#NotoSansCJKsc-Regular-46" transform="translate(238.8125 0)"/>
+     <use xlink:href="#NotoSansCJKsc-Regular-57" transform="translate(294.71875 0)"/>
+     <use xlink:href="#NotoSansCJKsc-Regular-4a" transform="translate(346.8125 0)"/>
+     <use xlink:href="#NotoSansCJKsc-Regular-4f" transform="translate(374.3125 0)"/>
     </g>
    </g>
   </g>

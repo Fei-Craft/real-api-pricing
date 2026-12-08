@@ -1,4 +1,4 @@
-Agent Arena · Overall (Ranking / Pareto) | Net Improvement % | 2026-10-19
+Agent Arena · Overall (Ranking / Pareto) | Agent Arena Index | 2026-12-02
 Selected by price and score across all subscriptions/APIs (including unmetered ≈$0 promo points, as in the Pareto charts), not by allowance. Equivalent plans retained; unscored models excluded; uncertainty not modeled.
 Monthly token allowance | Subscription plan x served model
 Default month = 4 weeks; Kimi monthly pool = 5× weekly, Droid month = 2× weekly; full utilization, all token types; APIs have no allowance
@@ -7,9 +7,11 @@ Color = plan/API provider; confidence [H] high / [M] medium / [L] low; numbers i
 † Kimi: CNY199 K3 uses a K3-256K-dominant / ~84% weekly sample ×5 = 1.451B; pure K2.7 uses 11.9M / 0.76% = 1.568B. Other tiers are scaled by official ratios. Same-name CN/global tiers are merged; fee and unit price use the international USD list ($19/$39/$99), ¥ is the domestic list price. OpenCode Go uses official dollar pools and rates under the standard workload. OpenDesign Go uses its official $60 monthly credit base (the card's $220/$55/$18 are the 0.27x equivalent caps), per-model multipliers and catalogue rates under the standard workload.
 FX: 1 USD = 6.7787 CNY (2026-09-04, CFETS central parity, via Xinhua); CNY monthly fees divided by this rate (merged same-name Kimi tiers use the international USD list instead).
 FX source: https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html
-No.  Plan                   Monthly fee  Served model         Monthly tokens (B)  USD/MTok  Confidence  Net Improvement %  Score variant                       Harness  Reasoning effort  Mapping
+No.  Plan                   Monthly fee  Served model         Monthly tokens (B)  USD/MTok  Confidence  Agent Arena Index  Score variant                       Harness  Reasoning effort  Mapping
 ---  ---------------------  -----------  -------------------  ------------------  --------  ----------  -----------------  ----------------------------------  -------  ----------------  -----------------------------
-1    Claude Max 5x (9/14+)  USD 100      Claude Haiku 5.5     358.049             0.00028   low         1.49               Claude Haiku 5.5 (High)             —        high              agent_configuration_reference
-2    Claude Max 5x (9/14+)  USD 100      Claude Sonnet 5.5    36.668              0.00273   low         12.75              Claude Sonnet 5.5 (Max)             —        max               agent_configuration_reference
-3    Claude Max 5x (9/14+)  USD 100      Claude Opus 5.5      18.334              0.00545   medium      20.35              Claude Opus 5.5 (Max)               —        max               agent_configuration_reference
-4    OpenCode Go            USD 10       DeepSeek V4.1 Flash  10.352              0.00097   medium      5.13               DeepSeek-V4.1-Flash-20261017 (Max)  —        max               agent_configuration_reference
+1    Claude Max 5x (9/14+)  USD 100      Claude Haiku 5.5     358.049             0.00028   low         1098               Claude Haiku 5.5 (High)             —        high              agent_configuration_reference
+2    Google AI Ultra 20x    USD 199.99   Gemini 3.8 Flash     75.66               0.00264   low         1121               Gemini 3.8 Flash (High)             —        high              agent_configuration_reference
+3    Claude Max 5x (9/14+)  USD 100      Claude Sonnet 5.5    36.668              0.00273   low         1284               Claude Sonnet 5.5 (Max)             —        max               agent_configuration_reference
+4    Claude Max 5x (9/14+)  USD 100      Claude Opus 5.5      18.334              0.00545   medium      1350               Claude Opus 5.5 (Max)               —        max               agent_configuration_reference
+5    OpenCode Go            USD 10       DeepSeek V4.1 Flash  10.352              0.00097   medium      1104               DeepSeek-V4.1-Flash-20261017 (Max)  —        max               agent_configuration_reference
+6    Devin Max              USD 200      Claude Fable 5.2     1.242               0.16103   low         1433               Claude Fable 5.2 (Max)              —        max               agent_configuration_reference

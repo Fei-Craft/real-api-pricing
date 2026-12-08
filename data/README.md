@@ -1,24 +1,24 @@
 # Data / 数据
 
-Current snapshot: <!-- stat:snapshot -->2026-12-08<!-- /stat -->. The adopted dataset contains <!-- stat:points_total -->416<!-- /stat --> plan × model rows: <!-- stat:points_subscription -->388<!-- /stat --> subscription rows (<!-- stat:points_allowance -->387<!-- /stat --> with a monthly allowance plus one unmetered row, Devin Pro × SWE-2 at ≈$0/MTok in Desktop/CLI) and <!-- stat:points_metered -->28<!-- /stat --> metered API rows. This covers the project's adopted sample, not every plan or model on the market.
+Current snapshot: <!-- stat:snapshot -->2026-12-08<!-- /stat -->. The adopted dataset contains <!-- stat:points_total -->415<!-- /stat --> plan × model rows: <!-- stat:points_subscription -->387<!-- /stat --> subscription rows (<!-- stat:points_allowance -->386<!-- /stat --> with a monthly allowance plus one unmetered row, Devin Pro × SWE-2 at ≈$0/MTok in Desktop/CLI) and <!-- stat:points_metered -->28<!-- /stat --> metered API rows. This covers the project's adopted sample, not every plan or model on the market.
 
 These files are the public redacted edition. Original local evidence is backed up outside Git; see [PUBLICATION.md](../PUBLICATION.md). 本目录为公开脱敏版，保留数值、来源与取舍记录，原件仅存于 Git 忽略的本地备份。
 
-当前采用数据共<!-- stat:points_total -->416<!-- /stat -->条“套餐 × 模型”：<!-- stat:points_subscription -->388<!-- /stat -->条订阅（<!-- stat:points_allowance -->387<!-- /stat -->条有月额度，另1条不计额度点 Devin Pro × SWE-2，≈$0/MTok，桌面与CLI常设免费）、<!-- stat:points_metered -->28<!-- /stat -->条按量API，包括OpenCode Go <!-- stat:plans_opencode_go -->31<!-- /stat -->个模型、Command Code GOAT <!-- stat:plans_command_code_goat -->70<!-- /stat -->个模型、Ollama <!-- stat:plans_ollama -->22<!-- /stat -->个点、Step Plan 国内站<!-- stat:plans_step_plan -->20<!-- /stat -->个点、MiMo Token Plan <!-- stat:plans_mimo_token -->32<!-- /stat -->个点。所有采用数据都参与对应的全量输出；缺榜单分数的模型不进入该榜帕累托图，但仍保留在额度和单价数据中。
+当前采用数据共<!-- stat:points_total -->415<!-- /stat -->条“套餐 × 模型”：<!-- stat:points_subscription -->387<!-- /stat -->条订阅（<!-- stat:points_allowance -->386<!-- /stat -->条有月额度，另1条不计额度点 Devin Pro × SWE-2，≈$0/MTok，桌面与CLI常设免费）、<!-- stat:points_metered -->28<!-- /stat -->条按量API，包括OpenCode Go <!-- stat:plans_opencode_go -->31<!-- /stat -->个模型、Command Code GOAT <!-- stat:plans_command_code_goat -->70<!-- /stat -->个模型、Ollama <!-- stat:plans_ollama -->22<!-- /stat -->个点、Step Plan 国内站<!-- stat:plans_step_plan -->20<!-- /stat -->个点、MiMo Token Plan <!-- stat:plans_mimo_token -->32<!-- /stat -->个点。所有采用数据都参与对应的全量输出；缺榜单分数的模型不进入该榜帕累托图，但仍保留在额度和单价数据中。
 
 美元/credits 额度与三段价换算统一按 `conventions.json` 的标准负载（缓存读取 97%、普通输入 2.5%、输出 0.5%）折算；直接给出 total tokens 的面板、日志与跑满实测不重复归一。Anthropic 档、Gemini 94% 档与低缓存 85% 档等其余负载口径见 [CONVENTIONS.md](../CONVENTIONS.md) 第 2 节；逐样本负载审计见 [`token-mix-audit-round2-2026-09-07.json`](research/token-mix-audit-round2-2026-09-07.json) 与 [`gemini-token-mix-round2-2026-11-27.json`](research/gemini-token-mix-round2-2026-11-27.json)。
 
 | Board / 榜单 | Scored rows / 有分行 | Unscored rows / 缺分行 |
 |---|---:|---:|
-| AA Intelligence | <!-- stat:scored_aa_intelligence_index -->190<!-- /stat --> / <!-- stat:points_total -->416<!-- /stat --> | <!-- stat:unscored_aa_intelligence_index -->226<!-- /stat --> |
-| AA-Omniscience v1.1 | <!-- stat:scored_aa_omniscience -->191<!-- /stat --> / <!-- stat:points_total -->416<!-- /stat --> | <!-- stat:unscored_aa_omniscience -->225<!-- /stat --> |
-| AA Coding Agent | <!-- stat:scored_aa_coding_agent_index -->115<!-- /stat --> / <!-- stat:points_total -->416<!-- /stat --> | <!-- stat:unscored_aa_coding_agent_index -->301<!-- /stat --> |
-| Code Arena | <!-- stat:scored_arena_code -->304<!-- /stat --> / <!-- stat:points_total -->416<!-- /stat --> | <!-- stat:unscored_arena_code -->112<!-- /stat --> |
-| Agent Arena | <!-- stat:scored_arena_agent_mode -->259<!-- /stat --> / <!-- stat:points_total -->416<!-- /stat --> | <!-- stat:unscored_arena_agent_mode -->157<!-- /stat --> |
-| Terminal-Bench 4.1 | <!-- stat:scored_terminal_bench_4 -->165<!-- /stat --> / <!-- stat:points_total -->416<!-- /stat --> | <!-- stat:unscored_terminal_bench_4 -->251<!-- /stat --> |
-| Terminal-Bench 4.1 (AA) | <!-- stat:scored_aa_terminal_bench_4 -->209<!-- /stat --> / <!-- stat:points_total -->416<!-- /stat --> | <!-- stat:unscored_aa_terminal_bench_4 -->207<!-- /stat --> |
-| FrontierCS 2 | <!-- stat:scored_frontier_cs_2 -->137<!-- /stat --> / <!-- stat:points_total -->416<!-- /stat --> | <!-- stat:unscored_frontier_cs_2 -->279<!-- /stat --> |
-| DeepSWE v1.1 | <!-- stat:scored_deepswe_1_1 -->218<!-- /stat --> / <!-- stat:points_total -->416<!-- /stat --> | <!-- stat:unscored_deepswe_1_1 -->198<!-- /stat --> |
+| AA Intelligence | <!-- stat:scored_aa_intelligence_index -->191<!-- /stat --> / <!-- stat:points_total -->415<!-- /stat --> | <!-- stat:unscored_aa_intelligence_index -->224<!-- /stat --> |
+| AA-Omniscience v1.1 | <!-- stat:scored_aa_omniscience -->191<!-- /stat --> / <!-- stat:points_total -->415<!-- /stat --> | <!-- stat:unscored_aa_omniscience -->224<!-- /stat --> |
+| AA Coding Agent | <!-- stat:scored_aa_coding_agent_index -->138<!-- /stat --> / <!-- stat:points_total -->415<!-- /stat --> | <!-- stat:unscored_aa_coding_agent_index -->277<!-- /stat --> |
+| Code Arena | <!-- stat:scored_arena_code -->333<!-- /stat --> / <!-- stat:points_total -->415<!-- /stat --> | <!-- stat:unscored_arena_code -->82<!-- /stat --> |
+| Agent Arena | <!-- stat:scored_arena_agent_mode -->258<!-- /stat --> / <!-- stat:points_total -->415<!-- /stat --> | <!-- stat:unscored_arena_agent_mode -->157<!-- /stat --> |
+| Terminal-Bench 4.1 | <!-- stat:scored_terminal_bench_4 -->261<!-- /stat --> / <!-- stat:points_total -->415<!-- /stat --> | <!-- stat:unscored_terminal_bench_4 -->154<!-- /stat --> |
+| Terminal-Bench 4.1 (AA) | <!-- stat:scored_aa_terminal_bench_4 -->210<!-- /stat --> / <!-- stat:points_total -->415<!-- /stat --> | <!-- stat:unscored_aa_terminal_bench_4 -->205<!-- /stat --> |
+| FrontierCS 2 | <!-- stat:scored_frontier_cs_2 -->138<!-- /stat --> / <!-- stat:points_total -->415<!-- /stat --> | <!-- stat:unscored_frontier_cs_2 -->277<!-- /stat --> |
+| DeepSWE v1.1 | <!-- stat:scored_deepswe_1_1 -->218<!-- /stat --> / <!-- stat:points_total -->415<!-- /stat --> | <!-- stat:unscored_deepswe_1_1 -->197<!-- /stat --> |
 
 具体缺分模型以 [`points.csv`](../derived/points.csv) / [`points.json`](../derived/points.json) 的空分数字段为准；不为缺失模型补造分数。
 
