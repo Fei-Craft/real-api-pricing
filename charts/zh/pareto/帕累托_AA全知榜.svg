@@ -124,6 +124,9 @@
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.0065659882" data-score="48.1333" data-x="847.117" data-y="338.251" transform="translate(847.117 338.251)"><title>Claude Opus 5.5 · Pro · $0.00657/MTok · 48.1333 · highClaude Opus 5.5 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#CC5A2E" opacity=".68"/>
 </g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0052273915" data-score="30.4667" data-x="878.648" data-y="410.135" transform="translate(878.648 410.135)"><title>Claude Sonnet 5.5 · Pro · $0.00523/MTok · 30.4667 · mediumClaude Sonnet 5.5 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#CC5A2E" opacity=".68"/>
+</g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.0099166997" data-score="48.1333" data-x="790.095" data-y="338.251" transform="translate(790.095 338.251)"><title>Claude Opus 5.5 · Team Premium · $0.00992/MTok · 48.1333 · lowClaude Opus 5.5 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#CC5A2E" opacity=".68"/>
 </g>
@@ -526,9 +529,6 @@
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.0029458552" data-score="0.6667" data-x="957.964" data-y="531.391" transform="translate(957.964 531.391)"><title>GLM 5.3 Flash · OpenDesign Go · $0.00295/MTok · 0.6667 · mediumGLM-5.3-Flash (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#087599" opacity=".68"/>
-</g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0032743942" data-score="30.4667" data-x="943.341" data-y="410.135" transform="translate(943.341 410.135)"><title>Claude Sonnet 5.5 · Pro · $0.00327/MTok · 30.4667 · lowClaude Sonnet 5.5 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
-<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#CC5A2E" opacity=".68"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.00033533247" data-score="12.3" data-x="1258.491" data-y="484.055" transform="translate(1258.491 484.055)"><title>Claude Haiku 5.5 · Pro · $0.00034/MTok · 12.3 · lowClaude Haiku 5.5 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#CC5A2E" opacity=".68"/>
