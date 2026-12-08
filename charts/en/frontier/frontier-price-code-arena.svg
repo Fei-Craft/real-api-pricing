@@ -1454,7 +1454,7 @@ z
      <use xlink:href="#NotoSansCJKsc-Regular-2d" transform="translate(650.40625 0)"/>
      <use xlink:href="#NotoSansCJKsc-Regular-3e" transform="translate(704.703125 0)"/>
     </g>
-    <!-- Score: 1586 -->
+    <!-- Score: 1594 -->
     <g style="fill: #20252b" transform="translate(532.923764 224.835) scale(0.11 -0.11)">
      <defs>
       <path id="NotoSansCJKsc-Regular-1b" d="M 890 2496 
@@ -1480,8 +1480,8 @@ z
      <use xlink:href="#NotoSansCJKsc-Regular-1" transform="translate(289.6875 0)"/>
      <use xlink:href="#NotoSansCJKsc-Regular-f6b2" transform="translate(312.09375 0)"/>
      <use xlink:href="#NotoSansCJKsc-Regular-f6b6" transform="translate(367.59375 0)"/>
-     <use xlink:href="#NotoSansCJKsc-Regular-f6b9" transform="translate(423.09375 0)"/>
-     <use xlink:href="#NotoSansCJKsc-Regular-f6b7" transform="translate(478.59375 0)"/>
+     <use xlink:href="#NotoSansCJKsc-Regular-f6ba" transform="translate(423.09375 0)"/>
+     <use xlink:href="#NotoSansCJKsc-Regular-f6b5" transform="translate(478.59375 0)"/>
     </g>
    </g>
    <g id="text_9">
@@ -1512,7 +1512,7 @@ z
      <use xlink:href="#NotoSansCJKsc-Regular-2e" transform="translate(655.3125 0)"/>
      <use xlink:href="#NotoSansCJKsc-Regular-3e" transform="translate(736.515625 0)"/>
     </g>
-    <!-- Score: 1664 -->
+    <!-- Score: 1660 -->
     <g style="fill: #20252b" transform="translate(715.077977 322.435) scale(0.11 -0.11)">
      <use xlink:href="#NotoSansCJKsc-Regular-34"/>
      <use xlink:href="#NotoSansCJKsc-Regular-44" transform="translate(59.59375 0)"/>
@@ -1524,7 +1524,7 @@ z
      <use xlink:href="#NotoSansCJKsc-Regular-f6b2" transform="translate(312.09375 0)"/>
      <use xlink:href="#NotoSansCJKsc-Regular-f6b7" transform="translate(367.59375 0)"/>
      <use xlink:href="#NotoSansCJKsc-Regular-f6b7" transform="translate(423.09375 0)"/>
-     <use xlink:href="#NotoSansCJKsc-Regular-f6b5" transform="translate(478.59375 0)"/>
+     <use xlink:href="#NotoSansCJKsc-Regular-f6b1" transform="translate(478.59375 0)"/>
     </g>
    </g>
    <g id="text_10">
@@ -1555,7 +1555,7 @@ z
      <use xlink:href="#NotoSansCJKsc-Regular-2d" transform="translate(650.40625 0)"/>
      <use xlink:href="#NotoSansCJKsc-Regular-3e" transform="translate(704.703125 0)"/>
     </g>
-    <!-- Score: 1768 -->
+    <!-- Score: 1771 -->
     <g style="fill: #20252b" transform="translate(867.426915 420.035) scale(0.11 -0.11)">
      <use xlink:href="#NotoSansCJKsc-Regular-34"/>
      <use xlink:href="#NotoSansCJKsc-Regular-44" transform="translate(59.59375 0)"/>
@@ -1566,8 +1566,8 @@ z
      <use xlink:href="#NotoSansCJKsc-Regular-1" transform="translate(289.6875 0)"/>
      <use xlink:href="#NotoSansCJKsc-Regular-f6b2" transform="translate(312.09375 0)"/>
      <use xlink:href="#NotoSansCJKsc-Regular-f6b8" transform="translate(367.59375 0)"/>
-     <use xlink:href="#NotoSansCJKsc-Regular-f6b7" transform="translate(423.09375 0)"/>
-     <use xlink:href="#NotoSansCJKsc-Regular-f6b9" transform="translate(478.59375 0)"/>
+     <use xlink:href="#NotoSansCJKsc-Regular-f6b8" transform="translate(423.09375 0)"/>
+     <use xlink:href="#NotoSansCJKsc-Regular-f6b2" transform="translate(478.59375 0)"/>
     </g>
    </g>
    <g id="text_11">
@@ -1598,7 +1598,7 @@ z
      <use xlink:href="#NotoSansCJKsc-Regular-2e" transform="translate(650.40625 0)"/>
      <use xlink:href="#NotoSansCJKsc-Regular-3e" transform="translate(731.609375 0)"/>
     </g>
-    <!-- Score: 1807 -->
+    <!-- Score: 1817 -->
     <g style="fill: #20252b" transform="translate(969.174929 517.635) scale(0.11 -0.11)">
      <use xlink:href="#NotoSansCJKsc-Regular-34"/>
      <use xlink:href="#NotoSansCJKsc-Regular-44" transform="translate(59.59375 0)"/>
@@ -1609,7 +1609,7 @@ z
      <use xlink:href="#NotoSansCJKsc-Regular-1" transform="translate(289.6875 0)"/>
      <use xlink:href="#NotoSansCJKsc-Regular-f6b2" transform="translate(312.09375 0)"/>
      <use xlink:href="#NotoSansCJKsc-Regular-f6b9" transform="translate(367.59375 0)"/>
-     <use xlink:href="#NotoSansCJKsc-Regular-f6b1" transform="translate(423.09375 0)"/>
+     <use xlink:href="#NotoSansCJKsc-Regular-f6b2" transform="translate(423.09375 0)"/>
      <use xlink:href="#NotoSansCJKsc-Regular-f6b8" transform="translate(478.59375 0)"/>
     </g>
    </g>
@@ -2313,7 +2313,7 @@ z
    </g>
   </g>
   <g id="text_14">
-   <!-- Code Arena | WebDev Overall | Arena Score | 2026-10-19 -->
+   <!-- Code Arena | WebDev Overall | Arena Score | 2026-12-02 -->
    <g style="fill: #505a64" transform="translate(520.277344 54) scale(0.1 -0.1)">
     <defs>
      <path id="NotoSansCJKsc-Regular-38" d="M 1158 0 
@@ -2413,10 +2413,10 @@ z
     <use xlink:href="#NotoSansCJKsc-Regular-f6b7" transform="translate(2207.546875 0)"/>
     <use xlink:href="#NotoSansCJKsc-Regular-e" transform="translate(2263.046875 0)"/>
     <use xlink:href="#NotoSansCJKsc-Regular-f6b2" transform="translate(2297.75 0)"/>
-    <use xlink:href="#NotoSansCJKsc-Regular-f6b1" transform="translate(2353.25 0)"/>
+    <use xlink:href="#NotoSansCJKsc-Regular-f6b3" transform="translate(2353.25 0)"/>
     <use xlink:href="#NotoSansCJKsc-Regular-e" transform="translate(2408.75 0)"/>
-    <use xlink:href="#NotoSansCJKsc-Regular-f6b2" transform="translate(2443.453125 0)"/>
-    <use xlink:href="#NotoSansCJKsc-Regular-f6ba" transform="translate(2498.953125 0)"/>
+    <use xlink:href="#NotoSansCJKsc-Regular-f6b1" transform="translate(2443.453125 0)"/>
+    <use xlink:href="#NotoSansCJKsc-Regular-f6b3" transform="translate(2498.953125 0)"/>
    </g>
   </g>
   <g id="text_15">

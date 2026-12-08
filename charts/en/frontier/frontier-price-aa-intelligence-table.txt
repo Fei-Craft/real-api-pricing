@@ -1,4 +1,4 @@
-Artificial Analysis Intelligence Index v5.0.2 | Intelligence Index | 2026-12-02
+Artificial Analysis Intelligence Index v5.0.2 | Intelligence Index | 2026-12-03
 Selected by price and score across all subscriptions/APIs (including unmetered ≈$0 promo points, as in the Pareto charts), not by allowance. Equivalent plans retained; unscored models excluded; uncertainty not modeled.
 Effective token price | Subscriptions and APIs compared
 Dollar/credit and API rates use 97% cache / 2.5% input / 0.5% output; direct total-token measurements are not normalized
@@ -14,4 +14,4 @@ No.  Plan                                    Monthly fee  Served model       Mon
 3    Claude Max 5x (9/14+)                   USD 100      Claude Sonnet 5.5  36.668              0.00273   low         54.7282             Claude Sonnet 5.5 (max)  —        max               model_configuration_reference
 4    Claude Max 5x (9/14+)                   USD 100      Claude Opus 5.5    18.334              0.00545   medium      59.125              Claude Opus 5.5 (max)    —        max               model_configuration_reference
 5    Google AI Ultra 20x                     USD 199.99   Gemini 4 Neon      18.391              0.01087   medium      61.5498             Gemini 4 Neon (xhigh)    —        xhigh             model_configuration_reference
-6    Claude Pro                              USD 20       Claude Fable 5.2   0.782               0.02558   medium      64.7656             Claude Fable 5.2 (max)   —        max               model_configuration_reference
+6    Devin Max                               USD 200      Claude Fable 5.2   1.242               0.16103   low         64.7656             Claude Fable 5.2 (max)   —        max               model_configuration_reference
