@@ -3,6 +3,18 @@
 本地 `AGENTS.md`（不入库）只放 Agent 工作流程；口径与规则见 [`CONVENTIONS.md`](CONVENTIONS.md)；本文件记录每条采用值的取舍（旧值 → 新值 → 依据 → 未采来源）。
 最权威的表述仍在 `scripts/build_adopted.py` 的 `decision_note` 和 `data/research/` 证据文件里；本文件是按时间的索引摘要。改数只能改 `build_adopted.py`，改完在这里同步记一笔。
 
+## 2026-12-19 · 评估并采纳 #304–#315 Command Code GOAT / OpenCode Go 12-09～12-19 常设官方目录与 credits 更新
+
+- **Command Code GOAT 更新 4 条既有行 + 新增 1 条（标准档，medium）**：
+  - `deepseek-v4.1-flash-ultrafast`（#305，2026-12-10）：三段价 `$0.048/$2.4/$9.6 → $0.024/$1.2/$4.8` 与月额 `$20 → $10` 双双减半（go `$6` / goat `$10` / pro `$20`），月 token 维持 **1.294 亿/月**。证据：`goat-dsv41-flash-ultrafast-round2-2026-12-10.json`。
+  - `qwen3.8-27b`（#309，2026-12-15）：月额 **`$70 → $15`**（go `$6` / goat `$15` / pro `$25`），三段价 `$0.04/$0.4/$3.0` 不变，10.972 → **2.351 亿/月**。证据：`goat-qwen38-27b-dsv41-flash-fast-credits-subq-free-round1-2026-12-15.json`。
+  - `deepseek-v4.1-flash-fast`（#309，2026-12-15）：月额 **`$60 → $45`**（go `$6` / goat `$45` / pro `$55`），闲时三段价 `$0.016/$0.16/$0.58` 不变，26.762 → **20.071 亿/月**。证据同上。
+  - `glm-5.3`（#312，2026-12-17）：常设 boosted credits **`$70 → $60`**（go `$10` / goat `$60` / pro `$70`，无到期日），三段价 `$0.26/$1.4/$4.4` 不变，2.264 → **1.94 亿/月**。证据：`goat-glm53-kimi-k31-pro-credits-round1-2026-12-17.json`。
+  - 新增 `kimi-k3.1-pro`（#310/#312，2026-12-17）：常设 boosted credits `$20 → $50 → $60`（go `$6` / goat `$60` / pro `$70`，无到期日），三段价 `$0.2/$2/$10`（`$0.294/MTok`）→ **2.041 亿/月**。证据：`goat-dsv41-flash-1214-kimi-k31-pro-credits-round1-2026-12-16.json`；`goat-glm53-kimi-k31-pro-credits-round1-2026-12-17.json`。
+- **OpenCode Go 新增 1 条（标准档，medium）**：
+  - 新增 `muse-ember-1.1`（#313，2026-12-17）：由限时免费转为正式付费（models API、落地页、文档三面一致），Go 月限额 `$60`（Plus `$240` / Teams `$65`），三段价 `$0.002/$0.07/$0.35`（`$0.00544/MTok`）→ **110.294 亿/月**。证据：`opencode-go-muse-ember-1-1-round1-2026-12-17.json`。
+- **留 research-only 不改采纳表**：GOAT 新上线未评分模型 `muse-ember-1.1`（#304）、`mistral-5-flash` / `mistral-5-nano`（#314）、`gemini-helium`（#315，模型页均为 `not yet scored`，待榜单刷新后再议）；GOAT `deepseek-v4.1-flash-1214`（#310，与 V4.1 Flash 同价同 `$100` 受 `$70` 共享池封顶）；OpenCode Go `deepseek-v4.1-flash-fast`（#308/#311，仅 API 列出且标 `temporary / limited-time`）；限时免费 SKU `muse-ember-1-1-free`（已转付费移除）与 `subq-savant-1-4-free`（12-17 到期已下架）；OpenCode Go `gemini-decision-2`（decision model 不收）；OpenCode Go `muse-spark-1.2/1.3-contributor`（models API 与文档已删，但落地页仍列 `$60/$120`，暂保留待确认）。
+
 ## 2026-12-08 · 采纳 Claude Pro × Sonnet 5.5 维护者本机实测（61.08 → 38.26 亿/月，low → medium）
 
 - **Claude Pro × `claude-sonnet-5.5`（直测替换 Opus 5.5 × 2.0 派生，`low → medium`）**：61.08 → **38.26 亿/月**（`$0.00523/MTok`，Anthropic 档 `$0.2095/MTok`）。维护者本机 Claude Desktop（100% Claude Code，无 Chat/Web/Mobile 用量，按 `message.id` 去重）2026-12-06 19:09 → 12-08 00:26 PT 周进度 `9% → 31%`（**+22pp**），930 次调用（929 次 Sonnet 5.5 + 1 次 Opus 5.5 占 `$0.22`，raw `206.67M`，命中 `98.37%`，写入全为 1h TTL 按 `$4/MTok` 计），段 worth **`$44.09`** → 周池 **`$200.40`** × 4 周 = 月 **`$801.61`** ÷ `$0.2095/MTok` = **38.26 亿/月**（±1pp 整数舍入区间 `36.60–40.08 亿/月`；纯 Sonnet 5.5 `38.07 亿`、5m 缓存写敏感性 `33.88 亿`、raw `37.58 亿` 均留对照）。

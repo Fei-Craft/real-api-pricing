@@ -104,7 +104,7 @@ DISPLAY = {
     "mimo-v2.6-pro-ultraspeed": "MiMo V2.6 Pro UltraSpeed", "longcat-2.0": "LongCat 2.0", "longcat-2.5": "LongCat 2.5",
     "muse-spark-1.3": "Muse Spark 1.3", "muse-spark-1.3-contributor": "Muse Spark 1.3 Contributor",
     "muse-spark-1.2": "Muse Spark 1.2", "muse-spark-1.2-contributor": "Muse Spark 1.2 Contributor",
-    "muse-wonder": "Muse Wonder", "muse-ember": "Muse Ember",
+    "muse-wonder": "Muse Wonder", "muse-ember": "Muse Ember", "muse-ember-1.1": "Muse Ember 1.1",
     "glm-5.2-fast": "GLM 5.2 Fast", "inkling": "Inkling", "inkling-small": "Inkling Small", "inkling-2-small": "Inkling 2 Small", "mistral-medium-3.5": "Mistral Medium 3.5", "ergo-1.0": "Ergo 1.0",
     "kimi-k2.7-code-highspeed": "Kimi K2.7 Code HighSpeed", "nemotron-3-ultra": "Nemotron 3 Ultra",
     "qwen3.8-27b": "Qwen3.8 27B", "qwen3.8-max-0902": "Qwen3.8 Max 0902",
