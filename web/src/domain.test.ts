@@ -1,4 +1,5 @@
 import test from "node:test";
+import { filterChoices, newComparisonIds, selectionGroups, selectionScope, toggleChoices } from "./selection";
 import { wheelRange } from "./wheelZoom";
 import { unpackData } from "./loadData";
 import assert from "node:assert/strict";
@@ -1361,4 +1362,59 @@ test("Custom cache hit rate rescales workload-normalized points accurately and p
   assert.ok(workloadLine(anthApi, data.conventions, "zh", 0.8).includes("80%"));
   assert.ok(workloadLine(anthApi, data.conventions, "zh", 0.8).includes("缓存写"));
   assert.ok(workloadLine(dsOff, data.conventions, "en", 0.8).includes("80%"));
+});
+
+test("Grouped search toggles only matches, preserving selections across makers", () => {
+  const catalog = selectionGroups(data.points, "models", "en");
+  const [a, b] = catalog;
+  const matches = filterChoices(catalog, `${a.name}， ${b.name}`, null);
+  assert.deepEqual(matches.map((g) => g.id), [a.id, b.id]);
+  const initial = new Set([a.choices[0].id, catalog[2].choices[0].id]);
+  const ids = toggleChoices(initial, a.choices);
+  assert.equal(ids.length, a.choices.length + 1);
+  assert.deepEqual(toggleChoices(new Set(ids), a.choices), [catalog[2].choices[0].id]);
+  assert.deepEqual(filterChoices(catalog, "", initial).flatMap((g) => g.choices.map((c) => c.id)), [...initial]);
+  assert.deepEqual(filterChoices(catalog, "no-such-model", null), []);
+});
+
+test("Exact selections stay independent across plans and survive share links", () => {
+  const catalog = selectionGroups(data.points, "selected", "zh");
+  assert.equal(catalog.flatMap((g) => g.choices).length, data.points.length);
+  const pair = [catalog[0].choices[0], catalog[1].choices[0]];
+  const selected = toggleChoices(new Set(), pair);
+  const { state } = restore(serialize({ ...defaultState(), selected }), data);
+  assert.deepEqual(new Set(visiblePoints(data, state).map((p) => p.id)), new Set(selected));
+  assert.deepEqual(toggleChoices(new Set(selected), pair), []);
+  const plans = selectionGroups(data.points, "plans", "zh");
+  assert.equal(plans.flatMap((g) => g.choices).length, new Set(data.points.map((p) => p.plan)).size);
+});
+
+test("The plan and pair lists narrow progressively without filtering their own choices", () => {
+  const sample = [
+    { model: "m1", plan: "a" }, { model: "m1", plan: "b" },
+    { model: "m2", plan: "b" }, { model: "m3", plan: "c" },
+  ] as Point[];
+  const models = ["m1", "m2"];
+  assert.deepEqual(selectionScope(sample, "models", models, ["b"]), sample);
+  assert.deepEqual(selectionScope(sample, "plans", models, ["b"]), sample.slice(0, 3));
+  assert.deepEqual(selectionScope(sample, "selected", models, ["b"]), sample.slice(1, 3));
+  assert.deepEqual(selectionScope(sample, "selected", [], []), sample);
+  assert.deepEqual(selectionScope(sample, "selected", ["m3"], ["b"]), []);
+});
+
+test("Enter appends matches once across searches and repeated Enter never deselects", () => {
+  const groups = selectionGroups(data.points, "models", "en");
+  const [a, b, c] = groups[0].choices;
+  const first = toggleChoices(new Set([a.id]), [b, c], "add");
+  assert.deepEqual(first, [a.id, b.id, c.id]);
+  assert.deepEqual(toggleChoices(new Set(first), [b, c], "add"), first);
+});
+
+test("Batch comparison skips duplicates, excluded pairs and previous picks, keeping baseline order", () => {
+  const [a, b, c, hidden] = data.points;
+  const matches = [a, b, a, c];
+  assert.deepEqual(newComparisonIds(matches, [b.id], null), [a.id, c.id]);
+  assert.deepEqual(newComparisonIds(matches, [b.id], [c.id, hidden.id, b.id, a.id, c.id]), [c.id, a.id]);
+  assert.deepEqual(newComparisonIds(matches, [], []), []);
+  assert.deepEqual(newComparisonIds(matches, [a.id, b.id, c.id], null), []);
 });
