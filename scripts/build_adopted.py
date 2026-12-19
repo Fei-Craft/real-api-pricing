@@ -1767,6 +1767,49 @@ def open_design_rows() -> list[tuple]:
     return rows
 
 
+# Vercel Token Pass（2026-12-18 发布新两档）：Hobby/Pro 团队每团队每月共享额度池（不可相加，不结转，含 ZDR）；
+# Token Pass ($5/月，5h 固定窗上限 20%) 与 Token Pass Plus ($20/月，无 5h 限，额度 2×)。
+# 标价取官方 Token Pass docs "List price" 表（Last updated December 17, 2026）：
+# AI Gateway 按该表计量额度消耗；deepseek/deepseek-v4.1-flash 当前路由至 1214，
+# 1017/1214 与默认别名额度及 docs 标价完全相同，仅收录 1 条 canonical 行并在证据档保留全部 8 个 Vercel model ID。
+# Holiday bundle（2026-12-18~2027-01-03 首月 Pro+Token Pass $10、次月 $25）属临时促销，不改常设价。
+VERCEL_TOKEN_PASS_TIERS = (
+    ("vercel_token_pass", "Vercel Token Pass", 5, 1.0, "5h固定窗上限为月池20%"),
+    ("vercel_token_pass_plus", "Vercel Token Pass Plus", 20, 2.0, "无5h窗上限"),
+)
+VERCEL_TOKEN_PASS_MODELS = (
+    # (canonical model, base $5 allowance USD, cached, input, output, 备注)
+    ("glm-5.3", 100.0, 0.26, 1.40, 4.40, "vercel id zai/glm-5.3；wafer 端点同价"),
+    ("deepseek-v4.1-flash", 50.0, 0.003, 0.15, 0.60,
+     "vercel id deepseek/deepseek-v4.1-flash（路由至1214，另含同价1017/1214快照）；docs 标价为 off-peak，wafer 端点标 2×（$0.006/$0.30/$1.20，敏感性减半），按 docs 计量表取 off-peak"),
+    ("glm-5.3-flash", 25.0, 0.03, 0.15, 0.50, "vercel id zai/glm-5.3-flash"),
+    ("kimi-k3", 25.0, 0.30, 3.00, 15.00, "vercel id moonshotai/kimi-k3"),
+    ("kimi-k3.1-pro", 25.0, 0.20, 2.00, 10.00, "vercel id moonshotai/kimi-k3.1-pro"),
+    ("ergo-1.0", 25.0, 0.03, 1.00, 3.00, "vercel id amazon/ergo-1.0；cache write $1.25 不进标准负载"),
+)
+VERCEL_TOKEN_PASS_SOURCE = (
+    "https://vercel.com/changelog/token-pass-now-starts-at-5-for-up-to-100-in-tokens；"
+    "https://vercel.com/docs/ai-gateway/token-pass（2026-12-17 更新）；"
+    "vercel-token-pass-round1-2026-12-19.json"
+)
+
+
+def vercel_token_pass_rows() -> list[tuple]:
+    rows = []
+    for pid, name, price, mult, window_note in VERCEL_TOKEN_PASS_TIERS:
+        for model, base_usd, cached, inp, out, extra in VERCEL_TOKEN_PASS_MODELS:
+            usage_usd = base_usd * mult
+            blend = blended(cached, inp, out)
+            yi = round(usage_usd / blend / 100, 3)
+            rows.append((
+                pid, name, price, "USD", model, yi, "medium", VERCEL_TOKEN_PASS_SOURCE,
+                f"新增{yi:g}亿（2026-12-18 发布）：共享月池等效用量 ${usage_usd:g}（各模型不可相加，不结转，含 ZDR，{window_note}）÷ "
+                f"统一标准负载混合价 ${blend:.6f}/MTok；docs 标价 cached ${cached:g}/in ${inp:g}/out ${out:g}。{extra}。"
+                f"Holiday bundle 首月 $10 促销不改常设价。证据：vercel-token-pass-round1-2026-12-19.json"
+            ))
+    return rows
+
+
 # ---- 订阅：(plan_id, plan_name, price, currency, served_model, monthly_yi, confidence, source, decision_note)
 SUBS = [
     # OpenAI —— Sol 为 Terra/5.5 基准；Luna 改用 Plus 维护者面板实测，Pro 档按官方 10x/20x 推算（$100 档 2026-10-30 起由 5x 提为 10x）
@@ -1952,6 +1995,8 @@ SUBS = [
     *aliyun_token_rows(),
     # OpenDesign Go —— 官方 $10/月共享 $60 credits（卡片 $220 为 0.27× 等效上限）× 官方 11 款 credit multiplier × 目录三段价。
     *open_design_rows(),
+    # Vercel Token Pass ($5/$20) —— 官方共享月池每模型等值美元额度 × docs List price 表（6 个 canonical 模型 × 2 档）。
+    *vercel_token_pass_rows(),
 ]
 
 # ---- 不计额度（unmetered）订阅点：月费 ÷ 无界可用量 → $0/MTok。无 token 分母，图上用专用刻度位，不进对数换算。
@@ -2322,6 +2367,8 @@ def family_data_date(pid: str, model: str) -> str | None:
         return "2026-09-30"
     if pid.startswith("aliyun_token_"):
         return "2026-11-16" if model == "qwen4-max" else "2026-11-09"
+    if pid.startswith("vercel_token_pass"):
+        return "2026-12-18"
     return None
 
 
@@ -2379,7 +2426,7 @@ def workload_of(pid: str, billing: str, model: str = "") -> str:
         return "standard"
     if pid == "kimi_allegretto_cn" and model in ("kimi-k3.1-pro", "kimi-k3.1-pro-highspeed", "kimi-k2.8"):
         return "standard"
-    if pid.startswith(("opencode_", "command_code_", "ollama_", "glm_coding_", "mimo_token_", "aliyun_token_", "opendesign_")):
+    if pid.startswith(("opencode_", "command_code_", "ollama_", "glm_coding_", "mimo_token_", "aliyun_token_", "opendesign_", "vercel_")):
         return "standard"
     return "measured"
 

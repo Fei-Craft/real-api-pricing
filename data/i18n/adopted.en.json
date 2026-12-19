@@ -1435,6 +1435,58 @@
       "en": "New 1.9243B monthly tokens: monthly base pool $60 Coding Plan credits ÷ 1× multiplier = $60 catalogue usage ÷ standard-workload blend $0.031180/MTok. Go is one shared pool (7-day window $15, 5-hour window $5); the card's $220/$55/$18 are the 0.27× equivalent caps (60÷0.27≈222→220, 15÷0.27≈55, 5÷0.27≈18), so the multiplier must not be divided again. 1× baseline; experimental vision row of V4 Flash. Evidence: opendesign-go-round1-2026-11-23.json (pool corrected 2026-11-24 per the maintainer ruling)"
     },
     {
+      "zh": "https://vercel.com/changelog/token-pass-now-starts-at-5-for-up-to-100-in-tokens；https://vercel.com/docs/ai-gateway/token-pass（2026-12-17 更新）；vercel-token-pass-round1-2026-12-19.json",
+      "en": "https://vercel.com/changelog/token-pass-now-starts-at-5-for-up-to-100-in-tokens; https://vercel.com/docs/ai-gateway/token-pass (updated 2026-12-17); vercel-token-pass-round1-2026-12-19.json"
+    },
+    {
+      "zh": "新增3.234亿（2026-12-18 发布）：共享月池等效用量 $100（各模型不可相加，不结转，含 ZDR，5h固定窗上限为月池20%）÷ 统一标准负载混合价 $0.309200/MTok；docs 标价 cached $0.26/in $1.4/out $4.4。vercel id zai/glm-5.3；wafer 端点同价。Holiday bundle 首月 $10 促销不改常设价。证据：vercel-token-pass-round1-2026-12-19.json",
+      "en": "Added 0.3234B (announced 2026-12-18): $100 shared monthly pool equivalent (non-additive across models, no rollover, ZDR included, fixed 5h window capped at 20% of monthly pool) ÷ standard-workload blended price $0.309200/MTok; docs list price cached $0.26/in $1.4/out $4.4. Vercel ID zai/glm-5.3; Wafer endpoint matches list price. Holiday bundle $10 first-month promo does not change standing price. Evidence: vercel-token-pass-round1-2026-12-19.json"
+    },
+    {
+      "zh": "新增51.76亿（2026-12-18 发布）：共享月池等效用量 $50（各模型不可相加，不结转，含 ZDR，5h固定窗上限为月池20%）÷ 统一标准负载混合价 $0.009660/MTok；docs 标价 cached $0.003/in $0.15/out $0.6。vercel id deepseek/deepseek-v4.1-flash（路由至1214，另含同价1017/1214快照）；docs 标价为 off-peak，wafer 端点标 2×（$0.006/$0.30/$1.20，敏感性减半），按 docs 计量表取 off-peak。Holiday bundle 首月 $10 促销不改常设价。证据：vercel-token-pass-round1-2026-12-19.json",
+      "en": "Added 5.176B (announced 2026-12-18): $50 shared monthly pool equivalent (non-additive across models, no rollover, ZDR included, fixed 5h window capped at 20% of monthly pool) ÷ standard-workload blended price $0.009660/MTok; docs list price cached $0.003/in $0.15/out $0.6. Vercel ID deepseek/deepseek-v4.1-flash (routes to 1214; identical-price 1017/1214 snapshots deduplicated); docs meter uses off-peak list price while the Wafer endpoint lists 2x ($0.006/$0.30/$1.20, halving sensitivity). Holiday bundle $10 first-month promo does not change standing price. Evidence: vercel-token-pass-round1-2026-12-19.json"
+    },
+    {
+      "zh": "新增7.072亿（2026-12-18 发布）：共享月池等效用量 $25（各模型不可相加，不结转，含 ZDR，5h固定窗上限为月池20%）÷ 统一标准负载混合价 $0.035350/MTok；docs 标价 cached $0.03/in $0.15/out $0.5。vercel id zai/glm-5.3-flash。Holiday bundle 首月 $10 促销不改常设价。证据：vercel-token-pass-round1-2026-12-19.json",
+      "en": "Added 0.7072B (announced 2026-12-18): $25 shared monthly pool equivalent (non-additive across models, no rollover, ZDR included, fixed 5h window capped at 20% of monthly pool) ÷ standard-workload blended price $0.035350/MTok; docs list price cached $0.03/in $0.15/out $0.5. Vercel ID zai/glm-5.3-flash. Holiday bundle $10 first-month promo does not change standing price. Evidence: vercel-token-pass-round1-2026-12-19.json"
+    },
+    {
+      "zh": "新增0.567亿（2026-12-18 发布）：共享月池等效用量 $25（各模型不可相加，不结转，含 ZDR，5h固定窗上限为月池20%）÷ 统一标准负载混合价 $0.441000/MTok；docs 标价 cached $0.3/in $3/out $15。vercel id moonshotai/kimi-k3。Holiday bundle 首月 $10 促销不改常设价。证据：vercel-token-pass-round1-2026-12-19.json",
+      "en": "Added 0.0567B (announced 2026-12-18): $25 shared monthly pool equivalent (non-additive across models, no rollover, ZDR included, fixed 5h window capped at 20% of monthly pool) ÷ standard-workload blended price $0.441000/MTok; docs list price cached $0.3/in $3/out $15. Vercel ID moonshotai/kimi-k3. Holiday bundle $10 first-month promo does not change standing price. Evidence: vercel-token-pass-round1-2026-12-19.json"
+    },
+    {
+      "zh": "新增0.85亿（2026-12-18 发布）：共享月池等效用量 $25（各模型不可相加，不结转，含 ZDR，5h固定窗上限为月池20%）÷ 统一标准负载混合价 $0.294000/MTok；docs 标价 cached $0.2/in $2/out $10。vercel id moonshotai/kimi-k3.1-pro。Holiday bundle 首月 $10 促销不改常设价。证据：vercel-token-pass-round1-2026-12-19.json",
+      "en": "Added 0.085B (announced 2026-12-18): $25 shared monthly pool equivalent (non-additive across models, no rollover, ZDR included, fixed 5h window capped at 20% of monthly pool) ÷ standard-workload blended price $0.294000/MTok; docs list price cached $0.2/in $2/out $10. Vercel ID moonshotai/kimi-k3.1-pro. Holiday bundle $10 first-month promo does not change standing price. Evidence: vercel-token-pass-round1-2026-12-19.json"
+    },
+    {
+      "zh": "新增3.618亿（2026-12-18 发布）：共享月池等效用量 $25（各模型不可相加，不结转，含 ZDR，5h固定窗上限为月池20%）÷ 统一标准负载混合价 $0.069100/MTok；docs 标价 cached $0.03/in $1/out $3。vercel id amazon/ergo-1.0；cache write $1.25 不进标准负载。Holiday bundle 首月 $10 促销不改常设价。证据：vercel-token-pass-round1-2026-12-19.json",
+      "en": "Added 0.3618B (announced 2026-12-18): $25 shared monthly pool equivalent (non-additive across models, no rollover, ZDR included, fixed 5h window capped at 20% of monthly pool) ÷ standard-workload blended price $0.069100/MTok; docs list price cached $0.03/in $1/out $3. Vercel ID amazon/ergo-1.0; $1.25 cache write excluded from standard workload. Holiday bundle $10 first-month promo does not change standing price. Evidence: vercel-token-pass-round1-2026-12-19.json"
+    },
+    {
+      "zh": "新增6.468亿（2026-12-18 发布）：共享月池等效用量 $200（各模型不可相加，不结转，含 ZDR，无5h窗上限）÷ 统一标准负载混合价 $0.309200/MTok；docs 标价 cached $0.26/in $1.4/out $4.4。vercel id zai/glm-5.3；wafer 端点同价。Holiday bundle 首月 $10 促销不改常设价。证据：vercel-token-pass-round1-2026-12-19.json",
+      "en": "Added 0.6468B (announced 2026-12-18): $200 shared monthly pool equivalent (non-additive across models, no rollover, ZDR included, no 5h window cap) ÷ standard-workload blended price $0.309200/MTok; docs list price cached $0.26/in $1.4/out $4.4. Vercel ID zai/glm-5.3; Wafer endpoint matches list price. Holiday bundle $10 first-month promo does not change standing price. Evidence: vercel-token-pass-round1-2026-12-19.json"
+    },
+    {
+      "zh": "新增103.52亿（2026-12-18 发布）：共享月池等效用量 $100（各模型不可相加，不结转，含 ZDR，无5h窗上限）÷ 统一标准负载混合价 $0.009660/MTok；docs 标价 cached $0.003/in $0.15/out $0.6。vercel id deepseek/deepseek-v4.1-flash（路由至1214，另含同价1017/1214快照）；docs 标价为 off-peak，wafer 端点标 2×（$0.006/$0.30/$1.20，敏感性减半），按 docs 计量表取 off-peak。Holiday bundle 首月 $10 促销不改常设价。证据：vercel-token-pass-round1-2026-12-19.json",
+      "en": "Added 10.352B (announced 2026-12-18): $100 shared monthly pool equivalent (non-additive across models, no rollover, ZDR included, no 5h window cap) ÷ standard-workload blended price $0.009660/MTok; docs list price cached $0.003/in $0.15/out $0.6. Vercel ID deepseek/deepseek-v4.1-flash (routes to 1214; identical-price 1017/1214 snapshots deduplicated); docs meter uses off-peak list price while the Wafer endpoint lists 2x ($0.006/$0.30/$1.20, halving sensitivity). Holiday bundle $10 first-month promo does not change standing price. Evidence: vercel-token-pass-round1-2026-12-19.json"
+    },
+    {
+      "zh": "新增14.144亿（2026-12-18 发布）：共享月池等效用量 $50（各模型不可相加，不结转，含 ZDR，无5h窗上限）÷ 统一标准负载混合价 $0.035350/MTok；docs 标价 cached $0.03/in $0.15/out $0.5。vercel id zai/glm-5.3-flash。Holiday bundle 首月 $10 促销不改常设价。证据：vercel-token-pass-round1-2026-12-19.json",
+      "en": "Added 1.4144B (announced 2026-12-18): $50 shared monthly pool equivalent (non-additive across models, no rollover, ZDR included, no 5h window cap) ÷ standard-workload blended price $0.035350/MTok; docs list price cached $0.03/in $0.15/out $0.5. Vercel ID zai/glm-5.3-flash. Holiday bundle $10 first-month promo does not change standing price. Evidence: vercel-token-pass-round1-2026-12-19.json"
+    },
+    {
+      "zh": "新增1.134亿（2026-12-18 发布）：共享月池等效用量 $50（各模型不可相加，不结转，含 ZDR，无5h窗上限）÷ 统一标准负载混合价 $0.441000/MTok；docs 标价 cached $0.3/in $3/out $15。vercel id moonshotai/kimi-k3。Holiday bundle 首月 $10 促销不改常设价。证据：vercel-token-pass-round1-2026-12-19.json",
+      "en": "Added 0.1134B (announced 2026-12-18): $50 shared monthly pool equivalent (non-additive across models, no rollover, ZDR included, no 5h window cap) ÷ standard-workload blended price $0.441000/MTok; docs list price cached $0.3/in $3/out $15. Vercel ID moonshotai/kimi-k3. Holiday bundle $10 first-month promo does not change standing price. Evidence: vercel-token-pass-round1-2026-12-19.json"
+    },
+    {
+      "zh": "新增1.701亿（2026-12-18 发布）：共享月池等效用量 $50（各模型不可相加，不结转，含 ZDR，无5h窗上限）÷ 统一标准负载混合价 $0.294000/MTok；docs 标价 cached $0.2/in $2/out $10。vercel id moonshotai/kimi-k3.1-pro。Holiday bundle 首月 $10 促销不改常设价。证据：vercel-token-pass-round1-2026-12-19.json",
+      "en": "Added 0.1701B (announced 2026-12-18): $50 shared monthly pool equivalent (non-additive across models, no rollover, ZDR included, no 5h window cap) ÷ standard-workload blended price $0.294000/MTok; docs list price cached $0.2/in $2/out $10. Vercel ID moonshotai/kimi-k3.1-pro. Holiday bundle $10 first-month promo does not change standing price. Evidence: vercel-token-pass-round1-2026-12-19.json"
+    },
+    {
+      "zh": "新增7.236亿（2026-12-18 发布）：共享月池等效用量 $50（各模型不可相加，不结转，含 ZDR，无5h窗上限）÷ 统一标准负载混合价 $0.069100/MTok；docs 标价 cached $0.03/in $1/out $3。vercel id amazon/ergo-1.0；cache write $1.25 不进标准负载。Holiday bundle 首月 $10 促销不改常设价。证据：vercel-token-pass-round1-2026-12-19.json",
+      "en": "Added 0.7236B (announced 2026-12-18): $50 shared monthly pool equivalent (non-additive across models, no rollover, ZDR included, no 5h window cap) ÷ standard-workload blended price $0.069100/MTok; docs list price cached $0.03/in $1/out $3. Vercel ID amazon/ergo-1.0; $1.25 cache write excluded from standard workload. Holiday bundle $10 first-month promo does not change standing price. Evidence: vercel-token-pass-round1-2026-12-19.json"
+    },
+    {
       "zh": "https://platform.minimax.cn/docs/m-plan/faq；https://platform.minimax.cn/docs/m-plan/intro；minimax-m31-flash-preview-cn-round1-2026-10-01.json；维护者截图及2026-10-01确认Go",
       "en": "https://platform.minimax.cn/docs/m-plan/faq; https://platform.minimax.cn/docs/m-plan/intro; minimax-m31-flash-preview-cn-round1-2026-10-01.json; maintainer screenshot and 2026-10-01 confirmation of Go"
     },

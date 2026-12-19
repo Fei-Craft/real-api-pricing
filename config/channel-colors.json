@@ -19,7 +19,8 @@
     "StepFun": "#00F4E5",
     "Devin": "#A1A1AA",
     "Factory": "#0A0ABF",
-    "OpenDesign": "#087599"
+    "OpenDesign": "#087599",
+    "Vercel": "#52525B"
   },
   "aliases": {
     "Claude": "Anthropic",
@@ -47,7 +48,8 @@
     ["devin", "Devin"],
     ["droid", "Factory"],
     ["google_ai", "Google"],
-    ["opendesign", "OpenDesign"]
+    ["opendesign", "OpenDesign"],
+    ["vercel", "Vercel"]
   ],
   "fallback": "#8A94A6",
   "frontier": "#1F2328"
