@@ -1,0 +1,29 @@
+{
+  "collectedAt": "2026-12-11",
+  "sourceType": "official pricing pages and announcement",
+  "scope": "Official pay-as-you-go list price for GPT-6.3 Astra (released 2026-12-11), registered for compute.py standard-workload blending and custom cache-hit rescaling.",
+  "models": [
+    {
+      "model": "gpt-6.3-astra",
+      "vendor": "OpenAI",
+      "input": 8.0,
+      "cachedInput": 0.4,
+      "output": 40.0,
+      "currency": "USD",
+      "variants": {
+        "cacheWrite30m": {
+          "input": 10.0
+        },
+        "longContext": {
+          "thresholdInputTokens": 272000,
+          "input": 16.0,
+          "cachedInput": 0.8,
+          "output": 60.0
+        }
+      },
+      "source": "https://developers.openai.com/api/docs/models/gpt-6.3-astra.md",
+      "checkedAt": "2026-12-11",
+      "note": "Launched 2026-12-11: identical USD short-context rates to GPT-6.2 Astra ($0.40 cached / $8 input / $40 output; 30m cache write $10 excluded from standard workload). Cross-checked in gpt-63-astra-quotas-round1-2026-12-11.json."
+    }
+  ]
+}

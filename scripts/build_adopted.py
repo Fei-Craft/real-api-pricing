@@ -2414,7 +2414,8 @@ def workload_of(pid: str, billing: str, model: str = "") -> str:
     if (pid, model) in (("devin_max", "gpt-6-astra"), ("devin_max", "gpt-6.1-sol")):
         return "standard"
     if (pid == "chatgpt_plus" and model in ("gpt-6-sol", "gpt-6-luna", "gpt-6.1-sol", "gpt-5.6-luna")) \
-            or (pid in ("chatgpt_pro_10x", "chatgpt_pro_20x") and model == "gpt-5.6-luna"):
+            or (pid in ("chatgpt_pro_10x", "chatgpt_pro_20x") and model == "gpt-5.6-luna") \
+            or (pid in ("chatgpt_plus", "chatgpt_pro_10x", "chatgpt_pro_20x", "chatgpt_pro_50x") and model == "gpt-6.3-astra"):
         return "standard"
     if pid in ("kimi_allegro_cn", "kimi_max_cn", "kimi_ultra_cn") and model == "kimi-k3":
         return "standard"
