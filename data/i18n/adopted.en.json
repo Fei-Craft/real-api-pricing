@@ -811,10 +811,6 @@
       "en": "Added 1.7348B: min(shared monthly pool $70, model allowance $70) ÷ project standard-workload weighted price; official three-part pricing. Processing fee ignored; allowances of different models in the same plan are not additive; no usage-panel token+% screenshot — computed from official absolute credits and the price list"
     },
     {
-      "zh": "新增10.972亿：min(共享月池$70, 模型allowance $70) ÷ 统一标准负载加权价；官网三段价。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
-      "en": "Added 1.0972B: min(shared monthly pool $70, model allowance $70) ÷ project standard-workload weighted price; official three-part pricing. Processing fee ignored; allowances of different models in the same plan are not additive; no usage-panel token+% screenshot — computed from official absolute credits and the price list"
-    },
-    {
       "zh": "https://commandcode.ai/docs/plans/goat 官方每模型 allowance 与三段价；https://commandcode.ai/pricing；$10→$70 credits；command-code-goat-deepseek-round2-2026-09-30.json",
       "en": "https://commandcode.ai/docs/plans/goat official per-model allowance and three-part pricing; https://commandcode.ai/pricing; $10→$70 credits; command-code-goat-deepseek-round2-2026-09-30.json"
     },
@@ -825,10 +821,6 @@
     {
       "zh": "新增2.631亿：min(共享月池$70, 模型allowance $60) ÷ 统一标准负载加权价；官网三段价。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
       "en": "Added 263.1M: min(shared monthly pool $70, model allowance $60) ÷ project standard-workload weighted price; official three-part pricing. Processing fee ignored; allowances of different models in the same plan are not additive; no usage-panel token+% screenshot — computed from official absolute credits and the price list"
-    },
-    {
-      "zh": "新增26.762亿：min(共享月池$70, 模型allowance $60) ÷ 统一标准负载加权价；new official row 'V4.1 Flash Fast' at $60 (off-peak $0.016/$0.16/$0.58, 57,500 requests/mo); goat-opencode-catalogs-round3-2026-09-30.json。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
-      "en": "Added 2.6762B: min(shared monthly pool $70, model allowance $60) ÷ project standard-workload weighted price; new official row 'V4.1 Flash Fast' at $60 (off-peak $0.016/$0.16/$0.58, 57,500 requests/mo); goat-opencode-catalogs-round3-2026-09-30.json. Processing fee ignored; allowances of different models in the same plan are not additive; no usage-panel token+% screenshot — computed from official absolute credits and the price list"
     },
     {
       "zh": "新增6.555亿：min(共享月池$70, 模型allowance $47) ÷ 统一标准负载加权价；官网页成交/折扣三段价（-50%类）。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
@@ -905,14 +897,6 @@
     {
       "zh": "新增2.574亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；官网三段价；New models 默认$20；与Flash额度分开。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
       "en": "Added 257.4M: min(shared monthly pool $70, model allowance $20) ÷ project standard-workload weighted price; official three-part pricing; New models default $20; allowance separate from Flash. Processing fee ignored; allowances of different models in the same plan are not additive; no usage-panel token+% screenshot — computed from official absolute credits and the price list"
-    },
-    {
-      "zh": "新增1.294亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；new official row (2026-11-07); New models table $20; goat-dsv41-flash-ultrafast-round1-2026-11-07.json。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
-      "en": "Added 129.4M: min(shared monthly pool $70, per-model allowance $20) / project standard-workload blended price; new official row (2026-11-07); New models table $20; goat-dsv41-flash-ultrafast-round1-2026-11-07.json. Processing fee ignored; per-model allowances within the plan do not add; no panel token+% screenshot, computed from official absolute credits + price table"
-    },
-    {
-      "zh": "新增2.264亿：min(共享月池$70, 模型allowance $70) ÷ 统一标准负载加权价；官网三段价；per-model credits $20→$70（2026-11-13 无截止日常设档）；goat-glm53-boost-round1-2026-11-13.json。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
-      "en": "Added 226.4M: min(shared monthly pool $70, per-model allowance $70) / project standard-workload blended price; official three-part price; per-model credits $20->$70 (2026-11-13 standing tier with no end date); goat-glm53-boost-round1-2026-11-13.json. Processing fee ignored; per-model allowances within the plan do not add; no panel token+% screenshot, computed from official absolute credits + price table"
     },
     {
       "zh": "新增22.523亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；new official row (2026-11-10); New models table $20; goat-muse-ember-round1-2026-11-10.json。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
@@ -2069,6 +2053,30 @@
     {
       "zh": "FrontierCS 2 官方榜配置；分数为主榜核心指标 FCI。该记录对应具体的模型 × Agent 框架配置。",
       "en": "Official FrontierCS 2 leaderboard configuration; score is FCI, the site’s stated main leaderboard number. The row is specific to this model × agent harness configuration."
+    },
+    {
+      "zh": "新增110.294亿：模型月Usage $60 ÷ 统一标准负载加权价；2026-12-17 由限时免费转为正式付费行；Go 月限额 $60（Plus $240 / Teams $65），三段价 $0.002/$0.07/$0.35；opencode-go-muse-ember-1-1-round1-2026-12-17.json。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加",
+      "en": "Added 11.0294B: monthly model Usage $60 ÷ project standard-workload blended price; converted from free limited-time entry to regular paid row on 2026-12-17; Go monthly limit $60 (Plus $240 / Teams $65), three-part price $0.002/$0.07/$0.35; opencode-go-muse-ember-1-1-round1-2026-12-17.json. Official request estimate is kept for cross-check only and not used as the quota basis; per-model allowances within the same plan are not additive"
+    },
+    {
+      "zh": "新增2.351亿：min(共享月池$70, 模型allowance $15) ÷ 统一标准负载加权价；官网三段价；per-model credits $70→$15（2026-12-15，go $6 / goat $15 / pro $25）；goat-qwen38-27b-dsv41-flash-fast-credits-subq-free-round1-2026-12-15.json。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
+      "en": "Updated to 235.1M: min(shared monthly pool $70, model allowance $15) ÷ project standard-workload blended price; official three-part price; per-model credits $70→$15 (2026-12-15, go $6 / goat $15 / pro $25); goat-qwen38-27b-dsv41-flash-fast-credits-subq-free-round1-2026-12-15.json. Processing fee ignored; per-model allowances within the same plan are not additive; no panel token+% screenshot, computed from official absolute credits + price list"
+    },
+    {
+      "zh": "新增20.071亿：min(共享月池$70, 模型allowance $45) ÷ 统一标准负载加权价；官网闲时三段价 $0.016/$0.16/$0.58；per-model credits $60→$45（2026-12-15，go $6 / goat $45 / pro $55）；goat-qwen38-27b-dsv41-flash-fast-credits-subq-free-round1-2026-12-15.json。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
+      "en": "Updated to 2.0071B: min(shared monthly pool $70, model allowance $45) ÷ project standard-workload blended price; official off-peak three-part price $0.016/$0.16/$0.58; per-model credits $60→$45 (2026-12-15, go $6 / goat $45 / pro $55); goat-qwen38-27b-dsv41-flash-fast-credits-subq-free-round1-2026-12-15.json. Processing fee ignored; per-model allowances within the same plan are not additive; no panel token+% screenshot, computed from official absolute credits + price list"
+    },
+    {
+      "zh": "新增1.294亿：min(共享月池$70, 模型allowance $10) ÷ 统一标准负载加权价；2026-12-10 官网价格与月额双双减半（$0.048/$2.4/$9.6→$0.024/$1.2/$4.8，credits $20→$10，go $6 / goat $10 / pro $20），月 token 维持 1.294亿；goat-dsv41-flash-ultrafast-round2-2026-12-10.json。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
+      "en": "Updated to 129.4M: min(shared monthly pool $70, model allowance $10) ÷ project standard-workload blended price; on 2026-12-10 official prices and monthly allowance were both halved ($0.048/$2.4/$9.6→$0.024/$1.2/$4.8, credits $20→$10, go $6 / goat $10 / pro $20), keeping monthly tokens unchanged at 129.4M; goat-dsv41-flash-ultrafast-round2-2026-12-10.json. Processing fee ignored; per-model allowances within the same plan are not additive; no panel token+% screenshot, computed from official absolute credits + price list"
+    },
+    {
+      "zh": "新增1.94亿：min(共享月池$70, 模型allowance $60) ÷ 统一标准负载加权价；官网三段价；per-model credits $70→$60（2026-12-17 常设 boosted credits，go $10 / goat $60 / pro $70）；goat-glm53-kimi-k31-pro-credits-round1-2026-12-17.json。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
+      "en": "Updated to 194M: min(shared monthly pool $70, model allowance $60) ÷ project standard-workload blended price; official three-part price; per-model credits $70→$60 (2026-12-17 standing boosted credits, go $10 / goat $60 / pro $70); goat-glm53-kimi-k31-pro-credits-round1-2026-12-17.json. Processing fee ignored; per-model allowances within the same plan are not additive; no panel token+% screenshot, computed from official absolute credits + price list"
+    },
+    {
+      "zh": "新增2.041亿：min(共享月池$70, 模型allowance $60) ÷ 统一标准负载加权价；2026-12-16~12-17 常设 boosted credits $20→$50→$60（go $6 / goat $60 / pro $70，无截止日），三段价 $0.2/$2/$10；goat-dsv41-flash-1214-kimi-k31-pro-credits-round1-2026-12-16.json；goat-glm53-kimi-k31-pro-credits-round1-2026-12-17.json。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
+      "en": "Added 204.1M: min(shared monthly pool $70, model allowance $60) ÷ project standard-workload blended price; 2026-12-16~12-17 standing boosted credits $20→$50→$60 (go $6 / goat $60 / pro $70, no end date), three-part price $0.2/$2/$10; goat-dsv41-flash-1214-kimi-k31-pro-credits-round1-2026-12-16.json; goat-glm53-kimi-k31-pro-credits-round1-2026-12-17.json. Processing fee ignored; per-model allowances within the same plan are not additive; no panel token+% screenshot, computed from official absolute credits + price list"
     }
   ]
 }
