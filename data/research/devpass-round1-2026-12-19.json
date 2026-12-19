@@ -21,7 +21,7 @@
     "standardModels": "Can consume 100% of the 2x monthly pool ($58 / $158 / $358), i.e., 0.5x list price.",
     "providerPinning": "Disabled on DevPass (smart routing only)."
   },
-  "pricingBasisNote": "Adopted rows use official provider list prices (matching METERED rows in scripts/build_adopted.py; Anthropic models use anthropicTokenMix with 5m cache write) rather than ephemeral cheapest-endpoint discounts in /v1/models.",
+  "pricingBasisNote": "Adopted rows use official provider list prices (matching METERED rows in scripts/build_adopted.py; Anthropic models use anthropicTokenMix with 5m cache write, and claude-haiku-5.5 uses the adopted 90% <=100K / 10% >100K 5x blend of $0.021455/MTok) rather than ephemeral cheapest-endpoint discounts in /v1/models.",
   "apiCheapestProviderSnapshot": {
     "deepseek-v4.1-flash": { "input": 0.10, "output": 0.30, "cached": 0.01 },
     "glm-5.3": { "input": 0.50, "output": 2.00, "cached": 0.15, "discount": 0.1 },

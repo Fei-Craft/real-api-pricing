@@ -10,6 +10,7 @@ import csv
 import json
 from pathlib import Path
 from benchmark_configs import configuration, candidates, routed_board, score_fields
+from build_adopted import subscription_debit_prices
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA, RESEARCH, OUT = ROOT / "data", ROOT / "data" / "research", ROOT / "derived"
@@ -174,6 +175,7 @@ def load_list_prices() -> dict[str, dict]:
 
 def main() -> None:
     scores, list_prices = load_scores(), load_list_prices()
+    debit_prices = subscription_debit_prices()
     boards_meta = {b["boardId"]: b for archive in score_archives() if not archive.get("supplement") for b in archive["boards"]}
     # supplement 档案可以声明新榜（如 aa_terminal_bench_4）的元数据；已存在榜仍以快照档为准。
     for archive in score_archives():
@@ -198,6 +200,7 @@ def main() -> None:
                 label=r["plan_name"] if r["billing"] == "metered" else f"{DISPLAY.get(model, model)}{gen_tag} · {r['plan_name']}",
                 workload=r.get("workload") or "",
                 list_price={k: lp[k] for k in ("cached", "input", "output", "currency")} if lp else None,
+                debit_price=debit_prices.get((r["plan_id"], model)),
                 price_usd=float(r["price_usd"]) if r["price_usd"] else None,
                 monthly_yi=float(r["monthly_yi"]) if r["monthly_yi"] else None,
                 real_usd_per_mtok=real, list_blended_usd_per_mtok=round(lb, 4) if lb else None,

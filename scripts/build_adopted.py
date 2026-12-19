@@ -415,6 +415,15 @@ def blended_anthropic(cached: float, write: float, out: float) -> float:
     return ANTHROPIC_MIX["cache"] * cached + ANTHROPIC_MIX["cacheWrite"] * write + ANTHROPIC_MIX["output"] * out
 
 
+# Haiku 5.5 90/10 分段混合价（定义于 DEVPASS_MODELS / RATIO_HAIKU55 之前，供两处复用）
+HAIKU55_LE100K_SHARE = 0.9
+HAIKU55_BLEND_RATES = tuple(
+    round(HAIKU55_LE100K_SHARE * a + (1 - HAIKU55_LE100K_SHARE) * b, 6)
+    for a, b in zip(HAIKU55_LE100K, HAIKU55_GT100K)
+)  # (0.014, 0.175, 0.7)
+HAIKU55_BLEND = blended_anthropic(*HAIKU55_BLEND_RATES)  # 0.021455
+
+
 def worth_usd(seg: dict, price: tuple) -> float:
     # 段 list-worth（USD）：(cached, input, output) 价目
     return (seg["cache_read"] * price[0] + seg["input"] * price[1] + seg["output"] * price[2]) / 1e6
@@ -1823,7 +1832,7 @@ DEVPASS_MODELS = (
     ("claude-fable-5.2", True, True, 0.20, 10.0, 40.0, "高端模型（in$8/out$40）；5m写$10；Anthropic档"),
     ("claude-opus-5.5", True, True, 0.20, 5.0, 20.0, "高端模型（out$20）；5m写$5；Anthropic档"),
     ("claude-sonnet-5.5", False, True, 0.10, 2.5, 10.0, "常规模型；5m写$2.5；Anthropic档"),
-    ("claude-haiku-5.5", False, True, 0.01, 0.125, 0.50, "常规模型（≤100K，>100K为5×）；5m写$0.125；Anthropic档"),
+    ("claude-haiku-5.5", False, True, *HAIKU55_BLEND_RATES, "常规模型（90% ≤100K + 10% >100K 5× 混合）；5m写$0.125/$0.625；Anthropic档"),
     ("gpt-6.2-astra", True, False, 0.40, 8.0, 40.0, "高端模型（in$8/out$40）；≤272K官方标价"),
     ("gpt-6.2-sol", False, False, 0.10, 2.0, 10.0, "常规模型；≤272K官方标价"),
     ("gemini-4-neon", True, False, 0.15, 3.0, 15.0, "高端模型（out$15）；官方API标价（标准档）"),
@@ -2031,6 +2040,34 @@ def tencent_token_rows() -> list[tuple]:
                 f"限时优惠（140042）留注不采。证据：tencent-tokenhub-token-plan-round1-2026-12-19.json"
             ))
     return rows
+
+
+def subscription_debit_prices() -> dict[tuple[str, str], dict[str, float]]:
+    """Plan-specific 3-tier debit weights for custom cache-rate simulation.
+
+    Values are unit-normalized weights (cached, input/write, output) used only
+    as ratios in cacheScaleFactor so public API list prices never overwrite a
+    subscription's actual debit schedule (e.g., NanoGPT equal-weight inputs with
+    free output, Synthetic discounted rates, Tencent CNY standing rates, or
+    DevPass/Kilo Anthropic 5m cache-write rates).
+    """
+    out: dict[tuple[str, str], dict[str, float]] = {}
+    for pid, *_ in DEVPASS_TIERS:
+        for model, _is_prem, _is_anth, cached, inp, out_p, _extra in DEVPASS_MODELS:
+            out[(pid, model)] = {"cached": cached, "input": inp, "output": out_p}
+    for model, _rate in NANOGPT_MODELS:
+        out[("nanogpt_pro", model)] = {"cached": 1.0, "input": 1.0, "output": 0.0}
+    for pid, *_ in KILO_TIERS:
+        for model, _is_anth, cached, inp, out_p, _extra in KILO_MODELS:
+            out[(pid, model)] = {"cached": cached, "input": inp, "output": out_p}
+    for pid, *_ in SYNTHETIC_TIERS:
+        for model, cached, inp, out_p, _extra in SYNTHETIC_MODELS:
+            out[(pid, model)] = {"cached": cached, "input": inp, "output": out_p}
+    for pid, _name, _price_cny, _credits, family in TENCENT_TOKEN_TIERS:
+        models = TENCENT_TOKEN_GENERAL_MODELS if family == "general" else TENCENT_TOKEN_HY_MODELS
+        for model, cached, inp, out_p, _extra in models:
+            out[(pid, model)] = {"cached": cached, "input": inp, "output": out_p}
+    return out
 
 
 # ---- 订阅：(plan_id, plan_name, price, currency, served_model, monthly_yi, confidence, source, decision_note)
@@ -2254,9 +2291,7 @@ RATIO_SONNET55 = blended_anthropic(0.2, 5.0, 20.0) / blended_anthropic(0.1, 2.5,
 # Haiku 5.5 分段价（platform.claude.com pricing，2026-10-08 核对）：≤100K / >100K（5×）两档 (cached, 写5m, 出)。
 #   2026-10-08 裁定按 token 计 90% 落 ≤100K 档、10% 落 >100K 档混合（社区说法「约 90% 请求 <100K」，
 #   请求数占比折到 token 会低估 >100K 档份额，暂作近似）；纯 ≤100K、50/50 两口径留对照
-HAIKU55_LE100K_SHARE = 0.9
-HAIKU55_BLEND = (HAIKU55_LE100K_SHARE * blended_anthropic(*HAIKU55_LE100K)
-                 + (1 - HAIKU55_LE100K_SHARE) * blended_anthropic(*HAIKU55_GT100K))  # 0.021455
+#   （HAIKU55_LE100K_SHARE 与 HAIKU55_BLEND 定义于 blended_anthropic 之后）
 RATIO_HAIKU55 = blended_anthropic(0.2, 5.0, 20.0) / HAIKU55_BLEND  # Haiku 5.5 90/10 混合 ≈ 19.53
 RATIO_HAIKU55_LE100K = blended_anthropic(0.2, 5.0, 20.0) / blended_anthropic(*HAIKU55_LE100K)  # ≈ 27.34（不采）
 RATIO_HAIKU55_5050 = blended_anthropic(0.2, 5.0, 20.0) / ((blended_anthropic(*HAIKU55_LE100K) + blended_anthropic(*HAIKU55_GT100K)) / 2)  # ≈ 9.11（不采）

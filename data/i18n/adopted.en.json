@@ -1499,8 +1499,8 @@
       "en": "Added 0.2768B (2026-12-19): 2× shared monthly pool $58 (daily 8%/weekly premium 10%, shared non-additive pool, 50% rollover) ÷ Anthropic workload blended price $0.209500/MTok; standard model; 5m cache write $2.5; Anthropic workload. Evidence: devpass-round1-2026-12-19.json"
     },
     {
-      "zh": "新增37.847亿（2026-12-19）：2×共享月池 $58（日8%/周高端10%，各模型共享不可相加，可结转50%）÷ Anthropic档混合价 $0.015325/MTok；常规模型（≤100K，>100K为5×）；5m写$0.125；Anthropic档。证据：devpass-round1-2026-12-19.json",
-      "en": "Added 3.7847B (2026-12-19): 2× shared monthly pool $58 (daily 8%/weekly premium 10%, shared non-additive pool, 50% rollover) ÷ Anthropic workload blended price $0.015325/MTok; standard model (≤100K, >100K is 5×); 5m cache write $0.125; Anthropic workload. Evidence: devpass-round1-2026-12-19.json"
+      "zh": "新增27.033亿（2026-12-19）：2×共享月池 $58（日8%/周高端10%，各模型共享不可相加，可结转50%）÷ Anthropic档混合价 $0.021455/MTok；常规模型（90% ≤100K + 10% >100K 5× 混合）；5m写$0.125/$0.625；Anthropic档。证据：devpass-round1-2026-12-19.json",
+      "en": "Added 2.7033B (2026-12-19): 2× shared monthly pool $58 (daily 8%/weekly premium 10%, shared non-additive pool, 50% rollover) ÷ Anthropic workload blended price $0.021455/MTok; standard model (90% ≤100K + 10% >100K 5× blend); 5m cache write $0.125/$0.625; Anthropic workload. Evidence: devpass-round1-2026-12-19.json"
     },
     {
       "zh": "新增0.294亿（2026-12-19）：高端周上限 10%×4周=40% 封顶得等效月额 $23.2（名义池 $58）（日8%/周高端10%，各模型共享不可相加，可结转50%）÷ 标准档混合价 $0.788000/MTok；高端模型（in$8/out$40）；≤272K官方标价。证据：devpass-round1-2026-12-19.json",
@@ -1555,8 +1555,8 @@
       "en": "Added 1.7088B (2026-12-19): 2× shared monthly pool $358 (daily 10%/weekly premium 15%, shared non-additive pool, 50% rollover) ÷ Anthropic workload blended price $0.209500/MTok; standard model; 5m cache write $2.5; Anthropic workload. Evidence: devpass-round1-2026-12-19.json"
     },
     {
-      "zh": "新增233.605亿（2026-12-19）：2×共享月池 $358（日10%/周高端15%，各模型共享不可相加，可结转50%）÷ Anthropic档混合价 $0.015325/MTok；常规模型（≤100K，>100K为5×）；5m写$0.125；Anthropic档。证据：devpass-round1-2026-12-19.json",
-      "en": "Added 23.3605B (2026-12-19): 2× shared monthly pool $358 (daily 10%/weekly premium 15%, shared non-additive pool, 50% rollover) ÷ Anthropic workload blended price $0.015325/MTok; standard model (≤100K, >100K is 5×); 5m cache write $0.125; Anthropic workload. Evidence: devpass-round1-2026-12-19.json"
+      "zh": "新增166.861亿（2026-12-19）：2×共享月池 $358（日10%/周高端15%，各模型共享不可相加，可结转50%）÷ Anthropic档混合价 $0.021455/MTok；常规模型（90% ≤100K + 10% >100K 5× 混合）；5m写$0.125/$0.625；Anthropic档。证据：devpass-round1-2026-12-19.json",
+      "en": "Added 16.6861B (2026-12-19): 2× shared monthly pool $358 (daily 10%/weekly premium 15%, shared non-additive pool, 50% rollover) ÷ Anthropic workload blended price $0.021455/MTok; standard model (90% ≤100K + 10% >100K 5× blend); 5m cache write $0.125/$0.625; Anthropic workload. Evidence: devpass-round1-2026-12-19.json"
     },
     {
       "zh": "新增2.726亿（2026-12-19）：高端周上限 15%×4周=60% 封顶得等效月额 $214.8（名义池 $358）（日10%/周高端15%，各模型共享不可相加，可结转50%）÷ 标准档混合价 $0.788000/MTok；高端模型（in$8/out$40）；≤272K官方标价。证据：devpass-round1-2026-12-19.json",

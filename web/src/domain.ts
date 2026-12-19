@@ -763,9 +763,9 @@ export const allowance = (p: Point, lang: string) =>
 /** Anthropic 5-minute cache write surcharge over fresh input (platform.claude.com). */
 export const ANTHROPIC_CACHE_WRITE_FACTOR = 1.25;
 
-/** True when a point has 3-tier list prices and a workload-normalized basis. */
+/** True when a point has 3-tier debit weights or list prices and a workload-normalized basis. */
 export function isCacheAdjustable(p: Point): boolean {
-  if (isUnmetered(p) || !p.list_price) return false;
+  if (isUnmetered(p) || (!p.debit_price && !p.list_price)) return false;
   return (
     p.workload === "standard" ||
     p.workload === "anthropic" ||
@@ -800,11 +800,44 @@ export function customMixParts(
   return { cache, input, output: outputShare };
 }
 
+function mixScaleFactor(
+  base: { cache: number; input: number; output: number },
+  cached: number,
+  fresh: number,
+  output: number,
+  cacheRate: number,
+): number | null {
+  const b0 = base.cache * cached + base.input * fresh + base.output * output;
+  if (!(b0 > 0)) return null;
+  const next = customMixParts(cacheRate, base.output);
+  if (Math.abs(next.cache - base.cache) < 1e-12) return 1;
+  const b1 = next.cache * cached + next.input * fresh + next.output * output;
+  if (!(b1 > 0)) return null;
+  return b1 / b0;
+}
+
+function listPriceScaleFactor(
+  p: Point,
+  conventions: SiteData["conventions"],
+  cacheRate: number,
+): number | null {
+  const base = baseTokenMix(p, conventions);
+  const lp = p.list_price;
+  if (!base || !lp) return null;
+  const fresh =
+    p.workload === "anthropic" && p.vendor === "Anthropic"
+      ? lp.input * ANTHROPIC_CACHE_WRITE_FACTOR
+      : lp.input;
+  return mixScaleFactor(base, lp.cached, fresh, lp.output, cacheRate);
+}
+
 /**
  * Multiplier applied to real_usd_per_mtok (and inverse to monthly allowance)
- * when evaluating `p` at a custom cache hit rate. Returns null when `cacheRate`
- * is null or the point cannot be rescaled (unmetered, raw measured, or missing
- * list prices).
+ * when evaluating `p` at a custom cache hit rate. Prefers plan-specific
+ * `debit_price` weights (already carrying any cache-write surcharge) so custom
+ * billing rules are preserved; falls back to `list_price` for plans without
+ * separate debit weights. Returns null when `cacheRate` is null or the point
+ * cannot be rescaled (unmetered, raw measured, or missing both prices).
  */
 export function cacheScaleFactor(
   p: Point,
@@ -813,19 +846,10 @@ export function cacheScaleFactor(
 ): number | null {
   if (cacheRate === null || !isCacheAdjustable(p)) return null;
   const base = baseTokenMix(p, conventions);
-  const lp = p.list_price;
-  if (!base || !lp) return null;
-  const fresh =
-    p.workload === "anthropic" && p.vendor === "Anthropic"
-      ? lp.input * ANTHROPIC_CACHE_WRITE_FACTOR
-      : lp.input;
-  const b0 = base.cache * lp.cached + base.input * fresh + base.output * lp.output;
-  if (!(b0 > 0)) return null;
-  const next = customMixParts(cacheRate, base.output);
-  if (Math.abs(next.cache - base.cache) < 1e-12) return 1;
-  const b1 = next.cache * lp.cached + next.input * fresh + next.output * lp.output;
-  if (!(b1 > 0)) return null;
-  return b1 / b0;
+  if (!base) return null;
+  const dp = p.debit_price;
+  if (dp) return mixScaleFactor(base, dp.cached, dp.input, dp.output, cacheRate);
+  return listPriceScaleFactor(p, conventions, cacheRate);
 }
 
 /**
@@ -847,22 +871,28 @@ export function applyCacheRate(
     const factor = cacheScaleFactor(p, data.conventions, cacheRate);
     if (factor === null) return p;
     adjustedCount++;
-    if (Math.abs(factor - 1) < 1e-12) return p;
+    const listFactor = listPriceScaleFactor(p, data.conventions, cacheRate);
+    const sameQuota = Math.abs(factor - 1) < 1e-12;
+    const sameList =
+      listFactor === null || Math.abs(listFactor - 1) < 1e-12;
+    if (sameQuota && sameList) return p;
     return {
       ...p,
-      real_usd_per_mtok: Number((p.real_usd_per_mtok * factor).toPrecision(6)),
+      real_usd_per_mtok: sameQuota
+        ? p.real_usd_per_mtok
+        : Number((p.real_usd_per_mtok * factor).toPrecision(6)),
       monthly_yi:
-        p.monthly_yi === null
-          ? null
+        p.monthly_yi === null || sameQuota
+          ? p.monthly_yi
           : Number((p.monthly_yi / factor).toPrecision(6)),
       monthly_tokens:
-        p.monthly_tokens === null
-          ? null
+        p.monthly_tokens === null || sameQuota
+          ? p.monthly_tokens
           : Math.round(p.monthly_tokens / factor),
       list_blended_usd_per_mtok:
-        p.list_blended_usd_per_mtok === null
-          ? null
-          : Number((p.list_blended_usd_per_mtok * factor).toPrecision(6)),
+        p.list_blended_usd_per_mtok === null || listFactor === null || sameList
+          ? p.list_blended_usd_per_mtok
+          : Number((p.list_blended_usd_per_mtok * listFactor).toPrecision(6)),
     };
   });
   return {

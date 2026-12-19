@@ -48,6 +48,11 @@ const pointSchema = z.object({
     output: nonnegative,
     currency: nonempty,
   }).nullable().optional(),
+  debit_price: z.object({
+    cached: nonnegative,
+    input: nonnegative,
+    output: nonnegative,
+  }).nullable().optional(),
   d: nullableNumber.optional(),
   tier: z.string().optional(),
   source: z.string(),
