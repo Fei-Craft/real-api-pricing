@@ -1,0 +1,145 @@
+{
+  "collectedAt": "2026-12-19",
+  "collectionMethod": "Direct HTTP fetch of Vercel official Token Pass docs (overview, billing, models-and-routing, coding-agents), the two 2026-12-18 changelog announcements, and the live AI Gateway models/endpoints API (https://ai-gateway.vercel.sh/v1/models and /endpoints). Docs pages state 'Last updated December 17, 2026'.",
+  "sources": [
+    "https://vercel.com/changelog/token-pass-now-starts-at-5-for-up-to-100-in-tokens",
+    "https://vercel.com/docs/ai-gateway/token-pass",
+    "https://vercel.com/docs/ai-gateway/token-pass/billing",
+    "https://vercel.com/docs/ai-gateway/token-pass/models-and-routing",
+    "https://vercel.com/changelog/holiday-bundle-10-for-pro-and-token-pass",
+    "https://ai-gateway.vercel.sh/v1/models"
+  ],
+  "scope": "Vercel Token Pass ($5/team/month) and Token Pass Plus ($20/team/month) standing tiers. Adopts 6 canonical model rows per tier (12 rows total) under standardTokenMix (97% cache read / 2.5% input / 0.5% output). deepseek/deepseek-v4.1-flash routes to 1214, and 1017/1214 share identical allowance and list price, so all 8 Vercel model IDs are recorded here while adopting one canonical deepseek-v4.1-flash row per tier.",
+  "announcementDate": "2026-12-18",
+  "docsLastUpdated": "2026-12-17",
+  "tiers": [
+    {
+      "id": "vercel_token_pass",
+      "name": "Vercel Token Pass",
+      "priceUsd": 5.0,
+      "currency": "USD",
+      "billing": "monthly per team (Hobby and Pro teams; Enterprise ineligible)",
+      "sharedMonthlyPoolMaxUsd": 100.0,
+      "fiveHourWindow": "Fixed 5-hour window starting on first featured-model request when inactive, capped at 20% of monthly allowance across all featured models.",
+      "rollover": false,
+      "zdr": true,
+      "zdrNote": "Zero Data Retention included; team-wide ZDR fee ($0.10/1,000 requests) waived for featured models while Token Pass credit remains.",
+      "servingProvider": "Vercel Token Pass (token-pass), currently served by Wafer"
+    },
+    {
+      "id": "vercel_token_pass_plus",
+      "name": "Vercel Token Pass Plus",
+      "priceUsd": 20.0,
+      "currency": "USD",
+      "billing": "monthly per team (Hobby and Pro teams; Enterprise ineligible)",
+      "sharedMonthlyPoolMaxUsd": 200.0,
+      "fiveHourWindow": "None (no 5-hour window cap).",
+      "rollover": false,
+      "zdr": true,
+      "zdrNote": "Zero Data Retention included; team-wide ZDR fee ($0.10/1,000 requests) waived for featured models while Token Pass credit remains.",
+      "servingProvider": "Vercel Token Pass (token-pass), currently served by Wafer"
+    }
+  ],
+  "promos": {
+    "holidayBundle2026": {
+      "url": "https://vercel.com/changelog/holiday-bundle-10-for-pro-and-token-pass",
+      "publishedAt": "2026-12-18",
+      "window": "2026-12-18T13:30:00-08:00 to 2027-01-03T23:59:00-08:00",
+      "offer": "$10 first month for Vercel Pro ($20 infra credit) + Token Pass (up to $100 tokens) + 1 free eligible domain for year 1; renews automatically at $25/month.",
+      "eligibility": "Teams new to both Token Pass and Pro.",
+      "adopted": false,
+      "reason": "Temporary first-month promotion; project compares standing monthly fees."
+    }
+  },
+  "featuredModels": [
+    {
+      "vercelModelId": "zai/glm-5.3",
+      "canonicalModelId": "glm-5.3",
+      "adopted": true,
+      "allowanceUsd": { "token_pass": 100, "token_pass_plus": 200 },
+      "docsListPriceUsdPerMTok": { "input": 1.40, "cachedInput": 0.26, "output": 4.40 },
+      "waferEndpointUsdPerMTok": { "input": 1.40, "cachedInput": 0.26, "output": 4.40 },
+      "gatewayTopLevelUsdPerMTok": { "input": 1.40, "cachedInput": 0.14, "output": 4.40 },
+      "standardMixBlendedUsdPerMTok": 0.3092,
+      "monthlyYi": { "token_pass": 3.234, "token_pass_plus": 6.468 }
+    },
+    {
+      "vercelModelId": "deepseek/deepseek-v4.1-flash",
+      "canonicalModelId": "deepseek-v4.1-flash",
+      "adopted": true,
+      "routingNote": "Follows latest DeepSeek V4.1 Flash release; docs state it currently routes to deepseek/deepseek-v4.1-flash-1214.",
+      "allowanceUsd": { "token_pass": 50, "token_pass_plus": 100 },
+      "docsListPriceUsdPerMTok": { "input": 0.15, "cachedInput": 0.003, "output": 0.60 },
+      "waferEndpointUsdPerMTok": { "input": 0.30, "cachedInput": 0.006, "output": 1.20 },
+      "gatewayTopLevelUsdPerMTok": { "input": 0.30, "cachedInput": 0.007, "output": 1.20 },
+      "priceDiscrepancyNote": "Token Pass docs explicitly state AI Gateway measures requests against the provider list price ($0.15/$0.003/$0.60, DeepSeek off-peak). The Wafer endpoint in /v1/models/deepseek/deepseek-v4.1-flash/endpoints lists exact 2x ($0.30/$0.006/$1.20, standard/peak). Sensitivity at 2x price halves tokens to 25.880 / 51.760 hundred-million tokens.",
+      "standardMixBlendedUsdPerMTok": 0.00966,
+      "monthlyYi": { "token_pass": 51.76, "token_pass_plus": 103.52 }
+    },
+    {
+      "vercelModelId": "deepseek/deepseek-v4.1-flash-1017",
+      "canonicalModelId": "deepseek-v4.1-flash",
+      "adopted": false,
+      "reason": "Snapshot pin with identical allowance ($50/$100) and docs list price ($0.15/$0.003/$0.60) as deepseek/deepseek-v4.1-flash; deduplicated to avoid duplicate chart points.",
+      "allowanceUsd": { "token_pass": 50, "token_pass_plus": 100 },
+      "docsListPriceUsdPerMTok": { "input": 0.15, "cachedInput": 0.003, "output": 0.60 },
+      "gatewayTopLevelUsdPerMTok": { "input": 0.30, "cachedInput": 0.007, "output": 1.20 }
+    },
+    {
+      "vercelModelId": "deepseek/deepseek-v4.1-flash-1214",
+      "canonicalModelId": "deepseek-v4.1-flash",
+      "adopted": false,
+      "reason": "Snapshot pin currently targeted by deepseek/deepseek-v4.1-flash with identical allowance ($50/$100) and docs list price ($0.15/$0.003/$0.60); deduplicated to avoid duplicate chart points.",
+      "allowanceUsd": { "token_pass": 50, "token_pass_plus": 100 },
+      "docsListPriceUsdPerMTok": { "input": 0.15, "cachedInput": 0.003, "output": 0.60 },
+      "waferEndpointUsdPerMTok": { "input": 0.30, "cachedInput": 0.006, "output": 1.20 },
+      "gatewayTopLevelUsdPerMTok": { "input": 0.25, "cachedInput": 0.005, "output": 1.00 }
+    },
+    {
+      "vercelModelId": "zai/glm-5.3-flash",
+      "canonicalModelId": "glm-5.3-flash",
+      "adopted": true,
+      "allowanceUsd": { "token_pass": 25, "token_pass_plus": 50 },
+      "docsListPriceUsdPerMTok": { "input": 0.15, "cachedInput": 0.03, "output": 0.50 },
+      "gatewayTopLevelUsdPerMTok": { "input": 0.15, "cachedInput": 0.03, "output": 0.50 },
+      "standardMixBlendedUsdPerMTok": 0.03535,
+      "monthlyYi": { "token_pass": 7.072, "token_pass_plus": 14.144 }
+    },
+    {
+      "vercelModelId": "moonshotai/kimi-k3",
+      "canonicalModelId": "kimi-k3",
+      "adopted": true,
+      "allowanceUsd": { "token_pass": 25, "token_pass_plus": 50 },
+      "docsListPriceUsdPerMTok": { "input": 3.00, "cachedInput": 0.30, "output": 15.00 },
+      "gatewayTopLevelUsdPerMTok": { "input": 3.00, "cachedInput": 0.30, "output": 15.00 },
+      "standardMixBlendedUsdPerMTok": 0.441,
+      "monthlyYi": { "token_pass": 0.567, "token_pass_plus": 1.134 }
+    },
+    {
+      "vercelModelId": "moonshotai/kimi-k3.1-pro",
+      "canonicalModelId": "kimi-k3.1-pro",
+      "adopted": true,
+      "allowanceUsd": { "token_pass": 25, "token_pass_plus": 50 },
+      "docsListPriceUsdPerMTok": { "input": 2.00, "cachedInput": 0.20, "output": 10.00 },
+      "gatewayTopLevelUsdPerMTok": { "input": 2.00, "cachedInput": 0.20, "output": 10.00 },
+      "standardMixBlendedUsdPerMTok": 0.294,
+      "monthlyYi": { "token_pass": 0.85, "token_pass_plus": 1.701 }
+    },
+    {
+      "vercelModelId": "amazon/ergo-1.0",
+      "canonicalModelId": "ergo-1.0",
+      "adopted": true,
+      "allowanceUsd": { "token_pass": 25, "token_pass_plus": 50 },
+      "docsListPriceUsdPerMTok": { "input": 1.00, "cachedInput": 0.03, "output": 3.00 },
+      "gatewayTopLevelUsdPerMTok": { "input": 1.00, "cachedInput": 0.03, "output": 3.00, "cacheWrite": 1.25 },
+      "standardMixBlendedUsdPerMTok": 0.0691,
+      "monthlyYi": { "token_pass": 3.618, "token_pass_plus": 7.236 }
+    }
+  ],
+  "notes": [
+    "All featured models share ONE monthly allowance per team; per-model amounts are alternatives if 100% of the pool is spent on that model, not additive.",
+    "Fast variants, non-featured models, media/embedding models, and gateway tools are excluded from Token Pass.",
+    "Previous legacy Token Pass plan is closed to new customers; existing subscribers keep it at launch.",
+    "Token Pass ($5) gives 2x the usage-per-dollar of Token Pass Plus ($20); Plus trades dollar efficiency for removing the 5-hour window cap."
+  ]
+}

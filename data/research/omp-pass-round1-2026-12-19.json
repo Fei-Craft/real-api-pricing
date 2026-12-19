@@ -1,0 +1,84 @@
+{
+  "collectedAt": "2026-12-19",
+  "status": "research-only",
+  "adopted": false,
+  "collectionMethod": "Direct HTTP fetch of https://pass.omp.sh/, its client JS bundle (/assets/index-DISZf4tp.js), https://cloud.stencil.so/ frontend bundle (https://cdn.stencil.so/assets/index-DsCOsakE.js), https://stencil.so/rss.xml, https://stencil.so/blog/joining-fal, https://stencil.so/legal/terms, and https://fal.ai/blog/omp-and-the-age-of-creative-coding. The /v1/models endpoint requires authentication (HTTP 401).",
+  "sources": [
+    "https://pass.omp.sh/",
+    "https://cloud.stencil.so/",
+    "https://stencil.so/blog/joining-fal",
+    "https://stencil.so/blog/spotlight",
+    "https://stencil.so/legal/terms",
+    "https://fal.ai/blog/omp-and-the-age-of-creative-coding"
+  ],
+  "context": {
+    "operator": "Stencil Labs, Inc. (acquired by fal, announced 2026-12-17)",
+    "product": "omp pass (unified subscription for the omp / oh-my-pi terminal coding agent)",
+    "launchDate": "2026-12-17 (announced alongside fal acquisition of Stencil Labs)"
+  },
+  "tiers": [
+    {
+      "id": "t1",
+      "name": "Core",
+      "monthlyPriceUsd": 14.99,
+      "quarterlyTotalUsd": 29.67,
+      "quarterlyEffectiveMonthlyUsd": 9.89,
+      "savingsPercentClaimed": "34%",
+      "advertisedAllowanceCopy": "Start with $60 of usage",
+      "checkoutUrlQuarterly": "https://cloud.stencil.so/subscribe?tier=t1&interval=3m&ref=pass",
+      "checkoutUrlMonthly": "https://cloud.stencil.so/subscribe?tier=t1&interval=month&ref=pass",
+      "fastAndUltrafast": false
+    },
+    {
+      "id": "t2",
+      "name": "Pro",
+      "recommended": true,
+      "monthlyPriceUsd": 64.99,
+      "quarterlyTotalUsd": 149.67,
+      "quarterlyEffectiveMonthlyUsd": 49.89,
+      "savingsPercentClaimed": "23%",
+      "advertisedAllowanceCopy": "Start with $350 of usage",
+      "checkoutUrlQuarterly": "https://cloud.stencil.so/subscribe?tier=t2&interval=3m&ref=pass",
+      "checkoutUrlMonthly": "https://cloud.stencil.so/subscribe?tier=t2&interval=month&ref=pass",
+      "fastAndUltrafast": false
+    },
+    {
+      "id": "t3",
+      "name": "Max",
+      "monthlyPriceUsd": 124.99,
+      "quarterlyTotalUsd": 296.97,
+      "quarterlyEffectiveMonthlyUsd": 98.99,
+      "savingsPercentClaimed": "21%",
+      "advertisedAllowanceCopy": "Start with $1,000 of usage",
+      "checkoutUrlQuarterly": "https://cloud.stencil.so/subscribe?tier=t3&interval=3m&ref=pass",
+      "checkoutUrlMonthly": "https://cloud.stencil.so/subscribe?tier=t3&interval=month&ref=pass",
+      "fastAndUltrafast": true,
+      "fastNote": "/fast and /ultrafast are Max only, on supported models."
+    }
+  ],
+  "lineup": [
+    { "displayName": "Gemini 4 Neon", "vendor": "Google" },
+    { "displayName": "DeepSeek V4.1 Flash", "vendor": "DeepSeek", "hostingNote": "Self-hosted on Stencil infra, Zero Data Retention, advertised 400+ tokens/sec" },
+    { "displayName": "Opus 5.5", "vendor": "Anthropic" },
+    { "displayName": "Astra 6.3", "vendor": "OpenAI" }
+  ],
+  "includedExtras": [
+    "Spotlight (Whiskers attention model for ranking/trimming tool outputs; blog 2026-12-19 claims 20-30% less agent usage in practice / 41% fewer tool-result tokens on pass.omp.sh / 47% on 2,268 benchmark tasks, standalone $30/B input tokens)",
+    "Jev decision model",
+    "Web Search"
+  ],
+  "windowsAndLaunchGrantEvidence": {
+    "cloudBundleStrings": [
+      "Every model draws from your omp pass. Limits reset on rolling 5-hour and 7-day windows.",
+      "First-month launch allowance active (guarded by launchGrantActive flag)"
+    ],
+    "termsSummary": "Included Usage expires at the end of each billing period and does not roll over (Terms §6.4, effective 2026-09-17). Flat price with no overage charges."
+  },
+  "notFound": {
+    "steadyStateMonthlyAllowanceUsd": "Public pages say 'Start with $60 / $350 / $1,000 of usage' and Stencil Cloud UI has a 'First-month launch allowance active' flag (launchGrantActive). No post-launch steady-state monthly allowance is published.",
+    "perModelRatesOrMultipliers": "Not publicly published; /v1/models requires authentication (HTTP 401). Unclear whether DeepSeek V4.1 Flash (self-hosted), Gemini 4 Neon, Opus 5.5, and Astra 6.3 debit at provider list prices or custom multipliers, or whether Spotlight tokens debit the pool.",
+    "fiveHourAndSevenDayWindowCaps": "Exact dollar or percentage caps for the rolling 5-hour and 7-day windows are not publicly published.",
+    "exactModelIds": "Only 'deepseek/deepseek-v4.1-flash' appears in public cloud.stencil.so code snippets; exact IDs for Gemini 4 Neon, Opus 5.5, and Astra 6.3 require authenticated /v1/models."
+  },
+  "whyNotAdoptedYet": "Per CONVENTIONS.md §3, numbers without verifiable official specification or controlled measurement are not entered into adopted.csv. Keep research-only until Stencil publishes steady-state monthly allowances and per-model debit rates/multipliers, or a maintainer/community account sample measures actual rolling 5h/7d windows."
+}
