@@ -1,0 +1,18 @@
+{
+  "collectedAt": "2026-12-19",
+  "status": "research-only",
+  "adopted": false,
+  "collectionMethod": "Captured aggregator summary (https://codingplan.org/ page updated 2026-12-11) and verified product existence via Volcengine docs search (volcengine.com/docs/82379). Direct official AFP deduction table was not fetched from volcengine.com in this pass.",
+  "sources": [
+    "https://codingplan.org/",
+    "https://www.volcengine.com/activity/codingplan"
+  ],
+  "tiersFromAggregator": [
+    { "name": "Small", "priceCny": 40, "promoFirstTwoMonthsCny": 9.9, "promoUntil": "2027-03-31", "window5hAfp": 2000, "weeklyAfp": 7000, "monthlyAfp": 20000, "cua": false, "video": false },
+    { "name": "Medium", "priceCny": 200, "promoFirstTwoMonthsCny": 49.9, "promoUntil": "2027-03-31", "window5hAfp": 10000, "weeklyAfp": 35000, "monthlyAfp": 100000, "cua": true, "video": false },
+    { "name": "Large", "priceCny": 500, "window5hAfp": 25000, "weeklyAfp": 87500, "monthlyAfp": 250000, "cua": true, "video": true },
+    { "name": "Max", "priceCny": 1000, "window5hAfp": 50000, "weeklyAfp": 175000, "monthlyAfp": 500000, "cua": true, "video": true }
+  ],
+  "aggregatorReportedFormula": "(input_tokens * input_coeff + output_tokens * output_coeff) / 10000 (cache read coefficient not specified by aggregator; not adopted)",
+  "whyNotAdoptedYet": "Per CONVENTIONS.md §3, adoption requires verifiable primary official AFP coefficient table including cache-read treatment directly from volcengine.com/docs rather than aggregator-only figures."
+}

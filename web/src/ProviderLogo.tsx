@@ -40,6 +40,10 @@ const slugs: Record<string, string> = {
   Devin: "devin",
   OpenDesign: "opendesign",
   Vercel: "vercel",
+  DevPass: "devpass",
+  NanoGPT: "nanogpt",
+  Kilo: "kilo",
+  Synthetic: "synthetic",
 };
 /**
  * Marks drawn in near-black ink. On a dark surface they would vanish, so the
@@ -56,6 +60,7 @@ const MONO = new Set([
   "meituan",
   "opendesign",
   "vercel",
+  "synthetic",
 ]);
 const DARK_INK = /#(?:111111|111|191919|0e0e0e)\b/gi;
 const svgUrl = (text: string) =>

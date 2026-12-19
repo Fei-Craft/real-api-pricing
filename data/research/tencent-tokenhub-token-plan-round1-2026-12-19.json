@@ -1,0 +1,55 @@
+{
+  "collectedAt": "2026-12-19",
+  "status": "adopted",
+  "adopted": true,
+  "collectionMethod": "Direct HTTP fetch of Tencent Cloud TokenHub official documentation pages (overview 130060, credit deduction rules 133811, limited-time promotions 140042), all updated 2026-12-15 23:02:01 CST.",
+  "sources": [
+    "https://cloud.tencent.com/document/product/1729/130060",
+    "https://cloud.tencent.com/document/product/1729/133811",
+    "https://cloud.tencent.com/document/product/1729/140042"
+  ],
+  "conversion": "1 CNY = 20 credits (积分). All tiers in both General and Hy series grant exactly 20 credits per CNY of monthly fee. Adopted rows use standing list prices (刊例价) per CONVENTIONS.md §4; limited-time promotions (140042) are recorded below for context only.",
+  "tiers": {
+    "general": [
+      { "id": "tencent_token_general_lite", "name": "腾讯云 Token Plan 通用 Lite", "priceCny": 39, "credits": 780, "adopted": true },
+      { "id": "tencent_token_general_standard", "name": "腾讯云 Token Plan 通用 Standard", "priceCny": 99, "credits": 1980, "adopted": false },
+      { "id": "tencent_token_general_pro", "name": "腾讯云 Token Plan 通用 Pro", "priceCny": 299, "credits": 5980, "adopted": false },
+      { "id": "tencent_token_general_max", "name": "腾讯云 Token Plan 通用 Max", "priceCny": 599, "credits": 11980, "adopted": true }
+    ],
+    "hy": [
+      { "id": "tencent_token_hy_lite", "name": "腾讯云 Token Plan Hy Lite", "priceCny": 28, "credits": 560, "adopted": true },
+      { "id": "tencent_token_hy_standard", "name": "腾讯云 Token Plan Hy Standard", "priceCny": 78, "credits": 1560, "adopted": false },
+      { "id": "tencent_token_hy_pro", "name": "腾讯云 Token Plan Hy Pro", "priceCny": 238, "credits": 4760, "adopted": false },
+      { "id": "tencent_token_hy_max", "name": "腾讯云 Token Plan Hy Max", "priceCny": 468, "credits": 9360, "adopted": true }
+    ]
+  },
+  "standingListPricesCnyPerMTok": {
+    "hy4-flash": { "cached": 0.02, "input": 0.50, "output": 2.00 },
+    "hy4": { "cached": 0.30, "input": 6.00, "output": 18.00 },
+    "deepseek-v4.1-flash": { "cached": 0.02, "input": 1.00, "output": 4.00, "peakNote": "2x during Mon-Fri 09:00-12:00 and 14:00-18:00 CST; 1017/1214 and direct variants share identical standing list price" },
+    "deepseek-v4-pro": { "cached": 0.15, "input": 4.50, "output": 13.50, "peakNote": "2x during peak hours" },
+    "glm-5.4": { "cached": 2.00, "input": 8.00, "output": 28.00 },
+    "glm-5.3": { "cached": 2.00, "input": 8.00, "output": 28.00 },
+    "glm-5.3-flash": { "cached": 0.23, "input": 0.80, "output": 2.80 },
+    "kimi-k3.1-pro": { "cached": 1.30, "input": 13.00, "output": 68.00, "cacheWrite5m": 13.00, "cacheWrite1h": 26.00 },
+    "kimi-k3": { "cached": 2.00, "input": 20.00, "output": 100.00, "cacheWrite5m": 20.00, "cacheWrite1h": 40.00 },
+    "kimi-k2.8": { "cached": 1.70, "input": 6.50, "output": 27.00 },
+    "kimi-k2.7-code": { "cached": 1.30, "input": 6.50, "output": 27.00, "retiring": "2027-01-07" },
+    "minimax-m4": { "cached": 0.30, "input": 5.00, "output": 20.00 },
+    "minimax-m3.1-flash": { "cached": 0.10, "input": 1.00, "output": 4.00 },
+    "minimax-m3": { "cached": 0.42, "input": 2.10, "output": 8.40, "bandNote": "input <= 512k; >512k is 2x" },
+    "mimo-v2.6-flash": { "cached": 0.02, "input": 1.00, "output": 2.00 },
+    "step-5": { "cached": 0.70, "input": 7.00, "output": 20.00 }
+  },
+  "excludedFromAdoption": [
+    "minimax-m4-highspeed (not yet in adopted.csv; list price ¥0.60/¥10/¥40)",
+    "hy3 (retiring 2026-12-30; legacy flat per-token pricing)",
+    "deepseek-v4-flash-202605 / deepseek-v4-pro-202606 / glm-5.2 / tc-code-latest (legacy flat per-token pricing)"
+  ],
+  "activeAndRecentPromosExcluded": {
+    "promo1": "2026-12-04 to 2026-12-16 12:00 CST (ended): Hy4 50%, Hy4 flash 88%, M3.1 Flash 90%, K3 60%, K3.1 Pro 65%, GLM-5.3 40%, GLM-5.3-Flash 65%, GLM-5.4 80%, Step 5 55%, DS V4.1 Flash 1017 30%, DS V4 Pro 70%, K2.7 Code 80%.",
+    "promo2": "2026-12-14 to 2026-12-31 12:00 CST: Kimi K2.8 Preview 80%.",
+    "promo3": "2026-12-15 to 2026-12-31 12:00 CST: DeepSeek V4.1 Flash 1214 30%."
+  },
+  "constraints": "No refunds; unused credits do not roll over; interactive AI tools only (no headless API scripts); max 1 General + 1 Hy plan per master account sharing one API key."
+}

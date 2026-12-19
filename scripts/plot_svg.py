@@ -27,7 +27,8 @@ BOARDS = {
 # 色值与 id 前缀统一来自 config/channel-colors.json；此处只定图例顺序。
 COLORS = palette(["OpenAI", "Anthropic", "SpaceXAI", "Cursor", "Kimi", "Zhipu", "MiniMax", "Alibaba",
                   "OpenCode", "Command Code", "Ollama", "DeepSeek", "Google", "Xiaomi",
-                  "Tencent", "StepFun", "Devin", "Factory", "OpenDesign", "Vercel"])
+                  "Tencent", "StepFun", "Devin", "Factory", "OpenDesign", "Vercel",
+                  "DevPass", "NanoGPT", "Kilo", "Synthetic"])
 # 图例沿用旧显示名（Claude/GLM），内部键均为 canonical 渠道名。
 LABEL = {"Anthropic": "Claude", "Zhipu": "GLM"}
 LEFT, RIGHT, TOP, BOTTOM = 120, 1338, 233, 705
@@ -106,6 +107,8 @@ def plan_name(plan, language):
                 .replace(" (新客 ¥538)", " · new ¥538")
                 .replace(" (新客 ¥1078)", " · new ¥1078")
                 .replace("阿里云百炼", "Alibaba Cloud")
+                .replace("腾讯云 Token Plan 通用", "Tencent Cloud Token Plan General")
+                .replace("腾讯云 Token Plan Hy", "Tencent Cloud Token Plan Hy")
                 .replace("Kimi 会员", "Kimi Membership")
                 .replace("闲时", "off-peak")
                 .replace("中间值", "midpoint")

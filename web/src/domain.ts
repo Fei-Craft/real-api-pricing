@@ -1038,6 +1038,8 @@ export function displayPlan(plan: string, lang: string): string {
     "Kimi 会员 49": "Kimi Andante (CN)",
     "Kimi 会员 ": "Kimi CN CNY ",
     阿里云百炼: "Alibaba Cloud CN",
+    "腾讯云 Token Plan 通用": "Tencent Cloud Token Plan General",
+    "腾讯云 Token Plan Hy": "Tencent Cloud Token Plan Hy",
     新客: "New",
     老客: "Existing",
     闲时: "Off-peak",
