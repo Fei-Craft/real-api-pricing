@@ -91,6 +91,38 @@
       "en": "Added 3.812B: weekly pool 953M ×4 weeks — measured sources weighted by verification tier (same-frame panel / maintainer panel / continuous series ×3, self-reported share ×2, community verbal ×1); round10's 10% figure and tier, confirmed, changed from not-adopted to weighted-in; round14 new basis: weekly pool ≈$1200~1500 list-worth (Astra), same pool Sol $2200~2500, internal weighting penalizes Astra ~1.9×; the maintainer's own test ≈3.2B/month and lichengzhe's gateway 2.1B~2.3B are kept out of the weights per the ruling — pure verbal and lower-bound-only sources do not enter the mean; implied weight ≈3.38×Sol; same-kind real measurements still spread over 680M~1.56B/week — pools may genuinely differ across accounts, so this value is a weighted center, not a universal constant; not workload-normalized: eight-source weighting, most sources lack a token breakdown"
     },
     {
+      "zh": "维护者本机 Codex 基线+日志实测：基线 2026-12-12 08:36 PST 周剩余 97%（codex-plus-baseline-before-gpt63-astra-2026-12-12.json），段内 gpt-6.3-astra 289 次调用单列明细，终点以 2026-12-14 日志周快照已用 29% 闭合（Δ26pp，同窗）；chatgpt-gpt63astra-plus-round1-2026-12-17.json",
+      "en": "Maintainer local Codex baseline+log measurement: baseline 2026-12-12 08:36 PST weekly remaining 97% (codex-plus-baseline-before-gpt63-astra-2026-12-12.json); in-segment gpt-6.3-astra 289 calls itemized, closed by the 2026-12-14 log weekly snapshot at 29% used (Δ26pp, same window); chatgpt-gpt63astra-plus-round1-2026-12-17.json"
+    },
+    {
+      "zh": "5.58→6.23亿（2026-12-17 本机实测替换推文折算，标准档，low）：段 worth $31.9253（cache_read 49.27M×$0.4＋uncached 1.02M×$8＋output 0.101M×$40，289 次调用）÷26pp（基线已用 3%→12-14 快照已用 29%）×4周＝月 $491.16 ÷ 标准混合价 $0.788/MTok＝6.23亿（Δ 取整区间 25–27pp 对应 6.00–6.48亿）；raw 口径 7.75亿留作对照；段内 codex-auto-review 93 次与 gpt-6.2-sol 15 次未计入分子（按各自标价计入约 7.36亿作上限）；12-15 纯 6.3 子段 Δ7pp 折算 2.87亿与主段冲突超 2 倍，疑快照滞后或面外消耗，不采留档；周窗已于 12-17 重置，终点截图 86% 剩余为新窗（6.2-sol 消耗），原基线 Δ11 作废 → low",
+      "en": "558M->623M (2026-12-17 local measurement replacing the tweet conversion, standard workload, low): segment worth $31.9253 (cache_read 49.27M×$0.4 + uncached 1.02M×$8 + output 0.101M×$40, 289 calls) ÷ 26pp (baseline 3% used -> 12-14 snapshot 29% used) ×4 weeks = $491.16/month ÷ standard blended $0.788/MTok = 623M (Δ integer range 25–27pp corresponds to 600M–648M); raw basis 775M kept for comparison; in-segment codex-auto-review 93 calls and gpt-6.2-sol 15 calls are excluded from the numerator (counting them at their own list prices gives ~736M as an upper-bound comparison); the pure-6.3 sub-segment on 12-15 (Δ7pp) converts to only 287M, conflicting with the main segment by more than 2x, suspected snapshot lag or off-log parallel consumption, not adopted and kept on record; the weekly window reset on 12-17, so the endpoint screenshot's 86% remaining belongs to the new window (consumed by gpt-6.2-sol) and the original baseline Δ11 is void -> low"
+    },
+    {
+      "zh": "X @leo114119 推文截图（维护者提供，2026-12-11）：GPT-6.3 Astra Pro 100（$100 档，图条 10x Plus）周额度 $1,100–$1,200（实测锚点 4% ≈ $44），帖主折算 14–15.5 亿 token/周；官方标价同 Plus 行；gpt-63-astra-quotas-round1-2026-12-11.json",
+      "en": "X @leo114119 tweet screenshot (provided by the maintainer, 2026-12-11): GPT-6.3 Astra Pro 100 ($100 tier, chart bar 10x Plus) weekly quota $1,100–$1,200 (measured anchor 4% ≈ $44); the poster converts this to 1.4B–1.55B tokens/week; official list prices as in the Plus row; gpt-63-astra-quotas-round1-2026-12-11.json"
+    },
+    {
+      "zh": "新增58.38亿（2026-12-11，标准档，low）：周 worth 区间 $1,100–$1,200 取中点 $1,150×4周＝月 $4,600 ÷ GPT-6.3 Astra 标准负载混合价 $0.788/MTok＝58.38亿（区间 55.84–60.91亿，只来自周 worth 读数区间）；帖主 raw 口径月 56–62 亿留作对照；锚点 $44/$1,100＝恰 4.0%；无面板截图与 token 分项、单一推文汇总 → low",
+      "en": "Added 5.838B (2026-12-11, standard workload, low): weekly-worth range $1,100–$1,200 taken at its $1,150 midpoint ×4 weeks = $4,600/month ÷ GPT-6.3 Astra standard-workload blended $0.788/MTok = 5.838B (range 5.584B–6.091B, arising only from the weekly-worth reading range); the poster's raw basis of 5.6B–6.2B/month is kept for comparison; anchor $44/$1,100 = exactly 4.0%; no panel screenshot or token breakdown, single-tweet summary -> low"
+    },
+    {
+      "zh": "X @leo114119 推文截图（维护者提供，2026-12-11）：GPT-6.3 Astra Pro 200（$200 档，图条 20x Plus）周额度 ≈$2,500（实测锚点：开 40 个子代理烧 $500 掉 20% 周限），帖主折算约 32 亿 token/周；官方标价同 Plus 行；gpt-63-astra-quotas-round1-2026-12-11.json",
+      "en": "X @leo114119 tweet screenshot (provided by the maintainer, 2026-12-11): GPT-6.3 Astra Pro 200 ($200 tier, chart bar 20x Plus) weekly quota ≈$2,500 (measured anchor: burning $500 with 40 sub-agents drops the weekly limit by 20%); the poster converts this to ~3.2B tokens/week; official list prices as in the Plus row; gpt-63-astra-quotas-round1-2026-12-11.json"
+    },
+    {
+      "zh": "新增126.9亿（2026-12-11，标准档，low）：周 worth $2,500×4周＝月 $10,000 ÷ GPT-6.3 Astra 标准负载混合价 $0.788/MTok＝126.9亿，月杠杆 50x；帖主 raw 口径约 32 亿/周（月 128 亿）留作对照，差约 0.9%；实测周 worth 为 Plus 的 22.73 倍，高于图条名义 20x 约 14%；锚点 $500/$2,500＝恰 20.0%；无面板截图与 token 分项、单一推文汇总 → low",
+      "en": "Added 12.69B (2026-12-11, standard workload, low): weekly worth $2,500×4 weeks = $10,000/month ÷ GPT-6.3 Astra standard-workload blended $0.788/MTok = 12.69B, a 50x monthly leverage; the poster's raw basis (~3.2B/week, 12.8B/month) is kept for comparison, a ~0.9% gap; the measured weekly worth is 22.73x Plus, ~14% above the chart's nominal 20x bar; anchor $500/$2,500 = exactly 20.0%; no panel screenshot or token breakdown, single-tweet summary -> low"
+    },
+    {
+      "zh": "X @leo114119 推文截图（维护者提供，2026-12-11）：GPT-6.3 Astra Pro 500（$500 档，图条 50x Plus）仅按官方 50x 额度倍率推算，周 worth $5,500–$6,250；71–80 亿 token/周（帖主自标按倍率推算，非实测）；官方标价同 Plus 行；gpt-63-astra-quotas-round1-2026-12-11.json",
+      "en": "X @leo114119 tweet screenshot (provided by the maintainer, 2026-12-11): GPT-6.3 Astra Pro 500 ($500 tier, chart bar 50x Plus) is derived only from the official 50x quota multiplier, weekly worth $5,500–$6,250 and 7.1B–8B tokens/week (labeled by the poster himself as multiplier-derived, not measured); official list prices as in the Plus row; gpt-63-astra-quotas-round1-2026-12-11.json"
+    },
+    {
+      "zh": "新增298.22亿（2026-12-11，标准档，low，派生）：周 worth 推算区间 $5,500–$6,250 取中点 $5,875×4周＝月 $23,500 ÷ GPT-6.3 Astra 标准负载混合价 $0.788/MTok＝298.22亿（区间 279.19–317.26亿）；帖主 raw 口径月 284–320 亿留作对照；本行只按帖主 50x 倍率区间折算，不依赖官方用量为 6.2 的 3 倍的说法；$500 价档超出当前费用带上限 $300，仅全量收录；非实测、帖主自标推算 → low",
+      "en": "Added 29.822B (2026-12-11, standard workload, low, derived): derived weekly-worth range $5,500–$6,250 taken at its $5,875 midpoint ×4 weeks = $23,500/month ÷ GPT-6.3 Astra standard-workload blended $0.788/MTok = 29.822B (range 27.919B–31.726B); the poster's raw basis of 28.4B–32B/month is kept for comparison; this row converts only the poster's 50x multiplier range and does not rely on OpenAI's statement that usage is 3x the 6.2 level; the $500 tier sits above the current $300 fee-band ceiling and is included in the full view only; not measured, labeled derived by the poster himself -> low"
+    },
+    {
       "zh": "由 Devin Max 共享周池 $200/周（月 $800，2026-11-21/24 维护者确认，锚点 gemini-4-carbon #251）按 GPT-6 Astra 标价 $1/$10/$50 折标准档；历史 2026-09-14 样本见 devin-usage-round4-2026-09-14.json；local-samples-round3-2026-11-21.json；https://docs.devin.ai/desktop/models；https://devin.ai/pricing",
       "en": "Derived from the Devin Max shared weekly pool $200/week ($800/month, maintainer-confirmed 2026-11-21/24, anchored on gemini-4-carbon #251) at GPT-6 Astra list prices $1/$10/$50 under standard workload; historical 2026-09-14 sample in devin-usage-round4-2026-09-14.json; local-samples-round3-2026-11-21.json; https://docs.devin.ai/desktop/models; https://devin.ai/pricing"
     },
@@ -1989,6 +2021,10 @@
     {
       "zh": "标价 cached 0.4/in 8.0/out 40.0 × 项目统一标准负载 97.0%/2.50%/0.50%",
       "en": "List cached 0.4/in 8.0/out 40.0 * project standard workload 97.0%/2.50%/0.50%"
+    },
+    {
+      "zh": "https://developers.openai.com/api/docs/models/gpt-6.3-astra.md；https://developers.openai.com/api/docs/pricing；https://openai.com/index/introducing-gpt-6-3-astra/；2026-12-11 发布，与 GPT-6.2 Astra 同价，30m 缓存写 $10 不进标准负载；gpt-63-astra-quotas-round1-2026-12-11.json",
+      "en": "https://developers.openai.com/api/docs/models/gpt-6.3-astra.md; https://developers.openai.com/api/docs/pricing; https://openai.com/index/introducing-gpt-6-3-astra/; launched 2026-12-11, same prices as GPT-6.2 Astra, 30m cache write $10 excluded from the standard workload; gpt-63-astra-quotas-round1-2026-12-11.json"
     },
     {
       "zh": "https://openai.com/index/introducing-gpt-6-2-astra-sol/；2026-11-17 发布，维持 GPT-6.1 Sol API 三段价；official-gpt-62-astra-sol-api-2026-11-19.json",

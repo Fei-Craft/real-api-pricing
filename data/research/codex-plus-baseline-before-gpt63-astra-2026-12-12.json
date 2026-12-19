@@ -1,0 +1,38 @@
+{
+  "recordedAt": "2026-12-12 08:36 PST",
+  "status": "closed_by_round1_2026-12-17 (same-window segment to 2026-12-14 snap used 29%; the 2026-12-17 endpoint screenshot falls in the reset new window, so the planned baseline->86% Δ11 computation is void per the reset rule below — see chatgpt-gpt63astra-plus-round1-2026-12-17.json)",
+  "scopeNote": "ChatGPT Plus × GPT-6.3 Astra 本机实测的起点基线（维护者原话：『记一下现在的 codex-gpt 基线，接下来我要用 6.3 astra』）。仅记录切换前的面板读数，不采纳任何额度值；维护者以 6.3 Astra 实际使用一段后，再以终点剩余%与该段本地日志的 gpt-6.3-astra 单列 token 明细闭合测量，届时另立 round1 实测文件并引用本基线。截图不入库，只记数值。",
+  "baseline": {
+    "planId": "chatgpt_plus",
+    "planName": "ChatGPT Plus",
+    "priceUsdPerMonth": 20,
+    "quotaSourceVerbatim": "额度来源：你的 Plus 套餐",
+    "weeklyRemainingPct": 97,
+    "weeklyUsedPctImplied": 3,
+    "creditsLineVerbatim": "额度：额度：0",
+    "creditsLineNote": "截图第二行原文如此（左标签「额度」、右值「额度：0」），含义未明，不入算。",
+    "currentModelLabelByMaintainer": "codex-gpt（维护者原话；截图未显示具体模型名，不推定为某个具体模型 id）",
+    "localCodexConfigAtBaseline": {
+      "model": "gpt-6.3-astra",
+      "modelReasoningEffort": "high",
+      "note": "记录时刻（2026-12-12 08:36 PST）本机 ~/.codex/config.toml 已指向 gpt-6.3-astra / high；基线之后的面板增量是否全部来自 6.3 Astra，以结束段本地日志按时间窗抽取的单列复核为准，不以配置推定。"
+    },
+    "source": "维护者本机面板截图（2026-12-12 08:36 PST 于本会话提供），截图不入库"
+  },
+  "nextMeasurement": {
+    "targetModel": "gpt-6.3-astra",
+    "planId": "chatgpt_plus",
+    "requiredAtEndpoint": [
+      "终点面板截图：每周限额剩余%（与基线 97% 对齐同一周窗；若期间周窗重置则本基线作废、重新记录起点）",
+      "该段本机 Codex 日志 gpt-6.3-astra 单列 token 明细：input / cache_read / cache_write / output（reasoning 为 output 子集单列），以基线时刻为时间窗起点抽取"
+    ],
+    "contaminationRule": "基线之后若混用其他模型，须在日志抽取时按模型单列拆分，只认 gpt-6.3-astra 增量；面板 Δpp 含其他模型时不得直接归因。",
+    "intendedComputation": "沿本机实测先例（chatgpt-gpt61sol-plus-round1）：周池 = 段内 6.3 Astra token ÷ Δpp × 100，月度 = 周池 × 4 周；整数% 舍入区间按端点 ±0.5pp 给出。与已采纳的推文折算值（Plus × gpt-6.3-astra 5.58 亿/月，low，见 gpt-63-astra-quotas-round1-2026-12-11.json）对照后再裁定是否替换/升档。"
+  },
+  "relatedFiles": [
+    "gpt-63-astra-quotas-round1-2026-12-11.json",
+    "chatgpt-gpt61sol-plus-round1-2026-09-30.json",
+    "chatgpt-gpt6sol-plus-round1-2026-09-24.json",
+    "chatgpt-gpt6luna-plus-round2-2026-09-28.json"
+  ]
+}

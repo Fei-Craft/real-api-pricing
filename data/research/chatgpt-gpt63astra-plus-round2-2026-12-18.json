@@ -1,0 +1,43 @@
+{
+  "collectedAt": "2026-12-18",
+  "scopeNote": "GPT-6.3 Astra Plus 新周窗（2026-12-17 重置后）与首个完整 5 小时窗的补算（维护者 2026-12-18 追问『你去算啊』）。结论：5h 整窗与新周窗总账可算；6.3 在新窗无纯段（与 6.2-sol/auto-review/6.2-astra 并行混跑），其周池只能给归因区间 $55.8–~124/周（下界到按 token 份额修正），不优于 round1 主段 S1（$122.79/周、Δ26pp、纯度 89%），已采纳值 6.23 亿/月（low）保持不变，不替换。维护者 2026-12-18 07:30 PST 称『现在归 0 了好像』，经日志核对为 5 小时窗剩余归 0（已用 100%，15:36Z 重置），非周窗。",
+  "fiveHourFullWindow": {
+    "window": "2026-12-18T10:36:18Z（resets_at 15:36:18Z −300min，首快照 used=0%）→ 2026-12-18T11:19:34Z（末快照 used=100%，本地再无调用）",
+    "weeklyUsedDuringWindow": "30% → 45%（Δ15pp，与周快照同段）",
+    "tokens": {
+      "gpt62Sol": {"calls": 307, "inputTokens": 28704375, "cacheReadTokens": 26769855, "uncachedInputTokens": 1934520, "cacheWriteTokens": 0, "outputTokens": 104403, "reasoningTokensSubsetOfOutput": 19743, "totalTokens": 28808778, "cacheHitRate": 0.9326},
+      "gpt63Astra": {"calls": 6, "inputTokens": 255801, "cacheReadTokens": 216953, "uncachedInputTokens": 38848, "cacheWriteTokens": 0, "outputTokens": 1449, "reasoningTokensSubsetOfOutput": 13, "totalTokens": 257250, "cacheHitRate": 0.8481, "note": "6 次调用集中在窗起点 10:36–10:37Z"},
+      "totalTokens": 29066028
+    },
+    "listWorthUsd": {"gpt62SolAtOwnPrices": 7.5901, "gpt63AstraAtOwnPrices": 0.4555, "total": 8.0456},
+    "interpretation": "5 小时池（此混合负载下）≈ 2,907 万 token、列表 worth $8.05，其中 99.1% token 为 gpt-6.2-sol，故该 5h 池读数本质是 sol 主导负载的池，不可直接当 6.3 的 5h 池。同段周 Δ15pp → 周/5h 池比 = 100/15 ≈ 6.67×；同段折周池 raw = 29.07M÷15pp×100 = 1.938 亿 token/周（混合模型口径，与 round1 S1 段 6.3-only raw 周池 1.938 亿数值巧合一致，口径不同）。"
+  },
+  "newWeeklyWindow": {
+    "window": "2026-12-17T13:22:47Z（快照 used=0%，resets 2026-12-24T13:22:46Z）→ 2026-12-18T11:19:34Z（末快照 used=45%，本地再无调用）",
+    "totalTokens": 77985023,
+    "byModel": [
+      {"model": "gpt-6.2-sol", "calls": 732, "totalTokens": 63214116, "listWorthUsdAtOwnPrices": 17.3326},
+      {"model": "gpt-6.3-astra", "calls": 82, "inputTokens": 13156633, "cacheReadTokens": 12877090, "uncachedInputTokens": 279543, "outputTokens": 40865, "totalTokens": 13197498, "cacheHitRate": 0.9788, "listWorthUsdAtOwnPrices": 9.0218, "span": "2026-12-18T05:43..10:37Z（含 05:45–06:17 主段 69 次）"},
+      {"model": "codex-auto-review", "calls": 20, "totalTokens": 973895, "listWorthUsdAt63Prices": 0.9749},
+      {"model": "gpt-6.2-astra", "calls": 12, "totalTokens": 573433, "listWorthUsdAtOwnPrices": 0.819},
+      {"model": "gpt-5.6-luna", "calls": 1, "totalTokens": 26081, "note": "12-17 05:22 PST 问候会话"}
+    ],
+    "totalListWorthUsdMixedPrices": 28.1501,
+    "subSegments": [
+      {"segment": "2026-12-17T13:22:47Z → 16:01:05Z，Δ14pp（0→14，与维护者终点截图 86% 剩余一致）", "tokens": "gpt-6.2-sol 288 次 22,589,996 + gpt-5.6-luna 1 次 26,081；无 6.3"},
+      {"segment": "2026-12-17T16:01:05Z → 2026-12-18T05:45:08Z，Δ1pp（14→15）", "tokens": "共 924,551（sol 505,655 + 6.3 386,679（05:43–05:44）+ auto-review 32,217）；Δ1pp 取整误差主导，不单独折算"},
+      {"segment": "2026-12-18T05:45:08Z → 06:23:30Z，Δ14pp（15→29）", "tokens": "gpt-6.3-astra 69 次（in 12,515,966/cached 12,344,673/uncached 171,293/out 37,603，命中 98.63%，worth $7.8123）；gpt-6.2-sol 109 次 8,570,518；auto-review 18 次 941,678；gpt-6.2-astra 12 次 573,433；段总 22,639,198"},
+      {"segment": "2026-12-18T06:23:30Z → 10:36:18Z，Δ1pp（29→30）", "tokens": "gpt-6.2-sol 28 次 3,244,824；其间无本地调用窗口长达约 4 小时，Δ1pp 仅作界标"},
+      {"segment": "2026-12-18T10:36:18Z → 11:19:34Z，Δ15pp（30→45）", "tokens": "即上方 5 小时整窗（sol 307 次 + 6.3 6 次窗起点调用）"}
+    ],
+    "gpt63ImpliedWeeklyWorthRange": {
+      "lowerBound63OnlyNumerator": "$55.80/week（主子段 6.3 worth $7.8123÷14pp×100，Δ 含他模型消耗，必为下界）",
+      "correctedByOwnListWorthShare": "$85.27/week（段内各模型按自价折 worth 合计 $11.9374，6.3 占 65.4%，按该份额分摊 Δ14pp）",
+      "correctedByTokenShare": "~$101/week（6.3 token 占段总 55.4% 分摊 Δ）",
+      "referenceAdopted": "round1 S1 主段 $122.79/week（6.23 亿/月）",
+      "note": "新窗三档归因均低于 S1；内部计权若对 sol 的单位扣费高于其列表价比，6.3 分摊份额更低、修正值可达 S1 量级，故区间上沿约 $124/周。两窗（12-12 窗 vs 12-17 窗）池面值是否变更、或 S1 段 Δ26pp 端点快照滞后，现有证据不可区分；无纯 6.3 段（Δ≥10pp、近标准命中）前不替换采纳值。"
+    }
+  },
+  "adoptionDecision": "不改已采纳的 chatgpt_plus × gpt-6.3-astra = 6.23 亿/月（low，standard，data 2026-12-12~2026-12-14）。本文件为同账号新窗旁证档案：5h 整窗池 ≈2,907 万 token（sol 主导负载）、周/5h ≈6.67×、新窗 6.3 周 worth 区间 $55.8–~124/周。若维护者后续以纯 6.3 段（单模型跑满 Δ≥10pp 且快照两端在档）复测，再立 round3 替换。",
+  "extractionMethod": "同 round1：token_usage_record 优先（文件内与 token_count(last) 计数相等时）、否则 token_count last 按 turn_context.model 归属；源 ~/.codex/sessions/2026/12/17-18 + archived_sessions/rollout-2026-12-17*/18*；rate_limits 快照取 token_count.secondary.used_percent（周）与 primary.used_percent（5h），并行会话快照有 ±1–7pp 抖动，端点取首/末快照。"
+}
