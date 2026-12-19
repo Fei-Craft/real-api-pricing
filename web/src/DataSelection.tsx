@@ -69,15 +69,13 @@ export default function DataSelection({
   };
   const search = (query: string) => {
     updatePane({ query, toggledGroups: [] });
+    if (!selectedOnly) scroll.current[tab] = 0;
     if (list.current) list.current.scrollTop = 0;
   };
   useLayoutEffect(() => {
     const el = list.current;
     if (!el) return;
     el.scrollTop = selectedOnly ? 0 : scroll.current[tab] ?? 0;
-    return () => {
-      if (!selectedOnly) scroll.current[tab] = el.scrollTop;
-    };
   }, [tab, selectedOnly]);
 
   // Review always includes earlier choices, even outside the current filters.
@@ -186,7 +184,13 @@ export default function DataSelection({
         {(chosen.size > 0 || (tab === "selected" && state.selected !== null)) &&
           <button onClick={clear}>{zh ? "清除" : "Clear"}</button>}
       </div>
-      <div className="selection-list" ref={list}>
+      <div
+        className="selection-list"
+        ref={list}
+        onScroll={(e) => {
+          if (!selectedOnly) scroll.current[tab] = e.currentTarget.scrollTop;
+        }}
+      >
         {groups.map((group) => {
           const { id, name, logo, choices } = group;
           const singlePair = tab === "selected" && choices.length === 1;

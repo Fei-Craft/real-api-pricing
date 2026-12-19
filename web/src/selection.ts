@@ -73,7 +73,7 @@ export function selectionGroups(points: Point[], dimension: Dimension, lang: Lan
       name: models ? model : plan,
       meta: exact ? `${p.channel} · ${price(p.real_usd_per_mtok)}/MTok`
         : models ? (zh ? "最低 " : "From ") + price(cheapest.get(id)!) + "/MTok" : fee,
-      search: (exact ? modelText + " " + planText : models ? modelText : planText).toLowerCase(),
+      search: (exact ? `${modelText} ${p.model_display} ${p.plan_gen ?? ""} ${planText}` : models ? modelText : planText).toLowerCase(),
     });
   }
   return [...groups.values()].sort((a, b) =>

@@ -1418,3 +1418,11 @@ test("Batch comparison skips duplicates, excluded pairs and previous picks, keep
   assert.deepEqual(newComparisonIds(matches, [], []), []);
   assert.deepEqual(newComparisonIds(matches, [a.id, b.id, c.id], null), []);
 });
+
+test("Exact point search matches displayed generation labels", () => {
+  const genPoint = data.points.find((p) => p.plan_gen && p.model_display.includes(`(${p.plan_gen})`));
+  assert.ok(genPoint, "expected at least one point with a generation tag");
+  const groups = selectionGroups([genPoint], "selected", "en");
+  const matched = filterChoices(groups, genPoint.model_display, null);
+  assert.deepEqual(matched.flatMap((g) => g.choices.map((c) => c.id)), [genPoint.id]);
+});

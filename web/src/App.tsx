@@ -636,7 +636,11 @@ function Explorer({
         ...s,
         selected: [...s.picked],
         models: [],
+        vendors: [],
+        channels: [],
         plans: [],
+        billing: [],
+        confidence: [],
         view: "pareto",
       };
     });

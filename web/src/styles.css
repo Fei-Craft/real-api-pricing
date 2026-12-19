@@ -684,9 +684,13 @@ button.header-contribute:hover {
 .open-selection { display: none; }
 .modal:has(.selection) { height: min(88dvh, 780px); }
 .modal[open]:has(.selection) { display: flex; flex-direction: column; }
-.modal-body:has(> .selection) { min-height: 0; flex: 1; padding: 0; }
+.modal-body:has(> .selection) { min-height: 0; flex: 1; padding: 0; overflow-y: auto; }
 .modal .selection { height: 100%; }
 .modal .selection-title { display: none; }
+@media (max-height: 560px) {
+  .modal .selection { height: auto; min-height: 100%; }
+  .modal .selection-list { min-height: 150px; }
+}
 .wb-cache {
   margin-bottom: 20px;
   background: var(--surface-2);
@@ -1252,7 +1256,6 @@ button.header-contribute:hover {
   width: 39px;
   border-color: var(--line-strong);
 }
-.plot-controls:has(.chart-search-root) .segmented { display: none; }
 .chart-search-slot {
   margin-left: auto;
   position: relative;
