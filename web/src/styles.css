@@ -689,7 +689,7 @@ button.header-contribute:hover {
 .modal .selection-title { display: none; }
 @media (max-height: 560px) {
   .modal .selection { height: auto; min-height: 100%; }
-  .modal .selection-list { min-height: 150px; }
+  .modal .selection-list { min-height: 150px; max-height: max(150px, 45dvh); }
 }
 .wb-cache {
   margin-bottom: 20px;
