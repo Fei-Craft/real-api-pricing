@@ -1,0 +1,41 @@
+{
+  "collectedAt": "2026-12-19",
+  "status": "adopted",
+  "adopted": true,
+  "collectionMethod": "Direct HTTP fetch of https://devpass.llmgateway.io/, https://docs.llmgateway.io/devpass, https://docs.llmgateway.io/devpass/model-categories, and https://api.llmgateway.io/v1/models (378 models) on 2026-12-19.",
+  "sources": [
+    "https://devpass.llmgateway.io/",
+    "https://docs.llmgateway.io/devpass",
+    "https://docs.llmgateway.io/devpass/model-categories",
+    "https://api.llmgateway.io/v1/models"
+  ],
+  "scope": "DevPass Lite ($29/mo) and Max ($179/mo) across 14 representative canonical models (10 standard + 4 premium; 28 rows total). Pro ($79/mo, $158 pool, 9%/day, 12%/wk premium) recorded here for context.",
+  "tiers": [
+    { "id": "devpass_lite", "name": "DevPass Lite", "priceUsd": 29, "monthlyAllowanceUsd": 58, "dailyCapShare": 0.08, "weeklyPremiumShare": 0.10, "premium4WeekEffectiveUsd": 23.20, "rolloverCapUsd": 29, "includedResetPasses": 0, "adopted": true },
+    { "id": "devpass_pro", "name": "DevPass Pro", "priceUsd": 79, "monthlyAllowanceUsd": 158, "dailyCapShare": 0.09, "weeklyPremiumShare": 0.12, "premium4WeekEffectiveUsd": 75.84, "rolloverCapUsd": 79, "includedResetPasses": 0, "adopted": false },
+    { "id": "devpass_max", "name": "DevPass Max", "priceUsd": 179, "monthlyAllowanceUsd": 358, "dailyCapShare": 0.10, "weeklyPremiumShare": 0.15, "premium4WeekEffectiveUsd": 214.80, "rolloverCapUsd": 179, "includedResetPasses": 2, "adopted": true }
+  ],
+  "rules": {
+    "premiumThreshold": "input >= $5/MTok OR output >= $15/MTok after active public discounts.",
+    "weeklyCapBinding": "Premium models share a fixed 7-day window (10%/12%/15% of monthly credits). Under the repo's 4-week month convention, 100%-premium usage caps at 40%/48%/60% of the monthly pool ($23.20 on Lite, $75.84 on Pro, $214.80 on Max). Max includes 2 Reset Passes per cycle (not added to baseline).",
+    "standardModels": "Can consume 100% of the 2x monthly pool ($58 / $158 / $358), i.e., 0.5x list price.",
+    "providerPinning": "Disabled on DevPass (smart routing only)."
+  },
+  "pricingBasisNote": "Adopted rows use official provider list prices (matching METERED rows in scripts/build_adopted.py; Anthropic models use anthropicTokenMix with 5m cache write, and claude-haiku-5.5 uses the adopted 90% <=100K / 10% >100K 5x blend of $0.021455/MTok) rather than ephemeral cheapest-endpoint discounts in /v1/models.",
+  "apiCheapestProviderSnapshot": {
+    "deepseek-v4.1-flash": { "input": 0.10, "output": 0.30, "cached": 0.01 },
+    "glm-5.3": { "input": 0.50, "output": 2.00, "cached": 0.15, "discount": 0.1 },
+    "glm-5.3-flash": { "input": 0.05, "output": 0.20, "cached": 0.03 },
+    "kimi-k3.1-pro": { "input": 1.80, "output": 9.00, "cached": 0.18 },
+    "ergo-1.0": { "input": 0.78, "output": 2.34, "cached": 0.03, "discount": 0.03 },
+    "claude-fable-5.2": { "input": 8.00, "output": 40.00, "cached": 0.20, "cacheWrite5m": 10.0 },
+    "claude-opus-5.5": { "input": 4.00, "output": 20.00, "cached": 0.20, "cacheWrite5m": 5.0 },
+    "claude-sonnet-5.5": { "input": 2.00, "output": 10.00, "cached": 0.10, "cacheWrite5m": 2.5 },
+    "claude-haiku-5.5": { "input": 0.10, "output": 0.50, "cached": 0.01, "cacheWrite5m": 0.125 },
+    "gpt-6.2-astra": { "input": 8.00, "output": 40.00, "cached": 0.40 },
+    "gpt-6.2-sol": { "input": 2.00, "output": 10.00, "cached": 0.10 },
+    "gemini-4-neon": { "input": 3.00, "output": 15.00, "cached": 0.15 },
+    "glm-5.4": { "input": 1.40, "output": 4.40, "cached": 0.26 },
+    "minimax-m4": { "input": 0.80, "output": 3.10, "cached": 0.05 }
+  }
+}

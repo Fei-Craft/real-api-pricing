@@ -1,0 +1,38 @@
+{
+  "collectedAt": "2026-12-19",
+  "status": "adopted",
+  "adopted": true,
+  "previousRecord": "data/research/synthetic-new-plans-round1-2026-11-16.json",
+  "collectionMethod": "Direct HTTP fetch of https://synthetic.new/pricing, https://synthetic.new/rate-limits, and https://synthetic.new/pricing/models on 2026-12-19. Reuses the weeklyCreditQuotaCents = round(700 * monthlyPrice / 30) formula captured in round1.",
+  "sources": [
+    "https://synthetic.new/pricing",
+    "https://synthetic.new/rate-limits",
+    "https://synthetic.new/pricing/models"
+  ],
+  "changesSince20261116": [
+    "Bigger ($300/month) now appears as a public plan card alongside Go ($9), Standard ($30), and Big ($90).",
+    "DeepSeek V4.1 Flash updated to 12/14 snapshot; complete usage-based vs subscription-discounted price table captured across all 9 models."
+  ],
+  "monthConversion": {
+    "weeklyPoolFormula": "weeklyCreditQuotaCents = round(700 * monthlyPrice / 30) = (7/30) * monthlyPrice",
+    "adopted4WeekPool": "4 * weekly = (28/30) * monthlyPrice ($8.40 for Go $9, $84.00 for Big $90). Standard 30/7 full-month sensitivity is ~7.1% higher (matches Synthetic's own Tokens/mo column under 90/9/1 mix).",
+    "regeneration": "2% of weekly credit limit every 202 minutes (payload 201.6 min, 50 ticks = 7 days); no separate 5h or monthly cap."
+  },
+  "tiers": [
+    { "id": "synthetic_go", "name": "Synthetic Go", "priceUsd": 9, "weeklyUsd": 2.10, "pool4WeekUsd": 8.40, "adopted": true },
+    { "id": "synthetic_standard", "name": "Synthetic Standard", "priceUsd": 30, "weeklyUsd": 7.00, "pool4WeekUsd": 28.00, "adopted": false },
+    { "id": "synthetic_big", "name": "Synthetic Big", "priceUsd": 90, "weeklyUsd": 21.00, "pool4WeekUsd": 84.00, "adopted": true, "extras": "Includes Fast mode (Beta) and Infinite mode (Beta, DeepSeek V4.1 Flash only)" },
+    { "id": "synthetic_bigger", "name": "Synthetic Bigger", "priceUsd": 300, "weeklyUsd": 70.00, "pool4WeekUsd": 280.00, "adopted": false }
+  ],
+  "modelsUsdPerMTok": [
+    { "syntheticId": "deepseek-ai/DeepSeek-V4.1-Flash-1214", "canonical": "deepseek-v4.1-flash", "adopted": true, "usage": [0.03, 0.60, 1.20], "discounted": [0.003, 0.06, 0.30] },
+    { "syntheticId": "zai-org/GLM-5.3", "canonical": "glm-5.3", "adopted": true, "beta": true, "usage": [0.26, 1.40, 4.40], "discounted": [0.07, 0.40, 2.20] },
+    { "syntheticId": "zai-org/GLM-5.3-Flash", "canonical": "glm-5.3-flash", "adopted": true, "usage": [0.04, 0.15, 0.50], "discounted": [0.02, 0.10, 0.25] },
+    { "syntheticId": "moonshotai/Kimi-K3.1-Pro", "canonical": "kimi-k3.1-pro", "adopted": true, "usage": [0.20, 2.00, 10.00], "discounted": [0.07, 0.75, 6.00] },
+    { "syntheticId": "Amazon-FMR/Ergo", "canonical": "ergo-1.0", "adopted": true, "beta": true, "usage": [0.03, 1.00, 3.00], "discounted": [0.01, 0.50, 2.20] },
+    { "syntheticId": "Qwen/Qwen3.8-27B", "canonical": "qwen3.8-27b", "adopted": true, "usage": [0.09, 0.45, 2.20], "discounted": [0.05, 0.23, 1.10] },
+    { "syntheticId": "openai/gpt-oss-120b", "canonical": null, "adopted": false, "reason": "Model not present in adopted.csv", "usage": [0.02, 0.10, 0.10], "discounted": [0.003, 0.01, 0.05] },
+    { "syntheticId": "zai-org/GLM-4.7-Flash", "canonical": null, "adopted": false, "reason": "Model not present in adopted.csv", "usage": [0.02, 0.10, 0.50], "discounted": [0.003, 0.01, 0.05] },
+    { "syntheticId": "thinkingmachines/Inkling-2-Mini", "canonical": null, "adopted": false, "reason": "Model not present in adopted.csv", "beta": true, "usage": [0.02, 0.08, 0.40], "discounted": [0.006, 0.02, 0.15] }
+  ]
+}

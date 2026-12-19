@@ -415,6 +415,15 @@ def blended_anthropic(cached: float, write: float, out: float) -> float:
     return ANTHROPIC_MIX["cache"] * cached + ANTHROPIC_MIX["cacheWrite"] * write + ANTHROPIC_MIX["output"] * out
 
 
+# Haiku 5.5 90/10 分段混合价（定义于 DEVPASS_MODELS / RATIO_HAIKU55 之前，供两处复用）
+HAIKU55_LE100K_SHARE = 0.9
+HAIKU55_BLEND_RATES = tuple(
+    round(HAIKU55_LE100K_SHARE * a + (1 - HAIKU55_LE100K_SHARE) * b, 6)
+    for a, b in zip(HAIKU55_LE100K, HAIKU55_GT100K)
+)  # (0.014, 0.175, 0.7)
+HAIKU55_BLEND = blended_anthropic(*HAIKU55_BLEND_RATES)  # 0.021455
+
+
 def worth_usd(seg: dict, price: tuple) -> float:
     # 段 list-worth（USD）：(cached, input, output) 价目
     return (seg["cache_read"] * price[0] + seg["input"] * price[1] + seg["output"] * price[2]) / 1e6
@@ -1810,6 +1819,257 @@ def vercel_token_pass_rows() -> list[tuple]:
     return rows
 
 
+# DevPass by LLM Gateway（2026-12-19 核对）：月费 2× 标价共享池，禁用 provider pinning。
+# 高端模型（in≥$5 或 out≥$15）受 7 天固定窗上限约束（Lite 10%/周、Pro 12%/周、Max 15%/周），
+# 按 4 周月口径封顶为月池 40%（Lite $23.20）与 60%（Max $214.80）；Max 另赠 2 次/月 Reset Pass 不计入基线。
+# 价格采用各模型官方 API 标价（Anthropic 走 anthropicTokenMix + 5m 写），/v1/models 瞬时折扣留证据档。
+DEVPASS_TIERS = (
+    ("devpass_lite", "DevPass Lite", 29, 58.0, 0.10, "日8%/周高端10%"),
+    ("devpass_max", "DevPass Max", 179, 358.0, 0.15, "日10%/周高端15%"),
+)
+DEVPASS_MODELS = (
+    # (canonical model, is_premium, is_anthropic, cached, inp_or_write5m, out, extra)
+    ("claude-fable-5.2", True, True, 0.20, 10.0, 40.0, "高端模型（in$8/out$40）；5m写$10；Anthropic档"),
+    ("claude-opus-5.5", True, True, 0.20, 5.0, 20.0, "高端模型（out$20）；5m写$5；Anthropic档"),
+    ("claude-sonnet-5.5", False, True, 0.10, 2.5, 10.0, "常规模型；5m写$2.5；Anthropic档"),
+    ("claude-haiku-5.5", False, True, *HAIKU55_BLEND_RATES, "常规模型（90% ≤100K + 10% >100K 5× 混合）；5m写$0.125/$0.625；Anthropic档"),
+    ("gpt-6.2-astra", True, False, 0.40, 8.0, 40.0, "高端模型（in$8/out$40）；≤272K官方标价"),
+    ("gpt-6.2-sol", False, False, 0.10, 2.0, 10.0, "常规模型；≤272K官方标价"),
+    ("gemini-4-neon", True, False, 0.15, 3.0, 15.0, "高端模型（out$15）；官方API标价（标准档）"),
+    ("deepseek-v4.1-flash", False, False, 0.003, 0.15, 0.60, "常规模型；官方off-peak标价；/v1/models实时最便宜端点为$0.01/$0.10/$0.30"),
+    ("glm-5.4", False, False, 0.26, 1.40, 4.40, "常规模型"),
+    ("glm-5.3", False, False, 0.26, 1.40, 4.40, "常规模型；/v1/models实时含9折第三方端点$0.15/$0.50/$2.00不采"),
+    ("glm-5.3-flash", False, False, 0.03, 0.15, 0.50, "常规模型；/v1/models实时最便宜端点为$0.03/$0.05/$0.20"),
+    ("kimi-k3.1-pro", False, False, 0.20, 2.0, 10.0, "常规模型；/v1/models实时最便宜端点为$0.18/$1.80/$9.00"),
+    ("minimax-m4", False, False, 0.05, 0.80, 3.10, "常规模型"),
+    ("ergo-1.0", False, False, 0.03, 1.0, 3.0, "常规模型；cache write $1.25不进标准负载；/v1/models实时折扣端点不采"),
+)
+DEVPASS_SOURCE = (
+    "https://devpass.llmgateway.io/；https://docs.llmgateway.io/devpass；"
+    "https://docs.llmgateway.io/devpass/model-categories；devpass-round1-2026-12-19.json"
+)
+
+
+def devpass_rows() -> list[tuple]:
+    rows = []
+    for pid, name, price, pool_usd, wk_share, cap_note in DEVPASS_TIERS:
+        for model, is_prem, is_anth, cached, inp, out, extra in DEVPASS_MODELS:
+            eff_usd = pool_usd * min(1.0, wk_share * MONTH_WEEKS) if is_prem else pool_usd
+            blend = blended_anthropic(cached, inp, out) if is_anth else blended(cached, inp, out)
+            yi = round(eff_usd / blend / 100, 3)
+            prem_note = (
+                f"高端周上限 {wk_share:.0%}×{MONTH_WEEKS}周={wk_share * MONTH_WEEKS:.0%} 封顶得等效月额 ${eff_usd:g}（名义池 ${pool_usd:g}）"
+                if is_prem else f"2×共享月池 ${pool_usd:g}"
+            )
+            mix_label = "Anthropic档" if is_anth else "标准档"
+            rows.append((
+                pid, name, price, "USD", model, yi, "medium", DEVPASS_SOURCE,
+                f"新增{yi:g}亿（2026-12-19）：{prem_note}（{cap_note}，各模型共享不可相加，可结转50%）÷ "
+                f"{mix_label}混合价 ${blend:.6f}/MTok；{extra}。证据：devpass-round1-2026-12-19.json"
+            ))
+    return rows
+
+
+# NanoGPT Pro（2026-12-19 核对）：$12/月，每周 60M input token（缓存读取全计、输出免费，周一 00:00 UTC 重置）。
+# 20 款模型按 2× 扣减；按标准负载 99.5% input+cache / 0.5% output（输出免费）与 4 周月折算。
+NANOGPT_WEEKLY_INPUT = 60_000_000
+NANOGPT_MODELS = (
+    ("deepseek-v4.1-flash", 1.0),
+    ("glm-5.3", 1.0),
+    ("glm-5.3-flash", 1.0),
+    ("minimax-m3.1-flash", 1.0),
+    ("mimo-v2.6-pro", 1.0),
+    ("mimo-v2.6-flash", 1.0),
+    ("hy4-flash", 1.0),
+    ("qwen3.8-27b", 1.0),
+    ("glm-5.4", 2.0),
+    ("minimax-m4", 2.0),
+    ("ergo-1.0", 2.0),
+    ("deepseek-v4-pro", 2.0),
+    ("kimi-k2.7-code", 2.0),
+    ("hy4", 2.0),
+)
+NANOGPT_SOURCE = "https://nano-gpt.com/subscription；nanogpt-pro-round1-2026-12-19.json"
+
+
+def nanogpt_rows() -> list[tuple]:
+    rows = []
+    input_share = STANDARD_MIX["cache"] + STANDARD_MIX["input"]
+    for model, rate in NANOGPT_MODELS:
+        monthly_total = (NANOGPT_WEEKLY_INPUT * MONTH_WEEKS / rate) / input_share
+        yi = round(monthly_total / YI, 3)
+        rate_note = "2× 扣减（30M/周）" if rate > 1 else "1× 扣减（60M/周）"
+        rows.append((
+            "nanogpt_pro", "NanoGPT Pro", 12, "USD", model, yi, "medium", NANOGPT_SOURCE,
+            f"新增{yi:g}亿（2026-12-19）：官方每周 60M input（缓存全计、输出免费）×{MONTH_WEEKS}周，本模型{rate_note}，"
+            f"按标准负载 99.5% input+cache / 0.5% output（免费）折算总 token；另含 4 款生图模型每日 100 张及付费模型 95 折未计入。"
+            f"证据：nanogpt-pro-round1-2026-12-19.json"
+        ))
+    return rows
+
+
+# Kilo Pass（2026-12-19 核对）：官方文档明确 0% 加价、当前 0% 支付手续费（$1 实付 = $1 用量）；
+# 连订奖励：首月 +10%、次月迎新 +50%、第 8 月起常设 +40%（卡片标价 $26.60/$68.60/$278.60），年付 +50%。
+# 采用月付常设稳态 1.4× 额度；模型单价取 https://api.kilo.ai/api/gateway/models 实时目录。
+KILO_TIERS = (
+    ("kilo_pass_starter", "Kilo Pass Starter", 19, 26.60),
+    ("kilo_pass_expert", "Kilo Pass Expert", 199, 278.60),
+)
+KILO_MODELS = (
+    # (canonical model, is_anthropic, cached, inp_or_write5m, out, extra)
+    ("claude-opus-5.5", True, 0.20, 5.0, 20.0, "5m写$5；Anthropic档"),
+    ("claude-sonnet-5.5", True, 0.10, 2.5, 10.0, "5m写$2.5；Anthropic档"),
+    ("gpt-6.2-sol", False, 0.10, 2.0, 10.0, "标准档"),
+    ("deepseek-v4.1-flash", False, 0.005, 0.25, 1.00, "取 deepseek-v4.1-flash-1214 价（默认别名 $0.007/$0.30/$1.20）"),
+    ("glm-5.4", False, 0.26, 1.40, 4.40, "标准档"),
+    ("glm-5.3", False, 0.26, 1.40, 4.40, "标准档"),
+    ("kimi-k3.1-pro", False, 0.20, 2.0, 10.0, "标准档"),
+    ("minimax-m4", False, 0.05, 0.80, 3.10, "标准档"),
+    ("ergo-1.0", False, 0.03, 1.0, 3.0, "cache write $1.25 不进标准负载"),
+)
+KILO_SOURCE = (
+    "https://kilo.ai/pricing；https://kilo.ai/kilo-pass；"
+    "https://kilo.ai/docs/gateway/usage-and-billing；https://api.kilo.ai/api/gateway/models；"
+    "kilo-pass-round1-2026-12-19.json"
+)
+
+
+def kilo_pass_rows() -> list[tuple]:
+    rows = []
+    for pid, name, price, credits_usd in KILO_TIERS:
+        for model, is_anth, cached, inp, out, extra in KILO_MODELS:
+            blend = blended_anthropic(cached, inp, out) if is_anth else blended(cached, inp, out)
+            yi = round(credits_usd / blend / 100, 3)
+            mix_label = "Anthropic档" if is_anth else "标准档"
+            rows.append((
+                pid, name, price, "USD", model, yi, "medium", KILO_SOURCE,
+                f"新增{yi:g}亿（2026-12-19）：按月付常设连订稳态 1.4× 额度 ${credits_usd:g}（0% 加价、0% 手续费；首月 1.1×、年付 1.5× 敏感性留注；付费模型无限流，赠额月末清零）÷ "
+                f"{mix_label}混合价 ${blend:.6f}/MTok；{extra}。证据：kilo-pass-round1-2026-12-19.json"
+            ))
+    return rows
+
+
+# synthetic.new（2026-12-19 核对，基于 round1 bundle 公式 weekly=round(700*price/30) cents）：
+# 4 周月口径 pool = monthlyPrice × 28/30（Go $9 → $8.40，Big $90 → $84.00；按 30/7 全月敏感性高约 7.1%）；
+# 扣减使用官网公布的订阅折扣三段价（subscription discounted rate）。
+SYNTHETIC_TIERS = (
+    ("synthetic_go", "Synthetic Go", 9, 8.40, "无 Fast/Infinite 模式"),
+    ("synthetic_big", "Synthetic Big", 90, 84.00, "含 Fast(Beta) 与 DeepSeek V4.1 Flash Infinite(Beta)"),
+)
+SYNTHETIC_MODELS = (
+    # (canonical model, disc_cached, disc_input, disc_output, extra)
+    ("deepseek-v4.1-flash", 0.003, 0.06, 0.30, "1214 快照折扣价"),
+    ("glm-5.3", 0.07, 0.40, 2.20, "Beta"),
+    ("glm-5.3-flash", 0.02, 0.10, 0.25, "官网折扣价"),
+    ("kimi-k3.1-pro", 0.07, 0.75, 6.00, "官网折扣价"),
+    ("ergo-1.0", 0.01, 0.50, 2.20, "Beta"),
+    ("qwen3.8-27b", 0.05, 0.23, 1.10, "官网折扣价"),
+)
+SYNTHETIC_SOURCE = (
+    "https://synthetic.new/pricing；https://synthetic.new/rate-limits；"
+    "https://synthetic.new/pricing/models；synthetic-new-plans-round1-2026-11-16.json；"
+    "synthetic-new-plans-round2-2026-12-19.json"
+)
+
+
+def synthetic_rows() -> list[tuple]:
+    rows = []
+    for pid, name, price, pool_usd, extra_tier in SYNTHETIC_TIERS:
+        for model, cached, inp, out, extra in SYNTHETIC_MODELS:
+            blend = blended(cached, inp, out)
+            yi = round(pool_usd / blend / 100, 3)
+            rows.append((
+                pid, name, price, "USD", model, yi, "medium", SYNTHETIC_SOURCE,
+                f"新增{yi:g}亿（2026-12-19）：按周池公式 7/30×月费 ×4周 = ${pool_usd:g}（每 201.6m 恢复 2%，无 5h/月限；30/7 全月口径高约 7.1%；{extra_tier}）÷ "
+                f"标准负载订阅折扣混合价 ${blend:.6f}/MTok（disc cached ${cached:g}/in ${inp:g}/out ${out:g}；{extra}）。"
+                f"证据：synthetic-new-plans-round2-2026-12-19.json"
+            ))
+    return rows
+
+
+# 腾讯云 TokenHub Token Plan 个人版（官方文档 2026-12-15 更新）：1 元 = 20 积分（全档同率）；
+# 采用刊例价（限时优惠活动 140042 留证据档不采）。通用与 Hy 系列各收 Lite/Max 两档覆盖区间上下界。
+TENCENT_TOKEN_TIERS = (
+    ("tencent_token_general_lite", "腾讯云 Token Plan 通用 Lite", 39, 780, "general"),
+    ("tencent_token_general_max", "腾讯云 Token Plan 通用 Max", 599, 11980, "general"),
+    ("tencent_token_hy_lite", "腾讯云 Token Plan Hy Lite", 28, 560, "hy"),
+    ("tencent_token_hy_max", "腾讯云 Token Plan Hy Max", 468, 9360, "hy"),
+)
+TENCENT_TOKEN_GENERAL_MODELS = (
+    # (canonical model, cached_cny, input_cny, output_cny, extra)
+    ("hy4-flash", 0.02, 0.50, 2.00, "刊例价"),
+    ("hy4", 0.30, 6.00, 18.00, "刊例价"),
+    ("deepseek-v4.1-flash", 0.02, 1.00, 4.00, "空闲时段刊例价（工作日峰时2×；1017/1214及原厂直供同价）"),
+    ("deepseek-v4-pro", 0.15, 4.50, 13.50, "空闲时段刊例价（工作日峰时2×）"),
+    ("glm-5.4", 2.00, 8.00, 28.00, "刊例价"),
+    ("glm-5.3", 2.00, 8.00, 28.00, "刊例价"),
+    ("glm-5.3-flash", 0.23, 0.80, 2.80, "刊例价"),
+    ("kimi-k3.1-pro", 1.30, 13.00, 68.00, "刊例价；缓存写 ¥13/5m ¥26/1h 不进标准负载"),
+    ("kimi-k3", 2.00, 20.00, 100.00, "刊例价；缓存写 ¥20/5m ¥40/1h 不进标准负载"),
+    ("kimi-k2.8", 1.70, 6.50, 27.00, "刊例价（限时8折活动至2026-12-31留注不采）"),
+    ("kimi-k2.7-code", 1.30, 6.50, 27.00, "刊例价；将于2027-01-07下线"),
+    ("minimax-m4", 0.30, 5.00, 20.00, "刊例价"),
+    ("minimax-m3.1-flash", 0.10, 1.00, 4.00, "刊例价"),
+    ("minimax-m3", 0.42, 2.10, 8.40, "刊例价（≤512k；>512k为2×）"),
+    ("mimo-v2.6-flash", 0.02, 1.00, 2.00, "刊例价"),
+    ("step-5", 0.70, 7.00, 20.00, "刊例价"),
+)
+TENCENT_TOKEN_HY_MODELS = (
+    ("hy4-flash", 0.02, 0.50, 2.00, "刊例价"),
+    ("hy4", 0.30, 6.00, 18.00, "刊例价"),
+)
+TENCENT_TOKEN_SOURCE = (
+    "https://cloud.tencent.com/document/product/1729/130060；"
+    "https://cloud.tencent.com/document/product/1729/133811（2026-12-15 更新）；"
+    "tencent-tokenhub-token-plan-round1-2026-12-19.json"
+)
+
+
+def tencent_token_rows() -> list[tuple]:
+    rows = []
+    for pid, name, price_cny, credits, family in TENCENT_TOKEN_TIERS:
+        models = TENCENT_TOKEN_GENERAL_MODELS if family == "general" else TENCENT_TOKEN_HY_MODELS
+        budget_cny = credits / 20.0
+        for model, cached, inp, out, extra in models:
+            blend_cny = blended(cached, inp, out)
+            yi = round(budget_cny / blend_cny / 100, 3)
+            rows.append((
+                pid, name, price_cny, "CNY", model, yi, "medium", TENCENT_TOKEN_SOURCE,
+                f"新增{yi:g}亿（2026-12-15 官方文档）：月池 {credits} 积分 = ¥{budget_cny:g}（20积分/元，不结转、不可退款）÷ "
+                f"标准负载混合价 ¥{blend_cny:.6f}/MTok（¥{cached:g}/¥{inp:g}/¥{out:g}；{extra}）。"
+                f"限时优惠（140042）留注不采。证据：tencent-tokenhub-token-plan-round1-2026-12-19.json"
+            ))
+    return rows
+
+
+def subscription_debit_prices() -> dict[tuple[str, str], dict[str, float]]:
+    """Plan-specific 3-tier debit weights for custom cache-rate simulation.
+
+    Values are unit-normalized weights (cached, input/write, output) used only
+    as ratios in cacheScaleFactor so public API list prices never overwrite a
+    subscription's actual debit schedule (e.g., NanoGPT equal-weight inputs with
+    free output, Synthetic discounted rates, Tencent CNY standing rates, or
+    DevPass/Kilo Anthropic 5m cache-write rates).
+    """
+    out: dict[tuple[str, str], dict[str, float]] = {}
+    for pid, *_ in DEVPASS_TIERS:
+        for model, _is_prem, _is_anth, cached, inp, out_p, _extra in DEVPASS_MODELS:
+            out[(pid, model)] = {"cached": cached, "input": inp, "output": out_p}
+    for model, _rate in NANOGPT_MODELS:
+        out[("nanogpt_pro", model)] = {"cached": 1.0, "input": 1.0, "output": 0.0}
+    for pid, *_ in KILO_TIERS:
+        for model, _is_anth, cached, inp, out_p, _extra in KILO_MODELS:
+            out[(pid, model)] = {"cached": cached, "input": inp, "output": out_p}
+    for pid, *_ in SYNTHETIC_TIERS:
+        for model, cached, inp, out_p, _extra in SYNTHETIC_MODELS:
+            out[(pid, model)] = {"cached": cached, "input": inp, "output": out_p}
+    for pid, _name, _price_cny, _credits, family in TENCENT_TOKEN_TIERS:
+        models = TENCENT_TOKEN_GENERAL_MODELS if family == "general" else TENCENT_TOKEN_HY_MODELS
+        for model, cached, inp, out_p, _extra in models:
+            out[(pid, model)] = {"cached": cached, "input": inp, "output": out_p}
+    return out
+
+
 # ---- 订阅：(plan_id, plan_name, price, currency, served_model, monthly_yi, confidence, source, decision_note)
 SUBS = [
     # OpenAI —— Sol 为 Terra/5.5 基准；Luna 改用 Plus 维护者面板实测，Pro 档按官方 10x/20x 推算（$100 档 2026-10-30 起由 5x 提为 10x）
@@ -1997,6 +2257,16 @@ SUBS = [
     *open_design_rows(),
     # Vercel Token Pass ($5/$20) —— 官方共享月池每模型等值美元额度 × docs List price 表（6 个 canonical 模型 × 2 档）。
     *vercel_token_pass_rows(),
+    # DevPass (LLM Gateway, $29/$179) —— 2× 共享月池（高端模型受 4× 周上限封顶）× 官方 API 标价。
+    *devpass_rows(),
+    # NanoGPT Pro ($12) —— 每周 60M input（缓存全计、输出免费，20 款 2×）× 4 周。
+    *nanogpt_rows(),
+    # Kilo Pass ($19/$199) —— 0% 加价 0% 手续费 + 连订稳态 1.4× 额度 × 实时模型目录价。
+    *kilo_pass_rows(),
+    # synthetic.new ($9/$90) —— 7/30×4 周池 × 官网订阅折扣三段价。
+    *synthetic_rows(),
+    # 腾讯云 TokenHub Token Plan（通用 Lite/Max + Hy Lite/Max）—— 20 积分/元 × 刊例三段价。
+    *tencent_token_rows(),
 ]
 
 # ---- 不计额度（unmetered）订阅点：月费 ÷ 无界可用量 → $0/MTok。无 token 分母，图上用专用刻度位，不进对数换算。
@@ -2021,9 +2291,7 @@ RATIO_SONNET55 = blended_anthropic(0.2, 5.0, 20.0) / blended_anthropic(0.1, 2.5,
 # Haiku 5.5 分段价（platform.claude.com pricing，2026-10-08 核对）：≤100K / >100K（5×）两档 (cached, 写5m, 出)。
 #   2026-10-08 裁定按 token 计 90% 落 ≤100K 档、10% 落 >100K 档混合（社区说法「约 90% 请求 <100K」，
 #   请求数占比折到 token 会低估 >100K 档份额，暂作近似）；纯 ≤100K、50/50 两口径留对照
-HAIKU55_LE100K_SHARE = 0.9
-HAIKU55_BLEND = (HAIKU55_LE100K_SHARE * blended_anthropic(*HAIKU55_LE100K)
-                 + (1 - HAIKU55_LE100K_SHARE) * blended_anthropic(*HAIKU55_GT100K))  # 0.021455
+#   （HAIKU55_LE100K_SHARE 与 HAIKU55_BLEND 定义于 blended_anthropic 之后）
 RATIO_HAIKU55 = blended_anthropic(0.2, 5.0, 20.0) / HAIKU55_BLEND  # Haiku 5.5 90/10 混合 ≈ 19.53
 RATIO_HAIKU55_LE100K = blended_anthropic(0.2, 5.0, 20.0) / blended_anthropic(*HAIKU55_LE100K)  # ≈ 27.34（不采）
 RATIO_HAIKU55_5050 = blended_anthropic(0.2, 5.0, 20.0) / ((blended_anthropic(*HAIKU55_LE100K) + blended_anthropic(*HAIKU55_GT100K)) / 2)  # ≈ 9.11（不采）
@@ -2369,6 +2637,10 @@ def family_data_date(pid: str, model: str) -> str | None:
         return "2026-11-16" if model == "qwen4-max" else "2026-11-09"
     if pid.startswith("vercel_token_pass"):
         return "2026-12-18"
+    if pid.startswith("tencent_token_"):
+        return "2026-12-15"
+    if pid.startswith(("devpass_", "nanogpt_", "kilo_", "synthetic_")):
+        return "2026-12-19"
     return None
 
 
@@ -2426,7 +2698,9 @@ def workload_of(pid: str, billing: str, model: str = "") -> str:
         return "standard"
     if pid == "kimi_allegretto_cn" and model in ("kimi-k3.1-pro", "kimi-k3.1-pro-highspeed", "kimi-k2.8"):
         return "standard"
-    if pid.startswith(("opencode_", "command_code_", "ollama_", "glm_coding_", "mimo_token_", "aliyun_token_", "opendesign_", "vercel_")):
+    if pid.startswith(("devpass_", "kilo_")) and model.startswith("claude-"):
+        return "anthropic"
+    if pid.startswith(("opencode_", "command_code_", "ollama_", "glm_coding_", "mimo_token_", "aliyun_token_", "opendesign_", "vercel_", "devpass_", "nanogpt_", "kilo_", "synthetic_", "tencent_")):
         return "standard"
     return "measured"
 

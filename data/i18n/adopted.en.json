@@ -1487,6 +1487,378 @@
       "en": "Added 0.7236B (announced 2026-12-18): $50 shared monthly pool equivalent (non-additive across models, no rollover, ZDR included, no 5h window cap) ÷ standard-workload blended price $0.069100/MTok; docs list price cached $0.03/in $1/out $3. Vercel ID amazon/ergo-1.0; $1.25 cache write excluded from standard workload. Holiday bundle $10 first-month promo does not change standing price. Evidence: vercel-token-pass-round1-2026-12-19.json"
     },
     {
+      "zh": "新增0.36亿（2026-12-19）：高端周上限 10%×4周=40% 封顶得等效月额 $23.2（名义池 $58）（日8%/周高端10%，各模型共享不可相加，可结转50%）÷ Anthropic档混合价 $0.644000/MTok；高端模型（in$8/out$40）；5m写$10；Anthropic档。证据：devpass-round1-2026-12-19.json",
+      "en": "Added 0.036B (2026-12-19): premium weekly cap 10%×4wk=40% caps monthly equivalent at $23.2 (nominal pool $58; daily 8%/weekly premium 10%, shared non-additive pool, 50% rollover) ÷ Anthropic workload blended price $0.644000/MTok; premium model (in $8 / out $40); 5m cache write $10; Anthropic workload. Evidence: devpass-round1-2026-12-19.json"
+    },
+    {
+      "zh": "新增0.554亿（2026-12-19）：高端周上限 10%×4周=40% 封顶得等效月额 $23.2（名义池 $58）（日8%/周高端10%，各模型共享不可相加，可结转50%）÷ Anthropic档混合价 $0.419000/MTok；高端模型（out$20）；5m写$5；Anthropic档。证据：devpass-round1-2026-12-19.json",
+      "en": "Added 0.0554B (2026-12-19): premium weekly cap 10%×4wk=40% caps monthly equivalent at $23.2 (nominal pool $58; daily 8%/weekly premium 10%, shared non-additive pool, 50% rollover) ÷ Anthropic workload blended price $0.419000/MTok; premium model (out $20); 5m cache write $5; Anthropic workload. Evidence: devpass-round1-2026-12-19.json"
+    },
+    {
+      "zh": "新增2.768亿（2026-12-19）：2×共享月池 $58（日8%/周高端10%，各模型共享不可相加，可结转50%）÷ Anthropic档混合价 $0.209500/MTok；常规模型；5m写$2.5；Anthropic档。证据：devpass-round1-2026-12-19.json",
+      "en": "Added 0.2768B (2026-12-19): 2× shared monthly pool $58 (daily 8%/weekly premium 10%, shared non-additive pool, 50% rollover) ÷ Anthropic workload blended price $0.209500/MTok; standard model; 5m cache write $2.5; Anthropic workload. Evidence: devpass-round1-2026-12-19.json"
+    },
+    {
+      "zh": "新增27.033亿（2026-12-19）：2×共享月池 $58（日8%/周高端10%，各模型共享不可相加，可结转50%）÷ Anthropic档混合价 $0.021455/MTok；常规模型（90% ≤100K + 10% >100K 5× 混合）；5m写$0.125/$0.625；Anthropic档。证据：devpass-round1-2026-12-19.json",
+      "en": "Added 2.7033B (2026-12-19): 2× shared monthly pool $58 (daily 8%/weekly premium 10%, shared non-additive pool, 50% rollover) ÷ Anthropic workload blended price $0.021455/MTok; standard model (90% ≤100K + 10% >100K 5× blend); 5m cache write $0.125/$0.625; Anthropic workload. Evidence: devpass-round1-2026-12-19.json"
+    },
+    {
+      "zh": "新增0.294亿（2026-12-19）：高端周上限 10%×4周=40% 封顶得等效月额 $23.2（名义池 $58）（日8%/周高端10%，各模型共享不可相加，可结转50%）÷ 标准档混合价 $0.788000/MTok；高端模型（in$8/out$40）；≤272K官方标价。证据：devpass-round1-2026-12-19.json",
+      "en": "Added 0.0294B (2026-12-19): premium weekly cap 10%×4wk=40% caps monthly equivalent at $23.2 (nominal pool $58; daily 8%/weekly premium 10%, shared non-additive pool, 50% rollover) ÷ standard workload blended price $0.788000/MTok; premium model (in $8 / out $40); ≤272K official list price. Evidence: devpass-round1-2026-12-19.json"
+    },
+    {
+      "zh": "新增2.944亿（2026-12-19）：2×共享月池 $58（日8%/周高端10%，各模型共享不可相加，可结转50%）÷ 标准档混合价 $0.197000/MTok；常规模型；≤272K官方标价。证据：devpass-round1-2026-12-19.json",
+      "en": "Added 0.2944B (2026-12-19): 2× shared monthly pool $58 (daily 8%/weekly premium 10%, shared non-additive pool, 50% rollover) ÷ standard workload blended price $0.197000/MTok; standard model; ≤272K official list price. Evidence: devpass-round1-2026-12-19.json"
+    },
+    {
+      "zh": "新增0.785亿（2026-12-19）：高端周上限 10%×4周=40% 封顶得等效月额 $23.2（名义池 $58）（日8%/周高端10%，各模型共享不可相加，可结转50%）÷ 标准档混合价 $0.295500/MTok；高端模型（out$15）；官方API标价（标准档）。证据：devpass-round1-2026-12-19.json",
+      "en": "Added 0.0785B (2026-12-19): premium weekly cap 10%×4wk=40% caps monthly equivalent at $23.2 (nominal pool $58; daily 8%/weekly premium 10%, shared non-additive pool, 50% rollover) ÷ standard workload blended price $0.295500/MTok; premium model (out $15); official API list price (standard workload). Evidence: devpass-round1-2026-12-19.json"
+    },
+    {
+      "zh": "新增60.041亿（2026-12-19）：2×共享月池 $58（日8%/周高端10%，各模型共享不可相加，可结转50%）÷ 标准档混合价 $0.009660/MTok；常规模型；官方off-peak标价；/v1/models实时最便宜端点为$0.01/$0.10/$0.30。证据：devpass-round1-2026-12-19.json",
+      "en": "Added 6.0041B (2026-12-19): 2× shared monthly pool $58 (daily 8%/weekly premium 10%, shared non-additive pool, 50% rollover) ÷ standard workload blended price $0.009660/MTok; standard model; official off-peak list price; cheapest live /v1/models endpoint is $0.01/$0.10/$0.30. Evidence: devpass-round1-2026-12-19.json"
+    },
+    {
+      "zh": "新增1.876亿（2026-12-19）：2×共享月池 $58（日8%/周高端10%，各模型共享不可相加，可结转50%）÷ 标准档混合价 $0.309200/MTok；常规模型。证据：devpass-round1-2026-12-19.json",
+      "en": "Added 0.1876B (2026-12-19): 2× shared monthly pool $58 (daily 8%/weekly premium 10%, shared non-additive pool, 50% rollover) ÷ standard workload blended price $0.309200/MTok; standard model. Evidence: devpass-round1-2026-12-19.json"
+    },
+    {
+      "zh": "新增1.876亿（2026-12-19）：2×共享月池 $58（日8%/周高端10%，各模型共享不可相加，可结转50%）÷ 标准档混合价 $0.309200/MTok；常规模型；/v1/models实时含9折第三方端点$0.15/$0.50/$2.00不采。证据：devpass-round1-2026-12-19.json",
+      "en": "Added 0.1876B (2026-12-19): 2× shared monthly pool $58 (daily 8%/weekly premium 10%, shared non-additive pool, 50% rollover) ÷ standard workload blended price $0.309200/MTok; standard model; live /v1/models includes a discounted third-party endpoint (rate factor 9 tenths, $0.15/$0.50/$2.00), not adopted. Evidence: devpass-round1-2026-12-19.json"
+    },
+    {
+      "zh": "新增16.407亿（2026-12-19）：2×共享月池 $58（日8%/周高端10%，各模型共享不可相加，可结转50%）÷ 标准档混合价 $0.035350/MTok；常规模型；/v1/models实时最便宜端点为$0.03/$0.05/$0.20。证据：devpass-round1-2026-12-19.json",
+      "en": "Added 1.6407B (2026-12-19): 2× shared monthly pool $58 (daily 8%/weekly premium 10%, shared non-additive pool, 50% rollover) ÷ standard workload blended price $0.035350/MTok; standard model; cheapest live /v1/models endpoint is $0.03/$0.05/$0.20. Evidence: devpass-round1-2026-12-19.json"
+    },
+    {
+      "zh": "新增1.973亿（2026-12-19）：2×共享月池 $58（日8%/周高端10%，各模型共享不可相加，可结转50%）÷ 标准档混合价 $0.294000/MTok；常规模型；/v1/models实时最便宜端点为$0.18/$1.80/$9.00。证据：devpass-round1-2026-12-19.json",
+      "en": "Added 0.1973B (2026-12-19): 2× shared monthly pool $58 (daily 8%/weekly premium 10%, shared non-additive pool, 50% rollover) ÷ standard workload blended price $0.294000/MTok; standard model; cheapest live /v1/models endpoint is $0.18/$1.80/$9.00. Evidence: devpass-round1-2026-12-19.json"
+    },
+    {
+      "zh": "新增6.905亿（2026-12-19）：2×共享月池 $58（日8%/周高端10%，各模型共享不可相加，可结转50%）÷ 标准档混合价 $0.084000/MTok；常规模型。证据：devpass-round1-2026-12-19.json",
+      "en": "Added 0.6905B (2026-12-19): 2× shared monthly pool $58 (daily 8%/weekly premium 10%, shared non-additive pool, 50% rollover) ÷ standard workload blended price $0.084000/MTok; standard model. Evidence: devpass-round1-2026-12-19.json"
+    },
+    {
+      "zh": "新增8.394亿（2026-12-19）：2×共享月池 $58（日8%/周高端10%，各模型共享不可相加，可结转50%）÷ 标准档混合价 $0.069100/MTok；常规模型；cache write $1.25不进标准负载；/v1/models实时折扣端点不采。证据：devpass-round1-2026-12-19.json",
+      "en": "Added 0.8394B (2026-12-19): 2× shared monthly pool $58 (daily 8%/weekly premium 10%, shared non-additive pool, 50% rollover) ÷ standard workload blended price $0.069100/MTok; standard model; $1.25 cache write excluded from standard workload; live /v1/models discounted endpoint not adopted. Evidence: devpass-round1-2026-12-19.json"
+    },
+    {
+      "zh": "新增3.335亿（2026-12-19）：高端周上限 15%×4周=60% 封顶得等效月额 $214.8（名义池 $358）（日10%/周高端15%，各模型共享不可相加，可结转50%）÷ Anthropic档混合价 $0.644000/MTok；高端模型（in$8/out$40）；5m写$10；Anthropic档。证据：devpass-round1-2026-12-19.json",
+      "en": "Added 0.3335B (2026-12-19): premium weekly cap 15%×4wk=60% caps monthly equivalent at $214.8 (nominal pool $358; daily 10%/weekly premium 15%, shared non-additive pool, 50% rollover) ÷ Anthropic workload blended price $0.644000/MTok; premium model (in $8 / out $40); 5m cache write $10; Anthropic workload. Evidence: devpass-round1-2026-12-19.json"
+    },
+    {
+      "zh": "新增5.126亿（2026-12-19）：高端周上限 15%×4周=60% 封顶得等效月额 $214.8（名义池 $358）（日10%/周高端15%，各模型共享不可相加，可结转50%）÷ Anthropic档混合价 $0.419000/MTok；高端模型（out$20）；5m写$5；Anthropic档。证据：devpass-round1-2026-12-19.json",
+      "en": "Added 0.5126B (2026-12-19): premium weekly cap 15%×4wk=60% caps monthly equivalent at $214.8 (nominal pool $358; daily 10%/weekly premium 15%, shared non-additive pool, 50% rollover) ÷ Anthropic workload blended price $0.419000/MTok; premium model (out $20); 5m cache write $5; Anthropic workload. Evidence: devpass-round1-2026-12-19.json"
+    },
+    {
+      "zh": "新增17.088亿（2026-12-19）：2×共享月池 $358（日10%/周高端15%，各模型共享不可相加，可结转50%）÷ Anthropic档混合价 $0.209500/MTok；常规模型；5m写$2.5；Anthropic档。证据：devpass-round1-2026-12-19.json",
+      "en": "Added 1.7088B (2026-12-19): 2× shared monthly pool $358 (daily 10%/weekly premium 15%, shared non-additive pool, 50% rollover) ÷ Anthropic workload blended price $0.209500/MTok; standard model; 5m cache write $2.5; Anthropic workload. Evidence: devpass-round1-2026-12-19.json"
+    },
+    {
+      "zh": "新增166.861亿（2026-12-19）：2×共享月池 $358（日10%/周高端15%，各模型共享不可相加，可结转50%）÷ Anthropic档混合价 $0.021455/MTok；常规模型（90% ≤100K + 10% >100K 5× 混合）；5m写$0.125/$0.625；Anthropic档。证据：devpass-round1-2026-12-19.json",
+      "en": "Added 16.6861B (2026-12-19): 2× shared monthly pool $358 (daily 10%/weekly premium 15%, shared non-additive pool, 50% rollover) ÷ Anthropic workload blended price $0.021455/MTok; standard model (90% ≤100K + 10% >100K 5× blend); 5m cache write $0.125/$0.625; Anthropic workload. Evidence: devpass-round1-2026-12-19.json"
+    },
+    {
+      "zh": "新增2.726亿（2026-12-19）：高端周上限 15%×4周=60% 封顶得等效月额 $214.8（名义池 $358）（日10%/周高端15%，各模型共享不可相加，可结转50%）÷ 标准档混合价 $0.788000/MTok；高端模型（in$8/out$40）；≤272K官方标价。证据：devpass-round1-2026-12-19.json",
+      "en": "Added 0.2726B (2026-12-19): premium weekly cap 15%×4wk=60% caps monthly equivalent at $214.8 (nominal pool $358; daily 10%/weekly premium 15%, shared non-additive pool, 50% rollover) ÷ standard workload blended price $0.788000/MTok; premium model (in $8 / out $40); ≤272K official list price. Evidence: devpass-round1-2026-12-19.json"
+    },
+    {
+      "zh": "新增18.173亿（2026-12-19）：2×共享月池 $358（日10%/周高端15%，各模型共享不可相加，可结转50%）÷ 标准档混合价 $0.197000/MTok；常规模型；≤272K官方标价。证据：devpass-round1-2026-12-19.json",
+      "en": "Added 1.8173B (2026-12-19): 2× shared monthly pool $358 (daily 10%/weekly premium 15%, shared non-additive pool, 50% rollover) ÷ standard workload blended price $0.197000/MTok; standard model; ≤272K official list price. Evidence: devpass-round1-2026-12-19.json"
+    },
+    {
+      "zh": "新增7.269亿（2026-12-19）：高端周上限 15%×4周=60% 封顶得等效月额 $214.8（名义池 $358）（日10%/周高端15%，各模型共享不可相加，可结转50%）÷ 标准档混合价 $0.295500/MTok；高端模型（out$15）；官方API标价（标准档）。证据：devpass-round1-2026-12-19.json",
+      "en": "Added 0.7269B (2026-12-19): premium weekly cap 15%×4wk=60% caps monthly equivalent at $214.8 (nominal pool $358; daily 10%/weekly premium 15%, shared non-additive pool, 50% rollover) ÷ standard workload blended price $0.295500/MTok; premium model (out $15); official API list price (standard workload). Evidence: devpass-round1-2026-12-19.json"
+    },
+    {
+      "zh": "新增370.6亿（2026-12-19）：2×共享月池 $358（日10%/周高端15%，各模型共享不可相加，可结转50%）÷ 标准档混合价 $0.009660/MTok；常规模型；官方off-peak标价；/v1/models实时最便宜端点为$0.01/$0.10/$0.30。证据：devpass-round1-2026-12-19.json",
+      "en": "Added 37.06B (2026-12-19): 2× shared monthly pool $358 (daily 10%/weekly premium 15%, shared non-additive pool, 50% rollover) ÷ standard workload blended price $0.009660/MTok; standard model; official off-peak list price; cheapest live /v1/models endpoint is $0.01/$0.10/$0.30. Evidence: devpass-round1-2026-12-19.json"
+    },
+    {
+      "zh": "新增11.578亿（2026-12-19）：2×共享月池 $358（日10%/周高端15%，各模型共享不可相加，可结转50%）÷ 标准档混合价 $0.309200/MTok；常规模型。证据：devpass-round1-2026-12-19.json",
+      "en": "Added 1.1578B (2026-12-19): 2× shared monthly pool $358 (daily 10%/weekly premium 15%, shared non-additive pool, 50% rollover) ÷ standard workload blended price $0.309200/MTok; standard model. Evidence: devpass-round1-2026-12-19.json"
+    },
+    {
+      "zh": "新增11.578亿（2026-12-19）：2×共享月池 $358（日10%/周高端15%，各模型共享不可相加，可结转50%）÷ 标准档混合价 $0.309200/MTok；常规模型；/v1/models实时含9折第三方端点$0.15/$0.50/$2.00不采。证据：devpass-round1-2026-12-19.json",
+      "en": "Added 1.1578B (2026-12-19): 2× shared monthly pool $358 (daily 10%/weekly premium 15%, shared non-additive pool, 50% rollover) ÷ standard workload blended price $0.309200/MTok; standard model; live /v1/models includes a discounted third-party endpoint (rate factor 9 tenths, $0.15/$0.50/$2.00), not adopted. Evidence: devpass-round1-2026-12-19.json"
+    },
+    {
+      "zh": "新增101.273亿（2026-12-19）：2×共享月池 $358（日10%/周高端15%，各模型共享不可相加，可结转50%）÷ 标准档混合价 $0.035350/MTok；常规模型；/v1/models实时最便宜端点为$0.03/$0.05/$0.20。证据：devpass-round1-2026-12-19.json",
+      "en": "Added 10.1273B (2026-12-19): 2× shared monthly pool $358 (daily 10%/weekly premium 15%, shared non-additive pool, 50% rollover) ÷ standard workload blended price $0.035350/MTok; standard model; cheapest live /v1/models endpoint is $0.03/$0.05/$0.20. Evidence: devpass-round1-2026-12-19.json"
+    },
+    {
+      "zh": "新增12.177亿（2026-12-19）：2×共享月池 $358（日10%/周高端15%，各模型共享不可相加，可结转50%）÷ 标准档混合价 $0.294000/MTok；常规模型；/v1/models实时最便宜端点为$0.18/$1.80/$9.00。证据：devpass-round1-2026-12-19.json",
+      "en": "Added 1.2177B (2026-12-19): 2× shared monthly pool $358 (daily 10%/weekly premium 15%, shared non-additive pool, 50% rollover) ÷ standard workload blended price $0.294000/MTok; standard model; cheapest live /v1/models endpoint is $0.18/$1.80/$9.00. Evidence: devpass-round1-2026-12-19.json"
+    },
+    {
+      "zh": "新增42.619亿（2026-12-19）：2×共享月池 $358（日10%/周高端15%，各模型共享不可相加，可结转50%）÷ 标准档混合价 $0.084000/MTok；常规模型。证据：devpass-round1-2026-12-19.json",
+      "en": "Added 4.2619B (2026-12-19): 2× shared monthly pool $358 (daily 10%/weekly premium 15%, shared non-additive pool, 50% rollover) ÷ standard workload blended price $0.084000/MTok; standard model. Evidence: devpass-round1-2026-12-19.json"
+    },
+    {
+      "zh": "新增51.809亿（2026-12-19）：2×共享月池 $358（日10%/周高端15%，各模型共享不可相加，可结转50%）÷ 标准档混合价 $0.069100/MTok；常规模型；cache write $1.25不进标准负载；/v1/models实时折扣端点不采。证据：devpass-round1-2026-12-19.json",
+      "en": "Added 5.1809B (2026-12-19): 2× shared monthly pool $358 (daily 10%/weekly premium 15%, shared non-additive pool, 50% rollover) ÷ standard workload blended price $0.069100/MTok; standard model; $1.25 cache write excluded from standard workload; live /v1/models discounted endpoint not adopted. Evidence: devpass-round1-2026-12-19.json"
+    },
+    {
+      "zh": "新增2.412亿（2026-12-19）：官方每周 60M input（缓存全计、输出免费）×4周，本模型1× 扣减（60M/周），按标准负载 99.5% input+cache / 0.5% output（免费）折算总 token；另含 4 款生图模型每日 100 张及付费模型 95 折未计入。证据：nanogpt-pro-round1-2026-12-19.json",
+      "en": "Added 0.2412B (2026-12-19): official 60M input/week (cached input counts in full, output free) × 4 wk, 1× debit (60M/wk), converted to total tokens at standard workload 99.5% input+cache / 0.5% output (free); 100 images/day on 4 image models and 95% rate on eligible paid models excluded. Evidence: nanogpt-pro-round1-2026-12-19.json"
+    },
+    {
+      "zh": "新增1.206亿（2026-12-19）：官方每周 60M input（缓存全计、输出免费）×4周，本模型2× 扣减（30M/周），按标准负载 99.5% input+cache / 0.5% output（免费）折算总 token；另含 4 款生图模型每日 100 张及付费模型 95 折未计入。证据：nanogpt-pro-round1-2026-12-19.json",
+      "en": "Added 0.1206B (2026-12-19): official 60M input/week (cached input counts in full, output free) × 4 wk, 2× debit (30M/wk), converted to total tokens at standard workload 99.5% input+cache / 0.5% output (free); 100 images/day on 4 image models and 95% rate on eligible paid models excluded. Evidence: nanogpt-pro-round1-2026-12-19.json"
+    },
+    {
+      "zh": "新增0.635亿（2026-12-19）：按月付常设连订稳态 1.4× 额度 $26.6（0% 加价、0% 手续费；首月 1.1×、年付 1.5× 敏感性留注；付费模型无限流，赠额月末清零）÷ Anthropic档混合价 $0.419000/MTok；5m写$5；Anthropic档。证据：kilo-pass-round1-2026-12-19.json",
+      "en": "Added 0.0635B (2026-12-19): standing monthly steady-state streak 1.4× credits $26.6 (0% markup, 0% processing fee; first month 1.1× and annual 1.5× noted; no rate limits on paid models, bonus expires monthly) ÷ Anthropic workload blended price $0.419000/MTok; 5m cache write $5; Anthropic workload. Evidence: kilo-pass-round1-2026-12-19.json"
+    },
+    {
+      "zh": "新增1.27亿（2026-12-19）：按月付常设连订稳态 1.4× 额度 $26.6（0% 加价、0% 手续费；首月 1.1×、年付 1.5× 敏感性留注；付费模型无限流，赠额月末清零）÷ Anthropic档混合价 $0.209500/MTok；5m写$2.5；Anthropic档。证据：kilo-pass-round1-2026-12-19.json",
+      "en": "Added 0.127B (2026-12-19): standing monthly steady-state streak 1.4× credits $26.6 (0% markup, 0% processing fee; first month 1.1× and annual 1.5× noted; no rate limits on paid models, bonus expires monthly) ÷ Anthropic workload blended price $0.209500/MTok; 5m cache write $2.5; Anthropic workload. Evidence: kilo-pass-round1-2026-12-19.json"
+    },
+    {
+      "zh": "新增1.35亿（2026-12-19）：按月付常设连订稳态 1.4× 额度 $26.6（0% 加价、0% 手续费；首月 1.1×、年付 1.5× 敏感性留注；付费模型无限流，赠额月末清零）÷ 标准档混合价 $0.197000/MTok；标准档。证据：kilo-pass-round1-2026-12-19.json",
+      "en": "Added 0.135B (2026-12-19): standing monthly steady-state streak 1.4× credits $26.6 (0% markup, 0% processing fee; first month 1.1× and annual 1.5× noted; no rate limits on paid models, bonus expires monthly) ÷ standard workload blended price $0.197000/MTok; standard workload. Evidence: kilo-pass-round1-2026-12-19.json"
+    },
+    {
+      "zh": "新增16.522亿（2026-12-19）：按月付常设连订稳态 1.4× 额度 $26.6（0% 加价、0% 手续费；首月 1.1×、年付 1.5× 敏感性留注；付费模型无限流，赠额月末清零）÷ 标准档混合价 $0.016100/MTok；取 deepseek-v4.1-flash-1214 价（默认别名 $0.007/$0.30/$1.20）。证据：kilo-pass-round1-2026-12-19.json",
+      "en": "Added 1.6522B (2026-12-19): standing monthly steady-state streak 1.4× credits $26.6 (0% markup, 0% processing fee; first month 1.1× and annual 1.5× noted; no rate limits on paid models, bonus expires monthly) ÷ standard workload blended price $0.016100/MTok; uses deepseek-v4.1-flash-1214 price (default alias $0.007/$0.30/$1.20). Evidence: kilo-pass-round1-2026-12-19.json"
+    },
+    {
+      "zh": "新增0.86亿（2026-12-19）：按月付常设连订稳态 1.4× 额度 $26.6（0% 加价、0% 手续费；首月 1.1×、年付 1.5× 敏感性留注；付费模型无限流，赠额月末清零）÷ 标准档混合价 $0.309200/MTok；标准档。证据：kilo-pass-round1-2026-12-19.json",
+      "en": "Added 0.086B (2026-12-19): standing monthly steady-state streak 1.4× credits $26.6 (0% markup, 0% processing fee; first month 1.1× and annual 1.5× noted; no rate limits on paid models, bonus expires monthly) ÷ standard workload blended price $0.309200/MTok; standard workload. Evidence: kilo-pass-round1-2026-12-19.json"
+    },
+    {
+      "zh": "新增0.905亿（2026-12-19）：按月付常设连订稳态 1.4× 额度 $26.6（0% 加价、0% 手续费；首月 1.1×、年付 1.5× 敏感性留注；付费模型无限流，赠额月末清零）÷ 标准档混合价 $0.294000/MTok；标准档。证据：kilo-pass-round1-2026-12-19.json",
+      "en": "Added 0.0905B (2026-12-19): standing monthly steady-state streak 1.4× credits $26.6 (0% markup, 0% processing fee; first month 1.1× and annual 1.5× noted; no rate limits on paid models, bonus expires monthly) ÷ standard workload blended price $0.294000/MTok; standard workload. Evidence: kilo-pass-round1-2026-12-19.json"
+    },
+    {
+      "zh": "新增3.167亿（2026-12-19）：按月付常设连订稳态 1.4× 额度 $26.6（0% 加价、0% 手续费；首月 1.1×、年付 1.5× 敏感性留注；付费模型无限流，赠额月末清零）÷ 标准档混合价 $0.084000/MTok；标准档。证据：kilo-pass-round1-2026-12-19.json",
+      "en": "Added 0.3167B (2026-12-19): standing monthly steady-state streak 1.4× credits $26.6 (0% markup, 0% processing fee; first month 1.1× and annual 1.5× noted; no rate limits on paid models, bonus expires monthly) ÷ standard workload blended price $0.084000/MTok; standard workload. Evidence: kilo-pass-round1-2026-12-19.json"
+    },
+    {
+      "zh": "新增3.849亿（2026-12-19）：按月付常设连订稳态 1.4× 额度 $26.6（0% 加价、0% 手续费；首月 1.1×、年付 1.5× 敏感性留注；付费模型无限流，赠额月末清零）÷ 标准档混合价 $0.069100/MTok；cache write $1.25 不进标准负载。证据：kilo-pass-round1-2026-12-19.json",
+      "en": "Added 0.3849B (2026-12-19): standing monthly steady-state streak 1.4× credits $26.6 (0% markup, 0% processing fee; first month 1.1× and annual 1.5× noted; no rate limits on paid models, bonus expires monthly) ÷ standard workload blended price $0.069100/MTok; $1.25 cache write excluded from standard workload. Evidence: kilo-pass-round1-2026-12-19.json"
+    },
+    {
+      "zh": "新增6.649亿（2026-12-19）：按月付常设连订稳态 1.4× 额度 $278.6（0% 加价、0% 手续费；首月 1.1×、年付 1.5× 敏感性留注；付费模型无限流，赠额月末清零）÷ Anthropic档混合价 $0.419000/MTok；5m写$5；Anthropic档。证据：kilo-pass-round1-2026-12-19.json",
+      "en": "Added 0.6649B (2026-12-19): standing monthly steady-state streak 1.4× credits $278.6 (0% markup, 0% processing fee; first month 1.1× and annual 1.5× noted; no rate limits on paid models, bonus expires monthly) ÷ Anthropic workload blended price $0.419000/MTok; 5m cache write $5; Anthropic workload. Evidence: kilo-pass-round1-2026-12-19.json"
+    },
+    {
+      "zh": "新增13.298亿（2026-12-19）：按月付常设连订稳态 1.4× 额度 $278.6（0% 加价、0% 手续费；首月 1.1×、年付 1.5× 敏感性留注；付费模型无限流，赠额月末清零）÷ Anthropic档混合价 $0.209500/MTok；5m写$2.5；Anthropic档。证据：kilo-pass-round1-2026-12-19.json",
+      "en": "Added 1.3298B (2026-12-19): standing monthly steady-state streak 1.4× credits $278.6 (0% markup, 0% processing fee; first month 1.1× and annual 1.5× noted; no rate limits on paid models, bonus expires monthly) ÷ Anthropic workload blended price $0.209500/MTok; 5m cache write $2.5; Anthropic workload. Evidence: kilo-pass-round1-2026-12-19.json"
+    },
+    {
+      "zh": "新增14.142亿（2026-12-19）：按月付常设连订稳态 1.4× 额度 $278.6（0% 加价、0% 手续费；首月 1.1×、年付 1.5× 敏感性留注；付费模型无限流，赠额月末清零）÷ 标准档混合价 $0.197000/MTok；标准档。证据：kilo-pass-round1-2026-12-19.json",
+      "en": "Added 1.4142B (2026-12-19): standing monthly steady-state streak 1.4× credits $278.6 (0% markup, 0% processing fee; first month 1.1× and annual 1.5× noted; no rate limits on paid models, bonus expires monthly) ÷ standard workload blended price $0.197000/MTok; standard workload. Evidence: kilo-pass-round1-2026-12-19.json"
+    },
+    {
+      "zh": "新增173.043亿（2026-12-19）：按月付常设连订稳态 1.4× 额度 $278.6（0% 加价、0% 手续费；首月 1.1×、年付 1.5× 敏感性留注；付费模型无限流，赠额月末清零）÷ 标准档混合价 $0.016100/MTok；取 deepseek-v4.1-flash-1214 价（默认别名 $0.007/$0.30/$1.20）。证据：kilo-pass-round1-2026-12-19.json",
+      "en": "Added 17.3043B (2026-12-19): standing monthly steady-state streak 1.4× credits $278.6 (0% markup, 0% processing fee; first month 1.1× and annual 1.5× noted; no rate limits on paid models, bonus expires monthly) ÷ standard workload blended price $0.016100/MTok; uses deepseek-v4.1-flash-1214 price (default alias $0.007/$0.30/$1.20). Evidence: kilo-pass-round1-2026-12-19.json"
+    },
+    {
+      "zh": "新增9.01亿（2026-12-19）：按月付常设连订稳态 1.4× 额度 $278.6（0% 加价、0% 手续费；首月 1.1×、年付 1.5× 敏感性留注；付费模型无限流，赠额月末清零）÷ 标准档混合价 $0.309200/MTok；标准档。证据：kilo-pass-round1-2026-12-19.json",
+      "en": "Added 0.901B (2026-12-19): standing monthly steady-state streak 1.4× credits $278.6 (0% markup, 0% processing fee; first month 1.1× and annual 1.5× noted; no rate limits on paid models, bonus expires monthly) ÷ standard workload blended price $0.309200/MTok; standard workload. Evidence: kilo-pass-round1-2026-12-19.json"
+    },
+    {
+      "zh": "新增9.476亿（2026-12-19）：按月付常设连订稳态 1.4× 额度 $278.6（0% 加价、0% 手续费；首月 1.1×、年付 1.5× 敏感性留注；付费模型无限流，赠额月末清零）÷ 标准档混合价 $0.294000/MTok；标准档。证据：kilo-pass-round1-2026-12-19.json",
+      "en": "Added 0.9476B (2026-12-19): standing monthly steady-state streak 1.4× credits $278.6 (0% markup, 0% processing fee; first month 1.1× and annual 1.5× noted; no rate limits on paid models, bonus expires monthly) ÷ standard workload blended price $0.294000/MTok; standard workload. Evidence: kilo-pass-round1-2026-12-19.json"
+    },
+    {
+      "zh": "新增33.167亿（2026-12-19）：按月付常设连订稳态 1.4× 额度 $278.6（0% 加价、0% 手续费；首月 1.1×、年付 1.5× 敏感性留注；付费模型无限流，赠额月末清零）÷ 标准档混合价 $0.084000/MTok；标准档。证据：kilo-pass-round1-2026-12-19.json",
+      "en": "Added 3.3167B (2026-12-19): standing monthly steady-state streak 1.4× credits $278.6 (0% markup, 0% processing fee; first month 1.1× and annual 1.5× noted; no rate limits on paid models, bonus expires monthly) ÷ standard workload blended price $0.084000/MTok; standard workload. Evidence: kilo-pass-round1-2026-12-19.json"
+    },
+    {
+      "zh": "新增40.318亿（2026-12-19）：按月付常设连订稳态 1.4× 额度 $278.6（0% 加价、0% 手续费；首月 1.1×、年付 1.5× 敏感性留注；付费模型无限流，赠额月末清零）÷ 标准档混合价 $0.069100/MTok；cache write $1.25 不进标准负载。证据：kilo-pass-round1-2026-12-19.json",
+      "en": "Added 4.0318B (2026-12-19): standing monthly steady-state streak 1.4× credits $278.6 (0% markup, 0% processing fee; first month 1.1× and annual 1.5× noted; no rate limits on paid models, bonus expires monthly) ÷ standard workload blended price $0.069100/MTok; $1.25 cache write excluded from standard workload. Evidence: kilo-pass-round1-2026-12-19.json"
+    },
+    {
+      "zh": "新增14.213亿（2026-12-19）：按周池公式 7/30×月费 ×4周 = $8.4（每 201.6m 恢复 2%，无 5h/月限；30/7 全月口径高约 7.1%；无 Fast/Infinite 模式）÷ 标准负载订阅折扣混合价 $0.005910/MTok（disc cached $0.003/in $0.06/out $0.3；1214 快照折扣价）。证据：synthetic-new-plans-round2-2026-12-19.json",
+      "en": "Added 1.4213B (2026-12-19): weekly pool formula 7/30×monthly fee × 4 wk = $8.4 (regenerates 2% every 201.6m, no 5h/monthly cap; 30/7 full-month basis is ~7.1% higher; no Fast/Infinite mode) ÷ standard-workload discounted blended price $0.005910/MTok (disc cached $0.003/in $0.06/out $0.3; 1214 snapshot discounted rate). Evidence: synthetic-new-plans-round2-2026-12-19.json"
+    },
+    {
+      "zh": "新增0.945亿（2026-12-19）：按周池公式 7/30×月费 ×4周 = $8.4（每 201.6m 恢复 2%，无 5h/月限；30/7 全月口径高约 7.1%；无 Fast/Infinite 模式）÷ 标准负载订阅折扣混合价 $0.088900/MTok（disc cached $0.07/in $0.4/out $2.2；Beta）。证据：synthetic-new-plans-round2-2026-12-19.json",
+      "en": "Added 0.0945B (2026-12-19): weekly pool formula 7/30×monthly fee × 4 wk = $8.4 (regenerates 2% every 201.6m, no 5h/monthly cap; 30/7 full-month basis is ~7.1% higher; no Fast/Infinite mode) ÷ standard-workload discounted blended price $0.088900/MTok (disc cached $0.07/in $0.4/out $2.2; Beta). Evidence: synthetic-new-plans-round2-2026-12-19.json"
+    },
+    {
+      "zh": "新增3.629亿（2026-12-19）：按周池公式 7/30×月费 ×4周 = $8.4（每 201.6m 恢复 2%，无 5h/月限；30/7 全月口径高约 7.1%；无 Fast/Infinite 模式）÷ 标准负载订阅折扣混合价 $0.023150/MTok（disc cached $0.02/in $0.1/out $0.25；官网折扣价）。证据：synthetic-new-plans-round2-2026-12-19.json",
+      "en": "Added 0.3629B (2026-12-19): weekly pool formula 7/30×monthly fee × 4 wk = $8.4 (regenerates 2% every 201.6m, no 5h/monthly cap; 30/7 full-month basis is ~7.1% higher; no Fast/Infinite mode) ÷ standard-workload discounted blended price $0.023150/MTok (disc cached $0.02/in $0.1/out $0.25; official discounted rate). Evidence: synthetic-new-plans-round2-2026-12-19.json"
+    },
+    {
+      "zh": "新增0.72亿（2026-12-19）：按周池公式 7/30×月费 ×4周 = $8.4（每 201.6m 恢复 2%，无 5h/月限；30/7 全月口径高约 7.1%；无 Fast/Infinite 模式）÷ 标准负载订阅折扣混合价 $0.116650/MTok（disc cached $0.07/in $0.75/out $6；官网折扣价）。证据：synthetic-new-plans-round2-2026-12-19.json",
+      "en": "Added 0.072B (2026-12-19): weekly pool formula 7/30×monthly fee × 4 wk = $8.4 (regenerates 2% every 201.6m, no 5h/monthly cap; 30/7 full-month basis is ~7.1% higher; no Fast/Infinite mode) ÷ standard-workload discounted blended price $0.116650/MTok (disc cached $0.07/in $0.75/out $6; official discounted rate). Evidence: synthetic-new-plans-round2-2026-12-19.json"
+    },
+    {
+      "zh": "新增2.53亿（2026-12-19）：按周池公式 7/30×月费 ×4周 = $8.4（每 201.6m 恢复 2%，无 5h/月限；30/7 全月口径高约 7.1%；无 Fast/Infinite 模式）÷ 标准负载订阅折扣混合价 $0.033200/MTok（disc cached $0.01/in $0.5/out $2.2；Beta）。证据：synthetic-new-plans-round2-2026-12-19.json",
+      "en": "Added 0.253B (2026-12-19): weekly pool formula 7/30×monthly fee × 4 wk = $8.4 (regenerates 2% every 201.6m, no 5h/monthly cap; 30/7 full-month basis is ~7.1% higher; no Fast/Infinite mode) ÷ standard-workload discounted blended price $0.033200/MTok (disc cached $0.01/in $0.5/out $2.2; Beta). Evidence: synthetic-new-plans-round2-2026-12-19.json"
+    },
+    {
+      "zh": "新增1.406亿（2026-12-19）：按周池公式 7/30×月费 ×4周 = $8.4（每 201.6m 恢复 2%，无 5h/月限；30/7 全月口径高约 7.1%；无 Fast/Infinite 模式）÷ 标准负载订阅折扣混合价 $0.059750/MTok（disc cached $0.05/in $0.23/out $1.1；官网折扣价）。证据：synthetic-new-plans-round2-2026-12-19.json",
+      "en": "Added 0.1406B (2026-12-19): weekly pool formula 7/30×monthly fee × 4 wk = $8.4 (regenerates 2% every 201.6m, no 5h/monthly cap; 30/7 full-month basis is ~7.1% higher; no Fast/Infinite mode) ÷ standard-workload discounted blended price $0.059750/MTok (disc cached $0.05/in $0.23/out $1.1; official discounted rate). Evidence: synthetic-new-plans-round2-2026-12-19.json"
+    },
+    {
+      "zh": "新增142.132亿（2026-12-19）：按周池公式 7/30×月费 ×4周 = $84（每 201.6m 恢复 2%，无 5h/月限；30/7 全月口径高约 7.1%；含 Fast(Beta) 与 DeepSeek V4.1 Flash Infinite(Beta)）÷ 标准负载订阅折扣混合价 $0.005910/MTok（disc cached $0.003/in $0.06/out $0.3；1214 快照折扣价）。证据：synthetic-new-plans-round2-2026-12-19.json",
+      "en": "Added 14.2132B (2026-12-19): weekly pool formula 7/30×monthly fee × 4 wk = $84 (regenerates 2% every 201.6m, no 5h/monthly cap; 30/7 full-month basis is ~7.1% higher; includes Fast (Beta) and DeepSeek V4.1 Flash Infinite (Beta)) ÷ standard-workload discounted blended price $0.005910/MTok (disc cached $0.003/in $0.06/out $0.3; 1214 snapshot discounted rate). Evidence: synthetic-new-plans-round2-2026-12-19.json"
+    },
+    {
+      "zh": "新增9.449亿（2026-12-19）：按周池公式 7/30×月费 ×4周 = $84（每 201.6m 恢复 2%，无 5h/月限；30/7 全月口径高约 7.1%；含 Fast(Beta) 与 DeepSeek V4.1 Flash Infinite(Beta)）÷ 标准负载订阅折扣混合价 $0.088900/MTok（disc cached $0.07/in $0.4/out $2.2；Beta）。证据：synthetic-new-plans-round2-2026-12-19.json",
+      "en": "Added 0.9449B (2026-12-19): weekly pool formula 7/30×monthly fee × 4 wk = $84 (regenerates 2% every 201.6m, no 5h/monthly cap; 30/7 full-month basis is ~7.1% higher; includes Fast (Beta) and DeepSeek V4.1 Flash Infinite (Beta)) ÷ standard-workload discounted blended price $0.088900/MTok (disc cached $0.07/in $0.4/out $2.2; Beta). Evidence: synthetic-new-plans-round2-2026-12-19.json"
+    },
+    {
+      "zh": "新增36.285亿（2026-12-19）：按周池公式 7/30×月费 ×4周 = $84（每 201.6m 恢复 2%，无 5h/月限；30/7 全月口径高约 7.1%；含 Fast(Beta) 与 DeepSeek V4.1 Flash Infinite(Beta)）÷ 标准负载订阅折扣混合价 $0.023150/MTok（disc cached $0.02/in $0.1/out $0.25；官网折扣价）。证据：synthetic-new-plans-round2-2026-12-19.json",
+      "en": "Added 3.6285B (2026-12-19): weekly pool formula 7/30×monthly fee × 4 wk = $84 (regenerates 2% every 201.6m, no 5h/monthly cap; 30/7 full-month basis is ~7.1% higher; includes Fast (Beta) and DeepSeek V4.1 Flash Infinite (Beta)) ÷ standard-workload discounted blended price $0.023150/MTok (disc cached $0.02/in $0.1/out $0.25; official discounted rate). Evidence: synthetic-new-plans-round2-2026-12-19.json"
+    },
+    {
+      "zh": "新增7.201亿（2026-12-19）：按周池公式 7/30×月费 ×4周 = $84（每 201.6m 恢复 2%，无 5h/月限；30/7 全月口径高约 7.1%；含 Fast(Beta) 与 DeepSeek V4.1 Flash Infinite(Beta)）÷ 标准负载订阅折扣混合价 $0.116650/MTok（disc cached $0.07/in $0.75/out $6；官网折扣价）。证据：synthetic-new-plans-round2-2026-12-19.json",
+      "en": "Added 0.7201B (2026-12-19): weekly pool formula 7/30×monthly fee × 4 wk = $84 (regenerates 2% every 201.6m, no 5h/monthly cap; 30/7 full-month basis is ~7.1% higher; includes Fast (Beta) and DeepSeek V4.1 Flash Infinite (Beta)) ÷ standard-workload discounted blended price $0.116650/MTok (disc cached $0.07/in $0.75/out $6; official discounted rate). Evidence: synthetic-new-plans-round2-2026-12-19.json"
+    },
+    {
+      "zh": "新增25.301亿（2026-12-19）：按周池公式 7/30×月费 ×4周 = $84（每 201.6m 恢复 2%，无 5h/月限；30/7 全月口径高约 7.1%；含 Fast(Beta) 与 DeepSeek V4.1 Flash Infinite(Beta)）÷ 标准负载订阅折扣混合价 $0.033200/MTok（disc cached $0.01/in $0.5/out $2.2；Beta）。证据：synthetic-new-plans-round2-2026-12-19.json",
+      "en": "Added 2.5301B (2026-12-19): weekly pool formula 7/30×monthly fee × 4 wk = $84 (regenerates 2% every 201.6m, no 5h/monthly cap; 30/7 full-month basis is ~7.1% higher; includes Fast (Beta) and DeepSeek V4.1 Flash Infinite (Beta)) ÷ standard-workload discounted blended price $0.033200/MTok (disc cached $0.01/in $0.5/out $2.2; Beta). Evidence: synthetic-new-plans-round2-2026-12-19.json"
+    },
+    {
+      "zh": "新增14.059亿（2026-12-19）：按周池公式 7/30×月费 ×4周 = $84（每 201.6m 恢复 2%，无 5h/月限；30/7 全月口径高约 7.1%；含 Fast(Beta) 与 DeepSeek V4.1 Flash Infinite(Beta)）÷ 标准负载订阅折扣混合价 $0.059750/MTok（disc cached $0.05/in $0.23/out $1.1；官网折扣价）。证据：synthetic-new-plans-round2-2026-12-19.json",
+      "en": "Added 1.4059B (2026-12-19): weekly pool formula 7/30×monthly fee × 4 wk = $84 (regenerates 2% every 201.6m, no 5h/monthly cap; 30/7 full-month basis is ~7.1% higher; includes Fast (Beta) and DeepSeek V4.1 Flash Infinite (Beta)) ÷ standard-workload discounted blended price $0.059750/MTok (disc cached $0.05/in $0.23/out $1.1; official discounted rate). Evidence: synthetic-new-plans-round2-2026-12-19.json"
+    },
+    {
+      "zh": "https://cloud.tencent.com/document/product/1729/130060；https://cloud.tencent.com/document/product/1729/133811（2026-12-15 更新）；tencent-tokenhub-token-plan-round1-2026-12-19.json",
+      "en": "https://cloud.tencent.com/document/product/1729/130060; https://cloud.tencent.com/document/product/1729/133811 (updated 2026-12-15); tencent-tokenhub-token-plan-round1-2026-12-19.json"
+    },
+    {
+      "zh": "新增9.308亿（2026-12-15 官方文档）：月池 780 积分 = ¥39（20积分/元，不结转、不可退款）÷ 标准负载混合价 ¥0.041900/MTok（¥0.02/¥0.5/¥2；刊例价）。限时优惠（140042）留注不采。证据：tencent-tokenhub-token-plan-round1-2026-12-19.json；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+      "en": "Added 0.9308B (2026-12-15 official docs): monthly pool 780 credits = ¥39 (20 credits/CNY, no rollover, non-refundable) ÷ standard-workload blended price ¥0.041900/MTok (¥0.02/¥0.5/¥2; standing list price). Limited-time promos (140042) noted, not adopted. Evidence: tencent-tokenhub-token-plan-round1-2026-12-19.json; FX 1 USD = 6.7787 CNY (2026-09-04 central parity, previous 7.2); CNY monthly fee divided by FX rate; https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html"
+    },
+    {
+      "zh": "新增0.734亿（2026-12-15 官方文档）：月池 780 积分 = ¥39（20积分/元，不结转、不可退款）÷ 标准负载混合价 ¥0.531000/MTok（¥0.3/¥6/¥18；刊例价）。限时优惠（140042）留注不采。证据：tencent-tokenhub-token-plan-round1-2026-12-19.json；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+      "en": "Added 0.0734B (2026-12-15 official docs): monthly pool 780 credits = ¥39 (20 credits/CNY, no rollover, non-refundable) ÷ standard-workload blended price ¥0.531000/MTok (¥0.3/¥6/¥18; standing list price). Limited-time promos (140042) noted, not adopted. Evidence: tencent-tokenhub-token-plan-round1-2026-12-19.json; FX 1 USD = 6.7787 CNY (2026-09-04 central parity, previous 7.2); CNY monthly fee divided by FX rate; https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html"
+    },
+    {
+      "zh": "新增6.056亿（2026-12-15 官方文档）：月池 780 积分 = ¥39（20积分/元，不结转、不可退款）÷ 标准负载混合价 ¥0.064400/MTok（¥0.02/¥1/¥4；空闲时段刊例价（工作日峰时2×；1017/1214及原厂直供同价））。限时优惠（140042）留注不采。证据：tencent-tokenhub-token-plan-round1-2026-12-19.json；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+      "en": "Added 0.6056B (2026-12-15 official docs): monthly pool 780 credits = ¥39 (20 credits/CNY, no rollover, non-refundable) ÷ standard-workload blended price ¥0.064400/MTok (¥0.02/¥1/¥4; off-peak standing list price (weekday peak 2×; identical for 1017/1214 and direct)). Limited-time promos (140042) noted, not adopted. Evidence: tencent-tokenhub-token-plan-round1-2026-12-19.json; FX 1 USD = 6.7787 CNY (2026-09-04 central parity, previous 7.2); CNY monthly fee divided by FX rate; https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html"
+    },
+    {
+      "zh": "新增1.198亿（2026-12-15 官方文档）：月池 780 积分 = ¥39（20积分/元，不结转、不可退款）÷ 标准负载混合价 ¥0.325500/MTok（¥0.15/¥4.5/¥13.5；空闲时段刊例价（工作日峰时2×））。限时优惠（140042）留注不采。证据：tencent-tokenhub-token-plan-round1-2026-12-19.json；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+      "en": "Added 0.1198B (2026-12-15 official docs): monthly pool 780 credits = ¥39 (20 credits/CNY, no rollover, non-refundable) ÷ standard-workload blended price ¥0.325500/MTok (¥0.15/¥4.5/¥13.5; off-peak standing list price (weekday peak 2×)). Limited-time promos (140042) noted, not adopted. Evidence: tencent-tokenhub-token-plan-round1-2026-12-19.json; FX 1 USD = 6.7787 CNY (2026-09-04 central parity, previous 7.2); CNY monthly fee divided by FX rate; https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html"
+    },
+    {
+      "zh": "新增0.171亿（2026-12-15 官方文档）：月池 780 积分 = ¥39（20积分/元，不结转、不可退款）÷ 标准负载混合价 ¥2.280000/MTok（¥2/¥8/¥28；刊例价）。限时优惠（140042）留注不采。证据：tencent-tokenhub-token-plan-round1-2026-12-19.json；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+      "en": "Added 0.0171B (2026-12-15 official docs): monthly pool 780 credits = ¥39 (20 credits/CNY, no rollover, non-refundable) ÷ standard-workload blended price ¥2.280000/MTok (¥2/¥8/¥28; standing list price). Limited-time promos (140042) noted, not adopted. Evidence: tencent-tokenhub-token-plan-round1-2026-12-19.json; FX 1 USD = 6.7787 CNY (2026-09-04 central parity, previous 7.2); CNY monthly fee divided by FX rate; https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html"
+    },
+    {
+      "zh": "新增1.517亿（2026-12-15 官方文档）：月池 780 积分 = ¥39（20积分/元，不结转、不可退款）÷ 标准负载混合价 ¥0.257100/MTok（¥0.23/¥0.8/¥2.8；刊例价）。限时优惠（140042）留注不采。证据：tencent-tokenhub-token-plan-round1-2026-12-19.json；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+      "en": "Added 0.1517B (2026-12-15 official docs): monthly pool 780 credits = ¥39 (20 credits/CNY, no rollover, non-refundable) ÷ standard-workload blended price ¥0.257100/MTok (¥0.23/¥0.8/¥2.8; standing list price). Limited-time promos (140042) noted, not adopted. Evidence: tencent-tokenhub-token-plan-round1-2026-12-19.json; FX 1 USD = 6.7787 CNY (2026-09-04 central parity, previous 7.2); CNY monthly fee divided by FX rate; https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html"
+    },
+    {
+      "zh": "新增0.202亿（2026-12-15 官方文档）：月池 780 积分 = ¥39（20积分/元，不结转、不可退款）÷ 标准负载混合价 ¥1.926000/MTok（¥1.3/¥13/¥68；刊例价；缓存写 ¥13/5m ¥26/1h 不进标准负载）。限时优惠（140042）留注不采。证据：tencent-tokenhub-token-plan-round1-2026-12-19.json；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+      "en": "Added 0.0202B (2026-12-15 official docs): monthly pool 780 credits = ¥39 (20 credits/CNY, no rollover, non-refundable) ÷ standard-workload blended price ¥1.926000/MTok (¥1.3/¥13/¥68; standing list price; cache write ¥13/5m ¥26/1h excluded from standard workload). Limited-time promos (140042) noted, not adopted. Evidence: tencent-tokenhub-token-plan-round1-2026-12-19.json; FX 1 USD = 6.7787 CNY (2026-09-04 central parity, previous 7.2); CNY monthly fee divided by FX rate; https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html"
+    },
+    {
+      "zh": "新增0.133亿（2026-12-15 官方文档）：月池 780 积分 = ¥39（20积分/元，不结转、不可退款）÷ 标准负载混合价 ¥2.940000/MTok（¥2/¥20/¥100；刊例价；缓存写 ¥20/5m ¥40/1h 不进标准负载）。限时优惠（140042）留注不采。证据：tencent-tokenhub-token-plan-round1-2026-12-19.json；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+      "en": "Added 0.0133B (2026-12-15 official docs): monthly pool 780 credits = ¥39 (20 credits/CNY, no rollover, non-refundable) ÷ standard-workload blended price ¥2.940000/MTok (¥2/¥20/¥100; standing list price; cache write ¥20/5m ¥40/1h excluded from standard workload). Limited-time promos (140042) noted, not adopted. Evidence: tencent-tokenhub-token-plan-round1-2026-12-19.json; FX 1 USD = 6.7787 CNY (2026-09-04 central parity, previous 7.2); CNY monthly fee divided by FX rate; https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html"
+    },
+    {
+      "zh": "新增0.2亿（2026-12-15 官方文档）：月池 780 积分 = ¥39（20积分/元，不结转、不可退款）÷ 标准负载混合价 ¥1.946500/MTok（¥1.7/¥6.5/¥27；刊例价（限时8折活动至2026-12-31留注不采））。限时优惠（140042）留注不采。证据：tencent-tokenhub-token-plan-round1-2026-12-19.json；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+      "en": "Added 0.02B (2026-12-15 official docs): monthly pool 780 credits = ¥39 (20 credits/CNY, no rollover, non-refundable) ÷ standard-workload blended price ¥1.946500/MTok (¥1.7/¥6.5/¥27; standing list price (limited-time 8-tenths promo through 2026-12-31 noted, not adopted)). Limited-time promos (140042) noted, not adopted. Evidence: tencent-tokenhub-token-plan-round1-2026-12-19.json; FX 1 USD = 6.7787 CNY (2026-09-04 central parity, previous 7.2); CNY monthly fee divided by FX rate; https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html"
+    },
+    {
+      "zh": "新增0.25亿（2026-12-15 官方文档）：月池 780 积分 = ¥39（20积分/元，不结转、不可退款）÷ 标准负载混合价 ¥1.558500/MTok（¥1.3/¥6.5/¥27；刊例价；将于2027-01-07下线）。限时优惠（140042）留注不采。证据：tencent-tokenhub-token-plan-round1-2026-12-19.json；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+      "en": "Added 0.025B (2026-12-15 official docs): monthly pool 780 credits = ¥39 (20 credits/CNY, no rollover, non-refundable) ÷ standard-workload blended price ¥1.558500/MTok (¥1.3/¥6.5/¥27; standing list price; retiring 2027-01-07). Limited-time promos (140042) noted, not adopted. Evidence: tencent-tokenhub-token-plan-round1-2026-12-19.json; FX 1 USD = 6.7787 CNY (2026-09-04 central parity, previous 7.2); CNY monthly fee divided by FX rate; https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html"
+    },
+    {
+      "zh": "新增0.756亿（2026-12-15 官方文档）：月池 780 积分 = ¥39（20积分/元，不结转、不可退款）÷ 标准负载混合价 ¥0.516000/MTok（¥0.3/¥5/¥20；刊例价）。限时优惠（140042）留注不采。证据：tencent-tokenhub-token-plan-round1-2026-12-19.json；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+      "en": "Added 0.0756B (2026-12-15 official docs): monthly pool 780 credits = ¥39 (20 credits/CNY, no rollover, non-refundable) ÷ standard-workload blended price ¥0.516000/MTok (¥0.3/¥5/¥20; standing list price). Limited-time promos (140042) noted, not adopted. Evidence: tencent-tokenhub-token-plan-round1-2026-12-19.json; FX 1 USD = 6.7787 CNY (2026-09-04 central parity, previous 7.2); CNY monthly fee divided by FX rate; https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html"
+    },
+    {
+      "zh": "新增2.746亿（2026-12-15 官方文档）：月池 780 积分 = ¥39（20积分/元，不结转、不可退款）÷ 标准负载混合价 ¥0.142000/MTok（¥0.1/¥1/¥4；刊例价）。限时优惠（140042）留注不采。证据：tencent-tokenhub-token-plan-round1-2026-12-19.json；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+      "en": "Added 0.2746B (2026-12-15 official docs): monthly pool 780 credits = ¥39 (20 credits/CNY, no rollover, non-refundable) ÷ standard-workload blended price ¥0.142000/MTok (¥0.1/¥1/¥4; standing list price). Limited-time promos (140042) noted, not adopted. Evidence: tencent-tokenhub-token-plan-round1-2026-12-19.json; FX 1 USD = 6.7787 CNY (2026-09-04 central parity, previous 7.2); CNY monthly fee divided by FX rate; https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html"
+    },
+    {
+      "zh": "新增0.777亿（2026-12-15 官方文档）：月池 780 积分 = ¥39（20积分/元，不结转、不可退款）÷ 标准负载混合价 ¥0.501900/MTok（¥0.42/¥2.1/¥8.4；刊例价（≤512k；>512k为2×））。限时优惠（140042）留注不采。证据：tencent-tokenhub-token-plan-round1-2026-12-19.json；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+      "en": "Added 0.0777B (2026-12-15 official docs): monthly pool 780 credits = ¥39 (20 credits/CNY, no rollover, non-refundable) ÷ standard-workload blended price ¥0.501900/MTok (¥0.42/¥2.1/¥8.4; standing list price (≤512k; >512k is 2×)). Limited-time promos (140042) noted, not adopted. Evidence: tencent-tokenhub-token-plan-round1-2026-12-19.json; FX 1 USD = 6.7787 CNY (2026-09-04 central parity, previous 7.2); CNY monthly fee divided by FX rate; https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html"
+    },
+    {
+      "zh": "新增7.169亿（2026-12-15 官方文档）：月池 780 积分 = ¥39（20积分/元，不结转、不可退款）÷ 标准负载混合价 ¥0.054400/MTok（¥0.02/¥1/¥2；刊例价）。限时优惠（140042）留注不采。证据：tencent-tokenhub-token-plan-round1-2026-12-19.json；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+      "en": "Added 0.7169B (2026-12-15 official docs): monthly pool 780 credits = ¥39 (20 credits/CNY, no rollover, non-refundable) ÷ standard-workload blended price ¥0.054400/MTok (¥0.02/¥1/¥2; standing list price). Limited-time promos (140042) noted, not adopted. Evidence: tencent-tokenhub-token-plan-round1-2026-12-19.json; FX 1 USD = 6.7787 CNY (2026-09-04 central parity, previous 7.2); CNY monthly fee divided by FX rate; https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html"
+    },
+    {
+      "zh": "新增0.409亿（2026-12-15 官方文档）：月池 780 积分 = ¥39（20积分/元，不结转、不可退款）÷ 标准负载混合价 ¥0.954000/MTok（¥0.7/¥7/¥20；刊例价）。限时优惠（140042）留注不采。证据：tencent-tokenhub-token-plan-round1-2026-12-19.json；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+      "en": "Added 0.0409B (2026-12-15 official docs): monthly pool 780 credits = ¥39 (20 credits/CNY, no rollover, non-refundable) ÷ standard-workload blended price ¥0.954000/MTok (¥0.7/¥7/¥20; standing list price). Limited-time promos (140042) noted, not adopted. Evidence: tencent-tokenhub-token-plan-round1-2026-12-19.json; FX 1 USD = 6.7787 CNY (2026-09-04 central parity, previous 7.2); CNY monthly fee divided by FX rate; https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html"
+    },
+    {
+      "zh": "新增142.959亿（2026-12-15 官方文档）：月池 11980 积分 = ¥599（20积分/元，不结转、不可退款）÷ 标准负载混合价 ¥0.041900/MTok（¥0.02/¥0.5/¥2；刊例价）。限时优惠（140042）留注不采。证据：tencent-tokenhub-token-plan-round1-2026-12-19.json；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+      "en": "Added 14.2959B (2026-12-15 official docs): monthly pool 11980 credits = ¥599 (20 credits/CNY, no rollover, non-refundable) ÷ standard-workload blended price ¥0.041900/MTok (¥0.02/¥0.5/¥2; standing list price). Limited-time promos (140042) noted, not adopted. Evidence: tencent-tokenhub-token-plan-round1-2026-12-19.json; FX 1 USD = 6.7787 CNY (2026-09-04 central parity, previous 7.2); CNY monthly fee divided by FX rate; https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html"
+    },
+    {
+      "zh": "新增11.281亿（2026-12-15 官方文档）：月池 11980 积分 = ¥599（20积分/元，不结转、不可退款）÷ 标准负载混合价 ¥0.531000/MTok（¥0.3/¥6/¥18；刊例价）。限时优惠（140042）留注不采。证据：tencent-tokenhub-token-plan-round1-2026-12-19.json；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+      "en": "Added 1.1281B (2026-12-15 official docs): monthly pool 11980 credits = ¥599 (20 credits/CNY, no rollover, non-refundable) ÷ standard-workload blended price ¥0.531000/MTok (¥0.3/¥6/¥18; standing list price). Limited-time promos (140042) noted, not adopted. Evidence: tencent-tokenhub-token-plan-round1-2026-12-19.json; FX 1 USD = 6.7787 CNY (2026-09-04 central parity, previous 7.2); CNY monthly fee divided by FX rate; https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html"
+    },
+    {
+      "zh": "新增93.012亿（2026-12-15 官方文档）：月池 11980 积分 = ¥599（20积分/元，不结转、不可退款）÷ 标准负载混合价 ¥0.064400/MTok（¥0.02/¥1/¥4；空闲时段刊例价（工作日峰时2×；1017/1214及原厂直供同价））。限时优惠（140042）留注不采。证据：tencent-tokenhub-token-plan-round1-2026-12-19.json；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+      "en": "Added 9.3012B (2026-12-15 official docs): monthly pool 11980 credits = ¥599 (20 credits/CNY, no rollover, non-refundable) ÷ standard-workload blended price ¥0.064400/MTok (¥0.02/¥1/¥4; off-peak standing list price (weekday peak 2×; identical for 1017/1214 and direct)). Limited-time promos (140042) noted, not adopted. Evidence: tencent-tokenhub-token-plan-round1-2026-12-19.json; FX 1 USD = 6.7787 CNY (2026-09-04 central parity, previous 7.2); CNY monthly fee divided by FX rate; https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html"
+    },
+    {
+      "zh": "新增18.402亿（2026-12-15 官方文档）：月池 11980 积分 = ¥599（20积分/元，不结转、不可退款）÷ 标准负载混合价 ¥0.325500/MTok（¥0.15/¥4.5/¥13.5；空闲时段刊例价（工作日峰时2×））。限时优惠（140042）留注不采。证据：tencent-tokenhub-token-plan-round1-2026-12-19.json；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+      "en": "Added 1.8402B (2026-12-15 official docs): monthly pool 11980 credits = ¥599 (20 credits/CNY, no rollover, non-refundable) ÷ standard-workload blended price ¥0.325500/MTok (¥0.15/¥4.5/¥13.5; off-peak standing list price (weekday peak 2×)). Limited-time promos (140042) noted, not adopted. Evidence: tencent-tokenhub-token-plan-round1-2026-12-19.json; FX 1 USD = 6.7787 CNY (2026-09-04 central parity, previous 7.2); CNY monthly fee divided by FX rate; https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html"
+    },
+    {
+      "zh": "新增2.627亿（2026-12-15 官方文档）：月池 11980 积分 = ¥599（20积分/元，不结转、不可退款）÷ 标准负载混合价 ¥2.280000/MTok（¥2/¥8/¥28；刊例价）。限时优惠（140042）留注不采。证据：tencent-tokenhub-token-plan-round1-2026-12-19.json；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+      "en": "Added 0.2627B (2026-12-15 official docs): monthly pool 11980 credits = ¥599 (20 credits/CNY, no rollover, non-refundable) ÷ standard-workload blended price ¥2.280000/MTok (¥2/¥8/¥28; standing list price). Limited-time promos (140042) noted, not adopted. Evidence: tencent-tokenhub-token-plan-round1-2026-12-19.json; FX 1 USD = 6.7787 CNY (2026-09-04 central parity, previous 7.2); CNY monthly fee divided by FX rate; https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html"
+    },
+    {
+      "zh": "新增23.298亿（2026-12-15 官方文档）：月池 11980 积分 = ¥599（20积分/元，不结转、不可退款）÷ 标准负载混合价 ¥0.257100/MTok（¥0.23/¥0.8/¥2.8；刊例价）。限时优惠（140042）留注不采。证据：tencent-tokenhub-token-plan-round1-2026-12-19.json；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+      "en": "Added 2.3298B (2026-12-15 official docs): monthly pool 11980 credits = ¥599 (20 credits/CNY, no rollover, non-refundable) ÷ standard-workload blended price ¥0.257100/MTok (¥0.23/¥0.8/¥2.8; standing list price). Limited-time promos (140042) noted, not adopted. Evidence: tencent-tokenhub-token-plan-round1-2026-12-19.json; FX 1 USD = 6.7787 CNY (2026-09-04 central parity, previous 7.2); CNY monthly fee divided by FX rate; https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html"
+    },
+    {
+      "zh": "新增3.11亿（2026-12-15 官方文档）：月池 11980 积分 = ¥599（20积分/元，不结转、不可退款）÷ 标准负载混合价 ¥1.926000/MTok（¥1.3/¥13/¥68；刊例价；缓存写 ¥13/5m ¥26/1h 不进标准负载）。限时优惠（140042）留注不采。证据：tencent-tokenhub-token-plan-round1-2026-12-19.json；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+      "en": "Added 0.311B (2026-12-15 official docs): monthly pool 11980 credits = ¥599 (20 credits/CNY, no rollover, non-refundable) ÷ standard-workload blended price ¥1.926000/MTok (¥1.3/¥13/¥68; standing list price; cache write ¥13/5m ¥26/1h excluded from standard workload). Limited-time promos (140042) noted, not adopted. Evidence: tencent-tokenhub-token-plan-round1-2026-12-19.json; FX 1 USD = 6.7787 CNY (2026-09-04 central parity, previous 7.2); CNY monthly fee divided by FX rate; https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html"
+    },
+    {
+      "zh": "新增2.037亿（2026-12-15 官方文档）：月池 11980 积分 = ¥599（20积分/元，不结转、不可退款）÷ 标准负载混合价 ¥2.940000/MTok（¥2/¥20/¥100；刊例价；缓存写 ¥20/5m ¥40/1h 不进标准负载）。限时优惠（140042）留注不采。证据：tencent-tokenhub-token-plan-round1-2026-12-19.json；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+      "en": "Added 0.2037B (2026-12-15 official docs): monthly pool 11980 credits = ¥599 (20 credits/CNY, no rollover, non-refundable) ÷ standard-workload blended price ¥2.940000/MTok (¥2/¥20/¥100; standing list price; cache write ¥20/5m ¥40/1h excluded from standard workload). Limited-time promos (140042) noted, not adopted. Evidence: tencent-tokenhub-token-plan-round1-2026-12-19.json; FX 1 USD = 6.7787 CNY (2026-09-04 central parity, previous 7.2); CNY monthly fee divided by FX rate; https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html"
+    },
+    {
+      "zh": "新增3.077亿（2026-12-15 官方文档）：月池 11980 积分 = ¥599（20积分/元，不结转、不可退款）÷ 标准负载混合价 ¥1.946500/MTok（¥1.7/¥6.5/¥27；刊例价（限时8折活动至2026-12-31留注不采））。限时优惠（140042）留注不采。证据：tencent-tokenhub-token-plan-round1-2026-12-19.json；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+      "en": "Added 0.3077B (2026-12-15 official docs): monthly pool 11980 credits = ¥599 (20 credits/CNY, no rollover, non-refundable) ÷ standard-workload blended price ¥1.946500/MTok (¥1.7/¥6.5/¥27; standing list price (limited-time 8-tenths promo through 2026-12-31 noted, not adopted)). Limited-time promos (140042) noted, not adopted. Evidence: tencent-tokenhub-token-plan-round1-2026-12-19.json; FX 1 USD = 6.7787 CNY (2026-09-04 central parity, previous 7.2); CNY monthly fee divided by FX rate; https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html"
+    },
+    {
+      "zh": "新增3.843亿（2026-12-15 官方文档）：月池 11980 积分 = ¥599（20积分/元，不结转、不可退款）÷ 标准负载混合价 ¥1.558500/MTok（¥1.3/¥6.5/¥27；刊例价；将于2027-01-07下线）。限时优惠（140042）留注不采。证据：tencent-tokenhub-token-plan-round1-2026-12-19.json；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+      "en": "Added 0.3843B (2026-12-15 official docs): monthly pool 11980 credits = ¥599 (20 credits/CNY, no rollover, non-refundable) ÷ standard-workload blended price ¥1.558500/MTok (¥1.3/¥6.5/¥27; standing list price; retiring 2027-01-07). Limited-time promos (140042) noted, not adopted. Evidence: tencent-tokenhub-token-plan-round1-2026-12-19.json; FX 1 USD = 6.7787 CNY (2026-09-04 central parity, previous 7.2); CNY monthly fee divided by FX rate; https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html"
+    },
+    {
+      "zh": "新增11.609亿（2026-12-15 官方文档）：月池 11980 积分 = ¥599（20积分/元，不结转、不可退款）÷ 标准负载混合价 ¥0.516000/MTok（¥0.3/¥5/¥20；刊例价）。限时优惠（140042）留注不采。证据：tencent-tokenhub-token-plan-round1-2026-12-19.json；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+      "en": "Added 1.1609B (2026-12-15 official docs): monthly pool 11980 credits = ¥599 (20 credits/CNY, no rollover, non-refundable) ÷ standard-workload blended price ¥0.516000/MTok (¥0.3/¥5/¥20; standing list price). Limited-time promos (140042) noted, not adopted. Evidence: tencent-tokenhub-token-plan-round1-2026-12-19.json; FX 1 USD = 6.7787 CNY (2026-09-04 central parity, previous 7.2); CNY monthly fee divided by FX rate; https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html"
+    },
+    {
+      "zh": "新增42.183亿（2026-12-15 官方文档）：月池 11980 积分 = ¥599（20积分/元，不结转、不可退款）÷ 标准负载混合价 ¥0.142000/MTok（¥0.1/¥1/¥4；刊例价）。限时优惠（140042）留注不采。证据：tencent-tokenhub-token-plan-round1-2026-12-19.json；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+      "en": "Added 4.2183B (2026-12-15 official docs): monthly pool 11980 credits = ¥599 (20 credits/CNY, no rollover, non-refundable) ÷ standard-workload blended price ¥0.142000/MTok (¥0.1/¥1/¥4; standing list price). Limited-time promos (140042) noted, not adopted. Evidence: tencent-tokenhub-token-plan-round1-2026-12-19.json; FX 1 USD = 6.7787 CNY (2026-09-04 central parity, previous 7.2); CNY monthly fee divided by FX rate; https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html"
+    },
+    {
+      "zh": "新增11.935亿（2026-12-15 官方文档）：月池 11980 积分 = ¥599（20积分/元，不结转、不可退款）÷ 标准负载混合价 ¥0.501900/MTok（¥0.42/¥2.1/¥8.4；刊例价（≤512k；>512k为2×））。限时优惠（140042）留注不采。证据：tencent-tokenhub-token-plan-round1-2026-12-19.json；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+      "en": "Added 1.1935B (2026-12-15 official docs): monthly pool 11980 credits = ¥599 (20 credits/CNY, no rollover, non-refundable) ÷ standard-workload blended price ¥0.501900/MTok (¥0.42/¥2.1/¥8.4; standing list price (≤512k; >512k is 2×)). Limited-time promos (140042) noted, not adopted. Evidence: tencent-tokenhub-token-plan-round1-2026-12-19.json; FX 1 USD = 6.7787 CNY (2026-09-04 central parity, previous 7.2); CNY monthly fee divided by FX rate; https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html"
+    },
+    {
+      "zh": "新增110.11亿（2026-12-15 官方文档）：月池 11980 积分 = ¥599（20积分/元，不结转、不可退款）÷ 标准负载混合价 ¥0.054400/MTok（¥0.02/¥1/¥2；刊例价）。限时优惠（140042）留注不采。证据：tencent-tokenhub-token-plan-round1-2026-12-19.json；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+      "en": "Added 11.011B (2026-12-15 official docs): monthly pool 11980 credits = ¥599 (20 credits/CNY, no rollover, non-refundable) ÷ standard-workload blended price ¥0.054400/MTok (¥0.02/¥1/¥2; standing list price). Limited-time promos (140042) noted, not adopted. Evidence: tencent-tokenhub-token-plan-round1-2026-12-19.json; FX 1 USD = 6.7787 CNY (2026-09-04 central parity, previous 7.2); CNY monthly fee divided by FX rate; https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html"
+    },
+    {
+      "zh": "新增6.279亿（2026-12-15 官方文档）：月池 11980 积分 = ¥599（20积分/元，不结转、不可退款）÷ 标准负载混合价 ¥0.954000/MTok（¥0.7/¥7/¥20；刊例价）。限时优惠（140042）留注不采。证据：tencent-tokenhub-token-plan-round1-2026-12-19.json；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+      "en": "Added 0.6279B (2026-12-15 official docs): monthly pool 11980 credits = ¥599 (20 credits/CNY, no rollover, non-refundable) ÷ standard-workload blended price ¥0.954000/MTok (¥0.7/¥7/¥20; standing list price). Limited-time promos (140042) noted, not adopted. Evidence: tencent-tokenhub-token-plan-round1-2026-12-19.json; FX 1 USD = 6.7787 CNY (2026-09-04 central parity, previous 7.2); CNY monthly fee divided by FX rate; https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html"
+    },
+    {
+      "zh": "新增6.683亿（2026-12-15 官方文档）：月池 560 积分 = ¥28（20积分/元，不结转、不可退款）÷ 标准负载混合价 ¥0.041900/MTok（¥0.02/¥0.5/¥2；刊例价）。限时优惠（140042）留注不采。证据：tencent-tokenhub-token-plan-round1-2026-12-19.json；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+      "en": "Added 0.6683B (2026-12-15 official docs): monthly pool 560 credits = ¥28 (20 credits/CNY, no rollover, non-refundable) ÷ standard-workload blended price ¥0.041900/MTok (¥0.02/¥0.5/¥2; standing list price). Limited-time promos (140042) noted, not adopted. Evidence: tencent-tokenhub-token-plan-round1-2026-12-19.json; FX 1 USD = 6.7787 CNY (2026-09-04 central parity, previous 7.2); CNY monthly fee divided by FX rate; https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html"
+    },
+    {
+      "zh": "新增0.527亿（2026-12-15 官方文档）：月池 560 积分 = ¥28（20积分/元，不结转、不可退款）÷ 标准负载混合价 ¥0.531000/MTok（¥0.3/¥6/¥18；刊例价）。限时优惠（140042）留注不采。证据：tencent-tokenhub-token-plan-round1-2026-12-19.json；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+      "en": "Added 0.0527B (2026-12-15 official docs): monthly pool 560 credits = ¥28 (20 credits/CNY, no rollover, non-refundable) ÷ standard-workload blended price ¥0.531000/MTok (¥0.3/¥6/¥18; standing list price). Limited-time promos (140042) noted, not adopted. Evidence: tencent-tokenhub-token-plan-round1-2026-12-19.json; FX 1 USD = 6.7787 CNY (2026-09-04 central parity, previous 7.2); CNY monthly fee divided by FX rate; https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html"
+    },
+    {
+      "zh": "新增111.695亿（2026-12-15 官方文档）：月池 9360 积分 = ¥468（20积分/元，不结转、不可退款）÷ 标准负载混合价 ¥0.041900/MTok（¥0.02/¥0.5/¥2；刊例价）。限时优惠（140042）留注不采。证据：tencent-tokenhub-token-plan-round1-2026-12-19.json；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+      "en": "Added 11.1695B (2026-12-15 official docs): monthly pool 9360 credits = ¥468 (20 credits/CNY, no rollover, non-refundable) ÷ standard-workload blended price ¥0.041900/MTok (¥0.02/¥0.5/¥2; standing list price). Limited-time promos (140042) noted, not adopted. Evidence: tencent-tokenhub-token-plan-round1-2026-12-19.json; FX 1 USD = 6.7787 CNY (2026-09-04 central parity, previous 7.2); CNY monthly fee divided by FX rate; https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html"
+    },
+    {
+      "zh": "新增8.814亿（2026-12-15 官方文档）：月池 9360 积分 = ¥468（20积分/元，不结转、不可退款）÷ 标准负载混合价 ¥0.531000/MTok（¥0.3/¥6/¥18；刊例价）。限时优惠（140042）留注不采。证据：tencent-tokenhub-token-plan-round1-2026-12-19.json；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+      "en": "Added 0.8814B (2026-12-15 official docs): monthly pool 9360 credits = ¥468 (20 credits/CNY, no rollover, non-refundable) ÷ standard-workload blended price ¥0.531000/MTok (¥0.3/¥6/¥18; standing list price). Limited-time promos (140042) noted, not adopted. Evidence: tencent-tokenhub-token-plan-round1-2026-12-19.json; FX 1 USD = 6.7787 CNY (2026-09-04 central parity, previous 7.2); CNY monthly fee divided by FX rate; https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html"
+    },
+    {
       "zh": "https://platform.minimax.cn/docs/m-plan/faq；https://platform.minimax.cn/docs/m-plan/intro；minimax-m31-flash-preview-cn-round1-2026-10-01.json；维护者截图及2026-10-01确认Go",
       "en": "https://platform.minimax.cn/docs/m-plan/faq; https://platform.minimax.cn/docs/m-plan/intro; minimax-m31-flash-preview-cn-round1-2026-10-01.json; maintainer screenshot and 2026-10-01 confirmation of Go"
     },

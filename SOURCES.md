@@ -30,6 +30,7 @@ The project's original software is licensed under [MIT](LICENSE). This does not 
 - Kimi uses the official Kimi Logomark tile from the Kimi brand kit (Light variant for light theme, Dark variant for dark theme); Devin uses the official Devin mark from the Devin design system (dark-ink and white variants).
 - OpenDesign uses the official logo mark from the OpenDesign Cloud console (`open-design.ai/cloud/assets/logo-mark-nav-*.svg`), recoloured to the near-black ink the other mono marks use.
 - Vercel uses the official Vercel triangle mark, drawn in near-black ink so dark mode inverts it.
+- DevPass uses the passport mark from `devpass.llmgateway.io`; NanoGPT uses the official `nano-gpt.com` favicon resized to WebP; Kilo uses `kilo.ai/favicon/favicon.svg`; Synthetic uses the inner mark from `synthetic.new/favicon.svg` in near-black ink for dark-mode inversion.
 - Factory uses the official favicon tile from [factory.ai](https://factory.ai/favicon.svg); Cursor uses the official cursor-brand-assets Avatars/Square 2D tiles (dark tile for light theme, light tile for dark theme); Ollama uses the official apple-touch-icon tile from ollama.com for dark theme.
 - Brand logos remain trademarks of their owners and are used only to identify the corresponding model developer.
 

@@ -1,0 +1,38 @@
+{
+  "collectedAt": "2026-12-19",
+  "status": "adopted",
+  "adopted": true,
+  "collectionMethod": "Direct HTTP fetch of https://kilo.ai/pricing, https://kilo.ai/kilo-pass (card/FAQ), https://kilo.ai/docs/gateway/usage-and-billing, https://kilo.ai/docs/getting-started/adding-credits, and https://api.kilo.ai/api/gateway/models (477 models) on 2026-12-19.",
+  "sources": [
+    "https://kilo.ai/pricing",
+    "https://kilo.ai/kilo-pass",
+    "https://kilo.ai/docs/gateway/usage-and-billing",
+    "https://kilo.ai/docs/getting-started/adding-credits",
+    "https://api.kilo.ai/api/gateway/models"
+  ],
+  "feeCorrection": "Official docs (usage-and-billing) explicitly state: 'Kilo is not currently charging a payment-processing fee when you purchase Kilo credits. For example, $1 of purchased credits funds $1 of usage.' The 5% Stripe fee noted in third-party blogs is outdated/absent.",
+  "bonusSchedule": {
+    "month1": 0.10,
+    "month2Welcome": 0.50,
+    "steadyStateMaxStreakMonth8Plus": 0.40,
+    "annual": 0.50,
+    "adoptedMultiplier": 1.40,
+    "note": "Adopted at standing steady-state monthly streak (1.4x, matching the card headline values $26.60/$68.60/$278.60). Month 1 (1.1x) and annual (1.5x) noted as sensitivities. Bonus credits expire at month end; paid allotments expire 1 calendar year after issuance. No daily/weekly/monthly rate limits on paid models."
+  },
+  "tiers": [
+    { "id": "kilo_pass_starter", "name": "Kilo Pass Starter", "priceUsd": 19, "monthlyCreditsUsd": 26.60, "adopted": true },
+    { "id": "kilo_pass_pro", "name": "Kilo Pass Pro", "priceUsd": 49, "monthlyCreditsUsd": 68.60, "adopted": false },
+    { "id": "kilo_pass_expert", "name": "Kilo Pass Expert", "priceUsd": 199, "monthlyCreditsUsd": 278.60, "adopted": true }
+  ],
+  "adoptedModelsUsdPerMTok": [
+    { "canonical": "claude-opus-5.5", "kiloId": "anthropic/claude-opus-5.5", "cached": 0.20, "input": 4.00, "cacheWrite5m": 5.00, "output": 20.00, "workload": "anthropic" },
+    { "canonical": "claude-sonnet-5.5", "kiloId": "anthropic/claude-sonnet-5.5", "cached": 0.10, "input": 2.00, "cacheWrite5m": 2.50, "output": 10.00, "workload": "anthropic" },
+    { "canonical": "gpt-6.2-sol", "kiloId": "openai/gpt-6.2-sol", "cached": 0.10, "input": 2.00, "output": 10.00, "workload": "standard" },
+    { "canonical": "deepseek-v4.1-flash", "kiloId": "deepseek/deepseek-v4.1-flash-1214", "cached": 0.005, "input": 0.25, "output": 1.00, "workload": "standard", "altIdNote": "deepseek/deepseek-v4.1-flash lists $0.007/$0.30/$1.20" },
+    { "canonical": "glm-5.4", "kiloId": "z-ai/glm-5.4", "cached": 0.26, "input": 1.40, "output": 4.40, "workload": "standard" },
+    { "canonical": "glm-5.3", "kiloId": "z-ai/glm-5.3", "cached": 0.26, "input": 1.40, "output": 4.40, "workload": "standard" },
+    { "canonical": "kimi-k3.1-pro", "kiloId": "moonshotai/kimi-k3.1-pro", "cached": 0.20, "input": 2.00, "output": 10.00, "workload": "standard" },
+    { "canonical": "minimax-m4", "kiloId": "minimax/minimax-m4", "cached": 0.05, "input": 0.80, "output": 3.10, "workload": "standard" },
+    { "canonical": "ergo-1.0", "kiloId": "amazon/ergo-1.0", "cached": 0.03, "input": 1.00, "output": 3.00, "cacheWrite": 1.25, "workload": "standard" }
+  ]
+}

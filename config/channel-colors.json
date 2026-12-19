@@ -15,12 +15,16 @@
     "DeepSeek": "#4D6BFE",
     "Google": "#84CC16",
     "Xiaomi": "#FF8A00",
-    "Tencent": "#7DD3FC",
+    "Tencent": "#A8D8F8",
     "StepFun": "#00F4E5",
     "Devin": "#A1A1AA",
     "Factory": "#0A0ABF",
     "OpenDesign": "#087599",
-    "Vercel": "#52525B"
+    "Vercel": "#52525B",
+    "DevPass": "#FF3DE8",
+    "NanoGPT": "#2EE59D",
+    "Kilo": "#987E16",
+    "Synthetic": "#F9A88B"
   },
   "aliases": {
     "Claude": "Anthropic",
@@ -49,7 +53,12 @@
     ["droid", "Factory"],
     ["google_ai", "Google"],
     ["opendesign", "OpenDesign"],
-    ["vercel", "Vercel"]
+    ["vercel", "Vercel"],
+    ["devpass", "DevPass"],
+    ["nanogpt", "NanoGPT"],
+    ["kilo", "Kilo"],
+    ["synthetic", "Synthetic"],
+    ["tencent", "Tencent"]
   ],
   "fallback": "#8A94A6",
   "frontier": "#1F2328"

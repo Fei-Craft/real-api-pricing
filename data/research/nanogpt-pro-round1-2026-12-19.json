@@ -1,0 +1,55 @@
+{
+  "collectedAt": "2026-12-19",
+  "status": "adopted",
+  "adopted": true,
+  "collectionMethod": "Direct HTTP fetch of https://nano-gpt.com/subscription and the subscription models API endpoint on 2026-12-19. Verified all 14 adopted canonical models exist in the live subscription catalog.",
+  "sources": [
+    "https://nano-gpt.com/subscription"
+  ],
+  "plan": {
+    "id": "nanogpt_pro",
+    "name": "NanoGPT Pro",
+    "priceUsd": 12.0,
+    "weeklyInputTokens": 60000000,
+    "cachedInputCountsInFull": true,
+    "outputFree": true,
+    "resetSchedule": "Every Monday 00:00 UTC",
+    "extras": "100 images/day on 4 image models; 5% discount on eligible paid text models; closed models (Claude, GPT, Gemini, Grok) excluded."
+  },
+  "conversionFormula": {
+    "monthWeeks": 4,
+    "inputShareInStandardMix": 0.995,
+    "outputShareInStandardMix": 0.005,
+    "rate1xMonthlyYi": 2.412,
+    "rate1xUsdPerMTok": 0.04975,
+    "rate2xMonthlyYi": 1.206,
+    "rate2xUsdPerMTok": 0.0995,
+    "note": "Cached input counts in full against the 60M/week allowance, while output tokens are free. Under standardTokenMix (97% cache read + 2.5% input = 99.5% billed, 0.5% output free): 4 * 60M / 0.995 = 241.206M total tokens/mo (1x) or 120.603M (2x)."
+  },
+  "doubleRate2xModelsOnPage": [
+    "Amazon Ergo 1.0", "DeepSeek Latest", "DeepSeek V4 Pro (April preview, Thinking)", "DeepSeek V4 Pro (April preview)",
+    "DeepSeek V4 Pro 0813", "DeepSeek V4 Pro 0813 Thinking", "GLM 5", "GLM 5 Thinking", "GLM 5.1", "GLM 5.1 Thinking",
+    "GLM 5.2", "GLM 5.2 Thinking", "GLM 5.4", "GLM 5.4 Thinking", "GLM Latest", "Kimi K2.7 Code",
+    "Kimi K3.1 Pro Abliterated (YetaLabs)", "MiniMax Latest", "MiniMax M4", "Tencent Hy4"
+  ],
+  "adoptedModels": {
+    "rate1x": [
+      { "canonical": "deepseek-v4.1-flash", "nanogptId": "deepseek/deepseek-v4.1-flash" },
+      { "canonical": "glm-5.3", "nanogptId": "z-ai/glm-5.3" },
+      { "canonical": "glm-5.3-flash", "nanogptId": "z-ai/glm-5.3-flash" },
+      { "canonical": "minimax-m3.1-flash", "nanogptId": "minimax/minimax-m3.1-flash" },
+      { "canonical": "mimo-v2.6-pro", "nanogptId": "xiaomi/mimo-v2.6-pro" },
+      { "canonical": "mimo-v2.6-flash", "nanogptId": "xiaomi/mimo-v2.6-flash" },
+      { "canonical": "hy4-flash", "nanogptId": "tencent/hy4-flash" },
+      { "canonical": "qwen3.8-27b", "nanogptId": "qwen/qwen3.8-27b" }
+    ],
+    "rate2x": [
+      { "canonical": "glm-5.4", "nanogptId": "z-ai/glm-5.4" },
+      { "canonical": "minimax-m4", "nanogptId": "minimax/minimax-m4" },
+      { "canonical": "ergo-1.0", "nanogptId": "amazon/ergo-1.0" },
+      { "canonical": "deepseek-v4-pro", "nanogptId": "deepseek/deepseek-v4-pro-0813" },
+      { "canonical": "kimi-k2.7-code", "nanogptId": "moonshotai/kimi-k2.7-code" },
+      { "canonical": "hy4", "nanogptId": "tencent/hy4" }
+    ]
+  }
+}

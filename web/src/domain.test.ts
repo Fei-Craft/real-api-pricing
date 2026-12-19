@@ -1349,13 +1349,44 @@ test("Custom cache hit rate rescales workload-normalized points accurately and p
   // Raw measured, unmetered, and unpriced rows stay completely untouched.
   const measured = data.points.find((p) => p.workload === "measured")!;
   const unmetered = data.points.find((p) => p.unmetered)!;
-  const unpriced = data.points.find((p) => !p.list_price && !p.unmetered && p.workload === "standard")!;
+  const unpriced = data.points.find(
+    (p) => !p.list_price && !p.debit_price && !p.unmetered && p.workload === "standard",
+  )!;
   for (const fixed of [measured, unmetered, unpriced]) {
     assert.equal(isCacheAdjustable(fixed), false);
     const after = at50.data.points.find((p) => p.id === fixed.id)!;
     assert.equal(after.real_usd_per_mtok, fixed.real_usd_per_mtok);
     assert.equal(after.monthly_yi, fixed.monthly_yi);
   }
+
+  // Token-native subscription (NanoGPT Pro): cached and fresh input count equally and output is free,
+  // so changing cache hit rate leaves the allowance and unit price unchanged.
+  const nanogptDs = data.points.find((p) => p.id === "nanogpt_pro::deepseek-v4.1-flash")!;
+  const nanogptDs50 = at50.data.points.find((p) => p.id === nanogptDs.id)!;
+  assert.equal(cacheScaleFactor(nanogptDs, data.conventions, 0.5), 1);
+  assert.equal(nanogptDs50.monthly_yi, nanogptDs.monthly_yi);
+  assert.equal(nanogptDs50.real_usd_per_mtok, nanogptDs.real_usd_per_mtok);
+
+  // Discounted credit-pool subscription (Synthetic): uses plan debit rates ($0.003/$0.06/$0.30),
+  // not public API list prices, while keeping list_blended_usd_per_mtok scaled by public API list prices.
+  const synDs = data.points.find((p) => p.id === "synthetic_go::deepseek-v4.1-flash")!;
+  const synDs50 = at50.data.points.find((p) => p.id === synDs.id)!;
+  const synFactor = (0.5 * 0.003 + 0.495 * 0.06 + 0.005 * 0.3) / (0.97 * 0.003 + 0.025 * 0.06 + 0.005 * 0.3);
+  assert.ok(Math.abs(cacheScaleFactor(synDs, data.conventions, 0.5)! - synFactor) < 1e-6);
+  assert.ok(Math.abs(synDs.monthly_yi! / synDs50.monthly_yi! - synFactor) < 1e-4);
+  const publicDsFactor = (0.5 * 0.006 + 0.495 * 0.3 + 0.005 * 1.2) / (0.97 * 0.006 + 0.025 * 0.3 + 0.005 * 1.2);
+  assert.ok(Math.abs(synDs50.list_blended_usd_per_mtok! / synDs.list_blended_usd_per_mtok! - publicDsFactor) < 1e-4);
+
+  // CNY standing credit-pool subscription (Tencent TokenHub): uses Tencent's ¥2/¥8/¥28 debit schedule.
+  const tcGlm = data.points.find((p) => p.id === "tencent_token_general_lite::glm-5.3")!;
+  const tcFactor = (0.5 * 2 + 0.495 * 8 + 0.005 * 28) / (0.97 * 2 + 0.025 * 8 + 0.005 * 28);
+  assert.ok(Math.abs(cacheScaleFactor(tcGlm, data.conventions, 0.5)! - tcFactor) < 1e-6);
+
+  // DevPass Haiku 5.5 uses the adopted 90/10 short/long-context blend ($0.021455/MTok).
+  const dpHaikuLite = data.points.find((p) => p.id === "devpass_lite::claude-haiku-5.5")!;
+  const dpHaikuMax = data.points.find((p) => p.id === "devpass_max::claude-haiku-5.5")!;
+  assert.equal(dpHaikuLite.monthly_yi, 27.033);
+  assert.equal(dpHaikuMax.monthly_yi, 166.861);
 
   // Custom workloadLine reflects the active custom cache rate.
   assert.ok(workloadLine(anthApi, data.conventions, "zh", 0.8).includes("80%"));

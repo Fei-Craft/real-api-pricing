@@ -66,7 +66,8 @@ plt.rcParams["svg.hashsalt"] = "real-api-pricing"
 # 色值与 id 前缀统一来自 config/channel-colors.json；此处只定图例顺序。
 VENDOR_COLORS = palette(["OpenAI", "Anthropic", "SpaceXAI", "Cursor", "Kimi", "Zhipu", "MiniMax", "Alibaba",
                          "OpenCode", "Command Code", "Ollama", "DeepSeek", "Google", "StepFun",
-                         "Xiaomi", "Devin", "Factory", "OpenDesign", "Vercel"])
+                         "Xiaomi", "Devin", "Factory", "OpenDesign", "Vercel",
+                         "Tencent", "DevPass", "NanoGPT", "Kilo", "Synthetic"])
 # 图例沿用旧显示名（GLM/Gemini），内部键均为 canonical 渠道名。
 LABEL = {"Zhipu": "GLM", "Google": "Gemini"}
 VIEW_CN = {"quotas": "额度", "prices": "单价"}
@@ -101,6 +102,7 @@ VENDOR_CODES = {
     "OpenCode": "OC", "Command Code": "CC", "Ollama": "OL",
     "DeepSeek": "DS", "Google": "GE", "StepFun": "SF", "Devin": "DV",
     "Xiaomi": "MI", "Factory": "FA", "OpenDesign": "OD", "Vercel": "VC",
+    "Tencent": "TC", "DevPass": "DP", "NanoGPT": "NG", "Kilo": "KP", "Synthetic": "SY",
 }
 TEXT = {
     "zh": {
@@ -155,6 +157,8 @@ def plan_name(row: dict, language: str) -> str:
             "新客": "New",
             "老客": "Existing",
             "阿里云百炼": "Alibaba Cloud CN",
+            "腾讯云 Token Plan 通用": "Tencent Cloud Token Plan General",
+            "腾讯云 Token Plan Hy": "Tencent Cloud Token Plan Hy",
             "闲时": "Off-peak",
             "中间值": "Midpoint",
             "忙时": "Peak",
@@ -238,8 +242,8 @@ def frontier_rule(language: str) -> str:
 
 def evidence_note(language: str) -> str:
     if language == "zh":
-        return "† Kimi：¥199的K3点以K3-256K为主，约84%反推周池×5得14.51亿；K2.7纯样本11.9M/月0.76%得15.68亿；其余档按官方倍率推算；同名档国内外并点，月费/单价按国际版美元标价（$19/$39/$99），¥价为国内实付。OpenCode Go按官方美元池和三段价套统一标准负载换算。OpenDesign Go按官方每月$60基础credits池（卡片上的$220/$55/$18为0.27×档等效上限）、每模型倍率与目录三段价套统一标准负载换算。Vercel Token Pass按官方共享月池每模型等值美元额度与docs标价套统一标准负载换算。"
-    return "† Kimi: CNY199 K3 uses a K3-256K-dominant / ~84% weekly sample ×5 = 1.451B; pure K2.7 uses 11.9M / 0.76% = 1.568B. Other tiers are scaled by official ratios. Same-name CN/global tiers are merged; fee and unit price use the international USD list ($19/$39/$99), ¥ is the domestic list price. OpenCode Go uses official dollar pools and rates under the standard workload. OpenDesign Go uses its official $60 monthly credit base (the card's $220/$55/$18 are the 0.27x equivalent caps), per-model multipliers and catalogue rates under the standard workload. Vercel Token Pass uses official shared-pool per-model USD allowances and documented list prices under the standard workload."
+        return "† Kimi：¥199的K3点以K3-256K为主，约84%反推周池×5得14.51亿；K2.7纯样本11.9M/月0.76%得15.68亿；其余档按官方倍率推算；同名档国内外并点，月费/单价按国际版美元标价（$19/$39/$99），¥价为国内实付。OpenCode Go按官方美元池和三段价套统一标准负载换算。OpenDesign Go按官方每月$60基础credits池（卡片上的$220/$55/$18为0.27×档等效上限）、每模型倍率与目录三段价套统一标准负载换算。Vercel Token Pass按官方共享月池每模型等值美元额度与docs标价套统一标准负载换算。DevPass/Kilo/Synthetic/腾讯云Token Plan按官方额度池与标价折算（Anthropic模型套Anthropic档，DevPass高端模型按4×周上限封顶）；NanoGPT按每周60M输入（输出免费）×4周折算。"
+    return "† Kimi: CNY199 K3 uses a K3-256K-dominant / ~84% weekly sample ×5 = 1.451B; pure K2.7 uses 11.9M / 0.76% = 1.568B. Other tiers are scaled by official ratios. Same-name CN/global tiers are merged; fee and unit price use the international USD list ($19/$39/$99), ¥ is the domestic list price. OpenCode Go uses official dollar pools and rates under the standard workload. OpenDesign Go uses its official $60 monthly credit base (the card's $220/$55/$18 are the 0.27x equivalent caps), per-model multipliers and catalogue rates under the standard workload. Vercel Token Pass uses official shared-pool per-model USD allowances and documented list prices under the standard workload. DevPass/Kilo/Synthetic/Tencent Token Plan convert official pools and list prices (Anthropic workload for Claude rows; DevPass premium rows capped at 4x weekly allowance); NanoGPT converts 60M weekly input (free output) × 4 weeks."
 
 
 def exchange_note(language: str) -> str:

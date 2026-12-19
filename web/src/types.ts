@@ -40,6 +40,8 @@ export interface Point {
   data_date_from?: string | null;
   /** Official metered API list prices per MTok in the vendor's own currency. */
   list_price?: { cached: number; input: number; output: number; currency: string } | null;
+  /** Plan-specific 3-tier debit weights used for custom cache-rate simulation when they differ from public API list prices. */
+  debit_price?: { cached: number; input: number; output: number } | null;
   source: string;
   note: string;
   decision_note: string;
