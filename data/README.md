@@ -10,14 +10,14 @@ These files are the public redacted edition. Original local evidence is backed u
 
 | Board / 榜单 | Scored rows / 有分行 | Unscored rows / 缺分行 |
 |---|---:|---:|
-| AA Intelligence | <!-- stat:scored_aa_intelligence_index -->191<!-- /stat --> / <!-- stat:points_total -->416<!-- /stat --> | <!-- stat:unscored_aa_intelligence_index -->225<!-- /stat --> |
-| AA-Omniscience v1.1 | <!-- stat:scored_aa_omniscience -->191<!-- /stat --> / <!-- stat:points_total -->416<!-- /stat --> | <!-- stat:unscored_aa_omniscience -->225<!-- /stat --> |
-| AA Coding Agent | <!-- stat:scored_aa_coding_agent_index -->138<!-- /stat --> / <!-- stat:points_total -->416<!-- /stat --> | <!-- stat:unscored_aa_coding_agent_index -->278<!-- /stat --> |
-| Code Arena | <!-- stat:scored_arena_code -->331<!-- /stat --> / <!-- stat:points_total -->416<!-- /stat --> | <!-- stat:unscored_arena_code -->85<!-- /stat --> |
-| Agent Arena | <!-- stat:scored_arena_agent_mode -->257<!-- /stat --> / <!-- stat:points_total -->416<!-- /stat --> | <!-- stat:unscored_arena_agent_mode -->159<!-- /stat --> |
-| Terminal-Bench 4.1 | <!-- stat:scored_terminal_bench_4 -->260<!-- /stat --> / <!-- stat:points_total -->416<!-- /stat --> | <!-- stat:unscored_terminal_bench_4 -->156<!-- /stat --> |
-| Terminal-Bench 4.1 (AA) | <!-- stat:scored_aa_terminal_bench_4 -->210<!-- /stat --> / <!-- stat:points_total -->416<!-- /stat --> | <!-- stat:unscored_aa_terminal_bench_4 -->206<!-- /stat --> |
-| FrontierCS 2 | <!-- stat:scored_frontier_cs_2 -->138<!-- /stat --> / <!-- stat:points_total -->416<!-- /stat --> | <!-- stat:unscored_frontier_cs_2 -->278<!-- /stat --> |
+| AA Intelligence | <!-- stat:scored_aa_intelligence_index -->130<!-- /stat --> / <!-- stat:points_total -->416<!-- /stat --> | <!-- stat:unscored_aa_intelligence_index -->286<!-- /stat --> |
+| AA-Omniscience v1.1 | <!-- stat:scored_aa_omniscience -->158<!-- /stat --> / <!-- stat:points_total -->416<!-- /stat --> | <!-- stat:unscored_aa_omniscience -->258<!-- /stat --> |
+| AA Coding Agent | <!-- stat:scored_aa_coding_agent_index -->141<!-- /stat --> / <!-- stat:points_total -->416<!-- /stat --> | <!-- stat:unscored_aa_coding_agent_index -->275<!-- /stat --> |
+| Code Arena | <!-- stat:scored_arena_code -->342<!-- /stat --> / <!-- stat:points_total -->416<!-- /stat --> | <!-- stat:unscored_arena_code -->74<!-- /stat --> |
+| Agent Arena | <!-- stat:scored_arena_agent_mode -->268<!-- /stat --> / <!-- stat:points_total -->416<!-- /stat --> | <!-- stat:unscored_arena_agent_mode -->148<!-- /stat --> |
+| Terminal-Bench 4.1 | <!-- stat:scored_terminal_bench_4 -->266<!-- /stat --> / <!-- stat:points_total -->416<!-- /stat --> | <!-- stat:unscored_terminal_bench_4 -->150<!-- /stat --> |
+| Terminal-Bench 4.1 (AA) | <!-- stat:scored_aa_terminal_bench_4 -->177<!-- /stat --> / <!-- stat:points_total -->416<!-- /stat --> | <!-- stat:unscored_aa_terminal_bench_4 -->239<!-- /stat --> |
+| FrontierCS 2 | <!-- stat:scored_frontier_cs_2 -->154<!-- /stat --> / <!-- stat:points_total -->416<!-- /stat --> | <!-- stat:unscored_frontier_cs_2 -->262<!-- /stat --> |
 | DeepSWE v1.1 | <!-- stat:scored_deepswe_1_1 -->218<!-- /stat --> / <!-- stat:points_total -->416<!-- /stat --> | <!-- stat:unscored_deepswe_1_1 -->198<!-- /stat --> |
 
 具体缺分模型以 [`points.csv`](../derived/points.csv) / [`points.json`](../derived/points.json) 的空分数字段为准；不为缺失模型补造分数。
