@@ -3,6 +3,19 @@
 本地 `AGENTS.md`（不入库）只放 Agent 工作流程；口径与规则见 [`CONVENTIONS.md`](CONVENTIONS.md)；本文件记录每条采用值的取舍（旧值 → 新值 → 依据 → 未采来源）。
 最权威的表述仍在 `scripts/build_adopted.py` 的 `decision_note` 和 `data/research/` 证据文件里；本文件是按时间的索引摘要。改数只能改 `build_adopted.py`，改完在这里同步记一笔。
 
+## 2026-12-20 · 采纳 2026-12-05 换池后 Google AI Ultra 5x / Ultra 20x × Gemini 4 Neon & Helium 本机全量实测（`round8`）
+
+- **发现 2026-12-05 额度换池（三账号同步重锚，Ultra 20x : Ultra 5x 回归精确 4.0×）**：审计维护者本机全部 6 个 Antigravity SQLite 数据根（`2026-12-05 13:51:55` → `2026-12-20 00:29:51 PT`，84,928 次 Gemini 调用，按 response ID 全局去重 0 重复，维护者确认纯本地订阅），结合服务端 HTTP 429 精确到秒的周重置倒计时、12-20 00:30 PT 面板截图与相隔 25.0 分钟的两次精确浮点 `usageLimits` 读数（00:04:45–51 → 00:29:45–51 PT）确认：
+  - 三个本地账号在 `2026-12-05 01:06–13:51 PT` 间同步重锚周重置点；换池后 Ultra 5x 周池由 `$536.15` 升至 **`$567.33/周`**（+5.8%），Ultra 20x 由 `$1,751.72` 跃升至 **`$2,285.53/周`**（+30.5%），两档整周比值由旧池 `3.27×` 精确回归 **`4.03×`**（同步 25 分钟零报错精确浮点增量比 **`3.96×`**）。
+  - 两档档内精确浮点增量验证 `Weekly : 5h` 均为精确 **`4.0000×`**（Ultra 5x `4.000000×`，Ultra 20x `3.999987×`）。因 12-05 前后属不同额度口径，新池不与 12-05 前 `#258` / `#263` / `round6` 样本混池，旧值保留作历史对照。
+- **更新 4 条 Google AI Ultra 采用行**（Neon 沿用 94% `geminiTokenMix` `$0.381/MTok`，Helium 沿用 90% `geminiHeliumTokenMix` `$0.2475/MTok`）：
+  - `google_ai_ultra_5x_us × gemini-4-neon`（`high`，跨 2 账号 4 段完成周窗 **352.39pp**，含 3 次 100pp HTTP 429 完整打空 + `round7 Sample C` 52.392972pp，总 worth `$1,999.23`，CV `1.6%` → **`$567.33/周`**）：56.29 → **59.56 亿/月**（`$0.01679/MTok`；并入 W3 进行中 `59.66 亿`、剔除报错调用 `58.73 亿` 留对照）。
+  - `google_ai_ultra_5x_us × gemini-4-helium`（`medium`，随 Ultra 5x 周池联动 + 双轮反事实核验：`round7 W2a` 90% Helium `$138.27/5h` 与 `round8` 25m 69.6% Helium 零报错增量 `$148.25/5h` / `$592.98/周`）：86.65 → **91.69 亿/月**（`$0.01091/MTok`）。
+  - `google_ai_ultra_20x_us × gemini-4-neon`（`medium → high`，连续两整周 100% HTTP 429 打空 **200pp**，54,207 次调用 / `127.3 亿` raw，W1 `$2,244.71` + W2 `$2,326.36` 差 3.6% → **`$2,285.53/周`**）：183.91 → **239.95 亿/月**（`$0.00833/MTok`；并入 W3 进行中 `238.99 亿`、剔除报错 `236.92 亿`、计入 W2 429 尾单 `240.66 亿` 留对照）。
+  - `google_ai_ultra_20x_us × gemini-4-helium`（`low → medium`，随 Ultra 20x 周池联动，并补齐本档直接 Helium 同池增量核验：25m 27.4% Helium 零报错增量扁平 1× 推 `$586.78/5h` / `$2,347.10/周`、完整 5h 24.4% Helium 推 `$2,358.95/周`，证伪 Neon 1:1 `$2,990.35/周` 与 `>200k` 2× `$2,855.99/周`）：283.11 → **369.38 亿/月**（`$0.00541/MTok`）。
+- **分会话长度缓存审计复核 `geminiHeliumTokenMix`（90%）**：全量 2,908 次 Helium 调用（`481.7M` raw）缓存占比 `90.50%`，在 `≥10M` raw（`90.89%` vs Neon `95.57%`）与 `≥80` 次长会话（`91.35%` vs Neon `95.82%`）中仍稳定低于 Neon ~4.5pp，确认 90% 负载档非短会话伪影。
+- **不改与勘误**：`google_ai_pro_us × gemini-4-neon`（9.23 亿，`medium`）与 `gemini-4-helium`（14.20 亿，`low`）因暂缺 12-05 后 Pro 新样本维持不动，仅同步更新 Pro Neon `decision_note` 对 Ultra 换池前后的比值说明；同步在 `local-samples-round7-2026-12-19.json` 补记 `method.accountIsolation` 勘误（`Sample C` 100% 纯净不变，更正此前对 CLI / 辅助 CLI profile 归属的注释）。证据：`data/research/local-samples-round8-2026-12-20.json`、`data/research/local-samples-round7-2026-12-19.json`。
+
 ## 2026-12-20 · 全量榜单刷新（AA Intelligence 升级至 v5.1，新增 Gemini 4 Helium / GLM-5.4 / MiniMax M4 / Ergo 1.0 / Inkling 2 Small 等上榜分）
 
 - **AA 全家桶整榜刷新至 2026-12-20（`scores-aa-round10-2026-12-20.json`）**：
