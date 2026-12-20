@@ -770,6 +770,7 @@ export function isCacheAdjustable(p: Point): boolean {
     p.workload === "standard" ||
     p.workload === "anthropic" ||
     p.workload === "gemini" ||
+    p.workload === "geminiHelium" ||
     p.workload === "lowCache"
   );
 }
@@ -782,6 +783,8 @@ export function baseTokenMix(
   if (p.workload === "standard") return conventions.standardTokenMix;
   if (p.workload === "gemini")
     return conventions.geminiTokenMix ?? conventions.lowCacheTokenMix;
+  if (p.workload === "geminiHelium")
+    return conventions.geminiHeliumTokenMix ?? conventions.geminiTokenMix ?? conventions.lowCacheTokenMix;
   if (p.workload === "lowCache") return conventions.lowCacheTokenMix;
   if (p.workload === "anthropic") {
     const m = conventions.anthropicTokenMix;
@@ -828,6 +831,25 @@ export function cacheScaleFactor(
   return b1 / b0;
 }
 
+function customBlendedUsdPerMtok(
+  p: Point,
+  conventions: SiteData["conventions"],
+  cacheRate: number,
+  outputShare: number,
+): number | null {
+  const lp = p.list_price;
+  if (!lp) return null;
+  const fresh =
+    p.workload === "anthropic" && p.vendor === "Anthropic"
+      ? lp.input * ANTHROPIC_CACHE_WRITE_FACTOR
+      : lp.input;
+  const next = customMixParts(cacheRate, outputShare);
+  const rate = lp.currency === "CNY" ? conventions.usdPerCny : 1;
+  const blended =
+    (next.cache * lp.cached + next.input * fresh + next.output * lp.output) / rate;
+  return blended > 0 ? blended : null;
+}
+
 /**
  * Return a copy of `data` whose workload-normalized points reflect `cacheRate`.
  * Metered APIs scale linearly with the new blended price; dollar/credit-pool
@@ -847,7 +869,20 @@ export function applyCacheRate(
     const factor = cacheScaleFactor(p, data.conventions, cacheRate);
     if (factor === null) return p;
     adjustedCount++;
-    if (Math.abs(factor - 1) < 1e-12) return p;
+    const base = baseTokenMix(p, data.conventions);
+    const customBlend =
+      p.list_blended_usd_per_mtok === null || !base
+        ? null
+        : customBlendedUsdPerMtok(p, data.conventions, cacheRate, base.output);
+    const nextListBlended =
+      p.list_blended_usd_per_mtok === null || customBlend === null
+        ? p.list_blended_usd_per_mtok
+        : Number(customBlend.toPrecision(6));
+    if (Math.abs(factor - 1) < 1e-12) {
+      return nextListBlended === p.list_blended_usd_per_mtok
+        ? p
+        : { ...p, list_blended_usd_per_mtok: nextListBlended };
+    }
     return {
       ...p,
       real_usd_per_mtok: Number((p.real_usd_per_mtok * factor).toPrecision(6)),
@@ -859,10 +894,7 @@ export function applyCacheRate(
         p.monthly_tokens === null
           ? null
           : Math.round(p.monthly_tokens / factor),
-      list_blended_usd_per_mtok:
-        p.list_blended_usd_per_mtok === null
-          ? null
-          : Number((p.list_blended_usd_per_mtok * factor).toPrecision(6)),
+      list_blended_usd_per_mtok: nextListBlended,
     };
   });
   return {
@@ -888,6 +920,12 @@ export function workloadLine(
     return zh
       ? `自定义缓存命中率：缓存读 ${pct(m.cache)} / ${isAnth ? "缓存写" : "输入"} ${pct(m.input)} / 输出 ${pct(m.output)}`
       : `Custom cache hit rate: ${pct(m.cache)} cache reads / ${pct(m.input)} ${isAnth ? "cache writes" : "input"} / ${pct(m.output)} output`;
+  }
+  if (p.workload === "geminiHelium" && conventions.geminiHeliumTokenMix) {
+    const m = conventions.geminiHeliumTokenMix;
+    return zh
+      ? `Gemini Helium 负载：缓存读 ${pct(m.cache)} / 输入 ${pct(m.input)} / 输出 ${pct(m.output)}`
+      : `Gemini Helium workload: ${pct(m.cache)} cache reads / ${pct(m.input)} input / ${pct(m.output)} output`;
   }
   if (p.workload === "gemini" && conventions.geminiTokenMix) {
     const m = conventions.geminiTokenMix;
