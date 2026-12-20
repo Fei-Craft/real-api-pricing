@@ -115,6 +115,7 @@ jobs:
 
       - name: Chart checks
         run: |
+          python scripts/checks/verify_build_html_escaping.py
           node scripts/checks/verify_configuration_html.cjs
           python scripts/checks/verify_fee_bands.py
           python scripts/checks/verify_chart_labels.py
