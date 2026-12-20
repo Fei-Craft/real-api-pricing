@@ -831,6 +831,25 @@ export function cacheScaleFactor(
   return b1 / b0;
 }
 
+function customBlendedUsdPerMtok(
+  p: Point,
+  conventions: SiteData["conventions"],
+  cacheRate: number,
+  outputShare: number,
+): number | null {
+  const lp = p.list_price;
+  if (!lp) return null;
+  const fresh =
+    p.workload === "anthropic" && p.vendor === "Anthropic"
+      ? lp.input * ANTHROPIC_CACHE_WRITE_FACTOR
+      : lp.input;
+  const next = customMixParts(cacheRate, outputShare);
+  const rate = lp.currency === "CNY" ? conventions.usdPerCny : 1;
+  const blended =
+    (next.cache * lp.cached + next.input * fresh + next.output * lp.output) / rate;
+  return blended > 0 ? blended : null;
+}
+
 /**
  * Return a copy of `data` whose workload-normalized points reflect `cacheRate`.
  * Metered APIs scale linearly with the new blended price; dollar/credit-pool
@@ -850,7 +869,20 @@ export function applyCacheRate(
     const factor = cacheScaleFactor(p, data.conventions, cacheRate);
     if (factor === null) return p;
     adjustedCount++;
-    if (Math.abs(factor - 1) < 1e-12) return p;
+    const base = baseTokenMix(p, data.conventions);
+    const customBlend =
+      p.list_blended_usd_per_mtok === null || !base
+        ? null
+        : customBlendedUsdPerMtok(p, data.conventions, cacheRate, base.output);
+    const nextListBlended =
+      p.list_blended_usd_per_mtok === null || customBlend === null
+        ? p.list_blended_usd_per_mtok
+        : Number(customBlend.toPrecision(6));
+    if (Math.abs(factor - 1) < 1e-12) {
+      return nextListBlended === p.list_blended_usd_per_mtok
+        ? p
+        : { ...p, list_blended_usd_per_mtok: nextListBlended };
+    }
     return {
       ...p,
       real_usd_per_mtok: Number((p.real_usd_per_mtok * factor).toPrecision(6)),
@@ -862,10 +894,7 @@ export function applyCacheRate(
         p.monthly_tokens === null
           ? null
           : Math.round(p.monthly_tokens / factor),
-      list_blended_usd_per_mtok:
-        p.list_blended_usd_per_mtok === null
-          ? null
-          : Number((p.list_blended_usd_per_mtok * factor).toPrecision(6)),
+      list_blended_usd_per_mtok: nextListBlended,
     };
   });
   return {

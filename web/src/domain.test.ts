@@ -173,12 +173,13 @@ test("Gemini Helium workload line applies independent 90% cache mix", () => {
   assert.ok(ultraHelium?.list_price);
   assert.ok(ultra20Helium.list_price);
 
-  // At 90% cache (baseline), Helium points stay unchanged.
+  // At 90% cache (baseline), Helium allowance/price stay unchanged while custom blend reflects 90%.
   assert.equal(cacheScaleFactor(proHelium, data.conventions, 0.9), 1);
   const at90 = applyCacheRate(data, 0.9);
   const proAt90 = at90.data.points.find((q) => q.id === proHelium.id)!;
   assert.equal(proAt90.monthly_yi, proHelium.monthly_yi);
   assert.equal(proAt90.real_usd_per_mtok, proHelium.real_usd_per_mtok);
+  assert.equal(proAt90.list_blended_usd_per_mtok, 0.2475);
 
   // At 80% cache (80/19.5/0.5), blended rate rises $0.2475 -> $0.39/MTok.
   const expectedFactor = 0.39 / 0.2475;
@@ -190,6 +191,7 @@ test("Gemini Helium workload line applies independent 90% cache mix", () => {
   assert.ok(
     Math.abs(proAt80.real_usd_per_mtok - proHelium.real_usd_per_mtok * expectedFactor) < 1e-6,
   );
+  assert.equal(proAt80.list_blended_usd_per_mtok, 0.39);
 });
 test("Monthly fee bands have exact non-overlapping boundaries and preserve all eligible allowances", () => {
   for (const [fee, expected] of [
