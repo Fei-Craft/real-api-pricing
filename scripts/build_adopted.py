@@ -434,11 +434,17 @@ def worth_usd(seg: dict, price: tuple) -> float:
     return (seg["cache_read"] * price[0] + seg["input"] * price[1] + seg["output"] * price[2]) / 1e6
 
 
-# GPT-6.3 Astra Plus 本机实测主段（2026-12-17 round1）：基线面板已用 3%（2026-12-12 08:36 PST）
-#   → 2026-12-14T12:02Z 日志周快照已用 29%，Δ26pp 同窗；段内 gpt-6.3-astra 289 次调用单列明细。
-#   auto-review 93 次与 gpt-6.2-sol 15 次在段内但不入分子（主值为下界）；纯 6.3 子段 Δ7pp 冲突留档不采。
+# GPT-6.3 Astra Plus 本机实测三段合并（2026-12-19 round3，跨两个独立周窗按百分点加权合计 43pp）：
+#   1) R1 S1（2026-12-12~12-14，26pp，周 3%→29%，289 次 6.3 调用，混有少量 auto-review/6.2-sol 不入分子）
+#   2) R3 Wave A（2026-12-19 11:44–11:52Z，9pp，周 46%→55% / 5h 0%→58%，88 次纯 6.3，含 2 次已证实计费的压缩调用）
+#   3) R3 Wave B2（2026-12-19 16:34–16:41Z，8pp，周 62%→70% / 5h 0%→56%，104 次纯 6.3；中间 +7pp 面外跳升已剥离）
 GPT63_PLUS_SEGMENT = {"cache_read": 49_273_472, "input": 1_021_483, "output": 101_100}
 GPT63_PLUS_SEGMENT_PP = 26
+GPT63_PLUS_R3_WAVE_A = {"cache_read": 10_250_095, "input": 615_612, "output": 38_642}
+GPT63_PLUS_R3_WAVE_A_PP = 9
+GPT63_PLUS_R3_WAVE_B2 = {"cache_read": 9_822_942, "input": 582_219, "output": 34_808}
+GPT63_PLUS_R3_WAVE_B2_PP = 8
+GPT63_PLUS_POOLED_PP = GPT63_PLUS_SEGMENT_PP + GPT63_PLUS_R3_WAVE_A_PP + GPT63_PLUS_R3_WAVE_B2_PP
 
 
 def gpt63_plus_round1_monthly_yi() -> float:
@@ -446,7 +452,19 @@ def gpt63_plus_round1_monthly_yi() -> float:
                  * MONTH_WEEKS / blended(*GPT63_ASTRA_LIST) / 100, 2)
 
 
+def gpt63_plus_round3_worth_usd() -> float:
+    return (worth_usd(GPT63_PLUS_SEGMENT, GPT63_ASTRA_LIST)
+            + worth_usd(GPT63_PLUS_R3_WAVE_A, GPT63_ASTRA_LIST)
+            + worth_usd(GPT63_PLUS_R3_WAVE_B2, GPT63_ASTRA_LIST))
+
+
+def gpt63_plus_round3_monthly_yi() -> float:
+    return round(gpt63_plus_round3_worth_usd() / (GPT63_PLUS_POOLED_PP / 100)
+                 * MONTH_WEEKS / blended(*GPT63_ASTRA_LIST) / 100, 2)
+
+
 assert gpt63_plus_round1_monthly_yi() == 6.23
+assert gpt63_plus_round3_monthly_yi() == 6.19
 
 
 # Grok 4.6 周池（折算口径）：(V2EX worth $71.909 + #56 worth $141.54) ÷293pp ×100 = 周 $72.85 ÷ $0.565
@@ -1816,7 +1834,7 @@ SUBS = [
     # Pro20x Astra —— round12 因三源分歧2.7×暂不挂点；round13 维护者转交的同框批次（g5a/g8）+ sdmat 使 8 亿簇达 5 条独立来源，裁决收敛
     ("chatgpt_pro_20x", "ChatGPT Pro 20x", 200, "USD", "gpt-6-astra", CHATGPT_PRO20X_ASTRA_MONTHLY_YI, "medium", "8条实测源加权：Observatory 8.53、round10截图13.8、round13同框7.52、round14维护者面板10.0、msg7086 8.07、round14图4(2/3周)8.18、图2自述9.25、图3后台10.3亿/周；chatgpt-astra-round12/13/14", f"新增{CHATGPT_PRO20X_ASTRA_MONTHLY_YI:g}亿：周池{CHATGPT_PRO20X_ASTRA_WEEK_YI:g}亿×{MONTH_WEEKS:g}周——实测源按验证等级加权（面板同框/维护者面板/连续序列×3、自述份额×2、社区口述×1），round10的10%与档位经确认由不采改为入权；round14新口径：周池≈$1200~1500 list-worth（Astra），同池Sol $2200~2500，内部计权对Astra惩罚~1.9×；维护者自测≈32亿/月与lichengzhe网关21~23亿按裁定不入权，纯口述与仅下限源不进均值；隐含权重≈{CHATGPT_PRO20X_SOL_MONTHLY_YI/4/CHATGPT_PRO20X_ASTRA_WEEK_YI:.2f}×Sol；同源真实测量仍散布6.8~15.6亿/周，账号间池子可能本就不同，此值为加权中心而非普适常数；未折算：八源加权、多数来源无 token 分项"),
     # GPT-6.3 Astra（2026-12-11 发布）—— X @leo114119 推文汇总四档周 worth，按官方标价（与 6.2 同价）标准档折算；官方称用量为 6.2 的 3 倍
-    ("chatgpt_plus", "ChatGPT Plus", 20, "USD", "gpt-6.3-astra", gpt63_plus_round1_monthly_yi(), "low", "维护者本机 Codex 基线+日志实测：基线 2026-12-12 08:36 PST 周剩余 97%（codex-plus-baseline-before-gpt63-astra-2026-12-12.json），段内 gpt-6.3-astra 289 次调用单列明细，终点以 2026-12-14 日志周快照已用 29% 闭合（Δ26pp，同窗）；chatgpt-gpt63astra-plus-round1-2026-12-17.json", f"5.58→{gpt63_plus_round1_monthly_yi():g}亿（2026-12-17 本机实测替换推文折算，标准档，low）：段 worth ${worth_usd(GPT63_PLUS_SEGMENT, GPT63_ASTRA_LIST):.4f}（cache_read 49.27M×$0.4＋uncached 1.02M×$8＋output 0.101M×$40，289 次调用）÷26pp（基线已用 3%→12-14 快照已用 29%）×{MONTH_WEEKS:g}周＝月 ${worth_usd(GPT63_PLUS_SEGMENT, GPT63_ASTRA_LIST) / (GPT63_PLUS_SEGMENT_PP / 100) * MONTH_WEEKS:.2f} ÷ 标准混合价 ${blended(*GPT63_ASTRA_LIST):.3f}/MTok＝{gpt63_plus_round1_monthly_yi():g}亿（Δ 取整区间 25–27pp 对应 6.00–6.48亿）；raw 口径 7.75亿留作对照；段内 codex-auto-review 93 次与 gpt-6.2-sol 15 次未计入分子（按各自标价计入约 7.36亿作上限）；12-15 纯 6.3 子段 Δ7pp 折算 2.87亿与主段冲突超 2 倍，疑快照滞后或面外消耗，不采留档；周窗已于 12-17 重置，终点截图 86% 剩余为新窗（6.2-sol 消耗），原基线 Δ11 作废 → low"),
+    ("chatgpt_plus", "ChatGPT Plus", 20, "USD", "gpt-6.3-astra", gpt63_plus_round3_monthly_yi(), "medium", "维护者本机 Codex 三段实测按百分点加权合并（共 43pp、481 次 gpt-6.3-astra 调用，跨两个独立周窗）：(1) R1 主段 S1（2026-12-12~12-14，26pp，289 次，worth $31.9253）；(2) R3 Wave A（2026-12-19 11:44–11:52Z，9pp，88 次纯 6.3，worth $10.5706）；(3) R3 Wave B2（2026-12-19 16:34–16:41Z，8pp，104 次纯 6.3，worth $9.9792）；codex-plus-baseline-before-gpt63-astra-2026-12-12.json；chatgpt-gpt63astra-plus-round1-2026-12-17.json；chatgpt-gpt63astra-plus-round3-2026-12-19.json", f"6.23→{gpt63_plus_round3_monthly_yi():g}亿（2026-12-19 并入两段纯 6.3 实测至 43pp，标准档，low→medium；此前 5.58→6.23亿）：三段按百分点合池，总 worth ${gpt63_plus_round3_worth_usd():.4f}（R1 S1 26pp $31.9253→周 $122.79；Wave A 9pp $10.5706→周 $117.45；Wave B2 8pp $9.9792→周 $124.74）÷{GPT63_PLUS_POOLED_PP}pp＝周 ${gpt63_plus_round3_worth_usd() / (GPT63_PLUS_POOLED_PP / 100):.2f}×{MONTH_WEEKS:g}周＝月 ${gpt63_plus_round3_worth_usd() / (GPT63_PLUS_POOLED_PP / 100) * MONTH_WEEKS:.2f} ÷ 标准混合价 ${blended(*GPT63_ASTRA_LIST):.3f}/MTok＝{gpt63_plus_round3_monthly_yi():g}亿（合并 Δ±1pp 区间 6.05–6.34亿，最坏 ±3pp 5.79–6.66亿；raw 口径 6.67亿留作对照；段间 CV 3.10%，合并命中率 96.90% 近标准档）。12-19 中间 11:52–16:34Z 面外跳升 +7pp（55%→62%）已剥离不入；Wave A 两笔压缩调用（$0.7269）经 5h 曲线核验确已计费，剔除敏感性 6.11亿，末尾两笔滞后高输出敏感性 6.12亿；仅 12-19 纯 6.3（17pp）6.14亿；R1 S1 计入他模型上限 6.88亿；R1 的 12-15 Δ7pp 离群（2.87亿）不采。跨命中率验证（97.97% vs 94.37%）：raw tok/pp 差 35%，但 list-worth/pp 仅差 1.6%（$1.228 vs $1.209），支持按标价扣池；纯 6.3 周/5h 比 6.71×（5h 池 ≈$18.03）。跨两周窗 43pp 收敛（CV 3.10%）→ medium，单账号无 100pp 截屏且 R1 S1 含少量他模型故不升 high。Pro 三档推文折算不变。"),
     ("chatgpt_pro_10x", "ChatGPT Pro 10x", 100, "USD", "gpt-6.3-astra", gpt63_astra_monthly_yi("chatgpt_pro_10x"), "low", "X @leo114119 推文截图（维护者提供，2026-12-11）：GPT-6.3 Astra Pro 100（$100 档，图条 10x Plus）周额度 $1,100–$1,200（实测锚点 4% ≈ $44），帖主折算 14–15.5 亿 token/周；官方标价同 Plus 行；gpt-63-astra-quotas-round1-2026-12-11.json", f"新增{gpt63_astra_monthly_yi('chatgpt_pro_10x'):g}亿（2026-12-11，标准档，low）：周 worth 区间 $1,100–$1,200 取中点 $1,150×{MONTH_WEEKS:g}周＝月 $4,600 ÷ GPT-6.3 Astra 标准负载混合价 ${blended(*GPT63_ASTRA_LIST):.3f}/MTok＝{gpt63_astra_monthly_yi('chatgpt_pro_10x'):g}亿（区间 {gpt63_astra_monthly_yi('chatgpt_pro_10x', 1100):g}–{gpt63_astra_monthly_yi('chatgpt_pro_10x', 1200):g}亿，只来自周 worth 读数区间）；帖主 raw 口径月 56–62 亿留作对照；锚点 $44/$1,100＝恰 4.0%；无面板截图与 token 分项、单一推文汇总 → low"),
     ("chatgpt_pro_20x", "ChatGPT Pro 20x", 200, "USD", "gpt-6.3-astra", gpt63_astra_monthly_yi("chatgpt_pro_20x"), "low", "X @leo114119 推文截图（维护者提供，2026-12-11）：GPT-6.3 Astra Pro 200（$200 档，图条 20x Plus）周额度 ≈$2,500（实测锚点：开 40 个子代理烧 $500 掉 20% 周限），帖主折算约 32 亿 token/周；官方标价同 Plus 行；gpt-63-astra-quotas-round1-2026-12-11.json", f"新增{gpt63_astra_monthly_yi('chatgpt_pro_20x'):g}亿（2026-12-11，标准档，low）：周 worth $2,500×{MONTH_WEEKS:g}周＝月 $10,000 ÷ GPT-6.3 Astra 标准负载混合价 ${blended(*GPT63_ASTRA_LIST):.3f}/MTok＝{gpt63_astra_monthly_yi('chatgpt_pro_20x'):g}亿，月杠杆 50x；帖主 raw 口径约 32 亿/周（月 128 亿）留作对照，差约 0.9%；实测周 worth 为 Plus 的 22.73 倍，高于图条名义 20x 约 14%；锚点 $500/$2,500＝恰 20.0%；无面板截图与 token 分项、单一推文汇总 → low"),
     ("chatgpt_pro_50x", "ChatGPT Pro 50x", 500, "USD", "gpt-6.3-astra", gpt63_astra_monthly_yi("chatgpt_pro_50x"), "low", "X @leo114119 推文截图（维护者提供，2026-12-11）：GPT-6.3 Astra Pro 500（$500 档，图条 50x Plus）仅按官方 50x 额度倍率推算，周 worth $5,500–$6,250；71–80 亿 token/周（帖主自标按倍率推算，非实测）；官方标价同 Plus 行；gpt-63-astra-quotas-round1-2026-12-11.json", f"新增{gpt63_astra_monthly_yi('chatgpt_pro_50x'):g}亿（2026-12-11，标准档，low，派生）：周 worth 推算区间 $5,500–$6,250 取中点 $5,875×{MONTH_WEEKS:g}周＝月 $23,500 ÷ GPT-6.3 Astra 标准负载混合价 ${blended(*GPT63_ASTRA_LIST):.3f}/MTok＝{gpt63_astra_monthly_yi('chatgpt_pro_50x'):g}亿（区间 {gpt63_astra_monthly_yi('chatgpt_pro_50x', 5500):g}–{gpt63_astra_monthly_yi('chatgpt_pro_50x', 6250):g}亿）；帖主 raw 口径月 284–320 亿留作对照；本行只按帖主 50x 倍率区间折算，不依赖官方用量为 6.2 的 3 倍的说法；$500 价档超出当前费用带上限 $300，仅全量收录；非实测、帖主自标推算 → low"),
@@ -2215,7 +2233,7 @@ DATA_DATES = {
     ("chatgpt_plus", "gpt-6-luna"): ("2026-09-27~2026-09-28", "sample"),
     ("chatgpt_plus", "gpt-6.1-sol"): ("2026-11-09", "sample"),
     ("chatgpt_pro_20x", "gpt-6-astra"): ("2026-09-07~2026-09-21", "sample"),
-    ("chatgpt_plus", "gpt-6.3-astra"): ("2026-12-12~2026-12-14", "sample"),
+    ("chatgpt_plus", "gpt-6.3-astra"): ("2026-12-12~2026-12-19", "sample"),
     ("chatgpt_pro_10x", "gpt-6.3-astra"): ("2026-12-11", "sample"),
     ("chatgpt_pro_20x", "gpt-6.3-astra"): ("2026-12-11", "sample"),
     ("chatgpt_pro_50x", "gpt-6.3-astra"): ("2026-12-11", "derived",
