@@ -74,7 +74,8 @@ const EFFORT_ORDER=["max","xhigh","high","medium","low","none","thinking"];
 function syncEffortOptions(){
   const vals=[...new Set(DATA.configuration_points.filter(c=>c.board===sel.value&&c.reasoning_effort).map(c=>c.reasoning_effort))];
   vals.sort((a,b)=>{const i=EFFORT_ORDER.indexOf(a),j=EFFORT_ORDER.indexOf(b);return(i<0?99:i)-(j<0?99:j)||a.localeCompare(b);});
-  effortSel.innerHTML='<option value="best">最高分档（默认）</option>'+vals.map(v=>`<option value="${v}">${v}</option>`).join("");
+  const opts=[["best","最高分档（默认）"],...vals.map(v=>[v,v])].map(([v,t])=>{const o=document.createElement("option");o.value=v;o.textContent=t;return o;});
+  effortSel.replaceChildren(...opts);
 }
 document.getElementById("mix").textContent="缓存读取 "+(DATA.mix.cache*100).toFixed(1)+"% / 普通输入 "+(DATA.mix.input*100).toFixed(2)+"% / 输出 "+(DATA.mix.output*100).toFixed(2)+"%";
 
@@ -82,16 +83,16 @@ function pareto(pts,yk){let best=-Infinity,f=[];for(const p of [...pts].sort((a,
 function fmt(v){return v==null?"—":v;}
 function hover(p,yk,vk){
   const board=yk.replace(/__score$/, ""),field=k=>p[board+"__"+k];
-  const price=p.unmetered?`$${p.price_usd} ÷ 无界（${promoText(p)}）→ ≈$0 促销价，非永久口径`:p.billing==="metered"?"按量 API（标价 × 项目标准负载）":p.local_price?`${p.local_price} / 国际 $${p.price_usd} ÷ ${p.monthly_yi} 亿 token`:`$${p.price_usd} ÷ ${p.monthly_yi} 亿 token`;
-  return `<b>${p.label}</b><br>真实单价 <b>${priceLabel(p.real_usd_per_mtok)}/MTok</b><br>${price}`
-   +(p.d!=null?`<br>标价混合 $${p.list_blended_usd_per_mtok}/MTok → d = ${(p.d*100).toFixed(1)}%`:"")
-   +`<br>Y：${fmt(p[yk])}（${escapeHtml(locVariant(fmt(p[vk])))}）`
-   +`<br>Harness：${escapeHtml(fmt(field("agent_harness")))} · effort：${fmt(field("reasoning_effort"))}`
-   +`<br>分数区间：${fmt(field("score_low"))} ～ ${fmt(field("score_high"))}`
-   +`<br>来源任务成本（非订阅）：mean $${fmt(field("mean_cost_usd_per_task"))} / median $${fmt(field("median_cost_usd_per_task"))}`
-   +`<br>映射：${field("mapping_kind")} [${field("mapping_confidence")}] · ${escapeHtml(fmt(field("mapping_note")))}`
+  const price=p.unmetered?`$${escapeHtml(p.price_usd)} ÷ 无界（${escapeHtml(promoText(p))}）→ ≈$0 促销价，非永久口径`:p.billing==="metered"?"按量 API（标价 × 项目标准负载）":p.local_price?`${escapeHtml(p.local_price)} / 国际 $${escapeHtml(p.price_usd)} ÷ ${escapeHtml(p.monthly_yi)} 亿 token`:`$${escapeHtml(p.price_usd)} ÷ ${escapeHtml(p.monthly_yi)} 亿 token`;
+  return `<b>${escapeHtml(p.label)}</b><br>真实单价 <b>${escapeHtml(priceLabel(p.real_usd_per_mtok))}/MTok</b><br>${price}`
+   +(p.d!=null?`<br>标价混合 $${escapeHtml(p.list_blended_usd_per_mtok)}/MTok → d = ${(p.d*100).toFixed(1)}%`:"")
+   +`<br>Y：${escapeHtml(fmt(p[yk]))}（${escapeHtml(locVariant(fmt(p[vk])))}）`
+   +`<br>Harness：${escapeHtml(fmt(field("agent_harness")))} · effort：${escapeHtml(fmt(field("reasoning_effort")))}`
+   +`<br>分数区间：${escapeHtml(fmt(field("score_low")))} ～ ${escapeHtml(fmt(field("score_high")))}`
+   +`<br>来源任务成本（非订阅）：mean $${escapeHtml(fmt(field("mean_cost_usd_per_task")))} / median $${escapeHtml(fmt(field("median_cost_usd_per_task")))}`
+   +`<br>映射：${escapeHtml(fmt(field("mapping_kind")))} [${escapeHtml(fmt(field("mapping_confidence")))}] · ${escapeHtml(fmt(field("mapping_note")))}`
    +`<br>分数来源：${escapeHtml(fmt(field("source")))}`
-   +`<br>额度置信度 ${p.confidence} · ${p.source}`+(p.note?`<br><i>${p.note}</i>`:"")+"<extra></extra>";
+   +`<br>额度置信度 ${escapeHtml(fmt(p.confidence))} · ${escapeHtml(fmt(p.source))}`+(p.note?`<br><i>${escapeHtml(p.note)}</i>`:"")+"<extra></extra>";
 }
 // 同位置的点合并成一个，标签用 / 连接
 function mergeSame(pts,yk,vk){
@@ -186,7 +187,18 @@ function draw(){
     legend:{orientation:"h",y:1.07,x:0,font:{size:11},traceorder:"normal"},margin,paper_bgcolor:"#fff",plot_bgcolor:"#fff",font:{family:'Segoe UI, Microsoft YaHei, sans-serif',size:11,color:"#666"},hovermode:"closest",hoverlabel:{align:"left",bgcolor:"#fff",font:{size:12}}};
   Plotly.react("chart",traces,layout,{responsive:true,displaylogo:false,toImageButtonOptions:{format:"svg",filename:"帕累托_"+board}});
   document.getElementById("stats").textContent=`${subs.length} 个订阅位置 · ${met.length} 个 API 位置 · ${front.length} 个前沿位置`;
-  document.getElementById("front-details").innerHTML="<table><thead><tr><th>模型 · 套餐</th><th>评测配置</th><th>Harness</th><th>Effort</th><th>$/MTok</th><th>分数</th><th>额度置信度</th><th>映射</th></tr></thead><tbody>"+front.flatMap(p=>p.members).map(p=>`<tr><td>${escapeHtml(p.label)}</td><td>${escapeHtml(fmt(p[vk]))}</td><td>${escapeHtml(fmt(p[board+"__agent_harness"]))}</td><td>${escapeHtml(fmt(p[board+"__reasoning_effort"]))}</td><td>${priceLabel(p.real_usd_per_mtok)}</td><td>${p[yk]}</td><td>${p.confidence}</td><td>${p[board+"__mapping_kind"]}</td></tr>`).join("")+"</tbody></table>";
+  const tbl=document.createElement("table"),thead=document.createElement("thead"),hr=document.createElement("tr"),tbody=document.createElement("tbody");
+  for(const h of ["模型 · 套餐","评测配置","Harness","Effort","$/MTok","分数","额度置信度","映射"]){const th=document.createElement("th");th.textContent=h;hr.appendChild(th);}
+  thead.appendChild(hr);tbl.appendChild(thead);
+  for(const p of front.flatMap(p=>p.members)){
+    const tr=document.createElement("tr");
+    for(const v of [p.label,fmt(p[vk]),fmt(p[board+"__agent_harness"]),fmt(p[board+"__reasoning_effort"]),priceLabel(p.real_usd_per_mtok),fmt(p[yk]),fmt(p.confidence),fmt(p[board+"__mapping_kind"])]){
+      const td=document.createElement("td");td.textContent=String(v);tr.appendChild(td);
+    }
+    tbody.appendChild(tr);
+  }
+  tbl.appendChild(tbody);
+  document.getElementById("front-details").replaceChildren(tbl);
   const missing=[...new Set(DATA.points.filter(p=>(tier==="full"||p.tier==="main")&&(p[yk]==null||(effortV!=="best"&&!DATA.configuration_points.some(c=>c.point_id===p.id&&c.board===board&&c.reasoning_effort===effortV)))).map(p=>p.model_display))];
   document.getElementById("unscored").textContent="订阅与按量API共同参与当前范围的帕累托前沿。"+(effortV!=="best"?"无该 effort 档分数":"无榜单分数")+"未纳入："+(missing.join(" / ")||"无")+"。分数取对应模型或服务变体的已存档结果；连线仅为视觉引导，中间位置不代表可购方案。";
 }

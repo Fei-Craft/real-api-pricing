@@ -6,18 +6,66 @@ const assert = require('node:assert/strict');
 const root = path.resolve(__dirname, '../..');
 const html = fs.readFileSync(path.join(root, '_build/帕累托交互图.html'), 'utf8');
 const script = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]).join('\n');
+const escHtml = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function createNode(tag, opts = {}) {
+  const node = {
+    tagName: String(tag || 'div').toLowerCase(),
+    value: opts.value || '',
+    checked: opts.checked ?? true,
+    clientWidth: opts.clientWidth ?? 1400,
+    clientHeight: opts.clientHeight ?? 800,
+    children: [],
+    _textContent: '',
+    _rawInnerHTML: null,
+    addEventListener() {},
+    appendChild(child) {
+      this._rawInnerHTML = null;
+      this.children.push(child);
+      if (this.tagName === 'select' && !this.value && child.value != null) this.value = child.value;
+      return child;
+    },
+    replaceChildren(...nodes) {
+      this._rawInnerHTML = null;
+      this.children = [...nodes];
+      if (this.tagName === 'select') this.value = nodes[0]?.value ?? '';
+    },
+    get textContent() {
+      return this.children.length ? this.children.map(c => c.textContent).join('') : this._textContent;
+    },
+    set textContent(v) {
+      this._rawInnerHTML = null;
+      this.children = [];
+      this._textContent = v == null ? '' : String(v);
+    },
+    get innerHTML() {
+      if (this._rawInnerHTML !== null) return this._rawInnerHTML;
+      if (!this.children.length) return escHtml(this._textContent);
+      return this.children.map(c => {
+        const attrs = c.tagName === 'option' && c.value !== '' ? ` value="${escHtml(c.value)}"` : '';
+        return `<${c.tagName}${attrs}>${c.innerHTML}</${c.tagName}>`;
+      }).join('');
+    },
+    set innerHTML(v) {
+      this.children = [];
+      this._textContent = '';
+      this._rawInnerHTML = String(v);
+    },
+  };
+  return node;
+}
 const elements = new Map();
 function element(id) {
-  if (!elements.has(id)) elements.set(id, {
-    value: ({tier:'full', configuration:'all', labels:'front'})[id] || '',
-    checked: true, clientWidth: 1400, clientHeight: 800,
-    addEventListener() {}, appendChild(child) { if (!this.value) this.value = child.value; },
-  });
+  if (!elements.has(id)) {
+    const tag = ({board:'select', effort:'select', tier:'select', configuration:'select', labels:'select'})[id] || 'div';
+    elements.set(id, createNode(tag, {
+      value: ({tier:'full', configuration:'all', labels:'front'})[id] || '',
+    }));
+  }
   return elements.get(id);
 }
 let render;
 const context = vm.createContext({
-  document: {getElementById:element, createElement:()=>({})},
+  document: {getElementById:element, createElement:tag=>createNode(tag)},
   window: {addEventListener() {}}, setTimeout, clearTimeout,
   Plotly: {react: (id,traces,layout) => { render = {traces,layout}; }},
 });
@@ -57,4 +105,39 @@ vm.runInContext('draw()', context);
   assert(!hover.includes('Claude Code - Opus 5 (max)'), 'high effort drops max-only models');
 }
 element('effort').value = '';
-console.log(`PASS: all ${Object.keys(summary.boards).length} boards render every configuration and summary; mapping/cost details, effort filter and API toggle verified`);
+// Regression check: untrusted HTML in dataset fields must not reach DOM or hovertemplate unescaped.
+{
+  const RAW_MARKER = '<b data-marker="1">marker</b>';
+  const PAYLOAD = '">' + RAW_MARKER;
+  const ESCAPED_MARKER = escHtml(RAW_MARKER);
+  const board = 'terminal_bench_4';
+  element('board').value = board;
+  element('configuration').value = 'summary';
+  element('effort').value = 'best';
+  vm.runInContext(`(() => {
+    const board = ${JSON.stringify(board)};
+    const yk = board + '__score';
+    const payload = ${JSON.stringify(PAYLOAD)};
+    const top = DATA.points
+      .filter(p => p[yk] != null && (p.real_usd_per_mtok > 0 || p.unmetered))
+      .sort((a, b) => b[yk] - a[yk] || a.real_usd_per_mtok - b.real_usd_per_mtok)[0];
+    top.confidence = payload;
+    top.note = payload;
+    top[board + '__reasoning_effort'] = payload;
+    top[board + '__mapping_kind'] = payload;
+    const cfg = DATA.configuration_points.find(c => c.board === board);
+    cfg.reasoning_effort = payload;
+    syncEffortOptions();
+    draw();
+  })()`, context);
+  const effortEl = element('effort');
+  const frontDetailsEl = element('front-details');
+  const hoverAll = render.traces.flatMap(t => t.hovertemplate || []).join('\n');
+  assert(!effortEl.innerHTML.includes(RAW_MARKER), 'effort selector must not contain raw HTML');
+  assert(!frontDetailsEl.innerHTML.includes(RAW_MARKER), 'front-details must not contain raw HTML');
+  assert(!hoverAll.includes(RAW_MARKER), 'hovertemplate must not contain raw HTML');
+  assert(effortEl.innerHTML.includes(ESCAPED_MARKER), 'effort selector should preserve escaped text');
+  assert(frontDetailsEl.innerHTML.includes(ESCAPED_MARKER), 'front-details should preserve escaped text');
+  assert(hoverAll.includes(ESCAPED_MARKER), 'hovertemplate should preserve escaped text');
+}
+console.log(`PASS: all ${Object.keys(summary.boards).length} boards render every configuration and summary; mapping/cost details, effort filter, API toggle and HTML escaping verified`);
