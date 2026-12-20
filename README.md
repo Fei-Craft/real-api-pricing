@@ -103,7 +103,7 @@ Agent Arena Overall (snapshot 2026-12-18). Uses the Agent Arena Index adopted on
 
 ![Terminal-Bench 4.1](charts/en/pareto/pareto-terminal-bench-4.svg)
 
-The official 66-task Terminal-Bench 4.1 leaderboard hosted by Stanford, Harbor and the Laude Institute (snapshot 2026-12-18), with all <!-- stat:configs_terminal_bench_4 -->68<!-- /stat --> published configurations.
+The official 66-task Terminal-Bench 4.1 leaderboard hosted by Stanford, Harbor and the Laude Institute (snapshot 2026-12-18), with all <!-- stat:configs_terminal_bench_4 -->74<!-- /stat --> published configurations.
 
 ### Terminal-Bench 4.1 (AA)
 
@@ -119,7 +119,7 @@ The same 66 Terminal-Bench 4.1 tasks run by Artificial Analysis on its own harne
 
 ![FrontierCS 2](charts/en/pareto/pareto-frontier-cs-2.svg)
 
-UC Berkeley BAIR's 48-task computer science R&D benchmark (snapshot 2026-12-19), with all <!-- stat:configs_frontier_cs_2 -->25<!-- /stat --> published model × harness configurations. Uses the headline FrontierCS Capabilities Index (FCI); pass rates and per-run costs are preserved in the configuration archive.
+UC Berkeley BAIR's 48-task computer science R&D benchmark (snapshot 2026-12-19), with all <!-- stat:configs_frontier_cs_2 -->30<!-- /stat --> published model × harness configurations. Uses the headline FrontierCS Capabilities Index (FCI); pass rates and per-run costs are preserved in the configuration archive.
 
 ### DeepSWE v1.1
 
@@ -168,21 +168,21 @@ Chinese charts count tokens in 亿 (100 million): 77.37 亿 = 7.737 billion.
 
 | Leaderboard | Scored points |
 |---|---:|
-| AA Intelligence | <!-- stat:scored_aa_intelligence_index -->191<!-- /stat --> |
-| AA-Omniscience v1.1 | <!-- stat:scored_aa_omniscience -->191<!-- /stat --> |
-| AA Coding Agent | <!-- stat:scored_aa_coding_agent_index -->138<!-- /stat --> |
-| Code Arena | <!-- stat:scored_arena_code -->331<!-- /stat --> |
-| Agent Arena | <!-- stat:scored_arena_agent_mode -->257<!-- /stat --> |
-| Terminal-Bench 4.1 | <!-- stat:scored_terminal_bench_4 -->260<!-- /stat --> |
-| Terminal-Bench 4.1 (AA) | <!-- stat:scored_aa_terminal_bench_4 -->210<!-- /stat --> |
-| FrontierCS 2 | <!-- stat:scored_frontier_cs_2 -->138<!-- /stat --> |
+| AA Intelligence | <!-- stat:scored_aa_intelligence_index -->130<!-- /stat --> |
+| AA-Omniscience v1.1 | <!-- stat:scored_aa_omniscience -->158<!-- /stat --> |
+| AA Coding Agent | <!-- stat:scored_aa_coding_agent_index -->141<!-- /stat --> |
+| Code Arena | <!-- stat:scored_arena_code -->342<!-- /stat --> |
+| Agent Arena | <!-- stat:scored_arena_agent_mode -->268<!-- /stat --> |
+| Terminal-Bench 4.1 | <!-- stat:scored_terminal_bench_4 -->266<!-- /stat --> |
+| Terminal-Bench 4.1 (AA) | <!-- stat:scored_aa_terminal_bench_4 -->177<!-- /stat --> |
+| FrontierCS 2 | <!-- stat:scored_frontier_cs_2 -->154<!-- /stat --> |
 | DeepSWE v1.1 | <!-- stat:scored_deepswe_1_1 -->218<!-- /stat --> |
 
 The largest plan families are Command Code GOAT (<!-- stat:plans_command_code_goat -->70<!-- /stat --> points), MiMo Token Plan (<!-- stat:plans_mimo_token -->32<!-- /stat -->), OpenCode Go (<!-- stat:plans_opencode_go -->29<!-- /stat -->), Droid Max (<!-- stat:plans_droid_max -->27<!-- /stat -->), Ollama (<!-- stat:plans_ollama -->22<!-- /stat -->) and Step Plan (<!-- stat:plans_step_plan -->20<!-- /stat -->).
 
 **Downloads:** [adopted values (CSV)](data/adopted.csv) · [computed points (CSV)](derived/points.csv) / [JSON](derived/points.json) · [data notes](data/README.md) · [dated evidence](data/research/)
 
-**Every benchmark configuration**, not just the highest per model: the [configuration archive](derived/benchmark-configurations.json) ([CSV](derived/benchmark-configurations.csv)) keeps all <!-- stat:configs_total -->614<!-- /stat --> records with their original labels, harness, effort, score intervals and task costs. The [plan-to-configuration mappings](derived/benchmark-points.json) ([CSV](derived/benchmark-points.csv)) hold <!-- stat:refs_total -->3439<!-- /stat --> explicit references. Unknown harnesses, efforts and intervals stay empty instead of being guessed. The [all-configuration interactive chart](charts/zh/pareto/帕累托交互图.html) (Chinese; download and open locally, needs network access for Plotly) lets you switch between configurations and effort levels.
+**Every benchmark configuration**, not just the highest per model: the [configuration archive](derived/benchmark-configurations.json) ([CSV](derived/benchmark-configurations.csv)) keeps all <!-- stat:configs_total -->604<!-- /stat --> records with their original labels, harness, effort, score intervals and task costs. The [plan-to-configuration mappings](derived/benchmark-points.json) ([CSV](derived/benchmark-points.csv)) hold <!-- stat:refs_total -->3008<!-- /stat --> explicit references. Unknown harnesses, efforts and intervals stay empty instead of being guessed. The [all-configuration interactive chart](charts/zh/pareto/帕累托交互图.html) (Chinese; download and open locally, needs network access for Plotly) lets you switch between configurations and effort levels.
 
 ## Known limitations
 

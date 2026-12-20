@@ -95,7 +95,7 @@ Agent Arena Overall（快照 2026-12-18）。自 2026-11-18 起官方改用 Agen
 
 ![Terminal-Bench 4.1](charts/zh/pareto/帕累托_TB4终端榜.svg)
 
-Stanford、Harbor 和 Laude Institute 维护的 66 题 Terminal-Bench 4.1 官方榜（快照 2026-12-18），<!-- stat:configs_terminal_bench_4 -->68<!-- /stat --> 个公开配置全部收录。
+Stanford、Harbor 和 Laude Institute 维护的 66 题 Terminal-Bench 4.1 官方榜（快照 2026-12-18），<!-- stat:configs_terminal_bench_4 -->74<!-- /stat --> 个公开配置全部收录。
 
 ### Terminal-Bench 4.1（AA）
 
@@ -111,7 +111,7 @@ Stanford、Harbor 和 Laude Institute 维护的 66 题 Terminal-Bench 4.1 官方
 
 ![FrontierCS 2](charts/zh/pareto/帕累托_FrontierCS2榜.svg)
 
-UC Berkeley BAIR 维护的 48 题计算机科学前沿研发基准（快照 2026-12-19），<!-- stat:configs_frontier_cs_2 -->25<!-- /stat --> 个公开模型 × harness 配置全部收录。采用官网主榜指标 FCI（FrontierCS Capabilities Index），通过率与单任务成本完整保留在配置存档中。
+UC Berkeley BAIR 维护的 48 题计算机科学前沿研发基准（快照 2026-12-19），<!-- stat:configs_frontier_cs_2 -->30<!-- /stat --> 个公开模型 × harness 配置全部收录。采用官网主榜指标 FCI（FrontierCS Capabilities Index），通过率与单任务成本完整保留在配置存档中。
 
 ### DeepSWE v1.1
 
@@ -160,21 +160,21 @@ UC Berkeley BAIR 维护的 48 题计算机科学前沿研发基准（快照 2026
 
 | 榜单 | 有分点 |
 |---|---:|
-| AA 智力榜 | <!-- stat:scored_aa_intelligence_index -->191<!-- /stat --> |
-| AA 全知榜（世界知识） | <!-- stat:scored_aa_omniscience -->191<!-- /stat --> |
-| AA 编程 Agent 榜 | <!-- stat:scored_aa_coding_agent_index -->138<!-- /stat --> |
-| Code Arena | <!-- stat:scored_arena_code -->331<!-- /stat --> |
-| Agent Arena | <!-- stat:scored_arena_agent_mode -->257<!-- /stat --> |
-| Terminal-Bench 4.1 | <!-- stat:scored_terminal_bench_4 -->260<!-- /stat --> |
-| Terminal-Bench 4.1（AA） | <!-- stat:scored_aa_terminal_bench_4 -->210<!-- /stat --> |
-| FrontierCS 2 | <!-- stat:scored_frontier_cs_2 -->138<!-- /stat --> |
+| AA 智力榜 | <!-- stat:scored_aa_intelligence_index -->130<!-- /stat --> |
+| AA 全知榜（世界知识） | <!-- stat:scored_aa_omniscience -->158<!-- /stat --> |
+| AA 编程 Agent 榜 | <!-- stat:scored_aa_coding_agent_index -->141<!-- /stat --> |
+| Code Arena | <!-- stat:scored_arena_code -->342<!-- /stat --> |
+| Agent Arena | <!-- stat:scored_arena_agent_mode -->268<!-- /stat --> |
+| Terminal-Bench 4.1 | <!-- stat:scored_terminal_bench_4 -->266<!-- /stat --> |
+| Terminal-Bench 4.1（AA） | <!-- stat:scored_aa_terminal_bench_4 -->177<!-- /stat --> |
+| FrontierCS 2 | <!-- stat:scored_frontier_cs_2 -->154<!-- /stat --> |
 | DeepSWE v1.1 | <!-- stat:scored_deepswe_1_1 -->218<!-- /stat --> |
 
 点数最多的几个套餐家族：Command Code GOAT <!-- stat:plans_command_code_goat -->70<!-- /stat --> 个、MiMo Token Plan <!-- stat:plans_mimo_token -->32<!-- /stat --> 个、OpenCode Go <!-- stat:plans_opencode_go -->29<!-- /stat --> 个、Droid Max <!-- stat:plans_droid_max -->27<!-- /stat --> 个、Ollama <!-- stat:plans_ollama -->22<!-- /stat --> 个、Step Plan <!-- stat:plans_step_plan -->20<!-- /stat --> 个。
 
 **下载：** [采用值 CSV](data/adopted.csv) · [计算结果 CSV](derived/points.csv) / [JSON](derived/points.json) · [数据说明](data/README.md) · [分日期原始证据](data/research/)
 
-**全部评测配置**（不只每个模型的最高分）：[评测配置存档](derived/benchmark-configurations.json)（[CSV](derived/benchmark-configurations.csv)）完整保留 <!-- stat:configs_total -->614<!-- /stat --> 条记录，含原始标签、harness、effort、分数区间和任务成本。[套餐与配置的映射](derived/benchmark-points.json)（[CSV](derived/benchmark-points.csv)）有 <!-- stat:refs_total -->3439<!-- /stat --> 条明确对应。不知道的 harness、effort 和区间一律留空，不猜。[全配置交互图](charts/zh/pareto/帕累托交互图.html)可以切换配置和思考强度；需下载后本地打开，Plotly 要联网。
+**全部评测配置**（不只每个模型的最高分）：[评测配置存档](derived/benchmark-configurations.json)（[CSV](derived/benchmark-configurations.csv)）完整保留 <!-- stat:configs_total -->604<!-- /stat --> 条记录，含原始标签、harness、effort、分数区间和任务成本。[套餐与配置的映射](derived/benchmark-points.json)（[CSV](derived/benchmark-points.csv)）有 <!-- stat:refs_total -->3008<!-- /stat --> 条明确对应。不知道的 harness、effort 和区间一律留空，不猜。[全配置交互图](charts/zh/pareto/帕累托交互图.html)可以切换配置和思考强度；需下载后本地打开，Plotly 要联网。
 
 ## 已知局限
 
