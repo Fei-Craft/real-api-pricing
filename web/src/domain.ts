@@ -1004,6 +1004,8 @@ const METRIC_ZH: Record<string, string> = {
 };
 const EFFORT: Record<string, [string, string]> = {
   none: ["None", "无推理"],
+  "non-reasoning": ["Non-reasoning", "非推理"],
+  minimal: ["Minimal", "极低"],
   low: ["Low", "低"],
   medium: ["Medium", "中"],
   high: ["High", "高"],

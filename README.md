@@ -63,7 +63,7 @@ Each leaderboard gets its own chart, with its own scores and snapshot date. A mo
 
 [SVG](charts/en/pareto/pareto-aa-intelligence.svg) · [PNG](charts/en/pareto/pareto-aa-intelligence.png) · [中文 SVG](charts/zh/pareto/帕累托_AA智力榜.svg) · [中文 PNG](charts/zh/pareto/帕累托_AA智力榜.png) · chart shown at the top
 
-Artificial Analysis Intelligence Index v5.0.2 (snapshot 2026-12-03). Scores are not comparable with earlier index versions (such as v4.3): a lower number after the version change does not mean a model got worse. Rows marked [AA estimate] are Artificial Analysis's own estimates.
+Artificial Analysis Intelligence Index v5.1 (snapshot 2026-12-20). Scores are not comparable with earlier index versions (such as v5.0.2 or v4.3): a lower number after the version change does not mean a model got worse. Rows marked [AA estimate] are Artificial Analysis's own estimates.
 
 ### AA-Omniscience v1.1
 
@@ -71,7 +71,7 @@ Artificial Analysis Intelligence Index v5.0.2 (snapshot 2026-12-03). Scores are 
 
 ![AA-Omniscience v1.1](charts/en/pareto/pareto-aa-omniscience.svg)
 
-Artificial Analysis knowledge and hallucination benchmark v1.1 (snapshot 2026-12-03). Uses the headline Net Score (-100 to 100, where 0 means equal correct and wrong answers and negative scores mean more hallucinations than correct answers); accuracy and non-hallucination rates are preserved in the configuration archive.
+Artificial Analysis knowledge and hallucination benchmark v1.1 (snapshot 2026-12-20). Uses the headline Net Score (-100 to 100, where 0 means equal correct and wrong answers and negative scores mean more hallucinations than correct answers); accuracy and non-hallucination rates are preserved in the configuration archive.
 
 ### AA Coding Agent
 
@@ -79,7 +79,7 @@ Artificial Analysis knowledge and hallucination benchmark v1.1 (snapshot 2026-12
 
 ![AA Coding Agent](charts/en/pareto/pareto-aa-coding-agent.svg)
 
-Coding Agent Index v2.1 (snapshot 2026-12-03). Each score belongs to a tested harness × model × effort configuration. Higher effort doesn't change the price per token, but it can change how many tokens a task uses.
+Coding Agent Index v2.1 (snapshot 2026-12-20). Each score belongs to a tested harness × model × effort configuration. Higher effort doesn't change the price per token, but it can change how many tokens a task uses.
 
 ### Code Arena
 
@@ -87,7 +87,7 @@ Coding Agent Index v2.1 (snapshot 2026-12-03). Each score belongs to a tested ha
 
 ![Code Arena](charts/en/pareto/pareto-code-arena.svg)
 
-The WebDev Overall Arena Score (snapshot 2026-12-02). It measures web-app building, not general coding ability.
+The WebDev Overall Arena Score (snapshot 2026-12-18). It measures web-app building, not general coding ability.
 
 ### Agent Arena
 
@@ -95,7 +95,7 @@ The WebDev Overall Arena Score (snapshot 2026-12-02). It measures web-app buildi
 
 ![Agent Arena](charts/en/pareto/pareto-agent-arena.svg)
 
-Agent Arena Overall (snapshot 2026-12-02). Uses the Agent Arena Index adopted on 2026-11-18 (not comparable with the retired Net Improvement % scale).
+Agent Arena Overall (snapshot 2026-12-18). Uses the Agent Arena Index adopted on 2026-11-18 (not comparable with the retired Net Improvement % scale).
 
 ### Terminal-Bench 4.1
 
@@ -103,7 +103,7 @@ Agent Arena Overall (snapshot 2026-12-02). Uses the Agent Arena Index adopted on
 
 ![Terminal-Bench 4.1](charts/en/pareto/pareto-terminal-bench-4.svg)
 
-The official 66-task Terminal-Bench 4.1 leaderboard hosted by Stanford, Harbor and the Laude Institute (snapshot 2026-12-01), with all <!-- stat:configs_terminal_bench_4 -->68<!-- /stat --> published configurations.
+The official 66-task Terminal-Bench 4.1 leaderboard hosted by Stanford, Harbor and the Laude Institute (snapshot 2026-12-18), with all <!-- stat:configs_terminal_bench_4 -->68<!-- /stat --> published configurations.
 
 ### Terminal-Bench 4.1 (AA)
 
@@ -111,7 +111,7 @@ The official 66-task Terminal-Bench 4.1 leaderboard hosted by Stanford, Harbor a
 
 ![Terminal-Bench 4.1 (AA)](charts/en/pareto/pareto-aa-terminal-bench-4.svg)
 
-The same 66 Terminal-Bench 4.1 tasks run by Artificial Analysis on its own harness (snapshot 2026-12-03). The two Terminal-Bench boards are not interchangeable because harness differences materially shift scores.
+The same 66 Terminal-Bench 4.1 tasks run by Artificial Analysis on its own harness (snapshot 2026-12-20). The two Terminal-Bench boards are not interchangeable because harness differences materially shift scores.
 
 ### FrontierCS 2
 
@@ -119,7 +119,7 @@ The same 66 Terminal-Bench 4.1 tasks run by Artificial Analysis on its own harne
 
 ![FrontierCS 2](charts/en/pareto/pareto-frontier-cs-2.svg)
 
-UC Berkeley BAIR's 48-task computer science R&D benchmark (snapshot 2026-12-01), with all <!-- stat:configs_frontier_cs_2 -->25<!-- /stat --> published model × harness configurations. Uses the headline FrontierCS Capabilities Index (FCI); pass rates and per-run costs are preserved in the configuration archive.
+UC Berkeley BAIR's 48-task computer science R&D benchmark (snapshot 2026-12-19), with all <!-- stat:configs_frontier_cs_2 -->25<!-- /stat --> published model × harness configurations. Uses the headline FrontierCS Capabilities Index (FCI); pass rates and per-run costs are preserved in the configuration archive.
 
 ### DeepSWE v1.1
 

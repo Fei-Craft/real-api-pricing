@@ -2075,16 +2075,12 @@
       "en": "The xAI release page (2026-09-21) benchmark table's DeepSWE v1.1 row shows 71.0%*, footnoted as high effort. The same table's Grok 4.6 High 65.2 differs from the official board's mini-swe-agent - grok-4-6 (high) 65.188 by 0.012 — judged same harness, same basis. The official board has no grok-4.7 row; the model was previously absent from the DeepSWE board. The same table's self-reported Terminal-Bench 4.0 38.0% is not adopted — the board already has the official row Grok Build - Grok 4.7 (xhigh) 37.6%, and official readings take precedence over vendor self-reports; the same table's Grok 4.6 TB4 20.3 matches the official board's Grok Build - Grok 4.6 (high) 20.3 exactly, further corroborating that the two tables share a source."
     },
     {
-      "zh": "AA 自家 harness 独立实测的 Terminal-Bench 4.1（v5.0.2 起替代 4.0，models 榜载荷 scores['terminalbench-4-1'] 字段，fraction×100）；与 tbench.ai 官方榜分开计分。",
-      "en": "Artificial Analysis independent Terminal-Bench 4.1 run on AA's own harness (replacing TB 4.0 from v5.0.2; scores['terminalbench-4-1'] x 100); tracked separately from the official tbench.ai leaderboard."
+      "zh": "AA 自家 harness 独立实测的 Terminal-Bench 4.1（models 榜载荷 scores['terminalbench-4-1'] 字段，fraction×100）；与 tbench.ai 官方榜分开计分。",
+      "en": "Artificial Analysis independent Terminal-Bench 4.1 run on AA's own harness (scores['terminalbench-4-1'] x 100); tracked separately from the official tbench.ai leaderboard."
     },
     {
       "zh": "AA-Omniscience v1.1 主榜核心指标为 Net Score（-100~100；0 表示正确与错误相等，负值表示错误多于正确）。score 取 models 载荷 omniscience 原始净分；secondary 中 accuracy/non-hallucination 均为 fraction×100。",
       "en": "The main metric on AA-Omniscience v1.1 is Net Score (-100 to 100; 0 means equal correct and wrong answers, and negative values mean more wrong than correct). score uses the raw omniscience net score from the models payload; accuracy and non-hallucination in secondary are fraction x 100."
-    },
-    {
-      "zh": "Coding Agent Index v2.1（FrontierCode v2.0 + SWE-Atlas-QnA + Terminal-Bench v4 等权）。分数属于该命名 agent/harness × 模型配置；indexScore 以百分数存储（原始小数 ×100）。",
-      "en": "Coding Agent Index v2.1 (FrontierCode v2.0 + SWE-Atlas-QnA + Terminal-Bench v4 equal weight). Score belongs to this named agent/harness × model configuration; indexScore stored as percent (raw fraction × 100)."
     },
     {
       "zh": "Terminal-Bench 4.1 官方榜记录；分数属于对应的 harness × 模型 × 推理强度配置。",
@@ -2092,7 +2088,7 @@
     },
     {
       "zh": "FrontierCS 2 官方榜配置；分数为主榜核心指标 FCI。该记录对应具体的模型 × Agent 框架配置。",
-      "en": "Official FrontierCS 2 leaderboard configuration; score is FCI, the site’s stated main leaderboard number. The row is specific to this model × agent harness configuration."
+      "en": "Official FrontierCS 2 leaderboard configuration; score is FCI, the site's stated main leaderboard number. The row is specific to this model × agent harness configuration."
     }
   ]
 }
