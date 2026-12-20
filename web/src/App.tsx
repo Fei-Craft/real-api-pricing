@@ -25,7 +25,7 @@ import {
   X,
 } from "@phosphor-icons/react";
 import { ThemeContext, type Theme } from "./theme";
-import Chart from "./Chart";
+import Chart, { ChannelMarkerIcon } from "./Chart";
 import HeaderActions from "./HeaderActions";
 import { unpackData } from "./loadData";
 import Ranking from "./Ranking";
@@ -1213,10 +1213,11 @@ function Explorer({
                           toggleFilter("channels", c);
                         }}
                       >
-                        <i
-                          style={{
-                            background: dotColors(colors[c] ?? FALLBACK_COLOR, theme === "dark").fill,
-                          }}
+                        <ChannelMarkerIcon
+                          channel={c}
+                          colorHex={colors[c] ?? FALLBACK_COLOR}
+                          dark={theme === "dark"}
+                          size={11}
                         />
                         {c}
                         <span className="legend-count">{n}</span>

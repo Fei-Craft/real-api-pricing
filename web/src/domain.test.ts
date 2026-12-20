@@ -66,6 +66,7 @@ import {
 } from "./chartLabels";
 import {
   boxToView,
+  centerOn,
   formatTickPrice,
   hitTest,
   homeView,
@@ -77,7 +78,14 @@ import {
   toPixel,
   zoomAt,
 } from "./chartScene";
-import { channelColors, dotColors, luminance } from "./palette";
+import {
+  CHANNEL_MARKERS,
+  channelColors,
+  channelMarker,
+  channelMarkerPath,
+  dotColors,
+  luminance,
+} from "./palette";
 import { readFileSync as readConfig } from "node:fs";
 import type { Group, Point, Row, SiteData } from "./types";
 const data: SiteData = unpackData(JSON.parse(
@@ -1417,4 +1425,35 @@ test("Custom cache hit rate rescales workload-normalized points accurately and p
   assert.ok(workloadLine(anthApi, data.conventions, "zh", 0.8).includes("80%"));
   assert.ok(workloadLine(anthApi, data.conventions, "zh", 0.8).includes("缓存写"));
   assert.ok(workloadLine(dsOff, data.conventions, "en", 0.8).includes("80%"));
+});
+
+test("Every configured channel gets a unique deterministic non-color marker and valid SVG path", () => {
+  const channels = Object.keys(channelColors);
+  const kinds = channels.map((ch) => channelMarker(ch).kind);
+  assert.equal(new Set(kinds).size, channels.length);
+  for (const ch of channels) {
+    assert.deepEqual(channelMarker(ch), channelMarker(ch));
+  }
+  for (const m of CHANNEL_MARKERS) {
+    const d = channelMarkerPath(m.kind, 10, 20, 4);
+    assert.ok(d.startsWith("M") && d.endsWith("Z"), `invalid path for ${m.kind}: ${d}`);
+  }
+  // Unknown/custom channels map deterministically without throwing.
+  const customA = channelMarker("Custom Provider Alpha");
+  const customB = channelMarker("Custom Provider Alpha");
+  assert.deepEqual(customA, customB);
+  assert.ok(CHANNEL_MARKERS.some((m) => m.kind === customA.kind));
+});
+
+test("centerOn centers a plotted coordinate in the viewport while preserving zoom span", () => {
+  const box = makeBox(800, 500, { l: 60, r: 20, t: 20, b: 60 });
+  const initial = { xl: 1.5, xr: -2.5, yb: 1100, yt: 1500 };
+  const targetPrice = 0.25;
+  const targetScore = 1380;
+  const centered = centerOn(initial, targetPrice, targetScore);
+  assert.ok(Math.abs((centered.xl - centered.xr) - (initial.xl - initial.xr)) < 1e-9);
+  assert.ok(Math.abs((centered.yt - centered.yb) - (initial.yt - initial.yb)) < 1e-9);
+  const px = toPixel(centered, box, targetPrice, targetScore);
+  assert.ok(Math.abs(px.x - (box.left + box.width / 2)) < 1e-6);
+  assert.ok(Math.abs(px.y - (box.top + box.height / 2)) < 1e-6);
 });
