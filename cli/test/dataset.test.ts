@@ -89,6 +89,10 @@ const invalidCases: [string, (data: ReturnType<typeof JSON.parse>) => void, RegE
   ["duplicate mapping", (d) => { d.mappings.push(d.mappings[0]); }, /Duplicate point\/configuration mapping/],
   ["conflicting mapping board", (d) => { d.mappings[0].board = "wrong-board"; }, /Mapping board disagrees/],
   ["conflicting mapping score", (d) => { d.mappings[0].score = -999; }, /Mapping score disagrees/],
+  ["conflicting hoisted mapping_confidence", (d) => { d.mappings[0].mapping_confidence = d.configurations.find((c: { configuration_id: string }) => c.configuration_id === d.mappings[0].configuration_id).mapping_confidence === "low" ? "high" : "low"; }, /Mapping mapping_confidence disagrees/],
+  ["conflicting hoisted quota_effort_matched", (d) => { d.mappings[0].quota_effort_matched = true; }, /Mapping quota_effort_matched disagrees/],
+  ["missing hoisted mapping_kind", (d) => { delete d.configurations.find((c: { configuration_id: string }) => c.configuration_id === d.mappings[0].configuration_id).mapping_kind; delete d.mappings[0].mapping_kind; }, /Mapping mapping_kind is missing/],
+  ["missing hoisted quota_effort_matched", (d) => { delete d.configurations.find((c: { configuration_id: string }) => c.configuration_id === d.mappings[0].configuration_id).quota_effort_matched; delete d.mappings[0].quota_effort_matched; }, /Mapping quota_effort_matched is missing/],
   ["bad mapping flag", (d) => { d.mappings[0].quota_effort_matched = "true"; }, /quota_effort_matched/],
   ["mapping model mismatch", (d) => { d.configurations.find((c: { configuration_id: string }) => c.configuration_id === d.mappings[0].configuration_id).model = "wrong-model"; }, /Mapping model does not match/],
 ];
@@ -119,6 +123,46 @@ test("accepts complete mapping fields when they agree with the shared configurat
   Object.assign(mapping, { board: config.board, score: config.score, variant: config.variant });
   await withSnapshot(JSON.stringify(data), async (filename) => {
     assert.equal((await loadDataset(filename)).data.mappings[0].score, config.score);
+  });
+});
+
+test("hydrates omitted note/note_en and hoisted mapping_* fields from deduplicated snapshots", async () => {
+  const raw = JSON.parse(snapshotText);
+  assert.equal("note" in raw.points[0], false);
+  assert.equal("note_en" in raw.points[0], false);
+  assert.equal("mapping_kind" in raw.mappings[0], false);
+  const context = await loadDataset(bundled);
+  assert.equal(context.data.points[0].note, context.data.points[0].decision_note);
+  assert.equal(context.data.points[0].note_en, context.data.points[0].decision_note_en);
+  const config = raw.configurations.find((c: { configuration_id: string }) => c.configuration_id === raw.mappings[0].configuration_id);
+  assert.equal(context.data.mappings[0].mapping_kind, config.mapping_kind);
+  assert.equal(context.data.mappings[0].mapping_confidence, config.mapping_confidence);
+  assert.equal(context.data.mappings[0].mapping_note, config.mapping_note);
+  assert.equal(context.data.mappings[0].quota_effort_matched, config.quota_effort_matched);
+});
+
+test("accepts legacy snapshots that inline note/note_en on points and mapping_* on mappings", async () => {
+  const legacy = JSON.parse(snapshotText);
+  const configById = new Map<string, Record<string, unknown>>(
+    legacy.configurations.map((c: Record<string, unknown>) => [String(c.configuration_id), c]),
+  );
+  for (const p of legacy.points) {
+    p.note = p.decision_note;
+    if (p.decision_note_en !== undefined) p.note_en = p.decision_note_en;
+  }
+  const hoisted = ["mapping_kind", "mapping_confidence", "mapping_note", "quota_effort_matched"];
+  for (const m of legacy.mappings) {
+    const c = configById.get(m.configuration_id)!;
+    for (const field of hoisted) m[field] = c[field];
+  }
+  for (const c of legacy.configurations) {
+    for (const field of hoisted) delete c[field];
+  }
+  await withSnapshot(JSON.stringify(legacy), async (filename) => {
+    const context = await loadDataset(filename);
+    assert.equal(context.data.points[0].note, legacy.points[0].note);
+    assert.equal(context.data.mappings[0].mapping_kind, legacy.mappings[0].mapping_kind);
+    assert.equal(context.data.mappings[0].mapping_note, legacy.mappings[0].mapping_note);
   });
 });
 

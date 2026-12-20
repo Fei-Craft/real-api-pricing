@@ -1,6 +1,13 @@
 import test from "node:test";
 import { wheelRange } from "./wheelZoom";
-import { unpackData } from "./loadData";
+import {
+  applyDetailsToRows,
+  loadSiteDetails,
+  mergeSiteDetails,
+  resetSiteDetailsCache,
+  unpackData,
+} from "./loadData";
+import { gzipSync } from "node:zlib";
 import assert from "node:assert/strict";
 
 test("Wheel zoom preserves cursor anchor and reversed logarithmic axis direction", () => {
@@ -1417,4 +1424,110 @@ test("Custom cache hit rate rescales workload-normalized points accurately and p
   assert.ok(workloadLine(anthApi, data.conventions, "zh", 0.8).includes("80%"));
   assert.ok(workloadLine(anthApi, data.conventions, "zh", 0.8).includes("缓存写"));
   assert.ok(workloadLine(dsOff, data.conventions, "en", 0.8).includes("80%"));
+});
+
+test("Deduplicated site.json omits redundant note/note_en and hoisted mapping_* fields while unpackData restores them", () => {
+  const packed = JSON.parse(
+    readFileSync(new URL("../public/data/site.json", import.meta.url), "utf8"),
+  );
+  // Every point whose note equals decision_note omits redundant note and note_en on the wire.
+  assert.ok(packed.points.every((p: Record<string, unknown>) => !("note" in p) && !("note_en" in p)));
+  // Every mapping drops hoisted mapping_* fields that match its configuration.
+  for (const field of ["mapping_kind", "mapping_confidence", "mapping_note", "quota_effort_matched"]) {
+    assert.ok(packed.mappings.every((m: Record<string, unknown>) => !(field in m)), `mapping should omit hoisted ${field}`);
+  }
+  // unpackData restores all omitted fields losslessly.
+  assert.ok(data.points.every((p) => p.note === p.decision_note && p.note_en === p.decision_note_en));
+  assert.ok(data.mappings.every((m) =>
+    typeof m.mapping_kind === "string" && m.mapping_kind.length > 0 &&
+    typeof m.mapping_confidence === "string" && m.mapping_confidence.length > 0 &&
+    typeof m.mapping_note === "string" && m.mapping_note.length > 0 &&
+    "quota_effort_matched" in m,
+  ));
+});
+
+test("site-core.json + site-details.json hydrate to identical SiteData and CSV output", () => {
+  const corePacked = JSON.parse(
+    readFileSync(new URL("../public/data/site-core.json", import.meta.url), "utf8"),
+  );
+  const details = JSON.parse(
+    readFileSync(new URL("../public/data/site-details.json", import.meta.url), "utf8"),
+  );
+  // Core omits point and configuration detail prose.
+  for (const field of ["source", "source_en", "decision_note", "decision_note_en", "note", "note_en", "evidence"]) {
+    assert.ok(corePacked.points.every((p: Record<string, unknown>) => !(field in p)), `site-core point should omit ${field}`);
+  }
+  for (const field of ["source", "source_en", "record_note_zh", "record_note_en", "mapping_note", "archive", "archive_url", "checked_at"]) {
+    assert.ok(corePacked.configurations.every((c: Record<string, unknown>) => !(field in c)), `site-core config should omit ${field}`);
+  }
+  const coreData = unpackData(corePacked);
+  const hydrated = mergeSiteDetails(coreData, details);
+  assert.deepEqual(hydrated, data);
+
+  // CSV output from hydrated core rows matches full site.json byte-for-byte in both languages.
+  for (const lang of ["en", "zh"] as const) {
+    const state = { ...defaultState(), lang };
+    const fullRows = tableRows(rowsFor(data, state), state);
+    const coreRows = tableRows(rowsFor(coreData, state), state);
+    assert.equal(
+      csv(applyDetailsToRows(coreRows, details), lang),
+      csv(fullRows, lang),
+    );
+  }
+});
+
+test("loadSiteDetails memoizes requests and clears failed fetches for retry", async () => {
+  resetSiteDetailsCache();
+  const sample = { version: 1, generatedAt: "2026-01-01", points: {}, configurations: {} };
+  let calls = 0;
+  // First attempt fails -> promise is cleared so retry triggers a new fetch.
+  await assert.rejects(
+    loadSiteDetails(async () => {
+      calls++;
+      return new Response("boom", { status: 503 });
+    }),
+    /HTTP 503/,
+  );
+  assert.equal(calls, 1);
+
+  // Concurrent retries share one in-flight request and cache the resolved value.
+  let resolveFetch!: (value: Response) => void;
+  const fetcher: typeof fetch = async () => {
+    calls++;
+    return await new Promise<Response>((resolve) => {
+      resolveFetch = resolve;
+    });
+  };
+  const p1 = loadSiteDetails(fetcher);
+  const p2 = loadSiteDetails(fetcher);
+  resolveFetch(Response.json(sample));
+  const [r1, r2] = await Promise.all([p1, p2]);
+  assert.deepEqual(r1, sample);
+  assert.deepEqual(r2, sample);
+  assert.equal(calls, 2);
+
+  // Subsequent calls hit the in-memory cache without fetching again.
+  const r3 = await loadSiteDetails(async () => {
+    calls++;
+    return Response.json(sample);
+  });
+  assert.deepEqual(r3, sample);
+  assert.equal(calls, 2);
+  resetSiteDetailsCache();
+});
+
+test("Payload size ceilings hold for deduplicated site.json and split site-core.json", () => {
+  const fullBuf = readFileSync(new URL("../public/data/site.json", import.meta.url));
+  const coreBuf = readFileSync(new URL("../public/data/site-core.json", import.meta.url));
+  const detailsBuf = readFileSync(new URL("../public/data/site-details.json", import.meta.url));
+  const fullGzip = gzipSync(fullBuf).length;
+  const coreGzip = gzipSync(coreBuf).length;
+  // Deduplicated site.json stays well below the original 3.39 MB snapshot.
+  assert.ok(fullBuf.length < 2_600_000, `site.json raw too large: ${fullBuf.length}`);
+  assert.ok(fullGzip < 200_000, `site.json gzip too large: ${fullGzip}`);
+  // Initial boot payload site-core.json stays lean (< 1.2 MB raw, < 100 kB gzip) and < 50% of full raw.
+  assert.ok(coreBuf.length < 1_200_000, `site-core.json raw too large: ${coreBuf.length}`);
+  assert.ok(coreGzip < 100_000, `site-core.json gzip too large: ${coreGzip}`);
+  assert.ok(coreBuf.length < fullBuf.length * 0.5, "site-core.json should be under half of site.json raw");
+  assert.ok(detailsBuf.length > 0, "site-details.json must be non-empty");
 });

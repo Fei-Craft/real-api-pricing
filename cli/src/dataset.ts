@@ -52,7 +52,7 @@ const pointSchema = z.object({
   tier: z.string().optional(),
   source: z.string(),
   source_en: z.string().optional(),
-  note: z.string(),
+  note: z.string().optional(),
   note_en: z.string().optional(),
   decision_note: z.string(),
   decision_note_en: z.string().optional(),
@@ -81,18 +81,25 @@ const configurationSchema = z.object({
   mean_cost_usd_per_task: nullableNumber.optional(),
   median_cost_per_task_usd: nullableNumber.optional(),
   median_cost_usd_per_task: nullableNumber.optional(),
+  mapping_kind: nonempty.optional(),
+  mapping_confidence: z.enum(["high", "medium", "low"]).optional(),
+  mapping_note: z.string().optional(),
+  quota_effort_matched: z.boolean().nullable().optional(),
 }).passthrough();
 
-// Packed mappings inherit benchmark fields from configurations. Older external
-// snapshots may include those fields; validate every provided field as well.
+// Packed mappings inherit benchmark and hoisted mapping fields from configurations.
+// Legacy snapshots may inline them on mappings; validate every provided field as well.
 const mappingSchema = configurationSchema.omit({ model: true }).partial().extend({
   configuration_id: nonempty,
   point_id: nonempty,
-  mapping_kind: nonempty,
-  mapping_confidence: z.enum(["high", "medium", "low"]),
-  mapping_note: z.string(),
-  quota_effort_matched: z.boolean().nullable(),
 }).passthrough();
+
+const HOISTED_MAPPING_FIELDS = new Set([
+  "mapping_kind",
+  "mapping_confidence",
+  "mapping_note",
+  "quota_effort_matched",
+]);
 
 const mixFraction = finite.min(0).max(1);
 const tokenMix = z.object({
@@ -183,8 +190,17 @@ const snapshotSchema = z.object({
     if (point && config && point.model !== config.model)
       issue("Mapping model does not match the referenced point", ["mappings", i, "configuration_id"]);
     if (config) {
+      for (const field of HOISTED_MAPPING_FIELDS) {
+        const hasMapping = Object.hasOwn(mapping, field) && mapping[field] !== undefined;
+        const hasConfig = Object.hasOwn(config, field) && config[field] !== undefined;
+        if (!hasMapping && !hasConfig) {
+          issue(`Mapping ${field} is missing from both mapping and configuration`, ["mappings", i, field]);
+        } else if (hasMapping && hasConfig && mapping[field] !== config[field]) {
+          issue(`Mapping ${field} disagrees with the referenced configuration`, ["mappings", i, field]);
+        }
+      }
       for (const field of Object.keys(configurationSchema.shape)) {
-        if (field === "model") continue;
+        if (field === "model" || HOISTED_MAPPING_FIELDS.has(field)) continue;
         if (Object.hasOwn(mapping, field) && mapping[field] !== config[field])
           issue(`Mapping ${field} disagrees with the referenced configuration`, ["mappings", i, field]);
       }
