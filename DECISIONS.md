@@ -3,6 +3,20 @@
 本地 `AGENTS.md`（不入库）只放 Agent 工作流程；口径与规则见 [`CONVENTIONS.md`](CONVENTIONS.md)；本文件记录每条采用值的取舍（旧值 → 新值 → 依据 → 未采来源）。
 最权威的表述仍在 `scripts/build_adopted.py` 的 `decision_note` 和 `data/research/` 证据文件里；本文件是按时间的索引摘要。改数只能改 `build_adopted.py`，改完在这里同步记一笔。
 
+## 2026-12-20 · 全量榜单刷新（AA Intelligence 升级至 v5.1，新增 Gemini 4 Helium / GLM-5.4 / MiniMax M4 / Ergo 1.0 / Inkling 2 Small 等上榜分）
+
+- **AA 全家桶整榜刷新至 2026-12-20（`scores-aa-round10-2026-12-20.json`）**：
+  - `aa_intelligence_index` 由 **v5.0.2 升级至 v5.1**（FrontierPhysics 替代 CritPt v2 Hard Subset 占科学项 10%；AutomationBench-AA v1.0.6→v1.5；GDP.pdf v1.0→v1.1；新旧版本不可直接比较）。原始 `initialModels` 由 296 增至 **309** 条，映射 **67 条 / 24 个入库模型**（新增 `gemini-4-helium`、`glm-5.4`、`minimax-m4`、`ergo-1.0`、`inkling-2-small`；上游 v5.1 载荷暂移除 `glm-5.3`、`gpt-6.2-astra`、`minimax-m3`、`minimax-m3.1-flash`、`deepseek-v4-pro`、`gemini-4-argon`、`mimo-v2.6-flash`、`qwen3.8-27b`、`ling-3.1-flash-1019`、`mistral-medium-3.5`、`nemotron-3-ultra`、`inkling` 及 1.0 版 `muse-ember`，按整榜替换原则留空不混版）。
+  - `aa_terminal_bench_4`（TB 4.1，86 条映射 / 35 模型，含 `DeepSeek V4 Flash Vision (max)` → `deepseek-v4-flash-vision-exp`）；`aa_omniscience`（v1.1，153 条原始 / 82 条映射 / 31 模型；评测页 30 条原始记录同步保留）；`aa_coding_agent_index`（v2.1，68 条公开配置物化 RSC 引用后 0 残留 `$` 引用，映射 46 条 / 24 模型；上游本轮新增 26、移出 26，不再将不在 `origin/main` 采用表的 `step-5-preview` 记为映射行）。
+- **Terminal-Bench 4.1 官方榜刷新（`scores-terminal-bench41-round2-2026-12-20.json`，最新运行 2026-12-18）**：Harbor 数据集仍为 `v4.1.0`（66 题 × 5 trial），公开配置由 68 增至 **74 条**（新增 `GPT-6.3 Astra`、`Gemini Helium` → `gemini-4-helium`、`DeepSeek V4.1 Flash 1214` → `deepseek-v4.1-flash`、`Muse Ember 1.1`、`GLM 5.4` → `glm-5.4`、`Amazon Ergo 1.0` → `ergo-1.0`；无删除）。
+- **FrontierCS 2 刷新（`scores-frontier-cs2-round2-2026-12-20.json`，快照 2026-12-19，`v=1797692070`）**：配置由 25 增至 **30 条**（新增 `Claude Fable 5.2`、`GPT-6.3 Astra`、`DeepSeek V4.1 Flash 1214`、`MiniMax M4`、`Step 5`）；上游重拟合全体 FCI（如 `GPT-6.2 Astra` 61.1→64.2），原 25 条通过率与单任务成本不变。`MiniMax M4` 与 `Step 5` 上游暂缺 `COST`，记 `null`。
+- **Code Arena 与 Agent Arena 刷新（`scores-code-arena-round5-2026-12-20.json`、`scores-agent-arena-round5-2026-12-20.json`，快照 2026-12-18）**：经官方 Hugging Face 数据集 `lmarena-ai/leaderboard-dataset`（commit `89fca2b172af5547b5a42d9bf00dbd719fc05545`）拉取。Code Arena 由 163 增至 **173** 条（映射 82 条 / 73 模型，+6 新模型）；Agent Arena 由 69 增至 **78** 条（映射 61 条 / 55 模型，+6 新模型，仍为 `Agent Arena Index` 口径）。
+- **映射口径与未入库模型**：
+  - `DeepSeek V4.1 Flash 1214` 沿用 `1017` 日期构建版本别名先例（且 AA 亦共用 `release.slug=deepseek-v4-1-flash`）映射至 `deepseek-v4.1-flash`。
+  - `Muse Ember 1.1` 与 `origin/main` 已采用之 `muse-ember`（1.0）保持严格区分，暂不借分映射（Arena 上 1.0 行仍映射 `muse-ember`）。
+  - `GPT-6.3 Astra` 暂不在 `origin/main:data/adopted.csv`（待 PR #316 合入），AA 与 Arena 保留全部原始记录、TB4.1 与 FrontierCS 2 保留规范 ID `gpt-6.3-astra`。
+- **DeepSWE v1.1 核查无变动**：2026-12-20 实抓 `deepswe.datacurve.ai/artifacts/v1.1/leaderboard-live.json` 确认 `generatedAt` 仍为 `2026-09-22T06:27:15.860279+00:00`（70 官方配置，0 处差异），继续沿用 `scores-deepswe-1.1-2026-10-13.json` 与 6 条自报补充行。
+
 ## 2026-12-19 · 新增 Gemini Helium 独立 90% 负载档（`geminiHeliumTokenMix`）并采纳 Google AI Pro / Ultra 5x / Ultra 20x × Gemini 4 Helium
 
 - **独立 Gemini Helium 90% 负载档（`conventions.geminiHeliumTokenMix`：缓存读 `90%` / 普通输入 `9.5%` / 输出 `0.5%`，混合价 `$0.2475/MTok`）**：依据脱敏本机 Antigravity 全量遥测（`2026-12-12 19:43:55` → `2026-12-19 17:34:27 PT`），Helium 1,794 次调用 / `2.83 亿` raw 缓存占比 **90.29%**（主测 Ultra 5x 账号 `Sample C` 467 次 `89.67%`、桌面 IDE 595 次 `90.03%`），较同窗 Neon（34,948 次，`94.62%`）低约 4.3pp（主测号相近会话长度 42.5 vs 38.6 次下 0 缓存占比 `8.8%` vs `4.2%`）；输出占比 `0.5%` 跟随标准档、余量归输入（`Sample C` 日常输出占比 Helium `0.61%` 反而低于 Neon `0.84%`，全量 `1.26%` 系 IDE 大前端重构与 CLI XHigh 跑分拉高）。与 Neon 94% 档（`$0.381/MTok`）的实际 token 倍率为 **1.54×**（而非官方标价 2.00×）。

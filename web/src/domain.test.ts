@@ -850,7 +850,7 @@ test("Chart search lock overrides the live match set and reports a missing lock"
 });
 test("Chart search model and plan locks cover every matching group uncapped", () => {
   const gs = groups(
-    rowsFor(data, { ...defaultState(), configuration: "all" }),
+    rowsFor(data, { ...defaultState(), board: "arena_code", configuration: "all" }),
   );
   const modelIds = new Set(
     gs
@@ -934,7 +934,7 @@ test("Model family labels strip only the plan-generation tag", () => {
 });
 test("Model lock labels and coverage are generation-independent", () => {
   const gs = groups(
-    rowsFor(data, { ...defaultState(), configuration: "all" }),
+    rowsFor(data, { ...defaultState(), board: "arena_code", configuration: "all" }),
   );
   const candidate = searchCandidates(gs, "glm 5.3", "en").models.find(
     (c) => c.value === "glm-5.3",
