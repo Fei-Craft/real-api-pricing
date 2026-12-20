@@ -31,10 +31,10 @@ No.  Plan                                    Monthly fee            Served model
 21   GLM Coding Max (v2 ¥469) Midpoint       CNY 469                GLM 5.3 Flash               13.111              0.00528   high
 22   ChatGPT Pro 10x                         USD 100                GPT 5.6 Terra               11.9147             0.00839   medium
 23   Step Plan Max (¥399) Peak               CNY 399                Step 5                      10.4822             0.00562   medium
-24   GLM Coding Max (v2 ¥469) Peak           CNY 469                GLM 5.3 Flash               8.74                0.00792   high
-25   MiMo Token Plan Pro (Night 0.8x)        $50 · CN ¥329          MiMo V2.6 Flash             8.732               0.00573   medium
-26   MiMo Token Plan Pro (Night 0.8x)        $50 · CN ¥329          MiMo V2.5                   8.732               0.00573   medium
-27   Google AI Ultra 5x                      USD 99.99              Gemini 4 Helium             8.665               0.01154   medium
+24   Google AI Ultra 5x                      USD 99.99              Gemini 4 Helium             9.169               0.01091   medium
+25   GLM Coding Max (v2 ¥469) Peak           CNY 469                GLM 5.3 Flash               8.74                0.00792   high
+26   MiMo Token Plan Pro (Night 0.8x)        $50 · CN ¥329          MiMo V2.6 Flash             8.732               0.00573   medium
+27   MiMo Token Plan Pro (Night 0.8x)        $50 · CN ¥329          MiMo V2.5                   8.732               0.00573   medium
 28   Ollama Max                              USD 100                GLM 5.3 Flash               8.4866              0.01178   medium
 29   MiMo Token Plan Max (Night 0.8x)        $100 · CN ¥659         MiMo V2.6 Pro               7.93                0.01261   medium
 30   MiMo Token Plan Max (Night 0.8x)        $100 · CN ¥659         MiMo V2.5 Pro               7.93                0.01261   medium
@@ -47,8 +47,8 @@ No.  Plan                                    Monthly fee            Served model
 37   MiMo Token Plan Max (Day)               $100 · CN ¥659         MiMo V2.5 Pro               6.344               0.01576   medium
 38   Ollama Max                              USD 100                DeepSeek V4 Pro             6.284               0.01591   medium
 39   ChatGPT Pro 10x                         USD 100                GPT 5.6 Sol                 6.16                0.01623   medium
-40   GLM Coding Max (v2 ¥469) Off-peak       CNY 469                GLM 5.3                     5.769               0.01199   high
-41   Google AI Ultra 5x                      USD 99.99              Gemini 4 Neon               5.629               0.01776   high
+40   Google AI Ultra 5x                      USD 99.99              Gemini 4 Neon               5.956               0.01679   high
+41   GLM Coding Max (v2 ¥469) Off-peak       CNY 469                GLM 5.3                     5.769               0.01199   high
 42   GLM Coding Pro (v3 ¥538) Midpoint       CNY 538                GLM 5.3 Flash               5.619               0.01412   high
 43   Cursor Pro+ (Standard)                  USD 60                 Composer 2.5                5.3229              0.01127   low
 44   MiniMax Token Plan Max (Global)         USD 55                 MiniMax M3                  5.1                 0.01078   high

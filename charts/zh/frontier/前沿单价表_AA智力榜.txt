@@ -12,6 +12,7 @@ Artificial Analysis Intelligence Index v5.1 | Intelligence Index | 2026-12-20
 1     Claude Max 5x (9/14+)  USD 100     Claude Haiku 5.5     3580.49     0.00028  low     34.0514             Claude Haiku 5.5 (max)          —        max       model_configuration_reference
 2     OpenCode Go            USD 10      DeepSeek V4.1 Flash  103.52      0.00097  medium  37.6697             DeepSeek V4.1 Flash 1214 (max)  —        max       model_configuration_reference
 3     Claude Max 5x (9/14+)  USD 100     Claude Sonnet 5.5    366.68      0.00273  low     51.958              Claude Sonnet 5.5 (max)         —        max       model_configuration_reference
-4     Claude Max 5x (9/14+)  USD 100     Claude Opus 5.5      183.34      0.00545  medium  55.1326             Claude Opus 5.5 (max)           —        max       model_configuration_reference
-5     Google AI Ultra 20x    USD 199.99  Gemini 4 Neon        183.91      0.01087  medium  59.1047             Gemini 4 Neon (xhigh)           —        xhigh     model_configuration_reference
-6     Devin Max              USD 200     Claude Fable 5.2     12.42       0.16103  low     61.621              Claude Fable 5.2 (max)          —        max       model_configuration_reference
+4     Google AI Ultra 20x    USD 199.99  Gemini 4 Helium      369.38      0.00541  medium  54.7611             Gemini Helium (xhigh)           —        xhigh     model_configuration_reference
+5     Claude Max 5x (9/14+)  USD 100     Claude Opus 5.5      183.34      0.00545  medium  55.1326             Claude Opus 5.5 (max)           —        max       model_configuration_reference
+6     Google AI Ultra 20x    USD 199.99  Gemini 4 Neon        239.95      0.00833  high    59.1047             Gemini 4 Neon (xhigh)           —        xhigh     model_configuration_reference
+7     Devin Max              USD 200     Claude Fable 5.2     12.42       0.16103  low     61.621              Claude Fable 5.2 (max)          —        max       model_configuration_reference

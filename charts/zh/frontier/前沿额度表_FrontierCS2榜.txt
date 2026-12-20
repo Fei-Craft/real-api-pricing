@@ -10,7 +10,7 @@ FrontierCS 2 | FCI | 2026-12-19
 序号  套餐                   价格/月     服务模型             月额度(亿)  $/MTok   置信度  FCI   得分版本                                     Harness           思考强度  映射
 ----  ---------------------  ----------  -------------------  ----------  -------  ------  ----  -------------------------------------------  ----------------  --------  -----------------------------
 1     Claude Max 5x (9/14+)  USD 100     Claude Sonnet 5.5    366.68      0.00273  low     54.6  Claude Code - Claude Sonnet 5.5              Claude Code       —         agent_configuration_reference
-2     Google AI Ultra 20x    USD 199.99  Gemini 4 Neon        183.91      0.01087  medium  59    Antigravity - Gemini 4 Neon                  Antigravity       —         agent_configuration_reference
+2     Google AI Ultra 20x    USD 199.99  Gemini 4 Neon        239.95      0.00833  high    59    Antigravity - Gemini 4 Neon                  Antigravity       —         agent_configuration_reference
 3     Claude Max 5x (9/14+)  USD 100     Claude Opus 5.5      183.34      0.00545  medium  55.8  Claude Code - Claude Opus 5.5                Claude Code       —         agent_configuration_reference
 4     OpenCode Go            USD 10      DeepSeek V4.1 Flash  103.52      0.00097  medium  49    DeepSeek Harness - DeepSeek V4.1 Flash 1214  DeepSeek Harness  —         agent_configuration_reference
 5     Devin Max              USD 200     Claude Fable 5.2     12.42       0.16103  low     60.9  Claude Code - Claude Fable 5.2               Claude Code       —         agent_configuration_reference
