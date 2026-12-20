@@ -1,0 +1,458 @@
+{
+  "collectedAt": "2026-12-19",
+  "scopeNote": "ChatGPT Plus × GPT-6.3 Astra 本机实测 round3：2026-12-19 新增 8 个 100% 纯 gpt-6.3-astra 归档会话（无其他模型混入、跨文件无重复 response_id），分布在两个独立 5 小时窗口（Wave A 46%→55% Δ9pp、Wave B2 62%→70% Δ8pp；中间 11:52:34Z→16:34:15Z 无带 rate_limits 的本地调用但周额度跳升 +7pp，已剥离不入分子/分母）。与 round1 主段 S1（2026-12-12~12-14，26pp，纯 6.3 分子）按百分点加权合并为 43pp（跨两个独立周窗、481 次调用、段间 CV 3.10%），chatgpt_plus × gpt-6.3-astra 由 6.23 亿/月（low）更新为 6.19 亿/月（medium）。Pro 10x/20x/50x 推文折算值不变。",
+  "segments": [
+    {
+      "id": "R1_S1",
+      "window": "2026-12-12T16:36:00Z -> 2026-12-14T12:02:40Z (weekly resets 2026-12-19T05:34:39Z)",
+      "weeklyUsedRangePct": [
+        3,
+        29
+      ],
+      "weeklyDeltaPp": 26,
+      "purity": "gpt-6.3-astra 289 calls itemized (numerator 6.3-only lower bound); co-running codex-auto-review (93) and gpt-6.2-sol (15) excluded. Verified 2026-12-19: token_usage_record == token_count(last) on both files (0 compaction diffs).",
+      "gpt63Astra": {
+        "calls": 289,
+        "inputTokens": 50294955,
+        "cacheReadTokens": 49273472,
+        "cacheWriteTokens": 0,
+        "uncachedInputTokens": 1021483,
+        "outputTokens": 101100,
+        "reasoningTokensSubsetOfOutput": 12293,
+        "totalTokens": 50396055,
+        "cacheHitRate": 0.9797,
+        "listWorthUsd": 31.9253
+      },
+      "impliedWeeklyWorthUsd": 122.79,
+      "impliedMonthlyYiStandard": 6.23,
+      "evidenceRef": "chatgpt-gpt63astra-plus-round1-2026-12-17.json"
+    },
+    {
+      "id": "R3_WaveA",
+      "window": "2026-12-19T11:44:29Z -> 2026-12-19T11:52:34Z (5h resets 2026-12-19T16:34:00Z, weekly resets 2026-12-24T13:22:47Z)",
+      "weeklyUsedRangePct": [
+        46,
+        55
+      ],
+      "weeklyDeltaPp": 9,
+      "fiveHourUsedRangePct": [
+        0,
+        58
+      ],
+      "fiveHourDeltaPp": 58,
+      "fiveHourStartNote": "First calls in both parallel threads at 11:44:29Z and 11:44:33Z totaled $0.1648 (~0.9pp of 5h pool), immediately reading 1% used, confirming 5h started at 0% (Δ58pp; if Δ57pp used, 5h pool is $18.54).",
+      "purity": "100% pure gpt-6.3-astra (2 parallel xhigh threads, 88 calls, 0 other models).",
+      "compactionAudit": "Two context-compaction calls (11:49:25.436Z $0.3645 and 11:49:38.380Z $0.3624, total $0.7269) reported 0/0/0 in token_count.last_token_usage (total_tokens 26992/26649) while token_usage_record captured full input/cached/output. Including them keeps 5h $/pp steady at $0.172–$0.175 through the compaction burst (11:49:27–11:50:26Z), whereas excluding them drops $/pp from $0.183 to $0.159, confirming compaction IS metered against the quota.",
+      "tailLagNote": "Last two high-output calls (11:52:12Z $0.2855 and 11:52:34Z $0.3073, total $0.5928) returned 5h=58% and wk=55% unchanged; sensitivity cutting at 11:50:27Z is recorded below.",
+      "gpt63Astra": {
+        "calls": 88,
+        "inputTokens": 10865707,
+        "cacheReadTokens": 10250095,
+        "cacheWriteTokens": 0,
+        "uncachedInputTokens": 615612,
+        "outputTokens": 38642,
+        "reasoningTokensSubsetOfOutput": 2412,
+        "totalTokens": 10904349,
+        "cacheHitRate": 0.9433,
+        "listWorthUsd": 10.5706
+      },
+      "impliedFiveHourWorthUsd": 18.23,
+      "impliedWeeklyWorthUsd": 117.45,
+      "impliedMonthlyYiStandard": 5.96,
+      "files": [
+        {
+          "file": "rollout-2026-12-19T03-44-17-01a28e1d-f41f-7463-9aa3-0d18bff9b329.jsonl",
+          "models": [
+            "gpt-6.3-astra"
+          ],
+          "efforts": [
+            "xhigh"
+          ],
+          "calls": 45,
+          "firstCallTs": "2026-12-19T11:44:33.753Z",
+          "lastCallTs": "2026-12-19T11:52:34.063Z",
+          "inputTokens": 5150371,
+          "cacheReadTokens": 4851828,
+          "cacheWriteTokens": 0,
+          "uncachedInputTokens": 298543,
+          "outputTokens": 19296,
+          "reasoningTokensSubsetOfOutput": 1527,
+          "totalTokens": 5169667,
+          "cacheHitRate": 0.942,
+          "listWorthUsd": 5.1009,
+          "turEqualsTc": false,
+          "firstRateLimit": {
+            "ts": "2026-12-19T11:44:33.829Z",
+            "fiveHourUsedPct": 1.0,
+            "fiveHourResetsAt": 1797698040,
+            "weeklyUsedPct": 46.0,
+            "weeklyResetsAt": 1798118567
+          },
+          "lastRateLimit": {
+            "ts": "2026-12-19T11:52:34.064Z",
+            "fiveHourUsedPct": 58.0,
+            "fiveHourResetsAt": 1797698040,
+            "weeklyUsedPct": 55.0,
+            "weeklyResetsAt": 1798118567
+          }
+        },
+        {
+          "file": "rollout-2026-12-19T03-44-17-01a28e1d-f41f-7463-9aa3-0d212cc7964f.jsonl",
+          "models": [
+            "gpt-6.3-astra"
+          ],
+          "efforts": [
+            "xhigh"
+          ],
+          "calls": 43,
+          "firstCallTs": "2026-12-19T11:44:29.141Z",
+          "lastCallTs": "2026-12-19T11:52:12.450Z",
+          "inputTokens": 5715336,
+          "cacheReadTokens": 5398267,
+          "cacheWriteTokens": 0,
+          "uncachedInputTokens": 317069,
+          "outputTokens": 19346,
+          "reasoningTokensSubsetOfOutput": 885,
+          "totalTokens": 5734682,
+          "cacheHitRate": 0.9445,
+          "listWorthUsd": 5.4697,
+          "turEqualsTc": false,
+          "firstRateLimit": {
+            "ts": "2026-12-19T11:44:29.533Z",
+            "fiveHourUsedPct": 1.0,
+            "fiveHourResetsAt": 1797698040,
+            "weeklyUsedPct": 46.0,
+            "weeklyResetsAt": 1798118567
+          },
+          "lastRateLimit": {
+            "ts": "2026-12-19T11:52:12.451Z",
+            "fiveHourUsedPct": 58.0,
+            "fiveHourResetsAt": 1797698040,
+            "weeklyUsedPct": 55.0,
+            "weeklyResetsAt": 1798118567
+          }
+        }
+      ]
+    },
+    {
+      "id": "R3_WaveB2",
+      "window": "2026-12-19T16:34:03Z -> 2026-12-19T16:41:41Z (5h resets 2026-12-19T21:34:13Z, weekly resets 2026-12-24T13:22:47Z)",
+      "weeklyUsedRangePct": [
+        62,
+        70
+      ],
+      "weeklyDeltaPp": 8,
+      "fiveHourUsedRangePct": [
+        0,
+        56
+      ],
+      "fiveHourDeltaPp": 56,
+      "purity": "100% pure gpt-6.3-astra (6 threads: 2 xhigh + 4 medium, 104 calls, 0 other models, token_usage_record == token_count(last) on all 6 files).",
+      "gpt63Astra": {
+        "calls": 104,
+        "inputTokens": 10405161,
+        "cacheReadTokens": 9822942,
+        "cacheWriteTokens": 0,
+        "uncachedInputTokens": 582219,
+        "outputTokens": 34808,
+        "reasoningTokensSubsetOfOutput": 3089,
+        "totalTokens": 10439969,
+        "cacheHitRate": 0.944,
+        "listWorthUsd": 9.9792
+      },
+      "impliedFiveHourWorthUsd": 17.82,
+      "impliedWeeklyWorthUsd": 124.74,
+      "impliedMonthlyYiStandard": 6.33,
+      "files": [
+        {
+          "file": "rollout-2026-12-19T04-23-53-01a28e42-2c6c-7301-8e37-be1583a38ba5.jsonl",
+          "models": [
+            "gpt-6.3-astra"
+          ],
+          "efforts": [
+            "medium"
+          ],
+          "calls": 11,
+          "firstCallTs": "2026-12-19T16:35:15.419Z",
+          "lastCallTs": "2026-12-19T16:36:18.969Z",
+          "inputTokens": 434575,
+          "cacheReadTokens": 393308,
+          "cacheWriteTokens": 0,
+          "uncachedInputTokens": 41267,
+          "outputTokens": 2367,
+          "reasoningTokensSubsetOfOutput": 58,
+          "totalTokens": 436942,
+          "cacheHitRate": 0.905,
+          "listWorthUsd": 0.5821,
+          "turEqualsTc": true,
+          "firstRateLimit": {
+            "ts": "2026-12-19T16:35:15.522Z",
+            "fiveHourUsedPct": 15.0,
+            "fiveHourResetsAt": 1797716053,
+            "weeklyUsedPct": 64.0,
+            "weeklyResetsAt": 1798118567
+          },
+          "lastRateLimit": {
+            "ts": "2026-12-19T16:36:18.970Z",
+            "fiveHourUsedPct": 33.0,
+            "fiveHourResetsAt": 1797716053,
+            "weeklyUsedPct": 67.0,
+            "weeklyResetsAt": 1798118567
+          }
+        },
+        {
+          "file": "rollout-2026-12-19T04-23-53-01a28e42-2c6c-7301-8e37-be2e376615b6.jsonl",
+          "models": [
+            "gpt-6.3-astra"
+          ],
+          "efforts": [
+            "medium"
+          ],
+          "calls": 8,
+          "firstCallTs": "2026-12-19T16:35:14.039Z",
+          "lastCallTs": "2026-12-19T16:35:49.075Z",
+          "inputTokens": 327584,
+          "cacheReadTokens": 282375,
+          "cacheWriteTokens": 0,
+          "uncachedInputTokens": 45209,
+          "outputTokens": 1182,
+          "reasoningTokensSubsetOfOutput": 6,
+          "totalTokens": 328766,
+          "cacheHitRate": 0.862,
+          "listWorthUsd": 0.5219,
+          "turEqualsTc": true,
+          "firstRateLimit": {
+            "ts": "2026-12-19T16:35:14.193Z",
+            "fiveHourUsedPct": 15.0,
+            "fiveHourResetsAt": 1797716053,
+            "weeklyUsedPct": 64.0,
+            "weeklyResetsAt": 1798118567
+          },
+          "lastRateLimit": {
+            "ts": "2026-12-19T16:35:49.077Z",
+            "fiveHourUsedPct": 28.0,
+            "fiveHourResetsAt": 1797716053,
+            "weeklyUsedPct": 66.0,
+            "weeklyResetsAt": 1798118567
+          }
+        },
+        {
+          "file": "rollout-2026-12-19T04-23-56-01a28e42-2c6c-7301-8e37-be38f1ad8154.jsonl",
+          "models": [
+            "gpt-6.3-astra"
+          ],
+          "efforts": [
+            "medium"
+          ],
+          "calls": 8,
+          "firstCallTs": "2026-12-19T16:35:11.819Z",
+          "lastCallTs": "2026-12-19T16:35:57.492Z",
+          "inputTokens": 348844,
+          "cacheReadTokens": 299098,
+          "cacheWriteTokens": 0,
+          "uncachedInputTokens": 49746,
+          "outputTokens": 1675,
+          "reasoningTokensSubsetOfOutput": 37,
+          "totalTokens": 350519,
+          "cacheHitRate": 0.8574,
+          "listWorthUsd": 0.5846,
+          "turEqualsTc": true,
+          "firstRateLimit": {
+            "ts": "2026-12-19T16:35:12.259Z",
+            "fiveHourUsedPct": 15.0,
+            "fiveHourResetsAt": 1797716053,
+            "weeklyUsedPct": 64.0,
+            "weeklyResetsAt": 1798118567
+          },
+          "lastRateLimit": {
+            "ts": "2026-12-19T16:35:57.494Z",
+            "fiveHourUsedPct": 30.0,
+            "fiveHourResetsAt": 1797716053,
+            "weeklyUsedPct": 66.0,
+            "weeklyResetsAt": 1798118567
+          }
+        },
+        {
+          "file": "rollout-2026-12-19T06-14-56-01a28ea7-e227-7080-84c7-e1e5d75e51c1.jsonl",
+          "models": [
+            "gpt-6.3-astra"
+          ],
+          "efforts": [
+            "medium"
+          ],
+          "calls": 8,
+          "firstCallTs": "2026-12-19T16:34:41.303Z",
+          "lastCallTs": "2026-12-19T16:35:18.743Z",
+          "inputTokens": 360803,
+          "cacheReadTokens": 307003,
+          "cacheWriteTokens": 0,
+          "uncachedInputTokens": 53800,
+          "outputTokens": 1350,
+          "reasoningTokensSubsetOfOutput": 42,
+          "totalTokens": 362153,
+          "cacheHitRate": 0.8509,
+          "listWorthUsd": 0.6072,
+          "turEqualsTc": true,
+          "firstRateLimit": {
+            "ts": "2026-12-19T16:34:41.488Z",
+            "fiveHourUsedPct": 3.0,
+            "fiveHourResetsAt": 1797716053,
+            "weeklyUsedPct": 62.0,
+            "weeklyResetsAt": 1798118567
+          },
+          "lastRateLimit": {
+            "ts": "2026-12-19T16:35:18.743Z",
+            "fiveHourUsedPct": 15.0,
+            "fiveHourResetsAt": 1797716053,
+            "weeklyUsedPct": 64.0,
+            "weeklyResetsAt": 1798118567
+          }
+        },
+        {
+          "file": "rollout-2026-12-19T08-34-03-01a28f27-3303-7c23-a226-3bb33b6725ec.jsonl",
+          "models": [
+            "gpt-6.3-astra"
+          ],
+          "efforts": [
+            "xhigh"
+          ],
+          "calls": 32,
+          "firstCallTs": "2026-12-19T16:34:15.482Z",
+          "lastCallTs": "2026-12-19T16:39:42.130Z",
+          "inputTokens": 4599864,
+          "cacheReadTokens": 4376987,
+          "cacheWriteTokens": 0,
+          "uncachedInputTokens": 222877,
+          "outputTokens": 12983,
+          "reasoningTokensSubsetOfOutput": 1394,
+          "totalTokens": 4612847,
+          "cacheHitRate": 0.9515,
+          "listWorthUsd": 4.0531,
+          "turEqualsTc": true,
+          "firstRateLimit": {
+            "ts": "2026-12-19T16:34:15.487Z",
+            "fiveHourUsedPct": 0.0,
+            "fiveHourResetsAt": 1797716050,
+            "weeklyUsedPct": 62.0,
+            "weeklyResetsAt": 1798118567
+          },
+          "lastRateLimit": {
+            "ts": "2026-12-19T16:39:42.131Z",
+            "fiveHourUsedPct": 47.0,
+            "fiveHourResetsAt": 1797716053,
+            "weeklyUsedPct": 69.0,
+            "weeklyResetsAt": 1798118567
+          }
+        },
+        {
+          "file": "rollout-2026-12-19T08-34-33-01a28f27-b4b9-75e1-9485-0a1c6c011fb6.jsonl",
+          "models": [
+            "gpt-6.3-astra"
+          ],
+          "efforts": [
+            "xhigh"
+          ],
+          "calls": 37,
+          "firstCallTs": "2026-12-19T16:34:44.102Z",
+          "lastCallTs": "2026-12-19T16:41:41.479Z",
+          "inputTokens": 4333491,
+          "cacheReadTokens": 4164171,
+          "cacheWriteTokens": 0,
+          "uncachedInputTokens": 169320,
+          "outputTokens": 15251,
+          "reasoningTokensSubsetOfOutput": 1552,
+          "totalTokens": 4348742,
+          "cacheHitRate": 0.9609,
+          "listWorthUsd": 3.6303,
+          "turEqualsTc": true,
+          "firstRateLimit": {
+            "ts": "2026-12-19T16:34:44.221Z",
+            "fiveHourUsedPct": 4.0,
+            "fiveHourResetsAt": 1797716053,
+            "weeklyUsedPct": 62.0,
+            "weeklyResetsAt": 1798118567
+          },
+          "lastRateLimit": {
+            "ts": "2026-12-19T16:41:41.480Z",
+            "fiveHourUsedPct": 56.0,
+            "fiveHourResetsAt": 1797716053,
+            "weeklyUsedPct": 70.0,
+            "weeklyResetsAt": 1798118567
+          }
+        }
+      ]
+    }
+  ],
+  "excludedOffLogGap": {
+    "window": "2026-12-19T11:52:34Z -> 2026-12-19T16:34:15Z",
+    "weeklyJumpPct": [
+      55,
+      62
+    ],
+    "deltaPp": 7,
+    "localCallsWithRateLimits": 0,
+    "note": "Four medium threads spawned between 12:23Z and 14:15Z logged rate_limits=null and made zero token_usage_record calls until 16:34:41Z. The +7pp weekly jump occurred off-log (another device/web/cloud or delayed accounting) and is strictly excluded."
+  },
+  "pooledCalculation": {
+    "method": "Percentage-point-weighted pool across R1_S1 (26pp) + R3_WaveA (9pp) + R3_WaveB2 (8pp) = 43pp (two independent weekly windows, standardTokenMix $0.788/MTok).",
+    "totalCalls": 481,
+    "totalWeeklyPp": 43,
+    "totalInputTokens": 71565823,
+    "totalCacheReadTokens": 69346509,
+    "totalUncachedInputTokens": 2219314,
+    "totalOutputTokens": 174550,
+    "totalTokens": 71740373,
+    "pooledCacheHitRate": 0.969,
+    "totalListWorthUsd": 52.475116,
+    "weeklyPoolWorthUsd": 122.0352,
+    "monthlyWorthUsd": 488.14,
+    "standardBlendUsdPerMTok": 0.788,
+    "monthlyTokensAtStandardBlend": 619467779,
+    "monthlyYi": 6.19,
+    "unroundedMonthlyYi": 6.1947,
+    "realUsdPerMTok": 0.03231,
+    "segmentWeeklyWorthMeanUsd": 121.66,
+    "segmentWeeklyWorthStdUsd": 3.77,
+    "segmentWeeklyWorthCvPct": 3.1,
+    "pooledPlusMinus1PpRangeYi": [
+      6.05,
+      6.34
+    ],
+    "worstCasePlusMinus3PpRangeYi": [
+      5.79,
+      6.66
+    ],
+    "rawMonthlyYiForComparison": 6.67,
+    "sensitivitiesNotAdopted": {
+      "pureDec19Only_17pp": {
+        "weeklyUsd": 120.88,
+        "monthlyYi": 6.14,
+        "rawMonthlyYi": 5.02
+      },
+      "waveATailCutAt115027Z_43pp": {
+        "weeklyUsd": 120.66,
+        "monthlyYi": 6.12
+      },
+      "waveAExclCompaction_43pp": {
+        "weeklyUsd": 120.34,
+        "monthlyYi": 6.11
+      },
+      "r1S1InclAutoReviewAnd62SolUpperBound_43pp": {
+        "weeklyUsd": 135.45,
+        "monthlyYi": 6.88
+      },
+      "unweightedThreeSegmentMean": {
+        "weeklyUsd": 121.66,
+        "monthlyYi": 6.18
+      }
+    },
+    "previousValueReplaced": "6.23 (round1, low, 2026-12-17) -> 6.19 (round3 pp-weighted 43pp, medium, 2026-12-19)"
+  },
+  "crossChecks": {
+    "listWorthMeteringConfirmed": "When cache hit rate dropped from 97.97% (R1_S1) to 94.37% (Dec 19 pure A+B2), raw tokens/wk_pp fell 35% (1.94M -> 1.26M) and (uncached+output)/wk_pp jumped 73% (43.2k -> 74.8k), yet API list-worth/wk_pp held steady ($1.228 vs $1.209, -1.6%). This supports metering proportional to API list prices and weakens R1's low-cache-weight hypothesis for the 12-15 Δ7pp outlier (more likely snapshot lag or off-log consumption).",
+    "weeklyToFiveHourRatio": "Pure 6.3 Dec 19 pooled Δ5h=114pp / Δwk=17pp = 6.71× (5h pool ≈ $18.03 list-worth), matching round2's mixed/sol-dominated ratio of 6.67× (5h pool $8.05). Implies Plus gpt-6.3-astra receives ~2.2× larger list-dollar pool than gpt-6.2-sol."
+  },
+  "confidence": "medium",
+  "confidenceNote": "Promoted from low to medium per CONVENTIONS §3 and repo precedent (devin_pro × gemini-4-neon 39pp single-account -> medium): 43pp across two independent weekly windows (including 17pp of 100% pure gpt-6.3-astra segments), tight cross-segment convergence (CV 3.10%), pooled cache hit 96.90% matching standardTokenMix 97.0%, and metering stability across cache-hit regimes. Held below high because it remains a single account without a full 100pp panel screenshot and R1_S1 has minor co-running models excluded.",
+  "extractionMethod": "token_usage_record primary (exact match verified on R1_S1 both files and R3_WaveB2 all 6 files; catches two metered compaction calls zeroed in token_count.last_token_usage on R3_WaveA); rate_limits from token_count.primary/secondary.used_percent. Sources: ~/.codex/archived_sessions/rollout-2026-12-19*.jsonl (8 files). Two empty 78KB files in ~/.codex/sessions/2026/12/19/ had 0 token records and were ignored."
+}

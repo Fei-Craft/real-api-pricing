@@ -1,0 +1,175 @@
+{
+  "recordedAt": "2026-12-11",
+  "sourceType": "community_tweet_screenshot + official pricing pages and announcement",
+  "adoptionStatus": "adopted 2026-12-11: openai_astra63_api (high, official) and ChatGPT Plus / Pro 10x / Pro 20x / Pro 50x × gpt-6.3-astra (low, standard workload; Pro 50x derived from the tweet's official-50x multiplier range). Announcement benchmark claims are NOT adopted as board scores (vendor table; pending board snapshots).",
+  "recommendAdopt": true,
+  "trigger": "维护者提供 X @leo114119（LeoChenX）推文截图（截图时显示「1小时前」）；维护者提示官方标价可查，随后于 2026-12-11 核对官方模型页、定价页与发布公告补齐三段标价（见 officialPricing）。",
+  "author": "X @leo114119 LeoChenX",
+  "modelClaimed": "GPT-6.3 Astra",
+  "modelId": "gpt-6.3-astra",
+  "officialPricing": {
+    "checkedAt": "2026-12-11",
+    "sources": [
+      "https://developers.openai.com/api/docs/models/gpt-6.3-astra.md",
+      "https://developers.openai.com/api/docs/pricing",
+      "https://openai.com/index/introducing-gpt-6-3-astra/",
+      "https://learn.chatgpt.com/docs/whats-new/gpt-63-astra"
+    ],
+    "announced": "2026-12-11（Learn whats-new 页标注 December 11, 2026；公告称 rolling out starting today in ChatGPT, Codex and the API as gpt-6.3-astra）",
+    "pricesUsdPerMTokShortContext": {
+      "input": 8,
+      "cachedInput": 0.4,
+      "cacheWrite30m": 10,
+      "cacheWrite12h": 20,
+      "output": 40
+    },
+    "pricesUsdPerMTokLongContext": {
+      "threshold": ">272K input tokens (entire request)",
+      "input": 16,
+      "cachedInput": 0.8,
+      "cacheWrite30m": 20,
+      "cacheWrite12h": 40,
+      "output": 60
+    },
+    "tiersNote": "Standard 为上表；Fast 为 Standard 的 2 倍，Batch 为一半；模型页明示 GPT-6.3 Astra 不支持 Ultrafast（定价页 Ultrafast 表也无 6.3 行），项目标准负载不计缓存写（同 6.2 API 行口径）。",
+    "announcementQuotes": {
+      "priceUnchanged": "In the API, prices per million tokens are unchanged from GPT-6.2 Astra ($8 for input, $0.40 for cached input, and $40 for output, all per million tokens).",
+      "usageIncrease": "We're increasing GPT-6.3 Astra usage by 3x compared to GPT-6.2 Astra for ChatGPT Plus, Pro, and Business users"
+    },
+    "standardBlend": {
+      "workload": "97.0% cache read / 2.50% input / 0.50% output (standardTokenMix)",
+      "realUsdPerMTok": 0.788,
+      "formula": "0.97*0.40 + 0.025*8 + 0.005*40",
+      "note": "与 GPT-6.2 Astra 的 $0.788/MTok 相同（同标价）；订阅行按本混合价把推文周 worth 折 token（CONVENTIONS §2.4 美元额度统一负载折算），不再用帖主自算的 token 总量作主值。"
+    },
+    "vendorBenchmarkClaimsNotAdopted": [
+      {"board": "AA Intelligence Index v5.0.2 (公告厂商表)", "score": 64.0, "costPerTaskUsd": 6.13},
+      {"board": "Terminal-Bench 4.1 (公告厂商表)", "score": "67.3%", "costPerTaskUsd": 4.40},
+      {"board": "FrontierCode-AA 2.0 (公告厂商表)", "score": 48.4, "costPerTaskUsd": 7.78}
+    ],
+    "vendorBenchmarksNote": "以上为发布公告厂商对照表的自报读数（公告同表含 Vals Index v2.3 71.7% 等非项目榜单），待各榜单后续快照出现 gpt-6.3-astra 时再按榜单口径映射；本轮不入分数、不补 supplement。"
+  },
+  "tweetClaimsVerbatim": [
+    "GPT-6.3 Astra 的订阅额度四档位实测：",
+    "Pro 200 开 40 个子代理狂蹬 500 刀才掉 20% 周限，单周直接给到 2,500 刀（月拉满 1 万刀、约 128 亿 Token，杠杆干到 50 倍）！！！",
+    "按典型编程 97.3% 缓存命中折算：",
+    "Plus（周约 1.4 亿 Token / 22 倍）",
+    "Pro 100（周 14–15.5 亿 / 44–48 倍）",
+    "Pro 200（周约 32 亿 / 50 倍）全都有实测打底；",
+    "Pro 500，月拉满直接干到 22,000–25,000 刀、约 300 亿 Token。",
+    "单看 6.3 Astra 额度，Pro 三档单位杠杆全稳在 44–50 倍（是 Plus 的两倍多）",
+    "重度跑 Codex 和多 Agent 的，直接按自己每周实际烧多少选上限就行。。"
+  ],
+  "imageTableTranscription": {
+    "title": "GPT-6.3 Astra 全档位额度对比",
+    "subtitle": "仅针对 GPT-6.3 Astra 额度 · 按周额度 × 4 周折算 API 等值与 Token 量（与项目 monthWeeks=4 一致）",
+    "footer": "仅看 GPT-6.3 Astra 额度：前三档均为实测（仅 Pro 500 为倍率推算），Pro 三档单位杠杆稳在 44x–50x，按实际周消耗选上限即可",
+    "tiers": [
+      {
+        "planLabelInTweet": "Plus",
+        "priceUsdPerMonth": 20,
+        "multiplierBar": "1x 基准",
+        "evidenceLabelInImage": "实测",
+        "weeklyWorthUsd": 110,
+        "weeklyAnchorInImage": "实测 16% ≈ $17.91",
+        "weeklyTokensYi": 1.4,
+        "monthlyTokensYi": 5.6,
+        "monthlyWorthUsd": 440,
+        "leverageMonthlyX": 22
+      },
+      {
+        "planLabelInTweet": "Pro 100",
+        "priceUsdPerMonth": 100,
+        "multiplierBar": "10x Plus",
+        "evidenceLabelInImage": "实测",
+        "weeklyWorthUsd": {"low": 1100, "high": 1200},
+        "weeklyAnchorInImage": "实测 4% ≈ $44",
+        "weeklyTokensYi": {"low": 14, "high": 15.5},
+        "monthlyTokensYi": {"low": 56, "high": 62},
+        "monthlyWorthUsd": {"low": 4400, "high": 4800},
+        "leverageMonthlyX": {"low": 44, "high": 48}
+      },
+      {
+        "planLabelInTweet": "Pro 200",
+        "priceUsdPerMonth": 200,
+        "multiplierBar": "20x Plus",
+        "evidenceLabelInImage": "实测",
+        "weeklyWorthUsd": 2500,
+        "weeklyAnchorInImage": "实测 20% ≈ $500（正文：开 40 个子代理狂蹬 500 刀）",
+        "weeklyTokensYi": 32,
+        "monthlyTokensYi": 128,
+        "monthlyWorthUsd": 10000,
+        "leverageMonthlyX": 50
+      },
+      {
+        "planLabelInTweet": "Pro 500",
+        "priceUsdPerMonth": 500,
+        "multiplierBar": "50x Plus",
+        "evidenceLabelInImage": "按倍率推算",
+        "weeklyWorthUsd": {"low": 5500, "high": 6250},
+        "weeklyAnchorInImage": "官方 50x 额度倍率（推算依据，非实测锚点）",
+        "weeklyTokensYi": {"low": 71, "high": 80},
+        "monthlyTokensYi": {"low": 284, "high": 320},
+        "monthlyWorthUsd": {"low": 22000, "high": 25000},
+        "leverageMonthlyX": {"low": 44, "high": 50},
+        "note": "正文口径为「约 300 亿 Token」（月）"
+      }
+    ]
+  },
+  "assumptionsInTweet": {
+    "cacheHitRate": "97.3%（帖主称「典型编程」折算口径；截图内无逐档 token 分项证明该命中率由哪段样本测得）",
+    "monthWeeks": 4
+  },
+  "recomputation": {
+    "method": "主值按官方标价标准负载折算：月 token = 周 worth ×4 周 ÷ $0.788/MTok，round(...,2) 存亿数；区间档（Pro 100、Pro 500）取周 worth 区间中点折算，区间端值同时记录。帖主 raw token（按其 97.3% 命中与隐含混合价自算）仅作对照。",
+    "impliedBlendedUsdPerMTokFromTweet": {
+      "Plus": 0.7857,
+      "Pro 100": {"low": 0.7742, "high": 0.7857},
+      "Pro 200": 0.7813,
+      "Pro 500": {"low": 0.7746, "high": 0.7812},
+      "note": "四档隐含混合价 $0.775–0.786/MTok，与官方标价标准混合价 $0.788 偏差 -0.3%~-1.7%。若按缓存占总量 97.3% 反解，帖主隐含负载约为输入 2.14%–2.17% / 输出 0.53%–0.56%，与标准档 2.5%/0.5% 接近，故其 raw token 总量与标准折算相差不足 2%（见 standardConverted 对照）——标价补齐后该偏差可解释且有界，不再构成折算阻碍。"
+    },
+    "anchorChecks": {
+      "Plus": "$17.91 ÷ $110/周 = 16.28%（图注 16%）；若严格按 16% 反推周池为 $111.94，与表内 ≈$110 相差约 2%。",
+      "Pro 100": "$44 ÷ $1,100 = 恰 4.0%（按区间高端 $1,200 为 3.67%）。",
+      "Pro 200": "$500 ÷ $2,500 = 恰 20.0%，与正文「500 刀掉 20%」自洽。"
+    },
+    "multiplierBarVsMeasuredRatio": {
+      "Pro 100": "周 worth 为 Plus 的 10.00–10.91 倍、周 token 为 10.00–11.07 倍，与 10x 条基本一致（高端略超）。",
+      "Pro 200": "周 worth $2,500 ÷ Plus $110 = 22.73 倍、周 token 32 ÷ 1.4 = 22.86 倍，高于图条标的 20x 约 14%。即「20x」是官方名义档位条，帖主实测周池比名义倍率大。",
+      "Pro 500": "推算区间周 worth 为 Plus 的 50.00–56.82 倍、周 token 为 50.71–57.14 倍，低端贴 50x 名义条、高端超出。"
+    },
+    "standardConverted": {
+      "blendUsdPerMTok": 0.788,
+      "tiers": [
+        {"planLabelInTweet": "Plus", "adoptedMonthlyYi": 5.58, "tweetRawMonthlyYi": 5.6, "diffPct": -0.4, "realUsdPerMTok": 0.035842},
+        {"planLabelInTweet": "Pro 100", "adoptedMonthlyYi": 58.38, "monthlyYiRange": {"low": 55.84, "high": 60.91}, "tweetRawMonthlyYiRange": {"low": 56, "high": 62}, "realUsdPerMTokAtMidpoint": 0.017129},
+        {"planLabelInTweet": "Pro 200", "adoptedMonthlyYi": 126.9, "tweetRawMonthlyYi": 128, "diffPct": -0.9, "realUsdPerMTok": 0.01576},
+        {"planLabelInTweet": "Pro 500", "adoptedMonthlyYi": 298.22, "monthlyYiRange": {"low": 279.19, "high": 317.26}, "tweetRawMonthlyYiRange": {"low": 284, "high": 320}, "realUsdPerMTokAtMidpoint": 0.016766}
+      ],
+      "midpointsBasis": "Pro 100 周 worth 中点 $1,150（月 $4,600）、Pro 500 周 worth 中点 $5,875（月 $23,500）；中点选择与区间在各行 decision_note 内明示，区间端可由周 worth 端点直接复算。"
+    }
+  },
+  "adoptedValues": [
+    {"plan_id": "chatgpt_plus", "plan_name": "ChatGPT Plus", "priceUsd": 20, "model": "gpt-6.3-astra", "monthlyYi": 5.58, "confidence": "low", "workload": "standard", "data_date": "2026-12-11", "data_date_kind": "sample"},
+    {"plan_id": "chatgpt_pro_10x", "plan_name": "ChatGPT Pro 10x", "priceUsd": 100, "model": "gpt-6.3-astra", "monthlyYi": 58.38, "confidence": "low", "workload": "standard", "data_date": "2026-12-11", "data_date_kind": "sample"},
+    {"plan_id": "chatgpt_pro_20x", "plan_name": "ChatGPT Pro 20x", "priceUsd": 200, "model": "gpt-6.3-astra", "monthlyYi": 126.9, "confidence": "low", "workload": "standard", "data_date": "2026-12-11", "data_date_kind": "sample"},
+    {"plan_id": "chatgpt_pro_50x", "plan_name": "ChatGPT Pro 50x", "priceUsd": 500, "model": "gpt-6.3-astra", "monthlyYi": 298.22, "confidence": "low", "workload": "standard", "data_date": "2026-12-11", "data_date_kind": "derived", "data_date_from": "ChatGPT Plus · gpt-6.3-astra；官方 50x 额度倍率（帖主推算区间中点）"},
+    {"plan_id": "openai_astra63_api", "plan_name": "GPT-6.3 Astra API", "billing": "metered", "model": "gpt-6.3-astra", "listUsdPerMTok": {"cached": 0.4, "input": 8, "output": 40}, "realUsdPerMTokStandard": 0.788, "confidence": "high", "workload": "standard", "data_date": "2026-12-11", "data_date_kind": "official"}
+  ],
+  "existingRepoCrossChecks": [
+    "官方 3x 口径：公告称 6.3 用量较 6.2 提高 3 倍（Plus/Pro/Business）；仓库无 6.2 订阅实测行（仅 API 行），无法对锚验证帖主三档周 worth，仅方向一致、不作入权依据。Pro 500 派生行明确不依赖该说法。",
+    "方向性一致：Plus 杠杆 22x 为 Pro 三档（44–50x）的一半左右，与仓库既有「Plus 把 Astra 列 limited 档」口径同向；倍数大小仍只依赖帖主单个 Plus 锚点（16% ≈ $17.91），无第二来源。",
+    "标价沿革：6.3 与 6.2 同价（cached $0.4/input $8/output $40），较 6 代（$1/$10/$50）降 60%/20%/20%，与 6.2 发布时的降价结构一致；6 代订阅行（Plus 1.59 亿 high、Pro 20x 38.12 亿 weighted）不沿用到 6.3。",
+    "$500 档：仓库此前无 $500 订阅行，费用带上限 $300（config/allowance-fee-bands.json），本行仅全量收录、不入费用带；plan_id 取 chatgpt_pro_50x 与既有 10x/20x 命名规则一致（图条 50x Plus）。"
+  ],
+  "residualWeaknesses": [
+    "订阅额度证据仍为 low（CONVENTIONS §3 单一口述/第三方综述）：单一作者单条推文汇总表，无面板原图与逐档 token 分项（cache_read/input/output）、无逐档采样日期/周窗/effort/账号独立性；每档底层只有一个百分比锚点段。标价补齐只解决了换算口径（worth→token 可按标准负载复核，偏差有界），不提升样本本身的强度。",
+    "97.3% 命中为帖主「典型编程」口径：无分项可验；标准折算已吸收该差异（与帖主 raw 差 -0.4%~-1.3%），但若帖主各档实际负载差异远大于其汇总混合价所暗示的水平，分档误差仍可能超出区间读数本身。",
+    "Pro 500 为倍率推算（帖主自标），非实测；且周 worth 区间宽（$5,500–$6,250），中点 298.22 亿只是区间中心，confidence 与前三档同标 low、靠 data_date_kind=derived 与行内标注区分。",
+    "日期：推文截图仅显示「1小时前」，但官方 Learn 页与公告均为 2026-12-11 发布、帖主称发帖时已实测三档，故 sample 日期记 2026-12-11；若帖主实际采样跨此前数日，日期精度以推文发布日为上限近似。",
+    "分数缺位：gpt-6.3-astra 暂无任何榜单快照映射（公告厂商表分数不入），订阅行当前只出现在额度总览/全量表，不进帕累托图。"
+  ],
+  "confidence": "low for subscription rows; high for the official API price row",
+  "confidenceNote": "订阅四档 = 单一推文汇总、无分项 → low（同 Leo 推文面板系的 Argon/Team 先例档位，但本样本连面板分项都没有，故不高于 low）；API 行 = 官方三段标价 × 标准负载 → high（同 6.2 API 行先例，2026-11-21 采纳）。"
+}

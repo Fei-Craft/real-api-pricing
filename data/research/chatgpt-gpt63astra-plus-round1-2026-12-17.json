@@ -1,0 +1,99 @@
+{
+  "collectedAt": "2026-12-17",
+  "scopeNote": "ChatGPT Plus × GPT-6.3 Astra 本机实测 round1（维护者面板基线+本地 Codex 日志闭合）。基线见 codex-plus-baseline-before-gpt63-astra-2026-12-12.json：2026-12-12 08:36 PST 周剩余 97%（已用 3%），配置 gpt-6.3-astra/high。维护者 2026-12-17 提供终点面板截图（5 小时剩余 100%、每周限额剩余 86%、额度：0）要求重算；核查日志发现周窗已于 12-16 17:17Z（used 97%）与 12-17 13:22Z（used 0%，新窗 resets 12-24）之间重置，原定「基线→86%」Δ11pp 跨窗作废（基线文件已预写此规则）。改用同窗可闭合段：基线面板 3% → 2026-12-14 12:02Z 日志周快照 29%（Δ26pp）为主段，段内 gpt-6.3-astra 单列明细折 worth。期间多次切换模型（6.2-sol/6.2-astra/codex-auto-review），非纯 6.3 周；纯 6.3 子段（12-15 下午 Δ7pp）折算与主段冲突 2.2 倍，作离群值留档不采（见 calculations.inconsistency）。新窗 14% 已由 gpt-6.2-sol 消耗（288 次调用），与 6.3 无关。只挂 Plus；Pro 三档不派生、不随动（仍为推文折算值，见 gpt-63-astra-quotas-round1-2026-12-11.json）。",
+  "items": [
+    {
+      "planId": "chatgpt_plus",
+      "priceUsd": 20,
+      "model": "gpt-6.3-astra",
+      "client": "Codex（本机日志 token_usage_record / token_count 双路抽取，含 archived_sessions）",
+      "evidenceType": "maintainer_panel_baseline_x_local_log_segment",
+      "source": "基线：维护者面板截图 2026-12-12 08:36 PST（周剩余 97%）；终点锚：2026-12-14 12:02:40Z 首个周快照 used=29%（resets 2026-12-19T05:34Z，同窗）；维护者 2026-12-17 终点截图（周剩余 86%）经核为新窗读数，不作本段终点",
+      "sourceDate": "2026-12-12~2026-12-14",
+      "userConfirmation": "维护者原话：基线时『记一下现在的 codex-gpt 基线，接下来我要用 6.3 astra』（2026-12-12）；终点时『再算一次，上次的记下。现在是这样』+ 面板截图（5 小时剩余 100% / 每周限额剩余 86% / 额度：0，2026-12-17）",
+      "windowResetEvidence": {
+        "oldWindowResetsAt": "2026-12-19T05:34:39Z（12-14 至 12-16 全部周快照一致）",
+        "lastOldWindowSnap": "2026-12-16T17:17:08Z used=97%",
+        "firstNewWindowSnap": "2026-12-17T13:22:47Z used=0% resets=2026-12-24T13:22:46Z",
+        "verdict": "重置发生在 12-16 17:17Z 与 12-17 13:22Z 之间（早于标示的 12-19 05:34Z，疑服务端提前重置或窗口锚点滚动）；终点截图 86% 剩余与日志新窗 used=14%（2026-12-17 16:01Z 末快照）一致，截图后本地无新调用（末事件 08:01 PST），故 86% 即新窗 14% 已用。基线→终点 Δ11pp 不得用于本模型。"
+      },
+      "observed": {
+        "segment": "主段 S1：2026-12-12T16:36:00Z（基线面板时刻）→ 2026-12-14T12:02:40Z（used 29% 快照），Δ26pp（已用 3%→29%，同窗 resets 12-19）",
+        "gpt63Astra": {
+          "calls": 289,
+          "inputTokens": 50294955,
+          "cacheReadTokens": 49273472,
+          "cacheWriteTokens": 0,
+          "uncachedInputTokens": 1021483,
+          "outputTokens": 101100,
+          "reasoningTokensSubsetOfOutput": 12293,
+          "totalTokens": 50396055,
+          "cacheHitRate": 0.9797,
+          "note": "cache_write_input_tokens 全段为 0（日志口径）；hit = cache_read/(cache_read+uncached)"
+        },
+        "otherModelsInSegment": {
+          "codexAutoReview": {"calls": 93, "inputTokens": 5417242, "cacheReadTokens": 5050624, "uncachedInputTokens": 366618, "outputTokens": 11200, "reasoningTokensSubsetOfOutput": 4282, "totalTokens": 5428442},
+          "gpt62Sol": {"calls": 15, "inputTokens": 942376, "cacheReadTokens": 814336, "uncachedInputTokens": 128040, "outputTokens": 3095, "reasoningTokensSubsetOfOutput": 190, "totalTokens": 945471}
+        },
+        "verification": "289 次 6.3 调用对应 12-12 两会话文件 token_count 112+177；token_usage_record 与 token_count(last_token_usage) 在抽检文件逐项相等（12-14 archived 五文件、12-17 archived 288=288）；段内首调用 2026-12-12T16:37:56Z 与基线时刻对齐，无起点前调用混入。"
+      },
+      "calculation": {
+        "adoptedBasis": "6.3-only list-worth（保守下限：Δ26pp 含 auto-review 与 6.2-sol 的消耗，分子只计 6.3，故周池为下界）",
+        "segmentWorthUsd": 31.9253,
+        "segmentWorthFormula": "cached 49.273472M×$0.4 + uncached 1.021483M×$8 + output 0.101100M×$40 = $31.9253（cache_write 0；reasoning 为 output 子集不重复计）",
+        "weeklyPoolWorthUsd": 122.79,
+        "monthlyWorthUsd": 491.16,
+        "monthlyTokensAtStandardBlend": 623254372,
+        "monthlyYi": 6.23,
+        "formula": "段 worth $31.9253 ÷26pp×100 = 周 $122.79 ×4周 = 月 $491.16 ÷ 标准混合价 $0.788/MTok = 6.23 亿/月；与已采纳推文折算 5.58 亿（周 $110）差 +11.7%",
+        "roundedPercentRange": "端点面板 3% 与快照 29% 均整数读数，Δ∈[25,27]pp → 6.00~6.48 亿/月",
+        "rawMonthlyYi": 7.75,
+        "rawNote": "raw 口径 50,396,055÷26pp×100×4周 = 7.75 亿/月，留作对照不采（§2.4 带分项样本统一折算）；段内实际混合价 $0.6335/MTok 低于标准 $0.788（output 占比 0.20% vs 标准 0.50%），故折算值低于 raw",
+        "realUsdPerMTok": 0.032103,
+        "upperBoundIncludingOtherModels": "auto-review 按 6.3 标价折 $5.4012 + gpt-6.2-sol 15 次按其标价（cached $0.1/input $2/output $10）折 $0.3685，段总 worth $37.6949 → 周 $144.98 → 7.36 亿/月（Δ 区间 7.09~7.66），作上限对照；auto-review 无公开标价、内部计权未知，故不作主值",
+        "previousValueReplaced": "5.58（推文折算，low，2026-12-11 采纳）→ 6.23（本机实测，low）；推文值仍在 DECISIONS 历史中，Pro 三档推文值不变"
+      },
+      "otherSegmentsForContext": [
+        {
+          "segment": "S2：2026-12-14T12:02:40Z（29%）→ 2026-12-15T09:06:52Z（50%），Δ21pp，无 6.3 调用",
+          "tokens": "gpt-6.2-astra 71 次（in 5,918,086/cached 5,716,992/out 18,529）；gpt-6.2-sol 53 次（in 4,813,164/cached 4,372,096/out 23,622）",
+          "note": "跨模型段内部计权不可与列表 worth 直接互比（rollout round14 已有 Astra/Sol 池内权重差先例），仅留档"
+        },
+        {
+          "segment": "S3：2026-12-15T09:06:52Z（50%）→ 2026-12-15T16:44:32Z（81%），Δ31pp",
+          "tokens": "gpt-6.2-sol 94 次（in 6,546,325/cached 5,905,518/out 25,062）；gpt-6.3-astra 63 次（in 4,216,101/cached 3,748,565/uncached 467,536/out 13,368，命中 88.91%）；gpt-6.2-astra 34 次（in 1,533,568/cached 1,223,750/out 7,167）"
+        },
+        {
+          "segment": "S4：2026-12-15T16:44:32Z（81%）→ 2026-12-16T17:17:08Z（97%），Δ16pp",
+          "tokens": "gpt-6.2-astra 67 次（in 4,890,240/cached 4,470,612/out 19,182）；gpt-6.3-astra 9 次边界尾调用（in 581,105/cached 522,497/out 1,481，15 日 16:44–16:45）"
+        },
+        {
+          "segment": "纯 6.3 子段 B：2026-12-15T14:56:49Z（快照 used 74%）→ 2026-12-15T16:44:32Z（81%），Δ7pp，段内调用全为 gpt-6.3-astra（high，plan plus，无 Fast 档字段）",
+          "tokens": {"calls": 45, "inputTokens": 2980481, "cacheReadTokens": 2665326, "uncachedInputTokens": 315155, "cacheWriteTokens": 0, "outputTokens": 9298, "reasoningTokensSubsetOfOutput": 1211, "totalTokens": 2989779, "cacheHitRate": 0.8943},
+          "calculation": "段 worth $3.9593（cached 2.665326M×$0.4 + uncached 0.315155M×$8 + output 0.009298M×$40）÷7pp×100×4周 ÷$0.788 = 2.87 亿/月（Δ∈[6,8] → 2.51~3.35），raw 1.71 亿"
+        },
+        {
+          "segment": "新窗段：2026-12-17T13:22:47Z（快照 used 0%）→ 2026-12-17T16:01:05Z（used 14%），Δ14pp，与终点截图 86% 剩余一致",
+          "tokens": "gpt-6.2-sol 288 次（in 22,476,252/cached 20,772,541/out 113,744）+ gpt-5.6-luna 问候 1 次（in 26,069）；无 6.3 调用",
+          "note": "本段为 6.2-sol 消耗，不入 6.3 采纳值；6.2-sol 订阅行仓库尚无，本段不另行采纳 sol"
+        }
+      ],
+      "inconsistency": {
+        "listWorthPerPp": {"S1_63only": 1.228, "B_pure": 0.566, "ratio": 2.17},
+        "tokensPerPp": {"S1_63only_M": 1.938, "B_pure_M": 0.427, "ratio": 4.54},
+        "uncachedPlusOutputPerPp": {"S1_63only": 43176, "B_pure": 46351, "note": "两段在「未缓存输入+输出/pp」上仅差 7%，提示内部计权对 cached 的权重远低于列表价比（0.4:8），列表 worth 折算对低命中段（B 命中 89.4%）系统性低估周池；S1 命中 97.97% 近标准档，折算偏差最小，故取 S1 为主值、B 为离群留档。亦不能排除 B 段快照滞后或并行面外消耗。"},
+        "verdict": "不以 B 段替换主值；若后续 6.3 纯段在近标准命中下复测仍得低值，需重估内部计权而非直接改池"
+      },
+      "confidence": "low",
+      "confidenceNote": "维护者本机基线+日志闭合、Δ26pp 信号大，但周内混模型（auto-review 占段 token 9.6%）、终点读数来自日志快照而非维护者截图、纯子段 B 冲突未消、单账号 → 不升档，维持 low（优于推文折算的依据是同账号直测而非证据等级跃升）。",
+      "tier": "main"
+    }
+  ],
+  "extractionMethod": {
+    "sources": ["~/.codex/sessions/2026/12/10-17/*.jsonl", "~/.codex/archived_sessions/*.jsonl"],
+    "primaryEvents": "token_usage_record（payload.model + payload.usage 单次用量）；文件内记录数与 token_count(last_token_usage) 不一致时改用后者并按最近 turn_context.model 归属；抽检文件两路求和逐项相等",
+    "fields": "input_tokens（含 cached 子集）/ cached_input_tokens / cache_write_input_tokens（全程 0）/ output_tokens / reasoning_output_tokens（output 子集）",
+    "rateLimitsSource": "token_count.rate_limits.secondary.used_percent（window 10080 分钟），整数百分比",
+    "note": "仅汇总 token 计数与 rate_limit 百分比入档；会话正文不摘录"
+  }
+}
