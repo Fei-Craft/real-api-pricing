@@ -135,6 +135,8 @@ test("Gemini workload line applies 94% cache mix to active Gemini subscriptions 
   );
   const ultraNeon = data.points.find((q) => q.id === "google_ai_ultra_20x_us::gemini-4-neon");
   assert.equal(ultraNeon?.workload, "gemini");
+  assert.equal(ultraNeon?.monthly_yi, 239.95);
+  assert.equal(ultraNeon?.confidence, "high");
   const legacy36 = data.points.find((q) => q.id === "google_ai_pro_us::gemini-3.6-flash");
   assert.equal(legacy36?.workload, "lowCache");
   const neonApi = data.points.find((q) => q.id === "google_ai_neon_api::gemini-4-neon");
@@ -156,7 +158,7 @@ test("Gemini Helium workload line applies independent 90% cache mix", () => {
   );
   const ultraHelium = data.points.find((q) => q.id === "google_ai_ultra_5x_us::gemini-4-helium");
   assert.equal(ultraHelium?.workload, "geminiHelium");
-  assert.equal(ultraHelium?.monthly_yi, 86.65);
+  assert.equal(ultraHelium?.monthly_yi, 91.69);
   assert.equal(ultraHelium?.confidence, "medium");
   const proHelium = data.points.find((q) => q.id === "google_ai_pro_us::gemini-4-helium")!;
   assert.equal(proHelium.workload, "geminiHelium");
@@ -169,7 +171,8 @@ test("Gemini Helium workload line applies independent 90% cache mix", () => {
   });
   const ultra20Helium = data.points.find((q) => q.id === "google_ai_ultra_20x_us::gemini-4-helium")!;
   assert.equal(ultra20Helium.workload, "geminiHelium");
-  assert.equal(ultra20Helium.monthly_yi, 283.11);
+  assert.equal(ultra20Helium.monthly_yi, 369.38);
+  assert.equal(ultra20Helium.confidence, "medium");
   assert.ok(ultraHelium?.list_price);
   assert.ok(ultra20Helium.list_price);
 
