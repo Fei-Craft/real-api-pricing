@@ -455,3 +455,34 @@ for (const format of ["table", "csv", "json"]) {
     assert.equal(result.stderr, "");
   });
 }
+
+test("compiled CLI strips ANSI and OSC escape sequences from table stdout, stderr summaries, and error messages", () => {
+  const modified = structuredClone(packed);
+  const p = modified.points[0];
+  const oldId = p.id;
+  p.model_display = "\u001b[31mMARKER_ANSI\u001b[0m";
+  p.plan_id = "demo-plan-\u001b[31mSTDERR_MARKER\u001b[0m";
+  p.id = `${p.plan_id}::${p.model}`;
+  p.promo_until = "2020-01-01";
+  p.source = "\u001b]0;MARKER_OSC\u0007SourceText";
+  p.source_en = "\u001b]0;MARKER_OSC\u0007SourceText";
+  for (const m of modified.mappings) {
+    if (m.point_id === oldId) m.point_id = p.id;
+  }
+  fixture(modified, (dir) => {
+    const priceRes = run(["price", "--data", "snapshot.json", "--plan", p.plan_id], dir);
+    assert.equal(priceRes.status, 0, priceRes.stderr);
+    const showRes = run(["show", p.id, "--data", "snapshot.json"], dir);
+    assert.equal(showRes.status, 0, showRes.stderr);
+    const errRes = run(["price", "--format", "bad-\u001b[31mERR\u001b[0m-\u001b]0;TITLE\u0007", "--data", "snapshot.json"], dir);
+    assert.equal(errRes.status, 2);
+    const combined = [priceRes.stdout, priceRes.stderr, showRes.stdout, showRes.stderr, errRes.stderr].join("");
+    assert.equal(/[\u0000-\u0009\u000b-\u001f\u007f-\u009f]/.test(combined), false, JSON.stringify(combined));
+    assert.ok(priceRes.stdout.includes("MARKER_ANSI"));
+    assert.ok(priceRes.stderr.includes("STDERR_MARKER"));
+    assert.ok(showRes.stdout.includes("SourceText"));
+    assert.ok(!showRes.stdout.includes("MARKER_OSC"));
+    assert.ok(errRes.stderr.includes("bad-ERR-"));
+    assert.ok(!errRes.stderr.includes("TITLE"));
+  });
+});
