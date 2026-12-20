@@ -60,7 +60,7 @@
 <text x="66.000" y="469.000" font-size="12" fill="#697169" text-anchor="middle" font-weight="400" transform="rotate(-90 66 469.0)">Net Score</text>
 <text x="720.000" y="775.000" font-size="13" fill="#5D655E" text-anchor="middle" font-weight="400" >真实单价 · 美元 / 百万 token</text>
 <text x="1338.000" y="775.000" font-size="12" fill="#737B74" text-anchor="end" font-weight="400" >越右越便宜 →</text>
-<path id="frontier" d="M120.000,262.432 L382.716,262.432 L764.198,311.260 L861.860,338.251 L974.601,403.354 L1282.510,484.055 L1338.000,484.055" fill="none" stroke="#303630" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="frontier" d="M120.000,262.432 L382.716,262.432 L801.846,311.260 L861.860,338.251 L862.906,338.929 L974.601,403.354 L1282.510,484.055 L1338.000,484.055" fill="none" stroke="#303630" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.0021732044" data-score="-8.2667" data-x="992.108" data-y="567.740" transform="translate(992.108 567.740)"><title>GPT-6 Luna · Plus · $0.00217/MTok · -8.2667 · highGPT-6 Luna (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#16A34A" opacity=".68"/>
 </g>
@@ -110,18 +110,19 @@
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.014077465" data-score="47.9667" data-x="727.656" data-y="338.929" transform="translate(727.656 338.929)"><title>Gemini 4 Helium · Google AI Pro · $0.01408/MTok · 47.9667 · lowGemini Helium (xhigh) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#84CC16" opacity=".68" stroke="#5A8B0F" stroke-width=".9"/>
 </g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.017763368" data-score="54.7667" data-x="694.739" data-y="311.260" transform="translate(694.739 311.260)"><title>Gemini 4 Neon · Google AI Ultra 5x · $0.01776/MTok · 54.7667 · highGemini 4 Neon (xhigh) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.016788113" data-score="54.7667" data-x="702.731" data-y="311.260" transform="translate(702.731 311.260)"><title>Gemini 4 Neon · Google AI Ultra 5x · $0.01679/MTok · 54.7667 · highGemini 4 Neon (xhigh) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#84CC16" opacity=".68" stroke="#5A8B0F" stroke-width=".9"/>
 </g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.011539527" data-score="47.9667" data-x="755.794" data-y="338.929" transform="translate(755.794 338.929)"><title>Gemini 4 Helium · Google AI Ultra 5x · $0.01154/MTok · 47.9667 · mediumGemini Helium (xhigh) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.010905224" data-score="47.9667" data-x="763.796" data-y="338.929" transform="translate(763.796 338.929)"><title>Gemini 4 Helium · Google AI Ultra 5x · $0.01091/MTok · 47.9667 · mediumGemini Helium (xhigh) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#84CC16" opacity=".68" stroke="#5A8B0F" stroke-width=".9"/>
 </g>
-<g class="point" data-billing="subscription" data-frontier="true" data-price="0.010874341" data-score="54.7667" data-x="764.198" data-y="311.260" transform="translate(764.198 311.260)"><title>Gemini 4 Neon · Google AI Ultra 20x · $0.01087/MTok · 54.7667 · mediumGemini 4 Neon (xhigh) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<g class="point" data-billing="subscription" data-frontier="true" data-price="0.0083346531" data-score="54.7667" data-x="801.846" data-y="311.260" transform="translate(801.846 311.260)"><title>Gemini 4 Neon · Google AI Ultra 20x · $0.00833/MTok · 54.7667 · highGemini 4 Neon (xhigh) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-11" y="-11" width="22" height="22" rx="6" fill="#FFF" stroke="#84CC16" stroke-width="1.35"/>
 <circle r="4" fill="#84CC16"/>
 </g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0070640387" data-score="47.9667" data-x="825.257" data-y="338.929" transform="translate(825.257 338.929)"><title>Gemini 4 Helium · Google AI Ultra 20x · $0.00706/MTok · 47.9667 · lowGemini Helium (xhigh) · Exact served-model reference; quota-measurement effort is unverified.</title>
-<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#84CC16" opacity=".68" stroke="#5A8B0F" stroke-width=".9"/>
+<g class="point" data-billing="subscription" data-frontier="true" data-price="0.0054142076" data-score="47.9667" data-x="862.906" data-y="338.929" transform="translate(862.906 338.929)"><title>Gemini 4 Helium · Google AI Ultra 20x · $0.00541/MTok · 47.9667 · mediumGemini Helium (xhigh) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<rect x="-11" y="-11" width="22" height="22" rx="6" fill="#FFF" stroke="#84CC16" stroke-width="1.35"/>
+<circle r="4" fill="#84CC16"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.0063415562" data-score="48.1333" data-x="840.529" data-y="338.251" transform="translate(840.529 338.251)"><title>Claude Opus 5.5 · Max 20x · 9/14+ · $0.00634/MTok · 48.1333 · mediumClaude Opus 5.5 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#CC5A2E" opacity=".68"/>
@@ -532,16 +533,22 @@
 <text x="362.716" y="250.432" font-size="14" fill="#566150" text-anchor="end" font-weight="400" class="number">$0.16103</text>
 </g>
 <g class="front-label" data-model="gemini-4-neon">
-<path d="M766.021,296.371Q766.021,262.260 770.198,262.260" stroke="#C4CDC3" stroke-width=".8" fill="none"/>
-<text x="764.198" y="243.260" font-size="16" fill="#343C34" text-anchor="end" font-weight="400" class="label-name">Gemini 4 Neon · xhigh</text>
-<text x="764.198" y="263.260" font-size="11.5" fill="#8B9487" text-anchor="end" font-weight="400" >Google AI Ultra 20x</text>
-<text x="764.198" y="283.260" font-size="14" fill="#566150" text-anchor="end" font-weight="400" class="number">$0.01087</text>
+<path d="M801.846,296.260Q801.846,279.521 801.846,279.521" stroke="#C4CDC3" stroke-width=".8" fill="none"/>
+<text x="885.284" y="227.821" font-size="16" fill="#343C34" text-anchor="middle" font-weight="400" class="label-name">Gemini 4 Neon · xhigh</text>
+<text x="885.284" y="247.821" font-size="11.5" fill="#8B9487" text-anchor="middle" font-weight="400" >Google AI Ultra 20x</text>
+<text x="885.284" y="267.821" font-size="14" fill="#566150" text-anchor="middle" font-weight="400" class="number">$0.00833</text>
 </g>
 <g class="front-label" data-model="claude-opus-5.5">
-<path d="M860.037,323.362Q860.037,289.251 855.860,289.251" stroke="#C4CDC3" stroke-width=".8" fill="none"/>
-<text x="861.860" y="270.251" font-size="16" fill="#343C34" text-anchor="start" font-weight="400" class="label-name">Claude Opus 5.5 · max</text>
-<text x="861.860" y="290.251" font-size="11.5" fill="#8B9487" text-anchor="start" font-weight="400" >Max 5x · 9/14+</text>
-<text x="861.860" y="310.251" font-size="14" fill="#566150" text-anchor="start" font-weight="400" class="number">$0.00545</text>
+<path d="M876.807,336.989Q876.807,325.251 1015.860,325.251" stroke="#C4CDC3" stroke-width=".8" fill="none"/>
+<text x="1021.860" y="338.251" font-size="16" fill="#343C34" text-anchor="start" font-weight="400" class="label-name">Claude Opus 5.5 · max</text>
+<text x="1021.860" y="358.251" font-size="11.5" fill="#8B9487" text-anchor="start" font-weight="400" >Max 5x · 9/14+</text>
+<text x="1021.860" y="378.251" font-size="14" fill="#566150" text-anchor="start" font-weight="400" class="number">$0.00545</text>
+</g>
+<g class="front-label" data-model="gemini-4-helium">
+<path d="M851.522,329.161Q851.522,260.348 771.325,260.348" stroke="#C4CDC3" stroke-width=".8" fill="none"/>
+<text x="765.325" y="241.348" font-size="16" fill="#343C34" text-anchor="end" font-weight="400" class="label-name">Gemini 4 Helium · xhigh</text>
+<text x="765.325" y="261.348" font-size="11.5" fill="#8B9487" text-anchor="end" font-weight="400" >Google AI Ultra 20x</text>
+<text x="765.325" y="281.348" font-size="14" fill="#566150" text-anchor="end" font-weight="400" class="number">$0.00541</text>
 </g>
 <g class="front-label" data-model="step-5">
 <path d="M962.231,411.838Q962.231,418.638 952.317,418.638" stroke="#C4CDC3" stroke-width=".8" fill="none"/>
@@ -594,7 +601,7 @@
 <path d="M391.32 849l5 5-5 5-5-5Z" fill="none" stroke="#8B958D" stroke-width="1.2"/>
 <text x="405.320" y="858.000" font-size="12" fill="#687168" text-anchor="start" font-weight="400" >按量 API</text>
 <text x="56.000" y="898.000" font-size="12" fill="#727B72" text-anchor="start" font-weight="400" >默认月=4周；Kimi月池=周池×5，Droid月=周×2 · 美元/credits换算：缓存97% / 输入2.5% / 输出0.5% · 直接total实测不重算</text>
-<text x="1384.000" y="898.000" font-size="12" fill="#727B72" text-anchor="end" font-weight="400" >137 个订阅位置 / 16 个 API 位置 / 5 个前沿位置</text>
+<text x="1384.000" y="898.000" font-size="12" fill="#727B72" text-anchor="end" font-weight="400" >137 个订阅位置 / 16 个 API 位置 / 6 个前沿位置</text>
 <text x="56.000" y="922.000" font-size="11" fill="#929A90" text-anchor="start" font-weight="400" >Claude Max：9/14 起永久额度估算；Pro：Opus 5 周池面板反推。Y 取同模型存档最高分变体。</text>
 <text x="56.000" y="943.000" font-size="11" fill="#929A90" text-anchor="start" font-weight="400" >订阅与按量API共同参与前沿；连线中间不代表可购套餐。完整出处与假设见项目核对报告。</text>
 <text x="1384.000" y="943.000" font-size="11" fill="#929A90" text-anchor="end" font-weight="400" >artificialanalysis.ai/evaluations/omniscience</text>

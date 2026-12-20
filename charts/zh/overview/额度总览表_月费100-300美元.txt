@@ -19,14 +19,14 @@
 9     Droid Max                          USD 200             GPT 5.6 Luna         505.2       0.00396  medium
 10    Step Plan Max (老客 ¥699) 闲时     CNY 699             Step 5               419.287     0.00246  medium
 11    Claude Max 20x (9/14+)             USD 200             Claude Sonnet 5      392.5       0.0051   medium
-12    Droid Max                          USD 200             DeepSeek V4.1 Flash  336.8       0.00594  medium
-13    Droid Max                          USD 200             MiniMax M3           336.8       0.00594  medium
-14    Claude Max 20x (9/14+)             USD 200             Claude Opus 5.5      315.38      0.00634  medium
-15    Google AI Ultra 20x                USD 199.99          Gemini 4 Helium      283.11      0.00706  low
+12    Google AI Ultra 20x                USD 199.99          Gemini 4 Helium      369.38      0.00541  medium
+13    Droid Max                          USD 200             DeepSeek V4.1 Flash  336.8       0.00594  medium
+14    Droid Max                          USD 200             MiniMax M3           336.8       0.00594  medium
+15    Claude Max 20x (9/14+)             USD 200             Claude Opus 5.5      315.38      0.00634  medium
 16    ChatGPT Pro 20x                    USD 200             GPT 5.6 Terra        249.552     0.00801  medium
-17    Step Plan Max (老客 ¥699) 忙时     CNY 699             Step 5               209.644     0.00492  medium
-18    Cursor Ultra (Standard)            USD 200             Composer 2.5         199.608     0.01002  medium
-19    Google AI Ultra 20x                USD 199.99          Gemini 4 Neon        183.91      0.01087  medium
+17    Google AI Ultra 20x                USD 199.99          Gemini 4 Neon        239.95      0.00833  high
+18    Step Plan Max (老客 ¥699) 忙时     CNY 699             Step 5               209.644     0.00492  medium
+19    Cursor Ultra (Standard)            USD 200             Composer 2.5         199.608     0.01002  medium
 20    GLM Coding Max (v3 ¥1078) 闲时     CNY 1078            GLM 5.3 Flash        174.81      0.0091   high
 21    Droid Max                          USD 200             Nemotron 3 Ultra     168.4       0.01188  medium
 22    Claude Max 20x (9/14+)             USD 200             Claude Opus 5        157         0.01274  medium

@@ -64,7 +64,7 @@
 <text x="66.000" y="469.000" font-size="12" fill="#697169" text-anchor="middle" font-weight="400" transform="rotate(-90 66 469.0)">FCI</text>
 <text x="720.000" y="775.000" font-size="13" fill="#5D655E" text-anchor="middle" font-weight="400" >真实单价 · 美元 / 百万 token</text>
 <text x="1338.000" y="775.000" font-size="12" fill="#737B74" text-anchor="end" font-weight="400" >越右越便宜 →</text>
-<path id="frontier" d="M120.000,252.435 L198.875,252.435 L453.777,275.341 L886.429,288.529 L997.192,310.741 L1108.461,319.071 L1275.066,357.941 L1338.000,357.941" fill="none" stroke="#303630" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="frontier" d="M120.000,252.435 L198.875,252.435 L453.777,275.341 L929.127,288.529 L997.192,310.741 L1108.461,319.071 L1275.066,357.941 L1338.000,357.941" fill="none" stroke="#303630" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.12578616" data-score="52.7" data-x="493.429" data-y="332.259" transform="translate(493.429 332.259)"><title>GPT-6 Astra · Plus · $0.12579/MTok · 52.7 · highCodex CLI - GPT-6 Astra · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#16A34A" opacity=".68"/>
 </g>
@@ -123,10 +123,10 @@
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.021657638" data-score="59" data-x="775.833" data-y="288.529" transform="translate(775.833 288.529)"><title>Gemini 4 Neon · Google AI Pro · $0.02166/MTok · 59 · mediumAntigravity - Gemini 4 Neon · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#84CC16" opacity=".68" stroke="#5A8B0F" stroke-width=".9"/>
 </g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.017763368" data-score="59" data-x="807.653" data-y="288.529" transform="translate(807.653 288.529)"><title>Gemini 4 Neon · Google AI Ultra 5x · $0.01776/MTok · 59 · highAntigravity - Gemini 4 Neon · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.016788113" data-score="59" data-x="816.718" data-y="288.529" transform="translate(816.718 288.529)"><title>Gemini 4 Neon · Google AI Ultra 5x · $0.01679/MTok · 59 · highAntigravity - Gemini 4 Neon · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#84CC16" opacity=".68" stroke="#5A8B0F" stroke-width=".9"/>
 </g>
-<g class="point" data-billing="subscription" data-frontier="true" data-price="0.010874341" data-score="59" data-x="886.429" data-y="288.529" transform="translate(886.429 288.529)"><title>Gemini 4 Neon · Google AI Ultra 20x · $0.01087/MTok · 59 · mediumAntigravity - Gemini 4 Neon · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<g class="point" data-billing="subscription" data-frontier="true" data-price="0.0083346531" data-score="59" data-x="929.127" data-y="288.529" transform="translate(929.127 288.529)"><title>Gemini 4 Neon · Google AI Ultra 20x · $0.00833/MTok · 59 · highAntigravity - Gemini 4 Neon · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-11" y="-11" width="22" height="22" rx="6" fill="#FFF" stroke="#84CC16" stroke-width="1.35"/>
 <circle r="4" fill="#84CC16"/>
 </g>
@@ -543,28 +543,28 @@
 <text x="453.777" y="247.341" font-size="14" fill="#566150" text-anchor="start" font-weight="400" class="number">$0.16103</text>
 </g>
 <g class="front-label" data-model="gemini-4-neon">
-<path d="M886.429,273.529Q886.429,256.229 886.429,256.229" stroke="#C4CDC3" stroke-width=".8" fill="none"/>
-<text x="886.429" y="204.529" font-size="16" fill="#343C34" text-anchor="middle" font-weight="400" class="label-name">Antigravity · Gemini 4 Neon</text>
-<text x="886.429" y="224.529" font-size="11.5" fill="#8B9487" text-anchor="middle" font-weight="400" >Google AI Ultra 20x</text>
-<text x="886.429" y="244.529" font-size="14" fill="#566150" text-anchor="middle" font-weight="400" class="number">$0.01087</text>
+<path d="M929.127,273.529Q929.127,256.229 929.127,256.229" stroke="#C4CDC3" stroke-width=".8" fill="none"/>
+<text x="929.127" y="204.529" font-size="16" fill="#343C34" text-anchor="middle" font-weight="400" class="label-name">Antigravity · Gemini 4 Neon</text>
+<text x="929.127" y="224.529" font-size="11.5" fill="#8B9487" text-anchor="middle" font-weight="400" >Google AI Ultra 20x</text>
+<text x="929.127" y="244.529" font-size="14" fill="#566150" text-anchor="middle" font-weight="400" class="number">$0.00833</text>
 </g>
 <g class="front-label" data-model="claude-opus-5.5">
-<path d="M1008.576,300.973Q1008.576,232.160 1088.773,232.160" stroke="#C4CDC3" stroke-width=".8" fill="none"/>
-<text x="1094.773" y="213.160" font-size="16" fill="#343C34" text-anchor="start" font-weight="400" class="label-name">Claude Code · Claude Opus 5.5</text>
-<text x="1094.773" y="233.160" font-size="11.5" fill="#8B9487" text-anchor="start" font-weight="400" >Max 5x · 9/14+</text>
-<text x="1094.773" y="253.160" font-size="14" fill="#566150" text-anchor="start" font-weight="400" class="number">$0.00545</text>
+<path d="M986.876,321.630Q986.876,329.741 979.192,329.741" stroke="#C4CDC3" stroke-width=".8" fill="none"/>
+<text x="973.192" y="342.741" font-size="16" fill="#343C34" text-anchor="end" font-weight="400" class="label-name">Claude Code · Claude Opus 5.5</text>
+<text x="973.192" y="362.741" font-size="11.5" fill="#8B9487" text-anchor="end" font-weight="400" >Max 5x · 9/14+</text>
+<text x="973.192" y="382.741" font-size="14" fill="#566150" text-anchor="end" font-weight="400" class="number">$0.00545</text>
 </g>
 <g class="front-label" data-model="claude-sonnet-5.5">
-<path d="M1108.461,334.071Q1108.461,381.249 1108.461,381.249" stroke="#C4CDC3" stroke-width=".8" fill="none"/>
-<text x="1191.900" y="402.509" font-size="16" fill="#343C34" text-anchor="end" font-weight="400" class="label-name">Claude Code · Claude Sonnet 5.5</text>
-<text x="1191.900" y="422.509" font-size="11.5" fill="#8B9487" text-anchor="end" font-weight="400" >Max 5x · 9/14+</text>
-<text x="1191.900" y="442.509" font-size="14" fill="#566150" text-anchor="end" font-weight="400" class="number">$0.00273</text>
+<path d="M1108.461,318.381Q1108.461,317.921 1108.461,317.921" stroke="#C4CDC3" stroke-width=".8" fill="none"/>
+<text x="1164.461" y="271.071" font-size="16" fill="#343C34" text-anchor="middle" font-weight="400" class="label-name">Claude Code · Claude Sonnet 5.5</text>
+<text x="1164.461" y="291.071" font-size="11.5" fill="#8B9487" text-anchor="middle" font-weight="400" >Max 5x · 9/14+</text>
+<text x="1164.461" y="311.071" font-size="14" fill="#566150" text-anchor="middle" font-weight="400" class="number">$0.00273</text>
 </g>
 <g class="front-label" data-model="deepseek-v4.1-flash">
-<path d="M1275.786,372.924Q1275.786,482.941 1281.066,482.941" stroke="#C4CDC3" stroke-width=".8" fill="none"/>
-<text x="1275.066" y="495.941" font-size="16" fill="#343C34" text-anchor="end" font-weight="400" class="label-name">DeepSeek Harness · DeepSeek V4.1 Flash</text>
-<text x="1275.066" y="515.941" font-size="11.5" fill="#8B9487" text-anchor="end" font-weight="400" >OpenCode Go</text>
-<text x="1275.066" y="535.941" font-size="14" fill="#566150" text-anchor="end" font-weight="400" class="number">$0.00097</text>
+<path d="M1268.358,371.358Q1268.358,393.941 1257.066,393.941" stroke="#C4CDC3" stroke-width=".8" fill="none"/>
+<text x="1251.066" y="406.941" font-size="16" fill="#343C34" text-anchor="end" font-weight="400" class="label-name">DeepSeek Harness · DeepSeek V4.1 Flash</text>
+<text x="1251.066" y="426.941" font-size="11.5" fill="#8B9487" text-anchor="end" font-weight="400" >OpenCode Go</text>
+<text x="1251.066" y="446.941" font-size="14" fill="#566150" text-anchor="end" font-weight="400" class="number">$0.00097</text>
 </g>
 <rect x="57" y="826" width="8" height="8" fill="#16A34A"/>
 <text x="74.000" y="834.000" font-size="12" fill="#687168" text-anchor="start" font-weight="400" >OpenAI</text>

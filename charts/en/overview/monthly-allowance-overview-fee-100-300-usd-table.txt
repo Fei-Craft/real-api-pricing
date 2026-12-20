@@ -19,14 +19,14 @@ No.  Plan                                    Monthly fee      Served model      
 9    Droid Max                               USD 200          GPT 5.6 Luna         50.52               0.00396   medium
 10   Step Plan Max (Existing ¥699) Off-peak  CNY 699          Step 5               41.9287             0.00246   medium
 11   Claude Max 20x (9/14+)                  USD 200          Claude Sonnet 5      39.25               0.0051    medium
-12   Droid Max                               USD 200          DeepSeek V4.1 Flash  33.68               0.00594   medium
-13   Droid Max                               USD 200          MiniMax M3           33.68               0.00594   medium
-14   Claude Max 20x (9/14+)                  USD 200          Claude Opus 5.5      31.538              0.00634   medium
-15   Google AI Ultra 20x                     USD 199.99       Gemini 4 Helium      28.311              0.00706   low
+12   Google AI Ultra 20x                     USD 199.99       Gemini 4 Helium      36.938              0.00541   medium
+13   Droid Max                               USD 200          DeepSeek V4.1 Flash  33.68               0.00594   medium
+14   Droid Max                               USD 200          MiniMax M3           33.68               0.00594   medium
+15   Claude Max 20x (9/14+)                  USD 200          Claude Opus 5.5      31.538              0.00634   medium
 16   ChatGPT Pro 20x                         USD 200          GPT 5.6 Terra        24.9552             0.00801   medium
-17   Step Plan Max (Existing ¥699) Peak      CNY 699          Step 5               20.9644             0.00492   medium
-18   Cursor Ultra (Standard)                 USD 200          Composer 2.5         19.9608             0.01002   medium
-19   Google AI Ultra 20x                     USD 199.99       Gemini 4 Neon        18.391              0.01087   medium
+17   Google AI Ultra 20x                     USD 199.99       Gemini 4 Neon        23.995              0.00833   high
+18   Step Plan Max (Existing ¥699) Peak      CNY 699          Step 5               20.9644             0.00492   medium
+19   Cursor Ultra (Standard)                 USD 200          Composer 2.5         19.9608             0.01002   medium
 20   GLM Coding Max (v3 ¥1078) Off-peak      CNY 1078         GLM 5.3 Flash        17.481              0.0091    high
 21   Droid Max                               USD 200          Nemotron 3 Ultra     16.84               0.01188   medium
 22   Claude Max 20x (9/14+)                  USD 200          Claude Opus 5        15.7                0.01274   medium
