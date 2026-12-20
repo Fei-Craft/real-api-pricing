@@ -350,13 +350,25 @@ function OneLineLegend({
     const measure = () => {
       const items = [...el.children] as HTMLElement[];
       const top = items[0]?.offsetTop ?? 0;
-      setHidden(items.filter((item) => item.offsetTop > top + 4).length);
+      let overflowCount = 0;
+      for (const item of items) {
+        const overflowed = item.offsetTop > top + 4;
+        if (overflowed) overflowCount += 1;
+        const hiddenItem = !open && overflowed;
+        item.inert = hiddenItem;
+        if (hiddenItem) {
+          item.setAttribute("aria-hidden", "true");
+        } else {
+          item.removeAttribute("aria-hidden");
+        }
+      }
+      setHidden(overflowCount);
     };
     measure();
     const observer = new ResizeObserver(measure);
     observer.observe(el);
     return () => observer.disconnect();
-  }, [signature]);
+  }, [signature, open]);
   return (
     <div className={open ? "legend-row is-open" : "legend-row"}>
       <div ref={ref} className="legend" role="group" aria-label={label}>

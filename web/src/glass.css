@@ -106,8 +106,12 @@
   background: var(--surface);
   transition: border-color 0.15s var(--ease);
 }
-.gs-field:focus-within {
-  border-color: var(--line-strong);
+.gs-field:focus-within,
+.gs-field:has(:focus-visible) {
+  border-color: var(--focus);
+  outline: var(--focus-outline);
+  outline-offset: var(--focus-offset);
+  box-shadow: var(--focus-ring);
 }
 .gs-field input {
   flex: 1;
@@ -184,9 +188,13 @@
   background: var(--lg-well);
   color: var(--faint);
 }
-.gs-search:focus-within {
+.gs-search:focus-within,
+.gs-search:has(:focus-visible) {
   background: var(--lg-pill-bg);
-  border-color: var(--line-strong);
+  border-color: var(--focus);
+  outline: var(--focus-outline);
+  outline-offset: var(--focus-offset);
+  box-shadow: var(--focus-ring);
 }
 .gs-search input {
   flex: 1;
@@ -571,10 +579,14 @@
   color: var(--muted);
   transition: background-color 0.14s var(--ease), border-color 0.14s var(--ease);
 }
-.lg-search:focus-within {
+.lg-search:focus-within,
+.lg-search:has(:focus-visible) {
   background: var(--lg-pill-bg);
-  border-color: var(--line-strong);
+  border-color: var(--focus);
   color: var(--ink);
+  outline: var(--focus-outline);
+  outline-offset: var(--focus-offset);
+  box-shadow: var(--focus-ring);
 }
 .lg-search input {
   flex: 1;
