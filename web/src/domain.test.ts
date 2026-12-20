@@ -158,12 +158,38 @@ test("Gemini Helium workload line applies independent 90% cache mix", () => {
   assert.equal(ultraHelium?.workload, "geminiHelium");
   assert.equal(ultraHelium?.monthly_yi, 86.65);
   assert.equal(ultraHelium?.confidence, "medium");
-  const proHelium = data.points.find((q) => q.id === "google_ai_pro_us::gemini-4-helium");
-  assert.equal(proHelium?.workload, "geminiHelium");
-  assert.equal(proHelium?.monthly_yi, 14.2);
-  const ultra20Helium = data.points.find((q) => q.id === "google_ai_ultra_20x_us::gemini-4-helium");
-  assert.equal(ultra20Helium?.workload, "geminiHelium");
-  assert.equal(ultra20Helium?.monthly_yi, 283.11);
+  const proHelium = data.points.find((q) => q.id === "google_ai_pro_us::gemini-4-helium")!;
+  assert.equal(proHelium.workload, "geminiHelium");
+  assert.equal(proHelium.monthly_yi, 14.2);
+  assert.deepEqual(proHelium.list_price, {
+    cached: 0.075,
+    input: 1.5,
+    output: 7.5,
+    currency: "USD",
+  });
+  const ultra20Helium = data.points.find((q) => q.id === "google_ai_ultra_20x_us::gemini-4-helium")!;
+  assert.equal(ultra20Helium.workload, "geminiHelium");
+  assert.equal(ultra20Helium.monthly_yi, 283.11);
+  assert.ok(ultraHelium?.list_price);
+  assert.ok(ultra20Helium.list_price);
+
+  // At 90% cache (baseline), Helium points stay unchanged.
+  assert.equal(cacheScaleFactor(proHelium, data.conventions, 0.9), 1);
+  const at90 = applyCacheRate(data, 0.9);
+  const proAt90 = at90.data.points.find((q) => q.id === proHelium.id)!;
+  assert.equal(proAt90.monthly_yi, proHelium.monthly_yi);
+  assert.equal(proAt90.real_usd_per_mtok, proHelium.real_usd_per_mtok);
+
+  // At 80% cache (80/19.5/0.5), blended rate rises $0.2475 -> $0.39/MTok.
+  const expectedFactor = 0.39 / 0.2475;
+  const factor80 = cacheScaleFactor(proHelium, data.conventions, 0.8)!;
+  assert.ok(Math.abs(factor80 - expectedFactor) < 1e-12);
+  const at80 = applyCacheRate(data, 0.8);
+  const proAt80 = at80.data.points.find((q) => q.id === proHelium.id)!;
+  assert.ok(Math.abs(proAt80.monthly_yi! - proHelium.monthly_yi! / expectedFactor) < 1e-4);
+  assert.ok(
+    Math.abs(proAt80.real_usd_per_mtok - proHelium.real_usd_per_mtok * expectedFactor) < 1e-6,
+  );
 });
 test("Monthly fee bands have exact non-overlapping boundaries and preserve all eligible allowances", () => {
   for (const [fee, expected] of [
