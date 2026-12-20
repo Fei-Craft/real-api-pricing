@@ -1,6 +1,6 @@
 {
   "collectedAt": "2026-12-19",
-  "adoptionStatus": "research-only — sanitized local telemetry and quota verification submitted for maintainer review; no adopted.csv, conventions.json, or script change included in this PR.",
+  "adoptionStatus": "adopted (2026-12-19) — independent geminiHeliumTokenMix (90/9.5/0.5, $0.2475/MTok) and derived Google AI Pro / Ultra 5x / Ultra 20x x gemini-4-helium rows added to source files; generated artifacts rebuilt by CI after merge.",
   "scopeNote": "Sanitized single-maintainer measurement (2026-12-12 19:43:55 PT through 2026-12-19 17:34:27 PT) verifying (1) that Google AI / Antigravity bills Gemini 4 Helium from the same API-list-worth pool as Gemini 4 Neon at published 1:2 list prices ($1.50/$0.075/$7.50 vs $3.00/$0.15/$15.00 per MTok, flat 1M context without >200k multiplier), and (2) that observed Gemini 4 Helium cache share sits at ~90% (vs ~94% for Neon), supporting an independent 90/9.5/0.5 workload tier for Helium ($0.2475/MTok) alongside the existing 94/5.5/0.5 Gemini tier for Neon ($0.381/MTok). All account identifiers, emails, local paths, session IDs, session titles, and project names are omitted; screenshots are not committed.",
   "method": {
     "telemetrySource": "Local Antigravity SQLite conversation databases (gen_metadata + steps.metadata protobuf fields), deduplicated by provider response ID; across Sample C full weekly cycle: parse skips = 0, missing timestamps = 0, no-usage rows = 2, all 3,784 rows have trajectory_source = CORTEX_TRAJECTORY_SOURCE_CLI. Separate from round6 transcript.jsonl extraction (no SYSTEM/CHECKPOINT rows appear in gen_metadata). Cross-checked token-for-token against local TokenView aggregate for overlapping intervals prior to 2026-12-19 05:39:45 PT (zero discrepancy on Helium and Claude Opus 5.5 segments).",
@@ -841,7 +841,7 @@
     "whyIndependentHelium90Workload": "Across all Antigravity clients (cacheShare 90.29%), Sample C alone (89.67%), and Desktop IDE (90.03%), Helium cacheShare clusters around 90% (with higher zero-cache call share on Sample C: 8.8% vs Neon 4.2% despite similar session length 42.5 vs 38.6 calls/session). Holding outputShare equal to standard convention (0.5%), Helium maps to 90/9.5/0.5 ($0.2475/MTok) vs Neon 94/5.5/0.5 ($0.381/MTok) — an effective token ratio of 1.54x rather than the 2.00x list-price ratio."
   },
   "proposedHeliumTierDerivation": {
-    "status": "Proposed for maintainer review (NOT yet applied to data/adopted.csv or data/conventions.json)",
+    "status": "Adopted in data/conventions.json (geminiHeliumTokenMix) and scripts/build_adopted.py on 2026-12-19 (generated outputs rebuilt after merge).",
     "heliumWorkloadMix": {
       "cache": 0.9,
       "input": 0.095,
@@ -863,7 +863,7 @@
         "adoptedNeonWeekWorthUsd": 87.89251,
         "adoptedNeonMonthYi": 9.23,
         "derivedHelium90MonthYi": 14.2,
-        "derivedHelium90UsdPerMtok": 0.01407,
+        "derivedHelium90UsdPerMtok": 0.01408,
         "suggestedMethod": "derived",
         "suggestedConfidence": "low"
       },

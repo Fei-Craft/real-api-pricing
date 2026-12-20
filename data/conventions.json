@@ -53,7 +53,15 @@
     "output": 0.005,
     "labelZh": "Gemini 负载：缓存读取94% / 普通输入5.5% / 输出0.5%",
     "labelEn": "Gemini workload: 94% cache reads / 5.5% fresh input / 0.5% output",
-    "note": "2026-11-24 从 85% 低缓存档独立为 90% 档，2026-11-27 维护者拍板修订至 94% 档（缓存读 94% / 普通输入 5.5% / 输出 0.5%），用于 Gemini 订阅实测与共享池换算（当前：Google AI Pro/Ultra 除即将下架的 3.6 Flash 外全部行，以及 Devin Max × Gemini 4 Carbon / Neon、Devin Pro × Gemini 4 Neon；Gemini 按量 API 仍保持标准档 97% 横向标尺）。锚点：2026-11-21~11-27 近 7 天本机 87.85 亿 raw（34,806 次调用）实测缓存占比 94.08%（命中率 94.60%，163 个 ≥10M 会话中位缓存占比 94.91%），11-25~11-27 新增 43.26 亿 raw 达 94.67%（命中率 95.19%），且 11-30~12-05 Ultra 5x/20x 复核 55.65 亿 raw 合并命中率 94.9%，原 90% 档已落至 P10 以下；输出占比 0.5% 跟随标准档、余量归输入。证据：gemini-token-mix-round2-2026-11-27.json（取代 gemini-token-mix-round1-2026-11-24.json）。"
+    "note": "2026-11-24 从 85% 低缓存档独立为 90% 档，2026-11-27 维护者拍板修订至 94% 档（缓存读 94% / 普通输入 5.5% / 输出 0.5%），用于 Gemini 订阅实测与共享池换算（当前：Google AI Pro/Ultra 除即将下架的 3.6 Flash 与独立 90% 档的 Gemini 4 Helium 外全部行，以及 Devin Max × Gemini 4 Carbon / Neon、Devin Pro × Gemini 4 Neon；Gemini 按量 API 仍保持标准档 97% 横向标尺）。锚点：2026-11-21~11-27 近 7 天本机 87.85 亿 raw（34,806 次调用）实测缓存占比 94.08%（命中率 94.60%，163 个 ≥10M 会话中位缓存占比 94.91%），11-25~11-27 新增 43.26 亿 raw 达 94.67%（命中率 95.19%），且 11-30~12-05 Ultra 5x/20x 复核 55.65 亿 raw 合并命中率 94.9%，原 90% 档已落至 P10 以下；输出占比 0.5% 跟随标准档、余量归输入。证据：gemini-token-mix-round2-2026-11-27.json（取代 gemini-token-mix-round1-2026-11-24.json）。"
+  },
+  "geminiHeliumTokenMix": {
+    "cache": 0.9,
+    "input": 0.095,
+    "output": 0.005,
+    "labelZh": "Gemini Helium 负载：缓存读取90% / 普通输入9.5% / 输出0.5%",
+    "labelEn": "Gemini Helium workload: 90% cache reads / 9.5% fresh input / 0.5% output",
+    "note": "2026-12-19 独立设立，用于 Gemini 4 Helium 订阅共享池换算（当前：Google AI Pro / Ultra 5x / Ultra 20x × Gemini 4 Helium；其他在用 Gemini 订阅维持 94% geminiTokenMix，按量 API 维持 97% 标准档）。锚点：2026-12-12~12-19 本机全量 Antigravity 实测 1,794 次调用 / 2.83 亿 raw 缓存占比 90.29%（主测 Ultra 5x 账号 467 次 89.67%、桌面 IDE 595 次 90.03%），较同窗 Neon（34,948 次，94.62%）低约 4.3pp（主测号相近会话长度下 0 缓存占比 8.8% vs 4.2%）；输出占比 0.5% 跟随标准档、余量归输入。证据：local-samples-round7-2026-12-19.json。"
   },
   "anthropicTokenMix": {
     "cache": 0.97,

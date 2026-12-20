@@ -770,6 +770,7 @@ export function isCacheAdjustable(p: Point): boolean {
     p.workload === "standard" ||
     p.workload === "anthropic" ||
     p.workload === "gemini" ||
+    p.workload === "geminiHelium" ||
     p.workload === "lowCache"
   );
 }
@@ -782,6 +783,8 @@ export function baseTokenMix(
   if (p.workload === "standard") return conventions.standardTokenMix;
   if (p.workload === "gemini")
     return conventions.geminiTokenMix ?? conventions.lowCacheTokenMix;
+  if (p.workload === "geminiHelium")
+    return conventions.geminiHeliumTokenMix ?? conventions.geminiTokenMix ?? conventions.lowCacheTokenMix;
   if (p.workload === "lowCache") return conventions.lowCacheTokenMix;
   if (p.workload === "anthropic") {
     const m = conventions.anthropicTokenMix;
@@ -888,6 +891,12 @@ export function workloadLine(
     return zh
       ? `自定义缓存命中率：缓存读 ${pct(m.cache)} / ${isAnth ? "缓存写" : "输入"} ${pct(m.input)} / 输出 ${pct(m.output)}`
       : `Custom cache hit rate: ${pct(m.cache)} cache reads / ${pct(m.input)} ${isAnth ? "cache writes" : "input"} / ${pct(m.output)} output`;
+  }
+  if (p.workload === "geminiHelium" && conventions.geminiHeliumTokenMix) {
+    const m = conventions.geminiHeliumTokenMix;
+    return zh
+      ? `Gemini Helium 负载：缓存读 ${pct(m.cache)} / 输入 ${pct(m.input)} / 输出 ${pct(m.output)}`
+      : `Gemini Helium workload: ${pct(m.cache)} cache reads / ${pct(m.input)} input / ${pct(m.output)} output`;
   }
   if (p.workload === "gemini" && conventions.geminiTokenMix) {
     const m = conventions.geminiTokenMix;

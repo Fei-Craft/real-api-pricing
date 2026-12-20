@@ -134,6 +134,7 @@ const snapshotSchema = z.object({
     standardTokenMix: tokenMix,
     lowCacheTokenMix: tokenMix,
     geminiTokenMix: tokenMix.optional(),
+    geminiHeliumTokenMix: tokenMix.optional(),
     anthropicTokenMix: anthropicMix,
   }).passthrough(),
 }).passthrough().superRefine((data, ctx) => {
@@ -158,6 +159,8 @@ const snapshotSchema = z.object({
   });
   if (data.points.some((point) => point.workload === "gemini") && !data.conventions.geminiTokenMix)
     issue("conventions.geminiTokenMix is required when points use the gemini workload", ["conventions", "geminiTokenMix"]);
+  if (data.points.some((point) => point.workload === "geminiHelium") && !data.conventions.geminiHeliumTokenMix)
+    issue("conventions.geminiHeliumTokenMix is required when points use the geminiHelium workload", ["conventions", "geminiHeliumTokenMix"]);
   const configs = new Map<string, typeof data.configurations[number]>();
   data.configurations.forEach((config, i) => {
     if (configs.has(config.configuration_id))

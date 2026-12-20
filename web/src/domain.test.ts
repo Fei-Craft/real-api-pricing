@@ -140,6 +140,31 @@ test("Gemini workload line applies 94% cache mix to active Gemini subscriptions 
   const neonApi = data.points.find((q) => q.id === "google_ai_neon_api::gemini-4-neon");
   assert.equal(neonApi?.workload, "standard");
 });
+test("Gemini Helium workload line applies independent 90% cache mix", () => {
+  const m = data.conventions.geminiHeliumTokenMix!;
+  assert.ok(m);
+  assert.equal(m.cache + m.input + m.output, 1);
+  assert.equal(m.cache, 0.9);
+  const p = { workload: "geminiHelium" } as Point;
+  assert.equal(
+    workloadLine(p, data.conventions, "zh"),
+    "Gemini Helium 负载：缓存读 90% / 输入 9.5% / 输出 0.5%",
+  );
+  assert.equal(
+    workloadLine(p, data.conventions, "en"),
+    "Gemini Helium workload: 90% cache reads / 9.5% input / 0.5% output",
+  );
+  const ultraHelium = data.points.find((q) => q.id === "google_ai_ultra_5x_us::gemini-4-helium");
+  assert.equal(ultraHelium?.workload, "geminiHelium");
+  assert.equal(ultraHelium?.monthly_yi, 86.65);
+  assert.equal(ultraHelium?.confidence, "medium");
+  const proHelium = data.points.find((q) => q.id === "google_ai_pro_us::gemini-4-helium");
+  assert.equal(proHelium?.workload, "geminiHelium");
+  assert.equal(proHelium?.monthly_yi, 14.2);
+  const ultra20Helium = data.points.find((q) => q.id === "google_ai_ultra_20x_us::gemini-4-helium");
+  assert.equal(ultra20Helium?.workload, "geminiHelium");
+  assert.equal(ultra20Helium?.monthly_yi, 283.11);
+});
 test("Monthly fee bands have exact non-overlapping boundaries and preserve all eligible allowances", () => {
   for (const [fee, expected] of [
     [0, "0-30"],
