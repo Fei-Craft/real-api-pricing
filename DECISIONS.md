@@ -3,6 +3,16 @@
 本地 `AGENTS.md`（不入库）只放 Agent 工作流程；口径与规则见 [`CONVENTIONS.md`](CONVENTIONS.md)；本文件记录每条采用值的取舍（旧值 → 新值 → 依据 → 未采来源）。
 最权威的表述仍在 `scripts/build_adopted.py` 的 `decision_note` 和 `data/research/` 证据文件里；本文件是按时间的索引摘要。改数只能改 `build_adopted.py`，改完在这里同步记一笔。
 
+## 2026-12-19 · 新增 Gemini Helium 独立 90% 负载档（`geminiHeliumTokenMix`）并采纳 Google AI Pro / Ultra 5x / Ultra 20x × Gemini 4 Helium
+
+- **独立 Gemini Helium 90% 负载档（`conventions.geminiHeliumTokenMix`：缓存读 `90%` / 普通输入 `9.5%` / 输出 `0.5%`，混合价 `$0.2475/MTok`）**：依据脱敏本机 Antigravity 全量遥测（`2026-12-12 19:43:55` → `2026-12-19 17:34:27 PT`），Helium 1,794 次调用 / `2.83 亿` raw 缓存占比 **90.29%**（主测 Ultra 5x 账号 `Sample C` 467 次 `89.67%`、桌面 IDE 595 次 `90.03%`），较同窗 Neon（34,948 次，`94.62%`）低约 4.3pp（主测号相近会话长度 42.5 vs 38.6 次下 0 缓存占比 `8.8%` vs `4.2%`）；输出占比 `0.5%` 跟随标准档、余量归输入（`Sample C` 日常输出占比 Helium `0.61%` 反而低于 Neon `0.84%`，全量 `1.26%` 系 IDE 大前端重构与 CLI XHigh 跑分拉高）。与 Neon 94% 档（`$0.381/MTok`）的实际 token 倍率为 **1.54×**（而非官方标价 2.00×）。
+- **同池 1:2 扁平标价核验（`Sample C`，推为 Ultra 5x）**：干净 5h 窗 `W2a`（90% Helium API 价值，精确 `12.311882%`）按扁平 1× `$1.50/$0.075/$7.50` 折算得 **`$138.27/5h`**，与纯 Neon `W1a`（`$137.65/5h`）及 `round6` Ultra 5x 5h 实测（`$125.38–$142.11/5h`）严丝合缝；全周精确 `52.392972%` 推 **`$580.13/周`**（测试段 `54% → 48%` 推 `$591.98/周`，`Weekly : 5h = 4.20×`）。反事实检验：按 Neon 单价算为 `$262.80/5h`，按 `>200k` 2× 算为 `$209.11/5h`，均显著偏离。
+- **新增 3 条 Gemini 4 Helium 订阅派生行**（沿用对应 Neon 已采用周基准 × 4 周 ÷ `$0.2475/MTok`，同池不可相加）：
+  - `google_ai_pro_us × gemini-4-helium`（`low`）：**14.20 亿/月**（`$0.01408/MTok`，锚 Pro Neon 109pp `$87.89/周`）
+  - `google_ai_ultra_5x_us × gemini-4-helium`（`medium`，含 `Sample C` 同池核验）：**86.65 亿/月**（`$0.01154/MTok`，锚 Ultra 5x Neon 208pp `$536.15/周`；单看 `Sample C` 全周为 `93.76 亿/月` 留作对照不入主值）
+  - `google_ai_ultra_20x_us × gemini-4-helium`（`low`）：**283.11 亿/月**（`$0.00706/MTok`，锚 Ultra 20x Neon 39pp `$1,751.72/周`）
+- **不改**：所有现有 Neon / Carbon / Argon / 3.8 Flash 行（维持 94% `geminiTokenMix`）、待下架 3.6 Flash（维持 85% `lowCacheTokenMix`）、按量 API（维持 97% `standardTokenMix`）。`gemini-4-helium` 暂未上榜故暂不影响帕累托前沿。证据：`data/research/local-samples-round7-2026-12-19.json`。
+
 ## 2026-12-08 · 采纳 Claude Pro × Sonnet 5.5 维护者本机实测（61.08 → 38.26 亿/月，low → medium）
 
 - **Claude Pro × `claude-sonnet-5.5`（直测替换 Opus 5.5 × 2.0 派生，`low → medium`）**：61.08 → **38.26 亿/月**（`$0.00523/MTok`，Anthropic 档 `$0.2095/MTok`）。维护者本机 Claude Desktop（100% Claude Code，无 Chat/Web/Mobile 用量，按 `message.id` 去重）2026-12-06 19:09 → 12-08 00:26 PT 周进度 `9% → 31%`（**+22pp**），930 次调用（929 次 Sonnet 5.5 + 1 次 Opus 5.5 占 `$0.22`，raw `206.67M`，命中 `98.37%`，写入全为 1h TTL 按 `$4/MTok` 计），段 worth **`$44.09`** → 周池 **`$200.40`** × 4 周 = 月 **`$801.61`** ÷ `$0.2095/MTok` = **38.26 亿/月**（±1pp 整数舍入区间 `36.60–40.08 亿/月`；纯 Sonnet 5.5 `38.07 亿`、5m 缓存写敏感性 `33.88 亿`、raw `37.58 亿` 均留对照）。
