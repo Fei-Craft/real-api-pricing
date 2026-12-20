@@ -3,7 +3,7 @@ import { CaretDown, CaretUp, ChartScatter, FunnelSimple, Scales, X } from "@phos
 import type { Lang, Point, Row, View } from "./types";
 import { BrandMarks } from "./ProviderLogo";
 import { useTheme } from "./theme";
-import { dotColors, mix } from "./palette";
+import { dotColors, mix, readableInk } from "./palette";
 import { compareAxis } from "./AllowanceCompare";
 import {
   allowance,
@@ -200,7 +200,7 @@ export default memo(function SelectionCompareBar({
                 />
               );
             })}
-            {allowanceItems.map(({ p, letter }, i) => {
+            {allowanceItems.map(({ p, fill, letter }, i) => {
               const value = p.monthly_yi!;
               const pct = axis.pct(value);
               const inside = pct > 78 || (plotW > 0 && ((100 - pct) / 100) * plotW < 108);
@@ -208,7 +208,11 @@ export default memo(function SelectionCompareBar({
                 <span
                   key={p.id}
                   className={`compare-tag${inside ? " compare-tag-in" : ""}`}
-                  style={{ left: `${pct}%`, top: i * LANE_STEP + LANE_H / 2 }}
+                  style={{
+                    left: `${pct}%`,
+                    top: i * LANE_STEP + LANE_H / 2,
+                    ...(inside ? { color: readableInk(fill) } : {}),
+                  }}
                 >
                   <small>{letter}</small>
                   {yi(value)}
