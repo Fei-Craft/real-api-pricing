@@ -3,6 +3,18 @@
 本地 `AGENTS.md`（不入库）只放 Agent 工作流程；口径与规则见 [`CONVENTIONS.md`](CONVENTIONS.md)；本文件记录每条采用值的取舍（旧值 → 新值 → 依据 → 未采来源）。
 最权威的表述仍在 `scripts/build_adopted.py` 的 `decision_note` 和 `data/research/` 证据文件里；本文件是按时间的索引摘要。改数只能改 `build_adopted.py`，改完在这里同步记一笔。
 
+## 2026-12-24 · 采纳 OpenCode Go 2026-12-17～12-24 目录更新（Kimi K3.2 Flash、三个 Fast 变体、Muse Ember 1.1、SubQ Savant 1.4/1.5；下架 Muse Spark Contributor）
+
+- **OpenCode Go 新增 7 条（标准档，medium）**：
+  - `kimi-k3.2-flash`（#339，2026-12-23）：Go 月限额 $15（Plus $60 / Teams $20），三段价 $0.006/$0.30/$1.20（cache write $0.30 不进标准负载）→ **7.764 亿/月**。证据：`opencode-go-kimi-k32-flash-round1-2026-12-23.json`。
+  - `glm-5.3-fast`（#335，2026-12-21 models API 新增；#339，2026-12-23 落地页首次列出）：Go 月限额 $20（Plus $80 / Teams $25），三段价 $0.52/$2.80/$8.80 → **0.323 亿/月**。证据：`opencode-go-glm53-kimi-fast-round1-2026-12-21.json`；`opencode-go-kimi-k32-flash-round1-2026-12-23.json`。
+  - `kimi-k3.1-pro-fast`（同上）：Go 月限额 $20（Plus $80 / Teams $25），三段价 $0.40/$4.00/$20.00（cache write $4 不进标准负载）→ **0.34 亿/月**。证据同上。
+  - `deepseek-v4.1-flash-fast`（#308/#311；2026-12-23 落地页首次列出）：Go 月限额 $20（Plus $80 / Teams $25），闲时三段价 $0.006/$0.30/$1.20，峰时 2× → **10.352 亿/月**。证据：`opencode-go-dsv41-flash-fast-round2-2026-12-16.json`；`opencode-go-kimi-k32-flash-round1-2026-12-23.json`。
+  - `muse-ember-1.1`（#313 / #318，2026-12-17）：由限时免费转为正式付费行；Go 月限额 $60（Plus $240 / Teams $65），三段价 $0.002/$0.07/$0.35 → **110.294 亿/月**。证据：`opencode-go-muse-ember-1-1-round1-2026-12-17.json`。
+  - `subq-savant-1.4`、`subq-savant-1.5`（#343，2026-12-24）：新增付费行；Go 月限额 $30（Plus $120 / Teams $35），三段价 $0.01/$0.10/$0.50，limited regions → 各 **20.408 亿/月**。证据：`opencode-go-subq-savant-14-15-round1-2026-12-24.json`。
+- **OpenCode Go 下架 2 条**：`muse-spark-1.3-contributor`、`muse-spark-1.2-contributor` 自 2026-12-17 起从 models API 与文档移除，2026-12-23 起从落地页移除（#339）→ 从 adopted 删除；同时收录 `muse-ember-1.1`，OpenCode 渠道的 Muse 点与 `web/src/domain.test.ts` 的 Muse × OpenCode 断言保持成立。
+- **不改 / 留待下一轮**：`grok-4.7` 仅 `go.limited_regions` 变为 true，价格与额度不变。本 PR 不含 #318 的 Command Code GOAT 部分。
+
 ## 2026-12-20 · 新增 FrontierCode 2.0 (AA) 独立榜（暂不收录 Cognition 官方多 harness 榜）
 
 - **新增 `aa_frontiercode_2`（FrontierCode 2.0 (AA)，Artificial Analysis 独立实测）**：归档于 `data/research/scores-aa-frontiercode2-round1-2026-12-20.json`（2026-12-20 实抓 `artificialanalysis.ai/leaderboards/models` 全量 147 条 `frontiercode-2-0` 记录 + `/evaluations/frontiercode-2-0` 31 条细粒度成本载荷）。AA 将 Cognition 的 132 道 FrontierCode 2.0 题目统一跑在自家开源 `Stirrup` harness 上，单一框架控制变量；映射 31 款已采模型共 82 条配置（覆盖 `gemini-4-helium` 40.16%、`minimax-m4` 32.92%、`hy4` 31.22%、`ergo-1.0` 28.75%、`deepseek-v4.1-flash` 1214 28.40%、`glm-5.4` 28.24%、`qwen4-max` 26.45%、`step-5` 25.05%、`mimo-v2.6-pro/flash` 等），归入 `AGENT_BOARDS`。AA 实时页已下线的旧代模型（如 `GPT-6.2 Astra`、`GLM-5.3`、`MiniMax-M3`）遵循单快照原则不跨期拼凑。

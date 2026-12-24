@@ -1339,6 +1339,14 @@ def claude_fable51_max_monthly_yi() -> float:
 #   $12/$30/$60 pool is gone from the docs (each model's monthly limit stands alone, 5h=20%,
 #   week=50%); deepseek-v4.1-flash $60->$80; claude-haiku-5.5 added; grok-4.6, kimi-k2.6,
 #   minimax-m2.7, deepseek-v4-flash, deepseek-v4-flash-vision-exp delisted.
+OPENCODE_GO_SOURCES = {
+    "kimi-k3.2-flash": "https://opencode.ai/inference/go/v1/models; https://opencode.ai/console/go; opencode-go-kimi-k32-flash-round1-2026-12-23.json",
+    "glm-5.3-fast": "https://opencode.ai/inference/go/v1/models; https://opencode.ai/console/go; opencode-go-glm53-kimi-fast-round1-2026-12-21.json; opencode-go-kimi-k32-flash-round1-2026-12-23.json",
+    "kimi-k3.1-pro-fast": "https://opencode.ai/inference/go/v1/models; https://opencode.ai/console/go; opencode-go-glm53-kimi-fast-round1-2026-12-21.json; opencode-go-kimi-k32-flash-round1-2026-12-23.json",
+    "deepseek-v4.1-flash-fast": "https://opencode.ai/inference/go/v1/models; https://opencode.ai/console/go; opencode-go-dsv41-flash-fast-round2-2026-12-16.json; opencode-go-kimi-k32-flash-round1-2026-12-23.json",
+    "subq-savant-1.4": "https://opencode.ai/inference/go/v1/models; https://opencode.ai/console/go; opencode-go-subq-savant-14-15-round1-2026-12-24.json",
+    "subq-savant-1.5": "https://opencode.ai/inference/go/v1/models; https://opencode.ai/console/go; opencode-go-subq-savant-14-15-round1-2026-12-24.json",
+}
 OPENCODE_GO_MODELS = (
     ("grok-4.7", 15, 0.5, 2.0, 6.0, "≤200K 标价；>200K 价翻倍，保留在 research variants；mimo-v26-grok47-catalogs-round1-2026-09-22.json"),
     ("gpt-5.6-luna", 15, 0.02, 0.2, 1.2, "≤272K 标价；>272K 档保留在 research variants"),
@@ -1357,8 +1365,7 @@ OPENCODE_GO_MODELS = (
     ("minimax-m3", 60, 0.06, 0.3, 1.2, "官网单档"),
     ("minimax-m4", 15, 0.05, 0.8, 3.1, "2026-12-04 新增付费行；Go 月限额 $15（Plus $60 / Teams $20），三段价 $0.05/$0.80/$3.10；opencode-go-glm54-m4-round1-2026-12-04.json"),
     ("minimax-m3.1-flash", 20, 0.015, 0.15, 0.60, "Official $20 per-model limit; distinct from the previously adopted preview model"),
-    ("muse-spark-1.3-contributor", 60, 0.002, 0.1, 0.2, "官网单档"),
-    ("muse-spark-1.2-contributor", 60, 0.002, 0.1, 0.2, "官网单档"),
+    # 2026-12-23：muse-spark-1.3-contributor、muse-spark-1.2-contributor 已从落地页移除（models API 与文档自 2026-12-17 起即无）→ 下架。
     ("qwen4-max", 15, 0.075, 1.5, 4.5, "new official row (2026-11-17); Go monthly $15; cache write $1.875/5m excluded from standard workload; opencode-go-qwen4-max-round2-2026-11-17.json"),
     ("qwen3.8-max", 15, 0.25, 2.0, 6.0, "官网单档"),
     ("qwen3.8-flash", 30, 0.016, 0.15, 0.47, "官网单档"),
@@ -1369,7 +1376,15 @@ OPENCODE_GO_MODELS = (
     ("hy4-flash", 100, 0.003, 0.07, 0.281, "2026-12-01 由限时免费转为正式付费行；Go 月限额 $100（Plus $200 / Teams $105），三段价 $0.003/$0.07/$0.281；opencode-go-hy4-flash-step5-round1-2026-12-01.json"),
     ("gemini-4-argon-contributor", 15, 0.20, 4.0, 20.0, "2026-12-03 models API 与落地页双双将月限额减半：Go $30→$15（Plus $120→$60 / Teams $35→$20），三段价 $0.20/$4/$20 不变；Not ZDR；opencode-go-gemini4-argon-round4-2026-12-03.json"),
     ("step-5", 15, 0.10, 1.0, 2.7, "2026-12-01 正式版替代 step-5-preview；Go 月限额 $15（Plus $60 / Teams $20）、三段价 $0.10/$1/$2.70 不变；opencode-go-hy4-flash-step5-round1-2026-12-01.json"),
+    ("kimi-k3.2-flash", 15, 0.006, 0.30, 1.20, "2026-12-23 新增付费行；Go 月限额 $15（Plus $60 / Teams $20），三段价 $0.006/$0.30/$1.20（cache write $0.30 不进标准负载）；opencode-go-kimi-k32-flash-round1-2026-12-23.json"),
+    ("glm-5.3-fast", 20, 0.52, 2.8, 8.8, "2026-12-21 models API 新增、2026-12-23 落地页首次列出；Go 月限额 $20（Plus $80 / Teams $25），三段价 $0.52/$2.80/$8.80；opencode-go-glm53-kimi-fast-round1-2026-12-21.json；opencode-go-kimi-k32-flash-round1-2026-12-23.json"),
+    ("kimi-k3.1-pro-fast", 20, 0.40, 4.0, 20.0, "2026-12-21 models API 新增、2026-12-23 落地页首次列出；Go 月限额 $20（Plus $80 / Teams $25），三段价 $0.40/$4.00/$20.00（cache write $4 不进标准负载）；opencode-go-glm53-kimi-fast-round1-2026-12-21.json；opencode-go-kimi-k32-flash-round1-2026-12-23.json"),
+    ("deepseek-v4.1-flash-fast", 20, 0.006, 0.30, 1.20, "2026-12-23 落地页首次列出（models API 自 2026-12-16 起）；Go 月限额 $20（Plus $80 / Teams $25），闲时三段价 $0.006/$0.30/$1.20，峰时 2×；opencode-go-dsv41-flash-fast-round2-2026-12-16.json；opencode-go-kimi-k32-flash-round1-2026-12-23.json"),
+    ("muse-ember-1.1", 60, 0.002, 0.07, 0.35, "2026-12-17 由限时免费转为正式付费行；Go 月限额 $60（Plus $240 / Teams $65），三段价 $0.002/$0.07/$0.35；opencode-go-muse-ember-1-1-round1-2026-12-17.json"),
+    ("subq-savant-1.4", 30, 0.01, 0.10, 0.50, "2026-12-24 新增付费行；Go 月限额 $30（Plus $120 / Teams $35），三段价 $0.01/$0.10/$0.50；limited regions；opencode-go-subq-savant-14-15-round1-2026-12-24.json"),
+    ("subq-savant-1.5", 30, 0.01, 0.10, 0.50, "2026-12-24 新增付费行；Go 月限额 $30（Plus $120 / Teams $35），三段价 $0.01/$0.10/$0.50；limited regions；opencode-go-subq-savant-14-15-round1-2026-12-24.json"),
     # 2026-12-08：hy3 与 hy4-preview 已从 models API、落地页与文档下架移除；同日 Step 5 月限额 $15→$60（Plus $60→$180 / Teams $20→$65）标有 Limited time，按临时促销规则留 research-only 不改常设值（opencode-go-step5-limit-round1-2026-12-08.json）。
+    # 2026-12-23：muse-spark-1.2-contributor 与 muse-spark-1.3-contributor 已从落地页移除（models API 与文档自 2026-12-17 起即无）→ 下架两行；证据 opencode-go-kimi-k32-flash-round1-2026-12-23.json。
     # 限时免费条目（如 2026-12-06 上线的 subq-savant-1.4-free，opencode-go-subq-savant-free-round1-2026-12-06.json）按 hy4-flash / ling-3.1-flash-1019 先例暂不入 adopted.csv，留 research 证据。
 )
 
@@ -1424,7 +1439,9 @@ def opencode_go_rows() -> list[tuple]:
         old = OPENCODE_GO_OLD_YI.get(model)
         change = f"旧{old:g}亿（请求估算）→{yi:g}亿" if old is not None else f"新增{yi:g}亿"
         source = OPENCODE_GO_DEEPSEEK_SOURCE if model.startswith("deepseek-") else OPENCODE_GO_DEFAULT_SOURCE
-        if model == "deepseek-v4.1-flash":
+        if model in OPENCODE_GO_SOURCES:
+            source = OPENCODE_GO_SOURCES[model]
+        elif model == "deepseek-v4.1-flash":
             source = "https://opencode.ai/v2/docs/console/go/; opencode-go-deepseek-v41-round7-2026-10-30.json"
         elif model == "kimi-k3.1-pro":
             source = "https://opencode.ai/docs/console/go；https://opencode.ai/inference/go/v1/models；opencode-go-kimi-k31-pro-limit-round2-2026-11-25.json；opencode-go-beam-landing-round1-2026-12-02.json"
@@ -2269,6 +2286,13 @@ DATA_DATES = {
     ("opencode_go", "gemini-4-argon-contributor"): ("2026-12-03", "official"),
     ("opencode_go", "glm-5.4"): ("2026-12-04", "official"),
     ("opencode_go", "minimax-m4"): ("2026-12-04", "official"),
+    ("opencode_go", "kimi-k3.2-flash"): ("2026-12-23", "official"),
+    ("opencode_go", "glm-5.3-fast"): ("2026-12-21", "official"),
+    ("opencode_go", "kimi-k3.1-pro-fast"): ("2026-12-21", "official"),
+    ("opencode_go", "deepseek-v4.1-flash-fast"): ("2026-12-23", "official"),
+    ("opencode_go", "muse-ember-1.1"): ("2026-12-17", "official"),
+    ("opencode_go", "subq-savant-1.4"): ("2026-12-24", "official"),
+    ("opencode_go", "subq-savant-1.5"): ("2026-12-24", "official"),
     ("command_code_goat", "deepseek-v4.1-flash"): ("2026-10-31", "official"),
     ("command_code_goat", "glm-5.3-flash"): ("2026-10-31", "official"),
     ("command_code_goat", "ling-3.1-flash-1019"): ("2026-11-04", "official"),
