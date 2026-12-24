@@ -3,6 +3,13 @@
 本地 `AGENTS.md`（不入库）只放 Agent 工作流程；口径与规则见 [`CONVENTIONS.md`](CONVENTIONS.md)；本文件记录每条采用值的取舍（旧值 → 新值 → 依据 → 未采来源）。
 最权威的表述仍在 `scripts/build_adopted.py` 的 `decision_note` 和 `data/research/` 证据文件里；本文件是按时间的索引摘要。改数只能改 `build_adopted.py`，改完在这里同步记一笔。
 
+## 2026-12-24 · Code Arena WebDev Overall 快照刷新至 2026-12-21（新增 Kimi K3.2 Flash、Muse Ember 1.1 映射）
+
+- **`scores-code-arena-round6-2026-12-24.json`**：官方 Hugging Face `lmarena-ai/leaderboard-dataset`（commit `f75317c18490a8c9b37ec514b6812d2223fb4f00`；webdev/latest，category=overall，快照 2026-12-21）：Overall 由 173 增至 **176** 行（+`Kimi K3.2 Flash (Max)`、`Mistral 5 Flash (max)`、`Mistral 5 Nano (max)`，无删除）；映射 82→**84** 条 / 73→**75** 模型。
+  - 新增映射：`Kimi K3.2 Flash (Max)` → `kimi-k3.2-flash`，`Muse Ember 1.1 (Max)` → `muse-ember-1.1`（两行采用见 #342）。
+  - 未映射：`GPT-6.3 Astra (Max)`（#316 未合入）；`Mistral 5 Flash (max)` / `Mistral 5 Nano (max)`（无采用行）；既有 `Qwen3.8-Flash-Next`、`Step 5 Preview (High)` 等按「近名不借」原则不变。
+  - 82 条既有映射标签中 25 条整数分随新投票快照变化；全量 raw 载荷 176 行与 notFound 92 条归档。
+
 ## 2026-12-20 · 新增 FrontierCode 2.0 (AA) 独立榜（暂不收录 Cognition 官方多 harness 榜）
 
 - **新增 `aa_frontiercode_2`（FrontierCode 2.0 (AA)，Artificial Analysis 独立实测）**：归档于 `data/research/scores-aa-frontiercode2-round1-2026-12-20.json`（2026-12-20 实抓 `artificialanalysis.ai/leaderboards/models` 全量 147 条 `frontiercode-2-0` 记录 + `/evaluations/frontiercode-2-0` 31 条细粒度成本载荷）。AA 将 Cognition 的 132 道 FrontierCode 2.0 题目统一跑在自家开源 `Stirrup` harness 上，单一框架控制变量；映射 31 款已采模型共 82 条配置（覆盖 `gemini-4-helium` 40.16%、`minimax-m4` 32.92%、`hy4` 31.22%、`ergo-1.0` 28.75%、`deepseek-v4.1-flash` 1214 28.40%、`glm-5.4` 28.24%、`qwen4-max` 26.45%、`step-5` 25.05%、`mimo-v2.6-pro/flash` 等），归入 `AGENT_BOARDS`。AA 实时页已下线的旧代模型（如 `GPT-6.2 Astra`、`GLM-5.3`、`MiniMax-M3`）遵循单快照原则不跨期拼凑。
