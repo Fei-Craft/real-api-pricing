@@ -3,6 +3,12 @@
 本地 `AGENTS.md`（不入库）只放 Agent 工作流程；口径与规则见 [`CONVENTIONS.md`](CONVENTIONS.md)；本文件记录每条采用值的取舍（旧值 → 新值 → 依据 → 未采来源）。
 最权威的表述仍在 `scripts/build_adopted.py` 的 `decision_note` 和 `data/research/` 证据文件里；本文件是按时间的索引摘要。改数只能改 `build_adopted.py`，改完在这里同步记一笔。
 
+## 2026-12-24 · Command Code GOAT 实测 70 credits = $100 用量（$100 档 0.7 credits/$），解除 $70 美元封顶
+
+- **实测（`goat-credit-ratio-round1-2026-12-24.json`）**：GOAT `deepseek-v4.1-flash`（$100 档）单请求 43 prompt + 16 completion（13 reasoning）、0 cached、04:01 UTC 闲时，列表价 $0.00001605（43×$0.15/1M + 16×$0.60/1M）；`/api/usage/provider-limits` 的 credit 计数（five_hour / weekly / credits 三窗口同步）增加 **0.000011235** → **0.70000 credits/$**。70 credits 月池 = $100 用量，与官方 docs「14 credits … worth up to $20 of usage on a $100 model」及上游 #1227 的 0.727=1/1.375 口径一致。
+- **改 4 条 $100 档 GOAT 采用行（不再 min($70, allowance)，effective=allowance）**：`deepseek-v4.1-flash` 72.464 → **103.52 亿/月**；`glm-5.3-flash` 19.802 → **28.289 亿/月**；`ling-3.1-flash` 9.972 → **14.245 亿/月**；`ling-3.1-flash-1019` 9.972 → **14.245 亿/月**。≤$70 行数值不变、注记不改。
+- **背景**：#147（2026-10-27）已记录 docs 措辞 $70→up to $100 但未裁定；本实测后 `build_adopted.py` 的 `effective_usage` 由 `min($70, allowance)` 改为 `allowance`，删除 `COMMAND_CODE_GOAT_SHARED_USD`。
+
 ## 2026-12-20 · 新增 FrontierCode 2.0 (AA) 独立榜（暂不收录 Cognition 官方多 harness 榜）
 
 - **新增 `aa_frontiercode_2`（FrontierCode 2.0 (AA)，Artificial Analysis 独立实测）**：归档于 `data/research/scores-aa-frontiercode2-round1-2026-12-20.json`（2026-12-20 实抓 `artificialanalysis.ai/leaderboards/models` 全量 147 条 `frontiercode-2-0` 记录 + `/evaluations/frontiercode-2-0` 31 条细粒度成本载荷）。AA 将 Cognition 的 132 道 FrontierCode 2.0 题目统一跑在自家开源 `Stirrup` harness 上，单一框架控制变量；映射 31 款已采模型共 82 条配置（覆盖 `gemini-4-helium` 40.16%、`minimax-m4` 32.92%、`hy4` 31.22%、`ergo-1.0` 28.75%、`deepseek-v4.1-flash` 1214 28.40%、`glm-5.4` 28.24%、`qwen4-max` 26.45%、`step-5` 25.05%、`mimo-v2.6-pro/flash` 等），归入 `AGENT_BOARDS`。AA 实时页已下线的旧代模型（如 `GPT-6.2 Astra`、`GLM-5.3`、`MiniMax-M3`）遵循单快照原则不跨期拼凑。
