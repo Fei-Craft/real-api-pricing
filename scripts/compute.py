@@ -76,6 +76,7 @@ SCORE_FILES = (
     "scores-code-arena-round5-2026-12-20.json",
     "scores-agent-arena-round5-2026-12-20.json",
     "scores-aa-frontiercode2-round1-2026-12-20.json",
+    "scores-code-arena-round6-2026-12-24.json",
 )
 LIST_PRICE_FILES = (
     "list-prices-2026-09.json",
