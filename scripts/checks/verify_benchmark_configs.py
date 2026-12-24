@@ -128,10 +128,14 @@ assert all(
 assert indexed["openai_astra62_api::gpt-6.2-astra"]["frontier_cs_2__score"] == 64.2
 # FrontierCode 2.0 (AA, Stirrup harness).
 aa_fc2 = [c for c in configs if c["board"] == "aa_frontiercode_2"]
-assert len(aa_fc2) == 77 and all(c["agent_harness"] == "Artificial Analysis (Stirrup)" for c in aa_fc2)
+assert len(aa_fc2) == 82 and all(c["agent_harness"] == "Artificial Analysis (Stirrup)" for c in aa_fc2)
 assert indexed["anthropic_fable52_api::claude-fable-5.2"]["aa_frontiercode_2__score"] == 49.1276
 assert indexed["opencode_go::minimax-m4"]["aa_frontiercode_2__score"] == 32.9196
 assert indexed["opencode_go::glm-5.4"]["aa_frontiercode_2__score"] == 28.2369
+assert indexed["google_ai_ultra_5x_us::gemini-4-helium"]["aa_frontiercode_2__score"] == 40.1617
+assert next(c for c in aa_fc2 if c["model"] == "qwen4-max")["reasoning_effort"] == "xhigh"
+assert next(c for c in aa_fc2 if c["model"] == "kimi-k3.1-pro")["reasoning_effort"] == "max"
+assert {c["reasoning_effort"] for c in aa_fc2 if c["model"] in {"deepseek-v4-pro", "gpt-6-luna"} and "non-reasoning" in c["variant"]} == {"non-reasoning"}
 # Archived reasoningEffort fields win over display labels, and "Max" in a Qwen model
 # name never leaks into reasoning_effort when no effort suffix is declared.
 assert next(c for c in configs if c["board"] == "aa_coding_agent_index" and c["model"] == "kimi-k3.1-pro")["reasoning_effort"] == "max"

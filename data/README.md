@@ -17,7 +17,7 @@ These files are the public redacted edition. Original local evidence is backed u
 | Agent Arena | <!-- stat:scored_arena_agent_mode -->268<!-- /stat --> / <!-- stat:points_total -->416<!-- /stat --> | <!-- stat:unscored_arena_agent_mode -->148<!-- /stat --> |
 | Terminal-Bench 4.1 | <!-- stat:scored_terminal_bench_4 -->266<!-- /stat --> / <!-- stat:points_total -->416<!-- /stat --> | <!-- stat:unscored_terminal_bench_4 -->150<!-- /stat --> |
 | Terminal-Bench 4.1 (AA) | <!-- stat:scored_aa_terminal_bench_4 -->177<!-- /stat --> / <!-- stat:points_total -->416<!-- /stat --> | <!-- stat:unscored_aa_terminal_bench_4 -->239<!-- /stat --> |
-| FrontierCode 2.0 (AA) | <!-- stat:scored_aa_frontiercode_2 -->155<!-- /stat --> / <!-- stat:points_total -->416<!-- /stat --> | <!-- stat:unscored_aa_frontiercode_2 -->261<!-- /stat --> |
+| FrontierCode 2.0 (AA) | <!-- stat:scored_aa_frontiercode_2 -->158<!-- /stat --> / <!-- stat:points_total -->416<!-- /stat --> | <!-- stat:unscored_aa_frontiercode_2 -->258<!-- /stat --> |
 | FrontierCS 2 | <!-- stat:scored_frontier_cs_2 -->154<!-- /stat --> / <!-- stat:points_total -->416<!-- /stat --> | <!-- stat:unscored_frontier_cs_2 -->262<!-- /stat --> |
 | DeepSWE v1.1 | <!-- stat:scored_deepswe_1_1 -->218<!-- /stat --> / <!-- stat:points_total -->416<!-- /stat --> | <!-- stat:unscored_deepswe_1_1 -->198<!-- /stat --> |
 
