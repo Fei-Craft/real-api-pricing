@@ -2083,6 +2083,10 @@
       "en": "The main metric on AA-Omniscience v1.1 is Net Score (-100 to 100; 0 means equal correct and wrong answers, and negative values mean more wrong than correct). score uses the raw omniscience net score from the models payload; accuracy and non-hallucination in secondary are fraction x 100."
     },
     {
+      "zh": "AA 自家 Stirrup harness 独立实测的 FrontierCode-AA 2.0（132 题，models 榜载荷 scores['frontiercode-2-0'] 字段，fraction×100）；与 Cognition 官方多 harness 榜分开计分。",
+      "en": "FrontierCode-AA 2.0 independently benchmarked by Artificial Analysis on its own Stirrup harness (132 tasks, scores['frontiercode-2-0'] from the models payload, fraction × 100); scored separately from Cognition's official multi-harness leaderboard."
+    },
+    {
       "zh": "Terminal-Bench 4.1 官方榜记录；分数属于对应的 harness × 模型 × 推理强度配置。",
       "en": "Official Terminal-Bench 4.1 leaderboard row; score belongs to this harness × model × effort configuration."
     },

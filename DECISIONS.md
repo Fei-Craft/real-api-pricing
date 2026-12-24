@@ -3,6 +3,11 @@
 本地 `AGENTS.md`（不入库）只放 Agent 工作流程；口径与规则见 [`CONVENTIONS.md`](CONVENTIONS.md)；本文件记录每条采用值的取舍（旧值 → 新值 → 依据 → 未采来源）。
 最权威的表述仍在 `scripts/build_adopted.py` 的 `decision_note` 和 `data/research/` 证据文件里；本文件是按时间的索引摘要。改数只能改 `build_adopted.py`，改完在这里同步记一笔。
 
+## 2026-12-20 · 新增 FrontierCode 2.0 (AA) 独立榜（暂不收录 Cognition 官方多 harness 榜）
+
+- **新增 `aa_frontiercode_2`（FrontierCode 2.0 (AA)，Artificial Analysis 独立实测）**：归档于 `data/research/scores-aa-frontiercode2-round1-2026-12-20.json`（2026-12-20 实抓 `artificialanalysis.ai/leaderboards/models` 全量 147 条 `frontiercode-2-0` 记录 + `/evaluations/frontiercode-2-0` 31 条细粒度成本载荷）。AA 将 Cognition 的 132 道 FrontierCode 2.0 题目统一跑在自家开源 `Stirrup` harness 上，单一框架控制变量；映射 30 款已采模型共 77 条配置（覆盖 `minimax-m4` 32.92%、`hy4` 31.22%、`ergo-1.0` 28.75%、`deepseek-v4.1-flash` 1214 28.40%、`glm-5.4` 28.24%、`qwen4-max` 26.45%、`step-5` 25.05%、`mimo-v2.6-pro/flash` 等），归入 `AGENT_BOARDS`。AA 实时页已下线的旧代模型（如 `GPT-6.2 Astra`、`GLM-5.3`、`MiniMax-M3`）遵循单快照原则不跨期拼凑。
+- **暂不收录 Cognition 官方多 harness 榜（`cognition.com/frontiercode`）**：维护者裁定先单收 AA 独立榜——Cognition 官方榜将头部闭源模型置于各自原生 CLI、却将国产/开源模型统一归入 `Devin CLI`（重合模型中 `Devin CLI` 组相对 AA `Stirrup` 偏低约 2.8pp，DeepSeek V4.1 Flash / Kimi K3.1 Pro 低 5.6–8.2pp），且未覆盖 MiniMax M4 / GLM 5.4 / Qwen4 Max / Hy4 / Step 5 / Ergo 1.0 等高性价比主力模型。
+
 ## 2026-12-20 · 采纳 2026-12-05 换池后 Google AI Ultra 5x / Ultra 20x × Gemini 4 Neon & Helium 本机全量实测（`round8`）
 
 - **发现 2026-12-05 额度换池（三账号同步重锚，Ultra 20x : Ultra 5x 回归精确 4.0×）**：审计维护者本机全部 6 个 Antigravity SQLite 数据根（`2026-12-05 13:51:55` → `2026-12-20 00:29:51 PT`，84,928 次 Gemini 调用，按 response ID 全局去重 0 重复，维护者确认纯本地订阅），结合服务端 HTTP 429 精确到秒的周重置倒计时、12-20 00:30 PT 面板截图与相隔 25.0 分钟的两次精确浮点 `usageLimits` 读数（00:04:45–51 → 00:29:45–51 PT）确认：

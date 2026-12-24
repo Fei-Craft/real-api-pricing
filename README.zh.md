@@ -105,6 +105,14 @@ Stanford、Harbor 和 Laude Institute 维护的 66 题 Terminal-Bench 4.1 官方
 
 同样 66 道 Terminal-Bench 4.1 题，由 Artificial Analysis 用自家 harness 跑（快照 2026-12-20）。两个 Terminal-Bench 榜因 harness 差异不可混用。
 
+### FrontierCode 2.0（AA）
+
+[SVG](charts/zh/pareto/帕累托_FrontierCode2·AA榜.svg) · [PNG](charts/zh/pareto/帕累托_FrontierCode2·AA榜.png) · [English SVG](charts/en/pareto/pareto-aa-frontiercode-2.svg) · [English PNG](charts/en/pareto/pareto-aa-frontiercode-2.png)
+
+![FrontierCode 2.0（AA）](charts/zh/pareto/帕累托_FrontierCode2·AA榜.svg)
+
+Artificial Analysis 基于 Cognition 132 道 FrontierCode 2.0 工程级代码可合并性题目，统一在自家开源 Stirrup harness 下独立实测（快照 2026-12-20），单一框架控制变量、覆盖国内外主流与开源新模型。
+
 ### FrontierCS 2
 
 [SVG](charts/zh/pareto/帕累托_FrontierCS2榜.svg) · [PNG](charts/zh/pareto/帕累托_FrontierCS2榜.png) · [English SVG](charts/en/pareto/pareto-frontier-cs-2.svg) · [English PNG](charts/en/pareto/pareto-frontier-cs-2.png)
@@ -167,6 +175,7 @@ UC Berkeley BAIR 维护的 48 题计算机科学前沿研发基准（快照 2026
 | Agent Arena | <!-- stat:scored_arena_agent_mode -->268<!-- /stat --> |
 | Terminal-Bench 4.1 | <!-- stat:scored_terminal_bench_4 -->266<!-- /stat --> |
 | Terminal-Bench 4.1（AA） | <!-- stat:scored_aa_terminal_bench_4 -->177<!-- /stat --> |
+| FrontierCode 2.0（AA） | <!-- stat:scored_aa_frontiercode_2 -->155<!-- /stat --> |
 | FrontierCS 2 | <!-- stat:scored_frontier_cs_2 -->154<!-- /stat --> |
 | DeepSWE v1.1 | <!-- stat:scored_deepswe_1_1 -->218<!-- /stat --> |
 

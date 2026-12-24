@@ -994,6 +994,7 @@ const METRIC_ZH: Record<string, string> = {
   "Intelligence Index": "智力指数",
   "Net Score": "净分",
   "Resolution Rate %": "解决率 %",
+  "Score %": "得分 %",
   "FCI": "FCI 能力指数",
   "Arena Score": "Arena 分数",
   "Agent Arena Index": "Agent Arena 指数",

@@ -106,6 +106,7 @@ const boardLabels: Record<string, string> = {
   aa_coding_agent_index: "AA Coding Agent",
   terminal_bench_4: "Terminal-Bench 4.1",
   aa_terminal_bench_4: "Terminal-Bench 4.1 (AA)",
+  aa_frontiercode_2: "FrontierCode 2.0 (AA)",
   frontier_cs_2: "FrontierCS 2",
   deepswe_1_1: "DeepSWE v1.1",
 };
@@ -117,6 +118,7 @@ const boardZh: Record<string, string> = {
   aa_coding_agent_index: "AA 编程 Agent",
   terminal_bench_4: "Terminal-Bench 4.1 终端榜",
   aa_terminal_bench_4: "TB4.1（AA 实测）",
+  aa_frontiercode_2: "FrontierCode 2.0（AA 实测）",
   frontier_cs_2: "FrontierCS 2",
   deepswe_1_1: "DeepSWE v1.1",
 };

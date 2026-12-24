@@ -38,6 +38,11 @@ for name, row in current_score_records(archives):
         assert row["variantLabel"] == (source.get("shortName") or source["name"])
         assert abs(secondary["omniscienceAccuracy"] - source["scores"]["omniscience-accuracy"] * 100) <= 0.0001
         assert abs(secondary["omniscienceNonHallucination"] - source["scores"]["omniscience-non-hallucination"] * 100) <= 0.0001
+    elif row["boardId"] == "aa_frontiercode_2":
+        source = next(r for r in raw if r.get("id") == secondary["modelId"])
+        expected = source["scores"]["frontiercode-2-0"] * 100
+        assert secondary["agentHarness"] == "Artificial Analysis (Stirrup)"
+        assert row["variantLabel"] == "Artificial Analysis - " + (source.get("shortName") or source["name"])
     else:
         source = next(r for r in raw if r["id"] == secondary["hostConfigId"])
         expected = source["indexScore"] * 100

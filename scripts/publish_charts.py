@@ -15,6 +15,7 @@ BOARDS = {
     'AgentArena榜': ('agent-arena', 'Agent Arena'),
     'TB4终端榜': ('terminal-bench-4', 'Terminal-Bench 4.1'),
     'TB4·AA榜': ('aa-terminal-bench-4', 'Terminal-Bench 4.1 (AA)'),
+    'FrontierCode2·AA榜': ('aa-frontiercode-2', 'FrontierCode 2.0 (AA)'),
     'FrontierCS2榜': ('frontier-cs-2', 'FrontierCS 2'),
     'DeepSWE榜': ('deepswe-1-1', 'DeepSWE v1.1'),
 }
