@@ -1442,11 +1442,10 @@ def opencode_go_rows() -> list[tuple]:
     return rows
 
 
-# Command Code GOAT：共享月池 $70 + 每模型 monthly allowance；effective=min(70, allowance)。
+# Command Code GOAT：70 credits 月池按 usage-value 计（$100 档 0.7 credits/$，70 credits = $100）；effective = 模型月allowance（≤$100），不再按 $70 美元封顶（2026-12-24 实测 0.70000 credits/$）。
 # 元组：(model, allowance USD, cached, input, output, 采用价档说明)
 # 证据：https://commandcode.ai/docs/plans/goat 完整两表（Every model + New models）；
 #       data/research/code-subscriptions-round1-2026-09-06.json。cache write 不进统一标准负载。
-COMMAND_CODE_GOAT_SHARED_USD = 70
 COMMAND_CODE_GOAT_MODELS = (
     # —— Every model 表（含既有 11 行，勿删）——
     ("gpt-5.6-sol", 20, 0.5, 5.0, 30.0, "官网三段价；credits $70→$20（2026-10-20）"),
@@ -1538,10 +1537,25 @@ COMMAND_CODE_GOAT_DEEPSEEK_SOURCE = (
 )
 COMMAND_CODE_GOAT_NOTES = {
     "deepseek-v4.1-flash": (
-        "62.112→72.464亿：min(共享月池$70, 模型allowance $100) ÷ 统一标准负载加权价；"
+        "72.464→103.52亿：模型月allowance $100 ÷ 统一标准负载加权价（GOAT 70 credits 按 usage-value 计：$100 档实测 0.7 credits/$ → 70 credits = $100，不再按 $70 封顶）；"
         "官网闲时 cached/input/output=$0.003/$0.15/$0.60，高峰2×。"
-        "模型月allowance由$60→$80（2026-10-20）→$100（2026-10-31），均受$70共享月池封顶，有效额度维持$70；goat-deepseek-glm-boost-round1-2026-10-31.json。"
-        "官方请求数仅作交叉检查，不作为额度主值；忽略 processing fee；同套餐各模型额度不可相加"
+        "官方请求数仅作交叉检查，不作为额度主值；忽略 processing fee；同套餐各模型额度不可相加。"
+        "证据：goat-deepseek-glm-boost-round1-2026-10-31.json；goat-credit-ratio-round1-2026-12-24.json"
+    ),
+    "glm-5.3-flash": (
+        "19.802→28.289亿：模型月allowance $100 ÷ 统一标准负载加权价（$100 档实测 0.7 credits/$，70 credits = $100）；"
+        "官网三段价 $0.03/$0.15/$0.50；goat-deepseek-glm-boost-round1-2026-10-31.json；goat-credit-ratio-round1-2026-12-24.json。"
+        "忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表"
+    ),
+    "ling-3.1-flash": (
+        "9.972→14.245亿：模型月allowance $100 ÷ 统一标准负载加权价（$100 档实测 0.7 credits/$）；"
+        "三段价 cached/input/output=$0.06/$0.30/$0.90；per-model credits $20→$100（2026-10-16 无截止日常设档）；goat-ling31-flash-round1-2026-10-15.json；goat-ling31-flash-round2-2026-10-16.json；goat-credit-ratio-round1-2026-12-24.json。"
+        "忽略 processing fee；同套餐各模型额度不可相加"
+    ),
+    "ling-3.1-flash-1019": (
+        "9.972→14.245亿：模型月allowance $100 ÷ 统一标准负载加权价（$100 档实测 0.7 credits/$）；"
+        "三段价 cached/input/output=$0.06/$0.30/$0.90；per-model credits $100（2026-11-04 付费行，无截止日）；goat-ling31-flash-1019-round1-2026-11-04.json；goat-credit-ratio-round1-2026-12-24.json。"
+        "忽略 processing fee；同套餐各模型额度不可相加"
     ),
     "deepseek-v4-flash": (
         "restored: official 'V4 Flash (latest)' allowance $60 (reverified 2026-09-30; removed 09-10 as confirmed offline); "
@@ -1561,12 +1575,17 @@ COMMAND_CODE_GOAT_NOTES = {
 def command_code_goat_rows() -> list[tuple]:
     rows = []
     for model, allowance, cached, inp, out, variant_note in COMMAND_CODE_GOAT_MODELS:
-        effective_usage = min(COMMAND_CODE_GOAT_SHARED_USD, allowance)
+        effective_usage = allowance
         yi = round(effective_usage / blended(cached, inp, out) / 100, 3)
         source = COMMAND_CODE_GOAT_DEEPSEEK_SOURCE if model.startswith("deepseek-") else COMMAND_CODE_GOAT_DEFAULT_SOURCE
+        cap_note = (
+            f"min(共享月池$70, 模型allowance ${allowance:g})"
+            if allowance <= 70
+            else f"模型月allowance ${allowance:g}（70 credits 池，$100 档 0.7 credits/$）"
+        )
         note = COMMAND_CODE_GOAT_NOTES.get(
             model,
-            f"新增{yi:g}亿：min(共享月池$70, 模型allowance ${allowance:g}) ÷ 统一标准负载加权价；{variant_note}。"
+            f"新增{yi:g}亿：{cap_note} ÷ 统一标准负载加权价；{variant_note}。"
             "忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
         )
         rows.append((

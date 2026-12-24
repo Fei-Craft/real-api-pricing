@@ -1,0 +1,38 @@
+{
+  "collectedAt": "2026-12-24",
+  "collectionMethod": "Single billed probe through the live OmniRoute gateway: POST /v1/chat/completions with model command-code/deepseek/deepseek-v4.1-flash (GOAT $100 monthly-allowance tier) at 04:01 UTC 2026-12-24 (off-peak). Usage returned 43 prompt_tokens + 16 completion_tokens (13 reasoning), 0 cached. Command Code GOAT credit counters read from GET /api/usage/provider-limits before and after, with POST /api/usage/provider-limits re-sync; the change landed ~210s later.",
+  "sources": [
+    "https://commandcode.ai/docs/resources/usage-limits",
+    "https://commandcode.ai/docs/plans/goat",
+    "https://howmanytoken.com/plans/command-goat",
+    "https://github.com/CommandCodeAI/command-code/issues/1202",
+    "https://github.com/CommandCodeAI/command-code/issues/1227"
+  ],
+  "scope": "Command Code GOAT credit-to-dollar ratio. Checks whether the 70-credit monthly pool is 1 credit = $1 (so a $100-allowance model is capped at $70) or a usage-value unit covering up to the model allowance (70 credits = $100 on the $100 tier, 0.7 credits per $1).",
+  "observed": {
+    "model": "command-code/deepseek/deepseek-v4.1-flash",
+    "utc": "2026-12-24T04:01 UTC",
+    "peak": false,
+    "promptTokens": 43,
+    "completionTokens": 16,
+    "reasoningTokens": 13,
+    "cachedTokens": 0,
+    "listCostUsd": 1.605e-05,
+    "listCostFormula": "43 * $0.15/1M + 16 * $0.60/1M",
+    "creditsBefore": 30.1405330261,
+    "creditsAfter": 30.1405442611,
+    "creditsDelta": 1.1235e-05,
+    "fiveHourDelta": 1.1235e-05,
+    "weeklyDelta": 1.1235e-05,
+    "creditsPerUsd": 0.7
+  },
+  "interpretation": "0.000011235 / 0.00001605 = 0.70000 credits per $1 of list-rate usage. The 70-credit monthly pool is a usage-value pool: 70 / 0.7 = $100 of usage on the $100-allowance tier, matching the docs' '14 credits ... worth up to $20 of usage on a $100 model'. Effective monthly usage = the per-model allowance (up to $100), not min($70, allowance).",
+  "confidence": "high",
+  "basis": "measured",
+  "relatedFiles": [
+    "goat-shared-pool-round1-2026-10-27.json",
+    "goat-shared-pool-round2-2026-10-28.json",
+    "goat-deepseek-glm-boost-round1-2026-10-31.json"
+  ],
+  "scopeCaveat": "Single request, single model (deepseek-v4.1-flash, $100 tier), single off-peak uncached window (2026-12-24 04:01 UTC; reasoningTokens 13 billed inside completionTokens 16). The 0.7 credits/$ ratio is directly measured; applying it to the other $100-tier rows assumes the usage-value unit is uniform across models. Docs support that: 'credits are usage-value units — full-allowance models like GLM-5.2 get $1 of usage per credit, and lower-allowance models draw proportionally more credits per dollar' and '14 credits … worth up to $20 / $50 of usage on a $100 model like Ling 3.1 Flash, or $14 / $35 on a $70 model like GLM-5.2'. A second-model spot check is a follow-up."
+}
