@@ -307,12 +307,33 @@
       "note": "AA 自家 Stirrup harness 独立实测的 FrontierCode-AA 2.0（132 题，models 榜载荷 scores['frontiercode-2-0'] 字段，fraction×100）；与 Cognition 官方多 harness 榜分开计分。"
     },
     {
+      "model": "gemini-4-helium",
+      "boardId": "aa_frontiercode_2",
+      "variantLabel": "Artificial Analysis - Gemini Helium (xhigh)",
+      "score": 40.1617,
+      "secondary": {
+        "configurationRank": 15,
+        "publicRank": 21,
+        "modelId": "ea1d8234-bcd1-4106-98dd-e0cc5570011d",
+        "slug": "gemini-helium",
+        "shortName": "Gemini Helium (xhigh)",
+        "agentHarness": "Artificial Analysis (Stirrup)",
+        "reasoningEffort": "xhigh",
+        "frontierCode20Fraction": 0.401617424242424,
+        "isReasoning": true,
+        "deprecated": false
+      },
+      "source": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
+      "checkedAt": "2026-12-20",
+      "note": "AA 自家 Stirrup harness 独立实测的 FrontierCode-AA 2.0（132 题，models 榜载荷 scores['frontiercode-2-0'] 字段，fraction×100）；与 Cognition 官方多 harness 榜分开计分。"
+    },
+    {
       "model": "gemini-4-carbon",
       "boardId": "aa_frontiercode_2",
       "variantLabel": "Artificial Analysis - Gemini 4 Carbon (medium)",
       "score": 39.4523,
       "secondary": {
-        "configurationRank": 15,
+        "configurationRank": 16,
         "publicRank": 22,
         "modelId": "0d3eaafd-54ed-4f78-bdd7-05a2db883986",
         "slug": "gemini-4-carbon",
@@ -333,7 +354,7 @@
       "variantLabel": "Artificial Analysis - Gemini 4 Hydrogen (xhigh)",
       "score": 38.9592,
       "secondary": {
-        "configurationRank": 16,
+        "configurationRank": 17,
         "publicRank": 23,
         "modelId": "dad0e3b1-e3e7-477a-99f9-c14457a91114",
         "slug": "gemini-4-hydrogen",
@@ -354,7 +375,7 @@
       "variantLabel": "Artificial Analysis - Claude Fable 5.2 (low)",
       "score": 38.4397,
       "secondary": {
-        "configurationRank": 17,
+        "configurationRank": 18,
         "publicRank": 24,
         "modelId": "cfc7acb1-d903-4858-9b6c-6c7776caf8f9",
         "slug": "claude-fable-5-2",
@@ -370,12 +391,33 @@
       "note": "AA 自家 Stirrup harness 独立实测的 FrontierCode-AA 2.0（132 题，models 榜载荷 scores['frontiercode-2-0'] 字段，fraction×100）；与 Cognition 官方多 harness 榜分开计分。"
     },
     {
+      "model": "gemini-4-helium",
+      "boardId": "aa_frontiercode_2",
+      "variantLabel": "Artificial Analysis - Gemini Helium (high)",
+      "score": 37.0558,
+      "secondary": {
+        "configurationRank": 19,
+        "publicRank": 27,
+        "modelId": "2d6fe409-b577-4a78-9a14-1945c8bb47ce",
+        "slug": "gemini-helium",
+        "shortName": "Gemini Helium (high)",
+        "agentHarness": "Artificial Analysis (Stirrup)",
+        "reasoningEffort": "high",
+        "frontierCode20Fraction": 0.370557575757576,
+        "isReasoning": true,
+        "deprecated": false
+      },
+      "source": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
+      "checkedAt": "2026-12-20",
+      "note": "AA 自家 Stirrup harness 独立实测的 FrontierCode-AA 2.0（132 题，models 榜载荷 scores['frontiercode-2-0'] 字段，fraction×100）；与 Cognition 官方多 harness 榜分开计分。"
+    },
+    {
       "model": "gemini-4-neon",
       "boardId": "aa_frontiercode_2",
       "variantLabel": "Artificial Analysis - Gemini 4 Neon (medium)",
       "score": 36.9268,
       "secondary": {
-        "configurationRank": 18,
+        "configurationRank": 20,
         "publicRank": 28,
         "modelId": "2ba1a8f6-e052-4a33-b178-4db1e86157e4",
         "slug": "gemini-4-neon",
@@ -396,7 +438,7 @@
       "variantLabel": "Artificial Analysis - Gemini 4 Hydrogen (high)",
       "score": 36.3275,
       "secondary": {
-        "configurationRank": 19,
+        "configurationRank": 21,
         "publicRank": 30,
         "modelId": "dae0262d-26a4-44d1-925a-6f2731cbda6a",
         "slug": "gemini-4-hydrogen",
@@ -417,7 +459,7 @@
       "variantLabel": "Artificial Analysis - Claude Opus 5.5 (high)",
       "score": 35.9279,
       "secondary": {
-        "configurationRank": 20,
+        "configurationRank": 22,
         "publicRank": 31,
         "modelId": "f314eade-2232-44bf-a3ab-9b326bc67de6",
         "slug": "claude-opus-5-5",
@@ -438,7 +480,7 @@
       "variantLabel": "Artificial Analysis - Claude Sonnet 5.5 (xhigh)",
       "score": 35.6495,
       "secondary": {
-        "configurationRank": 21,
+        "configurationRank": 23,
         "publicRank": 32,
         "modelId": "975aeaef-50bd-4a65-9c73-f1015adcd4d4",
         "slug": "claude-sonnet-5-5",
@@ -459,7 +501,7 @@
       "variantLabel": "Artificial Analysis - Claude Haiku 5.5 (max)",
       "score": 34.9326,
       "secondary": {
-        "configurationRank": 22,
+        "configurationRank": 24,
         "publicRank": 33,
         "modelId": "7d064a11-6e78-4030-b535-cdf940615041",
         "slug": "claude-haiku-5-5",
@@ -480,7 +522,7 @@
       "variantLabel": "Artificial Analysis - Claude Opus 5.5 (medium)",
       "score": 33.0793,
       "secondary": {
-        "configurationRank": 23,
+        "configurationRank": 25,
         "publicRank": 36,
         "modelId": "ea9e0da6-169f-43c6-92f5-730a10d6ff8d",
         "slug": "claude-opus-5-5",
@@ -501,7 +543,7 @@
       "variantLabel": "Artificial Analysis - MiniMax-M4 (max)",
       "score": 32.9196,
       "secondary": {
-        "configurationRank": 24,
+        "configurationRank": 26,
         "publicRank": 37,
         "modelId": "016154a8-f4e4-4ba2-a4ac-58f4ec7bfb8a",
         "slug": "minimax-m4",
@@ -522,7 +564,7 @@
       "variantLabel": "Artificial Analysis - Gemini 4 Hydrogen (medium)",
       "score": 31.5239,
       "secondary": {
-        "configurationRank": 25,
+        "configurationRank": 27,
         "publicRank": 38,
         "modelId": "f0537484-af30-4a8a-bf34-368c552e5cfd",
         "slug": "gemini-4-hydrogen",
@@ -543,7 +585,7 @@
       "variantLabel": "Artificial Analysis - GPT-6.2 Sol (low)",
       "score": 31.3682,
       "secondary": {
-        "configurationRank": 26,
+        "configurationRank": 28,
         "publicRank": 39,
         "modelId": "a77965fb-2117-4e2c-bd8b-80b5579a7e7e",
         "slug": "gpt-6-2-sol",
@@ -564,7 +606,7 @@
       "variantLabel": "Artificial Analysis - Tencent Hy4",
       "score": 31.2184,
       "secondary": {
-        "configurationRank": 27,
+        "configurationRank": 29,
         "publicRank": 40,
         "modelId": "d274918e-ea82-4951-8b37-8ed9ab898dbc",
         "slug": "tencent-hy4",
@@ -585,7 +627,7 @@
       "variantLabel": "Artificial Analysis - MiniMax-M4 (xhigh)",
       "score": 30.0778,
       "secondary": {
-        "configurationRank": 28,
+        "configurationRank": 30,
         "publicRank": 41,
         "modelId": "6ce80dcf-e45f-448b-b3e7-00a3109617eb",
         "slug": "minimax-m4",
@@ -606,7 +648,7 @@
       "variantLabel": "Artificial Analysis - Claude Haiku 5.5 (xhigh)",
       "score": 29.9334,
       "secondary": {
-        "configurationRank": 29,
+        "configurationRank": 31,
         "publicRank": 42,
         "modelId": "41b5bf5e-daf6-42d9-b8d1-60e340a3028d",
         "slug": "claude-haiku-5-5",
@@ -627,7 +669,7 @@
       "variantLabel": "Artificial Analysis - Gemini 4 Carbon (low)",
       "score": 29.619,
       "secondary": {
-        "configurationRank": 30,
+        "configurationRank": 32,
         "publicRank": 44,
         "modelId": "b3866703-a9f7-4ea2-8f3f-b361c90aaf0e",
         "slug": "gemini-4-carbon",
@@ -648,7 +690,7 @@
       "variantLabel": "Artificial Analysis - Grok 4.7 (xhigh)",
       "score": 28.8764,
       "secondary": {
-        "configurationRank": 31,
+        "configurationRank": 33,
         "publicRank": 45,
         "modelId": "59627802-1546-422c-9a65-65b61c022d36",
         "slug": "grok-4-7",
@@ -669,7 +711,7 @@
       "variantLabel": "Artificial Analysis - Amazon Ergo",
       "score": 28.7525,
       "secondary": {
-        "configurationRank": 32,
+        "configurationRank": 34,
         "publicRank": 46,
         "modelId": "d17d37b6-218d-4933-a82e-02a44da5d142",
         "slug": "amazon-ergo",
@@ -690,7 +732,7 @@
       "variantLabel": "Artificial Analysis - DeepSeek V4.1 Flash 1214 (max)",
       "score": 28.4044,
       "secondary": {
-        "configurationRank": 33,
+        "configurationRank": 35,
         "publicRank": 47,
         "modelId": "80ecf181-9035-4955-b4b1-5fe885ebeb1d",
         "slug": "deepseek-v4-1-flash",
@@ -711,7 +753,7 @@
       "variantLabel": "Artificial Analysis - GLM-5.4 (max)",
       "score": 28.2369,
       "secondary": {
-        "configurationRank": 34,
+        "configurationRank": 36,
         "publicRank": 48,
         "modelId": "fb2872e1-cd16-4f4d-8ef1-fcd7682ec0b5",
         "slug": "glm-5-4",
@@ -732,7 +774,7 @@
       "variantLabel": "Artificial Analysis - MiniMax-M4 (medium)",
       "score": 28.1153,
       "secondary": {
-        "configurationRank": 35,
+        "configurationRank": 37,
         "publicRank": 50,
         "modelId": "3f4da354-bff9-4ed7-97a2-2fdbaa3005b8",
         "slug": "minimax-m4",
@@ -753,7 +795,7 @@
       "variantLabel": "Artificial Analysis - MiniMax-M4 (high)",
       "score": 28.0786,
       "secondary": {
-        "configurationRank": 36,
+        "configurationRank": 38,
         "publicRank": 51,
         "modelId": "b3d91450-e480-47c1-b1dc-89d7caf309eb",
         "slug": "minimax-m4",
@@ -774,7 +816,7 @@
       "variantLabel": "Artificial Analysis - Muse Wonder (max)",
       "score": 27.8753,
       "secondary": {
-        "configurationRank": 37,
+        "configurationRank": 39,
         "publicRank": 52,
         "modelId": "ff2f3f3d-783f-4e27-8a39-47237501a313",
         "slug": "muse-wonder",
@@ -795,7 +837,7 @@
       "variantLabel": "Artificial Analysis - Grok 4.7 (high)",
       "score": 27.5428,
       "secondary": {
-        "configurationRank": 38,
+        "configurationRank": 40,
         "publicRank": 53,
         "modelId": "272f5f03-aea9-4675-a244-2b753b618cdf",
         "slug": "grok-4-7",
@@ -816,7 +858,7 @@
       "variantLabel": "Artificial Analysis - Gemini 4 Neon (low)",
       "score": 26.949,
       "secondary": {
-        "configurationRank": 39,
+        "configurationRank": 41,
         "publicRank": 55,
         "modelId": "09fea5f5-7217-452d-b693-fcca01e07bdf",
         "slug": "gemini-4-neon",
@@ -837,7 +879,7 @@
       "variantLabel": "Artificial Analysis - DeepSeek V4.1 Flash 1214 (high)",
       "score": 26.8942,
       "secondary": {
-        "configurationRank": 40,
+        "configurationRank": 42,
         "publicRank": 56,
         "modelId": "e7a54873-24ad-4b27-b49e-b8f3c6a4d7b0",
         "slug": "deepseek-v4-1-flash",
@@ -858,7 +900,7 @@
       "variantLabel": "Artificial Analysis - Muse Wonder (high)",
       "score": 26.6252,
       "secondary": {
-        "configurationRank": 41,
+        "configurationRank": 43,
         "publicRank": 57,
         "modelId": "38a98e3d-779b-49ec-b005-230a3a72088a",
         "slug": "muse-wonder",
@@ -879,13 +921,13 @@
       "variantLabel": "Artificial Analysis - Qwen4 Max",
       "score": 26.4535,
       "secondary": {
-        "configurationRank": 42,
+        "configurationRank": 44,
         "publicRank": 58,
         "modelId": "fef6625d-9097-45f6-95c0-bcaa06e3d8e1",
         "slug": "qwen4-max",
         "shortName": "Qwen4 Max",
         "agentHarness": "Artificial Analysis (Stirrup)",
-        "reasoningEffort": null,
+        "reasoningEffort": "xhigh",
         "frontierCode20Fraction": 0.264534595959596,
         "isReasoning": true,
         "deprecated": false
@@ -900,7 +942,7 @@
       "variantLabel": "Artificial Analysis - Gemini 4 Argon (high)",
       "score": 25.7076,
       "secondary": {
-        "configurationRank": 43,
+        "configurationRank": 45,
         "publicRank": 60,
         "modelId": "d366dfa1-d940-4788-aa73-d298c45699b3",
         "slug": "gemini-4-argon",
@@ -921,7 +963,7 @@
       "variantLabel": "Artificial Analysis - Claude Sonnet 5.5 (high)",
       "score": 25.5276,
       "secondary": {
-        "configurationRank": 44,
+        "configurationRank": 46,
         "publicRank": 61,
         "modelId": "268525e2-f873-4178-bc07-e6a0ee1f002d",
         "slug": "claude-sonnet-5-5",
@@ -942,13 +984,13 @@
       "variantLabel": "Artificial Analysis - Kimi K3.1 Pro",
       "score": 25.4519,
       "secondary": {
-        "configurationRank": 45,
+        "configurationRank": 47,
         "publicRank": 62,
         "modelId": "665c67ca-09eb-48f0-a7a3-0096e1d5de51",
         "slug": "kimi-k3-1-pro",
         "shortName": "Kimi K3.1 Pro",
         "agentHarness": "Artificial Analysis (Stirrup)",
-        "reasoningEffort": null,
+        "reasoningEffort": "max",
         "frontierCode20Fraction": 0.254519444444444,
         "isReasoning": true,
         "deprecated": false
@@ -963,7 +1005,7 @@
       "variantLabel": "Artificial Analysis - Inkling 2 Small",
       "score": 25.3526,
       "secondary": {
-        "configurationRank": 46,
+        "configurationRank": 48,
         "publicRank": 63,
         "modelId": "e2ed7885-d46b-4da7-a873-f12f88af0081",
         "slug": "inkling-2-small",
@@ -984,7 +1026,7 @@
       "variantLabel": "Artificial Analysis - GPT-6 Luna (max)",
       "score": 25.1748,
       "secondary": {
-        "configurationRank": 47,
+        "configurationRank": 49,
         "publicRank": 64,
         "modelId": "6fb13851-40ce-4bda-ad3f-6b38e0c5daa7",
         "slug": "gpt-6-luna",
@@ -1005,7 +1047,7 @@
       "variantLabel": "Artificial Analysis - Step 5",
       "score": 25.0502,
       "secondary": {
-        "configurationRank": 48,
+        "configurationRank": 50,
         "publicRank": 65,
         "modelId": "17822bbd-acfc-4d8f-8a6a-2fdd8296c259",
         "slug": "step-5",
@@ -1026,7 +1068,7 @@
       "variantLabel": "Artificial Analysis - Gemini 4 Argon (medium)",
       "score": 25.0185,
       "secondary": {
-        "configurationRank": 49,
+        "configurationRank": 51,
         "publicRank": 66,
         "modelId": "48e6f735-f2bc-418f-b99f-3dc5a0ddda77",
         "slug": "gemini-4-argon",
@@ -1047,7 +1089,7 @@
       "variantLabel": "Artificial Analysis - GLM-5.4 (high)",
       "score": 24.3153,
       "secondary": {
-        "configurationRank": 50,
+        "configurationRank": 52,
         "publicRank": 69,
         "modelId": "f2d8aa5d-0fc3-4596-815b-ee51d22b633b",
         "slug": "glm-5-4",
@@ -1068,7 +1110,7 @@
       "variantLabel": "Artificial Analysis - MiMo-V2.6-Pro",
       "score": 23.9701,
       "secondary": {
-        "configurationRank": 51,
+        "configurationRank": 53,
         "publicRank": 70,
         "modelId": "24d8fdfe-6241-424e-b7b7-1b6efb06e4fb",
         "slug": "mimo-v2-6-pro",
@@ -1084,12 +1126,33 @@
       "note": "AA 自家 Stirrup harness 独立实测的 FrontierCode-AA 2.0（132 题，models 榜载荷 scores['frontiercode-2-0'] 字段，fraction×100）；与 Cognition 官方多 harness 榜分开计分。"
     },
     {
+      "model": "gemini-4-helium",
+      "boardId": "aa_frontiercode_2",
+      "variantLabel": "Artificial Analysis - Gemini Helium (medium)",
+      "score": 23.7687,
+      "secondary": {
+        "configurationRank": 54,
+        "publicRank": 71,
+        "modelId": "93e0c33d-1f89-4533-897a-0ec4a428eabc",
+        "slug": "gemini-helium",
+        "shortName": "Gemini Helium (medium)",
+        "agentHarness": "Artificial Analysis (Stirrup)",
+        "reasoningEffort": "medium",
+        "frontierCode20Fraction": 0.237686616161616,
+        "isReasoning": true,
+        "deprecated": false
+      },
+      "source": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
+      "checkedAt": "2026-12-20",
+      "note": "AA 自家 Stirrup harness 独立实测的 FrontierCode-AA 2.0（132 题，models 榜载荷 scores['frontiercode-2-0'] 字段，fraction×100）；与 Cognition 官方多 harness 榜分开计分。"
+    },
+    {
       "model": "claude-haiku-5.5",
       "boardId": "aa_frontiercode_2",
       "variantLabel": "Artificial Analysis - Claude Haiku 5.5 (high)",
       "score": 23.2001,
       "secondary": {
-        "configurationRank": 52,
+        "configurationRank": 55,
         "publicRank": 73,
         "modelId": "20829974-af06-497e-9f42-77fb958d43b9",
         "slug": "claude-haiku-5-5",
@@ -1110,7 +1173,7 @@
       "variantLabel": "Artificial Analysis - MiniMax-M4 (low)",
       "score": 22.3728,
       "secondary": {
-        "configurationRank": 53,
+        "configurationRank": 56,
         "publicRank": 76,
         "modelId": "f0e05550-97c8-4e5f-ba99-9bc4ac45f77b",
         "slug": "minimax-m4",
@@ -1131,7 +1194,7 @@
       "variantLabel": "Artificial Analysis - Grok 4.7 (low)",
       "score": 21.8224,
       "secondary": {
-        "configurationRank": 54,
+        "configurationRank": 57,
         "publicRank": 77,
         "modelId": "208c16f0-8c5b-4524-ac8a-ac74c02e80a9",
         "slug": "grok-4-7",
@@ -1152,7 +1215,7 @@
       "variantLabel": "Artificial Analysis - MiMo-V2.6-Flash",
       "score": 21.6152,
       "secondary": {
-        "configurationRank": 55,
+        "configurationRank": 58,
         "publicRank": 78,
         "modelId": "127de816-57d3-4037-8484-480a613cd413",
         "slug": "mimo-v2-6-flash",
@@ -1173,7 +1236,7 @@
       "variantLabel": "Artificial Analysis - MiniMax-M3.1-Flash",
       "score": 20.8218,
       "secondary": {
-        "configurationRank": 56,
+        "configurationRank": 59,
         "publicRank": 79,
         "modelId": "d49c8680-e29b-400e-9511-824f7ddebe07",
         "slug": "minimax-m3-1-flash",
@@ -1194,7 +1257,7 @@
       "variantLabel": "Artificial Analysis - Tencent Hy4 Flash",
       "score": 19.9554,
       "secondary": {
-        "configurationRank": 57,
+        "configurationRank": 60,
         "publicRank": 80,
         "modelId": "a6f93165-e4d1-4fee-a20b-eb0e966e4478",
         "slug": "tencent-hy4-flash",
@@ -1215,7 +1278,7 @@
       "variantLabel": "Artificial Analysis - GPT-6 Luna (high)",
       "score": 18.6015,
       "secondary": {
-        "configurationRank": 58,
+        "configurationRank": 61,
         "publicRank": 82,
         "modelId": "7d1229bc-deea-4717-ba5b-f59a35d991e3",
         "slug": "gpt-6-luna",
@@ -1236,7 +1299,7 @@
       "variantLabel": "Artificial Analysis - GPT-6 Luna (xhigh)",
       "score": 18.4239,
       "secondary": {
-        "configurationRank": 59,
+        "configurationRank": 62,
         "publicRank": 84,
         "modelId": "19813eb2-460a-475c-af65-810bb8660fec",
         "slug": "gpt-6-luna",
@@ -1257,7 +1320,7 @@
       "variantLabel": "Artificial Analysis - GLM-5.3-Flash (max)",
       "score": 17.2011,
       "secondary": {
-        "configurationRank": 60,
+        "configurationRank": 63,
         "publicRank": 86,
         "modelId": "19496b81-9f41-4214-a77a-1df803b3c5ae",
         "slug": "glm-5-3-flash",
@@ -1278,7 +1341,7 @@
       "variantLabel": "Artificial Analysis - DeepSeek V4 Pro 0813 (max)",
       "score": 17.0743,
       "secondary": {
-        "configurationRank": 61,
+        "configurationRank": 64,
         "publicRank": 87,
         "modelId": "83173329-c09a-41f1-a028-a282a5f908d7",
         "slug": "deepseek-v4-pro",
@@ -1299,7 +1362,7 @@
       "variantLabel": "Artificial Analysis - DeepSeek V4 Pro 0813 (high)",
       "score": 16.6703,
       "secondary": {
-        "configurationRank": 62,
+        "configurationRank": 65,
         "publicRank": 90,
         "modelId": "e94c7595-a320-4c88-8f07-d9fd50fc4595",
         "slug": "deepseek-v4-pro",
@@ -1320,7 +1383,7 @@
       "variantLabel": "Artificial Analysis - GLM-5.4 (low)",
       "score": 16.1637,
       "secondary": {
-        "configurationRank": 63,
+        "configurationRank": 66,
         "publicRank": 92,
         "modelId": "2a3c5c25-033f-441e-aa6b-6c0b6154b3f7",
         "slug": "glm-5-4",
@@ -1341,7 +1404,7 @@
       "variantLabel": "Artificial Analysis - Claude Haiku 5.5 (medium)",
       "score": 16.092,
       "secondary": {
-        "configurationRank": 64,
+        "configurationRank": 67,
         "publicRank": 93,
         "modelId": "af26fff4-8120-41be-a5f0-86aaea023f20",
         "slug": "claude-haiku-5-5",
@@ -1362,7 +1425,7 @@
       "variantLabel": "Artificial Analysis - Claude Opus 5.5 (low)",
       "score": 15.8378,
       "secondary": {
-        "configurationRank": 65,
+        "configurationRank": 68,
         "publicRank": 96,
         "modelId": "4416ca93-fde6-4b7b-abbc-3a6be109cc3d",
         "slug": "claude-opus-5-5",
@@ -1383,7 +1446,7 @@
       "variantLabel": "Artificial Analysis - GPT-6 Luna (medium)",
       "score": 12.7693,
       "secondary": {
-        "configurationRank": 66,
+        "configurationRank": 69,
         "publicRank": 101,
         "modelId": "36667da0-9222-4967-adbb-f7efa15ad213",
         "slug": "gpt-6-luna",
@@ -1404,7 +1467,7 @@
       "variantLabel": "Artificial Analysis - Claude Sonnet 5.5 (medium)",
       "score": 10.9708,
       "secondary": {
-        "configurationRank": 67,
+        "configurationRank": 70,
         "publicRank": 103,
         "modelId": "042e8a37-fcd0-40f4-8f41-99215fb68eda",
         "slug": "claude-sonnet-5-5",
@@ -1425,15 +1488,36 @@
       "variantLabel": "Artificial Analysis - DeepSeek V4 Pro 0813 (non-reasoning)",
       "score": 10.3059,
       "secondary": {
-        "configurationRank": 68,
+        "configurationRank": 71,
         "publicRank": 105,
         "modelId": "d4f5b250-be37-4801-85e6-32fda4179337",
         "slug": "deepseek-v4-pro",
         "shortName": "DeepSeek V4 Pro 0813 (non-reasoning)",
         "agentHarness": "Artificial Analysis (Stirrup)",
-        "reasoningEffort": null,
+        "reasoningEffort": "non-reasoning",
         "frontierCode20Fraction": 0.103058585858586,
         "isReasoning": false,
+        "deprecated": false
+      },
+      "source": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
+      "checkedAt": "2026-12-20",
+      "note": "AA 自家 Stirrup harness 独立实测的 FrontierCode-AA 2.0（132 题，models 榜载荷 scores['frontiercode-2-0'] 字段，fraction×100）；与 Cognition 官方多 harness 榜分开计分。"
+    },
+    {
+      "model": "gemini-4-helium",
+      "boardId": "aa_frontiercode_2",
+      "variantLabel": "Artificial Analysis - Gemini Helium (low)",
+      "score": 9.5603,
+      "secondary": {
+        "configurationRank": 72,
+        "publicRank": 106,
+        "modelId": "497fca04-bd63-40c4-a28f-346bbe8d57fe",
+        "slug": "gemini-helium",
+        "shortName": "Gemini Helium (low)",
+        "agentHarness": "Artificial Analysis (Stirrup)",
+        "reasoningEffort": "low",
+        "frontierCode20Fraction": 0.0956030303030303,
+        "isReasoning": true,
         "deprecated": false
       },
       "source": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
@@ -1446,7 +1530,7 @@
       "variantLabel": "Artificial Analysis - Gemini 4 Hydrogen (low)",
       "score": 9.2862,
       "secondary": {
-        "configurationRank": 69,
+        "configurationRank": 73,
         "publicRank": 107,
         "modelId": "88c68c50-03c1-458a-9292-bd398c27adc5",
         "slug": "gemini-4-hydrogen",
@@ -1467,7 +1551,7 @@
       "variantLabel": "Artificial Analysis - Claude Haiku 5.5 (low)",
       "score": 8.0367,
       "secondary": {
-        "configurationRank": 70,
+        "configurationRank": 74,
         "publicRank": 109,
         "modelId": "42908ae3-d3bd-4934-be19-fbff93d3fde8",
         "slug": "claude-haiku-5-5",
@@ -1488,7 +1572,7 @@
       "variantLabel": "Artificial Analysis - Claude Sonnet 5.5 (low)",
       "score": 7.1258,
       "secondary": {
-        "configurationRank": 71,
+        "configurationRank": 75,
         "publicRank": 112,
         "modelId": "bbc2ffea-cf6b-43be-8c41-1769347e234d",
         "slug": "claude-sonnet-5-5",
@@ -1504,12 +1588,33 @@
       "note": "AA 自家 Stirrup harness 独立实测的 FrontierCode-AA 2.0（132 题，models 榜载荷 scores['frontiercode-2-0'] 字段，fraction×100）；与 Cognition 官方多 harness 榜分开计分。"
     },
     {
+      "model": "gemini-4-helium",
+      "boardId": "aa_frontiercode_2",
+      "variantLabel": "Artificial Analysis - Gemini Helium (minimal)",
+      "score": 6.0565,
+      "secondary": {
+        "configurationRank": 76,
+        "publicRank": 116,
+        "modelId": "a862575e-913e-4fa0-b3db-910544ed70bc",
+        "slug": "gemini-helium",
+        "shortName": "Gemini Helium (minimal)",
+        "agentHarness": "Artificial Analysis (Stirrup)",
+        "reasoningEffort": "minimal",
+        "frontierCode20Fraction": 0.0605651515151515,
+        "isReasoning": true,
+        "deprecated": false
+      },
+      "source": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
+      "checkedAt": "2026-12-20",
+      "note": "AA 自家 Stirrup harness 独立实测的 FrontierCode-AA 2.0（132 题，models 榜载荷 scores['frontiercode-2-0'] 字段，fraction×100）；与 Cognition 官方多 harness 榜分开计分。"
+    },
+    {
       "model": "inkling",
       "boardId": "aa_frontiercode_2",
       "variantLabel": "Artificial Analysis - Inkling (xhigh)",
       "score": 3.9249,
       "secondary": {
-        "configurationRank": 72,
+        "configurationRank": 77,
         "publicRank": 121,
         "modelId": "0de09623-2b1a-4c8d-86ef-7f5245d4e24b",
         "slug": "inkling",
@@ -1530,7 +1635,7 @@
       "variantLabel": "Artificial Analysis - Inkling (high)",
       "score": 2.8325,
       "secondary": {
-        "configurationRank": 73,
+        "configurationRank": 78,
         "publicRank": 123,
         "modelId": "ba83cb41-370c-4331-9e7e-3074d6cc66c4",
         "slug": "inkling",
@@ -1551,7 +1656,7 @@
       "variantLabel": "Artificial Analysis - GPT-6 Luna (low)",
       "score": 2.1955,
       "secondary": {
-        "configurationRank": 74,
+        "configurationRank": 79,
         "publicRank": 126,
         "modelId": "bf9708d8-933d-44f6-affa-b696a7a650c9",
         "slug": "gpt-6-luna",
@@ -1572,7 +1677,7 @@
       "variantLabel": "Artificial Analysis - Mistral Medium 3.5",
       "score": 1.7689,
       "secondary": {
-        "configurationRank": 75,
+        "configurationRank": 80,
         "publicRank": 128,
         "modelId": "dd059b25-d82a-4ead-82a4-4adceaaec48b",
         "slug": "mistral-medium-3-5",
@@ -1593,13 +1698,13 @@
       "variantLabel": "Artificial Analysis - GPT-6 Luna (non-reasoning)",
       "score": 1.5823,
       "secondary": {
-        "configurationRank": 76,
+        "configurationRank": 81,
         "publicRank": 129,
         "modelId": "63cb48ea-0b0c-4e07-8ded-6d28dec4fa28",
         "slug": "gpt-6-luna",
         "shortName": "GPT-6 Luna (non-reasoning)",
         "agentHarness": "Artificial Analysis (Stirrup)",
-        "reasoningEffort": null,
+        "reasoningEffort": "non-reasoning",
         "frontierCode20Fraction": 0.0158234848484848,
         "isReasoning": false,
         "deprecated": false
@@ -1614,7 +1719,7 @@
       "variantLabel": "Artificial Analysis - Nemotron 3 Ultra",
       "score": 1.0901,
       "secondary": {
-        "configurationRank": 77,
+        "configurationRank": 82,
         "publicRank": 131,
         "modelId": "5b52def2-ac9b-4465-ad80-91ea8079e253",
         "slug": "nemotron-3-ultra-550b-a55b",
@@ -1699,17 +1804,6 @@
         "reason": "No exact canonical served_model in adopted.csv as of 2026-12-20."
       },
       {
-        "publicRank": 21,
-        "modelId": "ea1d8234-bcd1-4106-98dd-e0cc5570011d",
-        "slug": "gemini-helium",
-        "shortName": "Gemini Helium (xhigh)",
-        "name": "Gemini Helium (Xhigh)",
-        "reasoningEffort": "xhigh",
-        "score": 40.1617,
-        "frontierCode20Fraction": 0.401617424242424,
-        "reason": "No exact canonical served_model in adopted.csv as of 2026-12-20."
-      },
-      {
         "publicRank": 25,
         "modelId": "e994a6e0-d36b-4dab-8ae1-c1b469e4d9e2",
         "slug": "muse-wonder-full",
@@ -1729,17 +1823,6 @@
         "reasoningEffort": "high",
         "score": 37.4579,
         "frontierCode20Fraction": 0.37457904040404,
-        "reason": "No exact canonical served_model in adopted.csv as of 2026-12-20."
-      },
-      {
-        "publicRank": 27,
-        "modelId": "2d6fe409-b577-4a78-9a14-1945c8bb47ce",
-        "slug": "gemini-helium",
-        "shortName": "Gemini Helium (high)",
-        "name": "Gemini Helium (High)",
-        "reasoningEffort": "high",
-        "score": 37.0558,
-        "frontierCode20Fraction": 0.370557575757576,
         "reason": "No exact canonical served_model in adopted.csv as of 2026-12-20."
       },
       {
@@ -1839,17 +1922,6 @@
         "reasoningEffort": "low",
         "score": 24.4852,
         "frontierCode20Fraction": 0.244852272727273,
-        "reason": "No exact canonical served_model in adopted.csv as of 2026-12-20."
-      },
-      {
-        "publicRank": 71,
-        "modelId": "93e0c33d-1f89-4533-897a-0ec4a428eabc",
-        "slug": "gemini-helium",
-        "shortName": "Gemini Helium (medium)",
-        "name": "Gemini Helium (Medium)",
-        "reasoningEffort": "medium",
-        "score": 23.7687,
-        "frontierCode20Fraction": 0.237686616161616,
         "reason": "No exact canonical served_model in adopted.csv as of 2026-12-20."
       },
       {
@@ -2040,17 +2112,6 @@
         "reason": "No exact canonical served_model in adopted.csv as of 2026-12-20."
       },
       {
-        "publicRank": 106,
-        "modelId": "497fca04-bd63-40c4-a28f-346bbe8d57fe",
-        "slug": "gemini-helium",
-        "shortName": "Gemini Helium (low)",
-        "name": "Gemini Helium (Low)",
-        "reasoningEffort": "low",
-        "score": 9.5603,
-        "frontierCode20Fraction": 0.0956030303030303,
-        "reason": "No exact canonical served_model in adopted.csv as of 2026-12-20."
-      },
-      {
         "publicRank": 108,
         "modelId": "f232d373-e666-488c-b0f2-39ef90321f64",
         "slug": "ling-3-2-air",
@@ -2114,17 +2175,6 @@
         "reasoningEffort": null,
         "score": 6.1091,
         "frontierCode20Fraction": 0.0610914141414141,
-        "reason": "No exact canonical served_model in adopted.csv as of 2026-12-20."
-      },
-      {
-        "publicRank": 116,
-        "modelId": "a862575e-913e-4fa0-b3db-910544ed70bc",
-        "slug": "gemini-helium",
-        "shortName": "Gemini Helium (minimal)",
-        "name": "Gemini Helium (Minimal)",
-        "reasoningEffort": "minimal",
-        "score": 6.0565,
-        "frontierCode20Fraction": 0.0605651515151515,
         "reason": "No exact canonical served_model in adopted.csv as of 2026-12-20."
       },
       {

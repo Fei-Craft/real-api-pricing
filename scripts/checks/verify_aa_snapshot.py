@@ -43,6 +43,16 @@ for name, row in current_score_records(archives):
         expected = source["scores"]["frontiercode-2-0"] * 100
         assert secondary["agentHarness"] == "Artificial Analysis (Stirrup)"
         assert row["variantLabel"] == "Artificial Analysis - " + (source.get("shortName") or source["name"])
+        if source.get("isReasoning") is False:
+            assert secondary["reasoningEffort"] == "non-reasoning"
+        evaluation = next(
+            (r for r in raw_archives[name]["rawRecords"].get("aa_frontiercode_2_evaluation_page", [])
+             if r.get("id") == secondary["modelId"]),
+            None,
+        )
+        effort = (evaluation or {}).get("effort")
+        if isinstance(effort, dict) and effort.get("slug"):
+            assert secondary["reasoningEffort"] == effort["slug"]
     else:
         source = next(r for r in raw if r["id"] == secondary["hostConfigId"])
         expected = source["indexScore"] * 100

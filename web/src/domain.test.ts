@@ -365,6 +365,17 @@ test("FrontierCode 2.0 (AA) exposes Stirrup harness, effort levels, and newly sc
   assert.ok(m4 && m4.score === 32.9196);
   assert.equal(m4!.mapping?.agent_harness, "Artificial Analysis (Stirrup)");
   assert.ok(glm54 && glm54.score === 28.2369);
+
+  const helium = aaRows.find((r) => r.point.model === "gemini-4-helium");
+  assert.ok(helium && helium.score === 40.1617);
+  assert.equal(helium!.mapping?.reasoning_effort, "xhigh");
+  assert.equal(fcAll.find((r) => r.point.model === "qwen4-max")?.mapping?.reasoning_effort, "xhigh");
+  assert.equal(fcAll.find((r) => r.point.model === "kimi-k3.1-pro")?.mapping?.reasoning_effort, "max");
+  const nonReasoning = fcAll.filter((r) => r.mapping?.reasoning_effort === "non-reasoning");
+  assert.deepEqual(
+    [...new Set(nonReasoning.map((r) => r.point.model))].sort(),
+    ["deepseek-v4-pro", "gpt-6-luna"],
+  );
 });
 test("OpenCode Go DeepSeek V4.1 Flash uses the $100 per-model limit", () => {
   const p = data.points.find((p) => p.id === "opencode_go::deepseek-v4.1-flash")!;
