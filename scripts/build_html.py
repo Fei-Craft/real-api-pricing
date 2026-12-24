@@ -70,7 +70,7 @@ const promoText=p=>p.promo_until?`促销至 ${p.promo_until}，不计额度`:"�
 const sel=document.getElementById("board");
 for(const [id,b] of Object.entries(DATA.boards)){const o=document.createElement("option");o.value=id;o.textContent=b.name;sel.appendChild(o);}
 const effortSel=document.getElementById("effort");
-const EFFORT_ORDER=["max","xhigh","high","medium","low","none","thinking"];
+const EFFORT_ORDER=["max","xhigh","high","medium","low","minimal","none","thinking"];
 function syncEffortOptions(){
   const vals=[...new Set(DATA.configuration_points.filter(c=>c.board===sel.value&&c.reasoning_effort).map(c=>c.reasoning_effort))];
   vals.sort((a,b)=>{const i=EFFORT_ORDER.indexOf(a),j=EFFORT_ORDER.indexOf(b);return(i<0?99:i)-(j<0?99:j)||a.localeCompare(b);});

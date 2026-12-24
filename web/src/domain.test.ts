@@ -34,6 +34,7 @@ import {
   isThirdParty,
   manufacturer,
   mappingNoteLabel,
+  metricLabel,
   frontierPath,
   groups,
   pareto,
@@ -344,6 +345,26 @@ test("DeepSWE keeps effort levels and vendor provenance through the adapter", ()
   assert.equal(deepseek.score, 74.2);
   assert.equal(deepseek.mapping?.score_is_self_reported, true);
   assert.equal(deepseek.mapping?.agent_harness, "mini-SWE");
+});
+test("FrontierCode 2.0 (AA) exposes Stirrup harness, effort levels, and newly scored models", () => {
+  assert.ok("aa_frontiercode_2" in data.boards);
+  assert.equal("frontiercode_2" in data.boards, false);
+  assert.equal(metricLabel(data.boards.aa_frontiercode_2.metric, "zh"), "得分 %");
+
+  const fcAll = rowsFor(data, { ...defaultState(), board: "aa_frontiercode_2", configuration: "all" });
+  const fable = fcAll.filter((r) => r.point.id === "anthropic_fable52_api::claude-fable-5.2");
+  assert.equal(fable.length, 5);
+  const fableBest = fable.reduce((best, r) => (r.score! > best.score! ? r : best));
+  assert.equal(fableBest.score, 49.1276);
+  assert.equal(fableBest.mapping?.agent_harness, "Artificial Analysis (Stirrup)");
+  assert.equal(fableBest.mapping?.reasoning_effort, "high");
+
+  const aaRows = rowsFor(data, { ...defaultState(), board: "aa_frontiercode_2" });
+  const m4 = aaRows.find((r) => r.point.model === "minimax-m4");
+  const glm54 = aaRows.find((r) => r.point.model === "glm-5.4");
+  assert.ok(m4 && m4.score === 32.9196);
+  assert.equal(m4!.mapping?.agent_harness, "Artificial Analysis (Stirrup)");
+  assert.ok(glm54 && glm54.score === 28.2369);
 });
 test("OpenCode Go DeepSeek V4.1 Flash uses the $100 per-model limit", () => {
   const p = data.points.find((p) => p.id === "opencode_go::deepseek-v4.1-flash")!;

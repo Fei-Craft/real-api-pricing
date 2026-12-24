@@ -7,7 +7,7 @@ import re
 # AA 自家 harness（agentHarness=Artificial Analysis）跑的 TB4 与 tbench.ai 官方榜分开计分：
 # 同一套题、不同 agent 配置，两边分数不可互换（实测对拍中位差 ~2.6 分，Grok 4.7 差 11.8）。
 AA_TB4_BOARD = "aa_terminal_bench_4"
-AGENT_BOARDS = {"arena_code", "arena_agent_mode", "aa_coding_agent_index", "terminal_bench_4", AA_TB4_BOARD, "frontier_cs_2", "deepswe_1_1"}
+AGENT_BOARDS = {"arena_code", "arena_agent_mode", "aa_coding_agent_index", "terminal_bench_4", AA_TB4_BOARD, "aa_frontiercode_2", "frontier_cs_2", "deepswe_1_1"}
 OPEN_DESIGN_MODELS = {
     "GPT-6 Astra": "gpt-6-astra",
     "DeepSeek V4.1 Flash": "deepseek-v4.1-flash",
@@ -23,7 +23,7 @@ OPEN_DESIGN_MODELS = {
     "Muse Spark 1.3": "muse-spark-1.3",
     "Kimi K3": "kimi-k3",
 }
-EFFORT = re.compile(r"(?<![a-z0-9])(xhigh|high|medium|low|max|none|thinking)(?![a-z0-9])", re.I)
+EFFORT = re.compile(r"(?<![a-z0-9])(xhigh|high|medium|low|minimal|max|none|thinking)(?![a-z0-9])", re.I)
 MODEL_NAME_MAX = re.compile(r"\bqwen\s*\d+(?:[.-]\d+)?[\s-]+max\b", re.I)
 
 # 我们自己的 RSC 抽取器（extract_all.py，只在 gitignore 的 _build/ 下，未入库）把一个

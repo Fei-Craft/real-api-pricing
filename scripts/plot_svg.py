@@ -21,6 +21,7 @@ BOARDS = {
     "aa_coding_agent_index": ("AA编程Agent榜", "AA Coding Agent"),
     "terminal_bench_4": ("TB4终端榜", "Terminal-Bench 4.1"),
     "aa_terminal_bench_4": ("TB4·AA榜", "TB4.1 (AA)"),
+    "aa_frontiercode_2": ("FrontierCode2·AA榜", "FrontierCode 2.0 (AA)"),
     "frontier_cs_2": ("FrontierCS2榜", "FrontierCS 2"),
     "deepswe_1_1": ("DeepSWE榜", "DeepSWE v1.1"),
 }
@@ -760,13 +761,13 @@ def draw(board, meta, points, tier, language="zh"):
         "OpenDesign Harness reference; product/quota alignment unverified, not channel measurements."
         if board == "open_design_arena" else
         "Highest archived configuration reference; harness and effort shown. Product/quota alignment unverified, not channel measurements."
-        if board in ("aa_coding_agent_index", "terminal_bench_4", "aa_terminal_bench_4", "deepswe_1_1") else
+        if board in ("aa_coding_agent_index", "terminal_bench_4", "aa_terminal_bench_4", "aa_frontiercode_2", "frontier_cs_2", "deepswe_1_1") else
         "Claude Max: permanent allowance estimate from Sep 14; Pro: historical Opus 4.8 measurement. Y uses the top archived variant per model."
     ) if language == "en" else (
         "OpenDesign Harness 配置参考；产品/额度实测配置未对齐，不代表各渠道的实测成绩。"
         if board == "open_design_arena" else
         "最高存档配置参考；标注harness与effort。产品/额度实测配置未对齐，不代表各渠道的实测成绩。"
-        if board in ("aa_coding_agent_index", "terminal_bench_4", "aa_terminal_bench_4", "deepswe_1_1") else
+        if board in ("aa_coding_agent_index", "terminal_bench_4", "aa_terminal_bench_4", "aa_frontiercode_2", "frontier_cs_2", "deepswe_1_1") else
         "Claude Max：9/14 起永久额度估算；Pro：Opus 5 周池面板反推。Y 取同模型存档最高分变体。"
     ))
     promo = ("≈$0 = SWE-2: unmetered in Devin Desktop/CLI on Pro/Max/Teams (docs still say Nov 30)" +

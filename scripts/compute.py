@@ -22,6 +22,7 @@ BOARDS = (
     "aa_omniscience",
     "terminal_bench_4",
     "aa_terminal_bench_4",
+    "aa_frontiercode_2",
     "frontier_cs_2",
     "arena_code",
     "arena_agent_mode",
@@ -74,6 +75,7 @@ SCORE_FILES = (
     "scores-frontier-cs2-round2-2026-12-20.json",
     "scores-code-arena-round5-2026-12-20.json",
     "scores-agent-arena-round5-2026-12-20.json",
+    "scores-aa-frontiercode2-round1-2026-12-20.json",
 )
 LIST_PRICE_FILES = (
     "list-prices-2026-09.json",
