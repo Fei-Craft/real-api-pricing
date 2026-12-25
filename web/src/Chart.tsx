@@ -10,7 +10,13 @@ import { createPortal, flushSync } from "react-dom";
 import { createRoot } from "react-dom/client";
 import {
   ArrowCounterClockwise,
+  ArrowDown,
+  ArrowLeft,
+  ArrowRight,
+  ArrowUp,
   ArrowsOutCardinal,
+  CaretDown,
+  Crosshair,
   MagnifyingGlassMinus,
   MagnifyingGlassPlus,
   SelectionPlus,
@@ -19,6 +25,7 @@ import dmSansUrl from "@fontsource-variable/dm-sans/files/dm-sans-latin-wght-nor
 import type { Group, Row, State, SiteData } from "./types";
 import { BrandMarks, providerLogoUrl } from "./ProviderLogo";
 import { wheelRange } from "./wheelZoom";
+import { useIncremental } from "./useIncremental";
 import {
   groups,
   pareto,
@@ -59,6 +66,7 @@ import {
   type Box,
   type View,
   boxToView,
+  centerOn,
   hitTest,
   homeView,
   inBox,
@@ -72,11 +80,56 @@ import {
   zeroFence,
   zoomAt,
 } from "./chartScene";
-import { chartColors, dotColors, readableInk, type ChartColors } from "./palette";
+import {
+  FALLBACK_COLOR,
+  channelColors,
+  channelMarker,
+  channelMarkerPath,
+  chartColors,
+  dotColors,
+  readableInk,
+  type ChartColors,
+} from "./palette";
 import ChartSearch from "./ChartSearch";
 
 export interface ChartHandle {
   download: (format: "png" | "svg") => Promise<void>;
+}
+
+/** Deterministic non-color + color SVG marker icon for an access channel. */
+export function ChannelMarkerIcon({
+  channel,
+  colorHex,
+  dark,
+  size = 11,
+}: {
+  channel: string;
+  colorHex?: string;
+  dark: boolean;
+  size?: number;
+}) {
+  const marker = channelMarker(channel);
+  const col = dotColors(colorHex ?? channelColors[channel] ?? FALLBACK_COLOR, dark);
+  const c = chartColors(dark);
+  const r = marker.hollow ? 3.8 : 4.2;
+  return (
+    <svg
+      className="channel-marker-icon"
+      width={size}
+      height={size}
+      viewBox="-6 -6 12 12"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path
+        d={channelMarkerPath(marker.kind, 0, 0, r)}
+        fill={marker.hollow ? c.surface : col.fill}
+        stroke={marker.hollow ? col.fill : col.stroke}
+        strokeWidth={marker.hollow ? 1.8 : 0.9}
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
 }
 const FONT = LABEL_FONT;
 
@@ -105,6 +158,7 @@ interface SceneProps {
   mobile: boolean;
   clipId: string;
   zoomRect?: { x0: number; y0: number; x1: number; y1: number } | null;
+  zoomCorner?: { x: number; y: number } | null;
   header?: { title: string; subtitle: string } | null;
   keyRows?: { n: number; text: string; color: string }[];
   fontCss?: string;
@@ -254,21 +308,30 @@ function ChartScene(p: SceneProps) {
           {dots.map((g) => {
             const { x, y } = toPixel(view, box, g.plotPrice, g.score);
             const col = dotColors(color(g.rows[0].point), p.dark);
+            const marker = channelMarker(g.rows[0].point.channel);
             const f = fade(g);
-            // Non-frontier dots are context: soft fill, a same-hue outline so
-            // pale channels stay legible. An isolated channel returns to full strength.
+            // Non-frontier points are context: deterministic channel shape + soft fill
+            // and same-hue outline so channels stay distinguishable without color.
             const isolated = p.highlight !== null && f === 1;
+            const r = isolated ? 4.5 : 3.9;
             return (
-              <circle
+              <path
                 key={g.rows[0].key}
-                cx={x.toFixed(1)}
-                cy={y.toFixed(1)}
-                r={isolated ? 4.4 : 3.8}
-                fill={col.fill}
-                fillOpacity={isolated ? 0.9 : (p.dark ? 0.55 : 0.48) * f}
-                stroke={col.stroke}
-                strokeOpacity={isolated ? 1 : (p.dark ? 0.6 : 0.55) * f}
-                strokeWidth={0.9}
+                d={channelMarkerPath(marker.kind, x, y, r)}
+                fill={marker.hollow ? c.surface : col.fill}
+                fillOpacity={
+                  marker.hollow
+                    ? isolated
+                      ? 0.96
+                      : 0.85 * f
+                    : isolated
+                      ? 0.9
+                      : (p.dark ? 0.58 : 0.52) * f
+                }
+                stroke={marker.hollow ? col.fill : col.stroke}
+                strokeOpacity={isolated ? 1 : (p.dark ? 0.72 : 0.68) * f}
+                strokeWidth={marker.hollow ? 1.7 : 0.9}
+                strokeLinejoin="round"
               />
             );
           })}
@@ -416,6 +479,12 @@ function ChartScene(p: SceneProps) {
             stroke={c.zoomStroke}
             strokeDasharray="4 3"
           />
+        )}
+        {p.zoomCorner && (
+          <g stroke={c.zoomStroke} strokeWidth={1.5} pointerEvents="none">
+            <line x1={p.zoomCorner.x - 6} y1={p.zoomCorner.y} x2={p.zoomCorner.x + 6} y2={p.zoomCorner.y} />
+            <line x1={p.zoomCorner.x} y1={p.zoomCorner.y - 6} x2={p.zoomCorner.x} y2={p.zoomCorner.y + 6} />
+          </g>
         )}
         {p.keyRows && p.keyRows.length > 0 && (
           <g fontSize={12} fill={c.ink}>
@@ -593,9 +662,64 @@ export default function Chart({
   const [hoverKey, setHoverKey] = useState<string | null>(null);
   const [dragMode, setDragMode] = useState<"pan" | "zoom">("pan");
   const [zoomRect, setZoomRect] = useState<{ x0: number; y0: number; x1: number; y1: number } | null>(null);
+  const [zoomCorner, setZoomCorner] = useState<{ x: number; y: number } | null>(null);
+  const [explorerScope, setExplorerScope] = useState<"frontier" | "all">("frontier");
+  const [explorerSort, setExplorerSort] = useState<{
+    key: "model" | "channel" | "price" | "score";
+    dir: "asc" | "desc";
+  }>({ key: "score", dir: "desc" });
+  const explorerScrollRef = useRef<HTMLDivElement>(null);
+  const cardHovered = useRef(false);
+  const hoverCloseTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const dismissedHoverKey = useRef<string | null>(null);
   const gesture = useRef<Gesture | null>(null);
   const pointers = useRef(new Map<number, { x: number; y: number }>());
   const [grabbing, setGrabbing] = useState(false);
+
+  const cancelHoverClose = () => {
+    if (hoverCloseTimer.current !== null) {
+      clearTimeout(hoverCloseTimer.current);
+      hoverCloseTimer.current = null;
+    }
+  };
+  const showHover = (key: string | null) => {
+    cancelHoverClose();
+    if (key !== null && key === dismissedHoverKey.current) return;
+    if (key !== dismissedHoverKey.current) dismissedHoverKey.current = null;
+    setHoverKey(key);
+  };
+  const scheduleHoverClose = () => {
+    cancelHoverClose();
+    hoverCloseTimer.current = setTimeout(() => {
+      hoverCloseTimer.current = null;
+      if (!cardHovered.current) {
+        dismissedHoverKey.current = null;
+        setHoverKey(null);
+      }
+    }, 220);
+  };
+  const dismissHover = () => {
+    cancelHoverClose();
+    cardHovered.current = false;
+    dismissedHoverKey.current = hoverKey;
+    setHoverKey(null);
+  };
+  useEffect(() => () => cancelHoverClose(), []);
+  useEffect(() => {
+    if (hoverKey === null && zoomCorner === null) return;
+    const onWindowKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      if (zoomCorner !== null) {
+        setZoomCorner(null);
+        setZoomRect(null);
+      }
+      if (hoverKey !== null) {
+        dismissHover();
+      }
+    };
+    window.addEventListener("keydown", onWindowKeyDown);
+    return () => window.removeEventListener("keydown", onWindowKeyDown);
+  }, [hoverKey, zoomCorner]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const prevBoard = useRef(state.board);
   const prevHome = useRef(home);
@@ -713,17 +837,32 @@ export default function Chart({
     setView(next);
   };
   const reset = () => {
+    setZoomCorner(null);
+    setZoomRect(null);
     setView(home);
     setSettled(home);
   };
-  // Double-click resets only on empty plot space: over a point or badge the
-  // click is a selection gesture, not a view reset.
+  // Double-click resets only on empty plot space in pan mode: over a point or
+  // badge the click is a selection gesture, and in zoom mode clicks pick corners.
   const onDoubleClick = (e: React.MouseEvent) => {
+    if (dragMode === "zoom") return;
     const pt = local(e);
     if (!hitTest(markable, pt.x, pt.y)) reset();
   };
   const zoomBy = (factor: number) =>
     setViewSafe(zoomAt(view, box, box.left + box.width / 2, box.top + box.height / 2, factor));
+  const panStep = (dxFrac: number, dyFrac: number) => {
+    const next = panBy(view, box, box.width * dxFrac, box.height * dyFrac);
+    setViewSafe(next);
+  };
+  const centerOnGroup = (g: Group) => {
+    const next = centerOn(view, g.plotPrice, g.score);
+    setViewSafe(next);
+    setSettled(next);
+    cancelHoverClose();
+    dismissedHoverKey.current = null;
+    setHoverKey(g.key);
+  };
 
   // Wheel zoom inside the plot rectangle only; page scroll elsewhere.
   const viewRef = useRef(view);
@@ -784,7 +923,7 @@ export default function Chart({
     }
     if (!inBox(box, pt.x, pt.y)) return;
     gesture.current =
-      dragMode === "zoom" && e.pointerType === "mouse"
+      dragMode === "zoom"
         ? { kind: "zoom", id: e.pointerId, x: pt.x, y: pt.y, moved: false }
         : { kind: "pan", id: e.pointerId, x: pt.x, y: pt.y, view, moved: false };
   };
@@ -803,8 +942,10 @@ export default function Chart({
       const dy = pt.y - g.y;
       if (!g.moved && Math.hypot(dx, dy) > 4) {
         g.moved = true;
+        cancelHoverClose();
         setHoverKey(null);
         if (g.kind === "pan") setGrabbing(true);
+        else setZoomCorner(null);
       }
       if (!g.moved) return;
       if (g.kind === "pan") setViewSafe(panBy(g.view, box, dx, dy));
@@ -817,10 +958,26 @@ export default function Chart({
         });
       return;
     }
+    if (dragMode === "zoom" && zoomCorner) {
+      setZoomRect({
+        x0: zoomCorner.x,
+        y0: zoomCorner.y,
+        x1: Math.max(box.left, Math.min(box.right, pt.x)),
+        y1: Math.max(box.top, Math.min(box.bottom, pt.y)),
+      });
+      return;
+    }
     if (e.pointerType !== "mouse") return;
     const target = inBox(box, pt.x, pt.y, 6) ? hitTest(markable, pt.x, pt.y) : null;
     const key = target?.key ?? null;
-    if (key !== hoverKey) setHoverKey(key);
+    if (key) {
+      if (key !== hoverKey) showHover(key);
+      else cancelHoverClose();
+    } else if (hoverKey !== null) {
+      scheduleHoverClose();
+    } else {
+      dismissedHoverKey.current = null;
+    }
   };
   const endGesture = (e: React.PointerEvent, cancelled = false) => {
     pointers.current.delete(e.pointerId);
@@ -838,10 +995,32 @@ export default function Chart({
     setGrabbing(false);
     if (cancelled) {
       setZoomRect(null);
+      setZoomCorner(null);
       return;
     }
     if (!g.moved) {
       const pt = local(e);
+      if (g.kind === "zoom") {
+        const clamped = {
+          x: Math.max(box.left, Math.min(box.right, pt.x)),
+          y: Math.max(box.top, Math.min(box.bottom, pt.y)),
+        };
+        if (!zoomCorner) {
+          setZoomCorner(clamped);
+          setZoomRect({ x0: clamped.x, y0: clamped.y, x1: clamped.x, y1: clamped.y });
+        } else {
+          const w = Math.abs(clamped.x - zoomCorner.x);
+          const h = Math.abs(clamped.y - zoomCorner.y);
+          if (w > 8 && h > 8) {
+            const next = boxToView(view, box, zoomCorner.x, zoomCorner.y, clamped.x, clamped.y);
+            setViewSafe(next);
+            setSettled(next);
+          }
+          setZoomCorner(null);
+          setZoomRect(null);
+        }
+        return;
+      }
       const target = hitTest(markable, pt.x, pt.y);
       const group = target && gs.find((gg) => gg.key === target.key);
       if (group) onSelect(group.rows);
@@ -853,10 +1032,23 @@ export default function Chart({
       if (w > 8 && h > 8)
         setViewSafe(boxToView(view, box, zoomRect.x0, zoomRect.y0, zoomRect.x1, zoomRect.y1));
       setZoomRect(null);
+      setZoomCorner(null);
     }
     setSettled(viewRef.current);
   };
   const onKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === "Escape") {
+      if (zoomCorner !== null) {
+        e.preventDefault();
+        setZoomCorner(null);
+        setZoomRect(null);
+      }
+      if (hoverKey !== null) {
+        e.preventDefault();
+        dismissHover();
+      }
+      return;
+    }
     const step = 0.12;
     const moves: Record<string, [number, number]> = {
       ArrowLeft: [box.width * step, 0],
@@ -879,9 +1071,12 @@ export default function Chart({
     }
   };
 
+  const plotRegionLabel = zh
+    ? `${board.name} 价格与分数交互散点图区域`
+    : `${board.name} interactive price versus score scatterplot`;
   const ariaLabel = zh
-    ? `${board.name}：${gs.length} 个坐标，前沿 ${front.length} 个。下方卡片可逐一查看。`
-    : `${board.name}: ${gs.length} plotted coordinates, ${front.length} on the frontier. Use the cards below to inspect each.`;
+    ? `${board.name}：共 ${gs.length} 个数据点，其中前沿 ${front.length} 个。请使用下方同步数据点浏览器浏览、排序和查看全部模型。`
+    : `${board.name}: ${gs.length} plotted points, ${front.length} on the frontier. Use the synchronized data-point explorer below to browse, sort, and inspect all models.`;
   const sceneBase = {
     view,
     colors,
@@ -989,12 +1184,13 @@ export default function Chart({
   const hoverPoint = hoverGroup?.rows[0]?.point;
   const hoverBadge = hoverGroup ? badges.some((b) => b.key === hoverGroup.key) : false;
   const CARD_WIDTH = 256;
-  const CARD_HEIGHT = 150;
+  const CARD_HEIGHT = 166;
   const hoverCard =
     hoverGroup && width
       ? (() => {
           const { x, y } = toPixel(view, box, hoverGroup.plotPrice, hoverGroup.score);
-          const gap = (hoverBadge ? FRONTIER_RADIUS : DOT_RADIUS) + 10;
+          if (!inBox(box, x, y, 12)) return null;
+          const gap = (hoverBadge ? FRONTIER_RADIUS : DOT_RADIUS) + 6;
           const left = x + gap + CARD_WIDTH > box.right - 4 ? x - gap - CARD_WIDTH : x + gap;
           const top = y + gap + CARD_HEIGHT > box.bottom - 4 ? y - gap - CARD_HEIGHT : y + gap;
           return {
@@ -1014,35 +1210,170 @@ export default function Chart({
     Math.abs(view.xl - home.xl) + Math.abs(view.xr - home.xr) > 1e-6 ||
     Math.abs(view.yt - home.yt) + Math.abs(view.yb - home.yb) > 1e-6;
 
+  const effectiveScope: "frontier" | "all" =
+    explorerScope === "frontier" && cardList.length > 0 ? "frontier" : "all";
+  const explorerSource = effectiveScope === "frontier" ? cardList : gs;
+  const sortedExplorerGroups = useMemo(() => {
+    const dir = explorerSort.dir === "asc" ? 1 : -1;
+    const modelOf = (g: Group) =>
+      [...new Set(g.rows.map((r) => r.point.model_display))].join(" / ");
+    return [...explorerSource].sort((a, b) => {
+      if (explorerSort.key === "price") {
+        if (a.price !== b.price) return (a.price - b.price) * dir;
+        return b.score - a.score;
+      }
+      if (explorerSort.key === "score") {
+        if (a.score !== b.score) return (a.score - b.score) * dir;
+        return a.price - b.price;
+      }
+      if (explorerSort.key === "channel") {
+        const cmp = a.rows[0].point.channel.localeCompare(b.rows[0].point.channel);
+        if (cmp !== 0) return cmp * dir;
+        return b.score - a.score;
+      }
+      const cmp = modelOf(a).localeCompare(modelOf(b));
+      if (cmp !== 0) return cmp * dir;
+      return a.price - b.price;
+    });
+  }, [explorerSource, explorerSort]);
+  const explorerResetKey = `${state.board}|${effectiveScope}|${explorerSort.key}|${explorerSort.dir}|${gs.length}`;
+  const { limit: explorerLimit, sentinel: explorerSentinel } = useIncremental(
+    sortedExplorerGroups.length,
+    explorerResetKey,
+    explorerScrollRef,
+    50,
+  );
+  const visibleExplorerGroups = sortedExplorerGroups.slice(0, explorerLimit);
+  const toggleExplorerSort = (key: "model" | "channel" | "price" | "score") =>
+    setExplorerSort((prev) =>
+      prev.key === key
+        ? { key, dir: prev.dir === "asc" ? "desc" : "asc" }
+        : { key, dir: key === "score" ? "desc" : "asc" },
+    );
+  const explorerSortHead = (
+    key: "model" | "channel" | "price" | "score",
+    en: string,
+    cn: string,
+    numeric = false,
+  ) => (
+    <th
+      scope="col"
+      className={numeric ? "numeric" : undefined}
+      aria-sort={
+        explorerSort.key === key
+          ? explorerSort.dir === "asc"
+            ? "ascending"
+            : "descending"
+          : "none"
+      }
+    >
+      <button type="button" onClick={() => toggleExplorerSort(key)}>
+        {zh ? cn : en}
+        {explorerSort.key === key ? (
+          explorerSort.dir === "asc" ? (
+            <ArrowUp size={12} aria-hidden="true" />
+          ) : (
+            <ArrowDown size={12} aria-hidden="true" />
+          )
+        ) : (
+          <CaretDown size={11} className="faint" aria-hidden="true" />
+        )}
+      </button>
+    </th>
+  );
+
   const controls = (
     <div className="plot-controls" role="toolbar" aria-label={zh ? "图表操作" : "Chart navigation"}>
-      <div className="segmented" role="group" aria-label={zh ? "拖拽模式" : "Drag mode"}>
+      <div className="segmented" role="group" aria-label={zh ? "交互模式" : "Pointer mode"}>
         <button
+          type="button"
           aria-pressed={dragMode === "pan"}
           title={zh ? "拖拽平移 · 滚轮缩放 · 双击复位" : "Drag to pan · scroll to zoom · double-click to reset"}
-          onClick={() => setDragMode("pan")}
+          onClick={() => {
+            setDragMode("pan");
+            setZoomCorner(null);
+            setZoomRect(null);
+          }}
         >
-          <ArrowsOutCardinal size={15} />
+          <ArrowsOutCardinal size={15} aria-hidden="true" />
           <span>{zh ? "平移" : "Pan"}</span>
         </button>
         <button
+          type="button"
           aria-pressed={dragMode === "zoom"}
-          title={zh ? "拖出矩形放大 · 双击复位" : "Drag a box to zoom in · double-click to reset"}
-          onClick={() => setDragMode("zoom")}
+          title={
+            zh
+              ? "点击两个对角点或拖拽框选放大（Esc 取消）"
+              : "Click two corners or drag a box to zoom in (Esc to cancel)"
+          }
+          onClick={() => {
+            setDragMode("zoom");
+            setZoomCorner(null);
+            setZoomRect(null);
+          }}
         >
-          <SelectionPlus size={15} />
+          <SelectionPlus size={15} aria-hidden="true" />
           <span>{zh ? "框选缩放" : "Box zoom"}</span>
         </button>
       </div>
+      <div className="segmented plot-pan-group" role="group" aria-label={zh ? "方向平移" : "Pan view"}>
+        <button
+          type="button"
+          aria-label={zh ? "向左平移" : "Pan left"}
+          title={zh ? "向左平移" : "Pan left"}
+          onClick={() => panStep(0.16, 0)}
+        >
+          <ArrowLeft size={15} aria-hidden="true" />
+        </button>
+        <button
+          type="button"
+          aria-label={zh ? "向右平移" : "Pan right"}
+          title={zh ? "向右平移" : "Pan right"}
+          onClick={() => panStep(-0.16, 0)}
+        >
+          <ArrowRight size={15} aria-hidden="true" />
+        </button>
+        <button
+          type="button"
+          aria-label={zh ? "向上平移" : "Pan up"}
+          title={zh ? "向上平移" : "Pan up"}
+          onClick={() => panStep(0, 0.16)}
+        >
+          <ArrowUp size={15} aria-hidden="true" />
+        </button>
+        <button
+          type="button"
+          aria-label={zh ? "向下平移" : "Pan down"}
+          title={zh ? "向下平移" : "Pan down"}
+          onClick={() => panStep(0, -0.16)}
+        >
+          <ArrowDown size={15} aria-hidden="true" />
+        </button>
+      </div>
       <div className="segmented" role="group" aria-label={zh ? "缩放" : "Zoom"}>
-        <button aria-label={zh ? "放大" : "Zoom in"} title={zh ? "放大" : "Zoom in"} onClick={() => zoomBy(0.8)}>
-          <MagnifyingGlassPlus size={15} />
+        <button
+          type="button"
+          aria-label={zh ? "放大" : "Zoom in"}
+          title={zh ? "放大" : "Zoom in"}
+          onClick={() => zoomBy(0.8)}
+        >
+          <MagnifyingGlassPlus size={15} aria-hidden="true" />
         </button>
-        <button aria-label={zh ? "缩小" : "Zoom out"} title={zh ? "缩小" : "Zoom out"} onClick={() => zoomBy(1.25)}>
-          <MagnifyingGlassMinus size={15} />
+        <button
+          type="button"
+          aria-label={zh ? "缩小" : "Zoom out"}
+          title={zh ? "缩小" : "Zoom out"}
+          onClick={() => zoomBy(1.25)}
+        >
+          <MagnifyingGlassMinus size={15} aria-hidden="true" />
         </button>
-        <button onClick={reset} disabled={!zoomed} title={zh ? "重置视图（双击图表）" : "Reset view (double-click the plot)"}>
-          <ArrowCounterClockwise size={15} />
+        <button
+          type="button"
+          onClick={reset}
+          disabled={!zoomed}
+          title={zh ? "重置视图（双击图表）" : "Reset view (double-click the plot)"}
+        >
+          <ArrowCounterClockwise size={15} aria-hidden="true" />
           <span>{zh ? "重置" : "Reset"}</span>
         </button>
       </div>
@@ -1062,9 +1393,22 @@ export default function Chart({
   return (
     <>
       {toolsSlot ? createPortal(controls, toolsSlot) : controls}
+      {dragMode === "zoom" && (
+        <div className="plot-zoom-hint" role="status" aria-live="polite">
+          {zoomCorner
+            ? zh
+              ? "已选定第一个角点，请点击对角点完成放大（按 Esc 取消）"
+              : "First corner set. Click the opposite corner to zoom in (press Esc to cancel)."
+            : zh
+              ? "框选缩放已开启：依次点击两个对角点，或拖拽矩形放大（按 Esc 取消）"
+              : "Box zoom active: click two corners or drag a box to zoom in (press Esc to cancel)."}
+        </div>
+      )}
       <div className="chart-shell" ref={shell}>
         <div
           ref={svgWrap}
+          role="region"
+          aria-label={plotRegionLabel}
           className={`plot${dragMode === "zoom" ? " is-zoom" : ""}${grabbing ? " is-grabbing" : ""}${hoverKey ? " is-over-point" : ""}`}
           style={{ height }}
           tabIndex={0}
@@ -1073,7 +1417,9 @@ export default function Chart({
           onPointerMove={onPointerMove}
           onPointerUp={(e) => endGesture(e)}
           onPointerCancel={(e) => endGesture(e, true)}
-          onPointerLeave={() => !gesture.current && setHoverKey(null)}
+          onPointerLeave={() => {
+            if (!gesture.current && hoverKey !== null) scheduleHoverClose();
+          }}
           onDoubleClick={onDoubleClick}
           onKeyDown={onKeyDown}
         >
@@ -1089,20 +1435,45 @@ export default function Chart({
               mobile={mobile}
               clipId={`clip-${clipId}`}
               zoomRect={zoomRect}
+              zoomCorner={zoomCorner}
               ariaLabel={ariaLabel}
             />
           )}
         </div>
         <p id="chart-help" className="sr-only">
           {zh
-            ? "键盘：方向键平移，加号/减号缩放，0 复位。"
-            : "Keyboard: arrow keys pan, plus and minus zoom, 0 resets."}
+            ? "键盘：方向键平移，加号/减号缩放，0 复位，Esc 关闭悬浮卡片或取消框选。下方同步数据点浏览器可浏览全部模型。"
+            : "Keyboard: arrow keys pan, plus and minus zoom, 0 resets, Escape dismisses tooltips or cancels box zoom. Use the synchronized data-point explorer below to browse all models."}
         </p>
         {hoverCard && hoverGroup && hoverPoint && (
-          <div className="point-hover-card" style={hoverCard} aria-hidden="true">
+          <div
+            className="point-hover-card"
+            role="tooltip"
+            style={hoverCard}
+            onMouseEnter={() => {
+              cardHovered.current = true;
+              cancelHoverClose();
+            }}
+            onMouseLeave={() => {
+              cardHovered.current = false;
+              scheduleHoverClose();
+            }}
+          >
             <div className="hover-title">
               <BrandMarks point={hoverPoint} size={20} />
               <b>{[...new Set(hoverGroup.rows.map((r) => r.point.model_display))].join(" / ")}</b>
+            </div>
+            <div className="hover-channel">
+              <ChannelMarkerIcon
+                channel={hoverPoint.channel}
+                colorHex={color(hoverPoint)}
+                dark={dark}
+                size={11}
+              />
+              <span>{hoverPoint.channel}</span>
+              {frontKeys.has(hoverGroup.key) && (
+                <span className="explorer-badge is-frontier">{zh ? "前沿" : "Frontier"}</span>
+              )}
             </div>
             <div className="hover-plan">
               {displayPlan(hoverPoint.plan, state.lang)} · {accessLine(hoverPoint)}
@@ -1130,50 +1501,192 @@ export default function Chart({
               {hoverGroup.rows.length > 1
                 ? `+${hoverGroup.rows.length - 1} ${zh ? "条参考 · " : "more references · "}`
                 : ""}
-              {zh ? "点击查看来源" : "Click to inspect sources"}
+              {zh ? "点击查看来源 · Esc 关闭" : "Click to inspect sources · Esc to dismiss"}
             </div>
           </div>
         )}
       </div>
-      {cardList.length > 0 && (
-        <div className="point-key" aria-label={zh ? "前沿与标注模型" : "Frontier and marked models"}>
-          <div>
-            {cardList.map((g, i) => (
+      {gs.length > 0 && (
+        <section
+          className="point-key point-explorer"
+          aria-label={zh ? "同步数据点浏览器" : "Synchronized data-point explorer"}
+        >
+          <div className="point-explorer-head">
+            <div className="point-explorer-title">
+              <h3>{zh ? "数据点浏览器" : "Data-point explorer"}</h3>
+              <span className="point-explorer-count">
+                {zh
+                  ? `显示 ${sortedExplorerGroups.length} / ${gs.length} 个已绘数据点`
+                  : `Showing ${sortedExplorerGroups.length} of ${gs.length} plotted points`}
+              </span>
+            </div>
+            <div className="segmented" role="group" aria-label={zh ? "显示范围" : "Explorer scope"}>
               <button
-                key={g.key}
-                className={hits.keys.has(g.key) ? "is-hit" : undefined}
-                style={hitStyle(g)}
-                onClick={() => onSelect(g.rows)}
-                onMouseEnter={() => setHoverKey(g.key)}
-                onMouseLeave={() => setHoverKey(null)}
-                onFocus={() => setHoverKey(g.key)}
-                onBlur={() => setHoverKey(null)}
+                type="button"
+                aria-pressed={effectiveScope === "frontier"}
+                disabled={cardList.length === 0}
+                onClick={() => setExplorerScope("frontier")}
               >
-                <b
-                  style={{
-                    background: color(g.rows[0].point),
-                    color: readableInk(color(g.rows[0].point)),
-                  }}
-                >
-                  {i + 1}
-                </b>
-                <BrandMarks point={g.rows[0].point} size={22} />
-                <span>
-                  <strong>
-                    {[...new Set(g.rows.map((r) => r.point.model_display))].join(" / ")}
-                  </strong>
-                  <small>
-                    {price(g.price)} / MTok
-                    {g.price === 0 ? ` · ${unmeteredNote(g.rows[0].point, state.lang)}` : ""}
-                    {" · "}
-                    {number(g.score, state.lang)}
-                    {g.rows[0].mapping?.score_is_self_reported ? ` · ${selfReportTag(state.lang)}` : ""}
-                  </small>
-                </span>
+                {zh ? `前沿与命中 (${cardList.length})` : `Frontier and hits (${cardList.length})`}
               </button>
-            ))}
+              <button
+                type="button"
+                aria-pressed={effectiveScope === "all"}
+                onClick={() => setExplorerScope("all")}
+              >
+                {zh ? `全部数据点 (${gs.length})` : `All plotted points (${gs.length})`}
+              </button>
+            </div>
           </div>
-        </div>
+          <div className="point-explorer-scroll" ref={explorerScrollRef}>
+            <table className="point-explorer-table">
+              <caption className="sr-only">
+                {zh
+                  ? `${board.name} 同步数据点列表，按回车查看来源，点击定位可在图表中居中显示`
+                  : `${board.name} synchronized plotted points. Activate a model to inspect sources or use Focus on chart to center it.`}
+              </caption>
+              <thead>
+                <tr>
+                  {explorerSortHead("model", "Model", "模型")}
+                  {explorerSortHead("channel", "Channel", "渠道")}
+                  {explorerSortHead("price", "Real price", "真实单价", true)}
+                  {explorerSortHead("score", "Score", "分数", true)}
+                  <th scope="col">{zh ? "状态" : "Status"}</th>
+                  <th scope="col" className="explorer-actions-col">
+                    {zh ? "图表定位" : "Chart"}
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {visibleExplorerGroups.map((g) => {
+                  const pt = g.rows[0].point;
+                  const modelNames = [...new Set(g.rows.map((r) => r.point.model_display))].join(
+                    " / ",
+                  );
+                  const isFront = frontKeys.has(g.key);
+                  const isHit = hits.keys.has(g.key);
+                  const isHovered = hoverKey === g.key;
+                  return (
+                    <tr
+                      key={g.key}
+                      className={`explorer-row${isHit ? " is-hit" : ""}${isHovered ? " is-hovered" : ""}`}
+                      style={hitStyle(g)}
+                      onMouseEnter={() => {
+                        cancelHoverClose();
+                        dismissedHoverKey.current = null;
+                        setHoverKey(g.key);
+                      }}
+                      onMouseLeave={() => {
+                        if (!cardHovered.current) {
+                          setHoverKey((prev) => (prev === g.key ? null : prev));
+                        }
+                      }}
+                      onFocus={() => {
+                        cancelHoverClose();
+                        dismissedHoverKey.current = null;
+                        setHoverKey(g.key);
+                      }}
+                      onBlur={(e) => {
+                        if (
+                          !e.currentTarget.contains(e.relatedTarget as Node | null) &&
+                          !cardHovered.current
+                        ) {
+                          setHoverKey((prev) => (prev === g.key ? null : prev));
+                        }
+                      }}
+                    >
+                      <td>
+                        <button
+                          type="button"
+                          className="explorer-inspect-btn"
+                          onClick={() => onSelect(g.rows)}
+                        >
+                          <BrandMarks point={pt} size={20} />
+                          <span className="explorer-model-meta">
+                            <strong>{modelNames}</strong>
+                            <small>
+                              {displayPlan(pt.plan, state.lang)}
+                              {g.rows.length > 1
+                                ? ` · +${g.rows.length - 1} ${zh ? "条参考" : "more"}`
+                                : ""}
+                            </small>
+                          </span>
+                        </button>
+                      </td>
+                      <td>
+                        <span className="explorer-channel-cell">
+                          <ChannelMarkerIcon
+                            channel={pt.channel}
+                            colorHex={color(pt)}
+                            dark={dark}
+                            size={11}
+                          />
+                          <span>{pt.channel}</span>
+                        </span>
+                      </td>
+                      <td className="numeric explorer-num">
+                        <span>{price(g.price)} / MTok</span>
+                        {g.price === 0 && <small>{unmeteredNote(pt, state.lang)}</small>}
+                      </td>
+                      <td className="numeric explorer-num">
+                        <span>{number(g.score, state.lang)}</span>
+                        {g.rows[0].mapping?.score_is_self_reported && (
+                          <small>{selfReportTag(state.lang)}</small>
+                        )}
+                      </td>
+                      <td>
+                        <span className="explorer-status-cell">
+                          {isFront ? (
+                            <span className="explorer-badge is-frontier">
+                              {zh ? "前沿" : "Frontier"}
+                            </span>
+                          ) : (
+                            <span className="explorer-badge is-standard">
+                              {zh ? "非前沿" : "Non-frontier"}
+                            </span>
+                          )}
+                          {isHit && (
+                            <span className="explorer-badge is-hit">
+                              {zh ? "命中" : "Match"}
+                            </span>
+                          )}
+                        </span>
+                      </td>
+                      <td className="explorer-actions-col">
+                        <button
+                          type="button"
+                          className="explorer-locate-btn"
+                          aria-label={
+                            zh
+                              ? `在图表中定位 ${modelNames}`
+                              : `Focus ${modelNames} on chart`
+                          }
+                          title={zh ? "在图表中居中定位" : "Focus on chart"}
+                          onClick={() => centerOnGroup(g)}
+                        >
+                          <Crosshair size={14} aria-hidden="true" />
+                          <span>{zh ? "定位" : "Focus"}</span>
+                        </button>
+                      </td>
+                    </tr>
+                  );
+                })}
+                {explorerLimit < sortedExplorerGroups.length && (
+                  <tr
+                    className="sentinel-row"
+                    ref={explorerSentinel as React.RefObject<HTMLTableRowElement>}
+                  >
+                    <td colSpan={6} className="explorer-sentinel-cell">
+                      {zh
+                        ? `正在加载其余 ${sortedExplorerGroups.length - explorerLimit} 个数据点…`
+                        : `Loading ${sortedExplorerGroups.length - explorerLimit} more plotted points…`}
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </div>
+        </section>
       )}
     </>
   );
