@@ -3,19 +3,22 @@ import {
   ArrowDown,
   ArrowUp,
   ArrowUpRight,
-  ChartBar,
+  Database,
+  BookOpen,
+  FunnelSimple,
   ChartScatter,
   Check,
   CaretDown,
-  Coins,
+  Tag,
   DownloadSimple,
   GithubLogo,
   Info,
-  LinkSimple,
+  ShareNetwork,
   MagnifyingGlass,
   Moon,
   Scales,
-  SlidersHorizontal,
+  GearSix,
+  SidebarSimple,
   Storefront,
   Sun,
   Rows,
@@ -31,12 +34,13 @@ import { unpackData } from "./loadData";
 import Ranking from "./Ranking";
 import AllowanceCards from "./AllowanceCards";
 import AllowanceCompare from "./AllowanceCompare";
-import FloatingWorkbench from "./FloatingWorkbench";
+import DataSelection from "./DataSelection";
+import CacheRateSlider from "./CacheRateSlider";
 import SelectionCompareBar from "./SelectionCompareBar";
 import "./glass.css";
 import ResizeHandle from "./ResizeHandle";
 import { useIncremental } from "./useIncremental";
-import ProviderLogo, { BrandMarks } from "./ProviderLogo";
+import { BrandMarks } from "./ProviderLogo";
 import { feeBands } from "./domain";
 import type { ChartHandle } from "./Chart";
 import Modal from "./Modal";
@@ -50,7 +54,6 @@ import {
 import type {
   FilterKey,
   Lang,
-  Point,
   Row,
   SiteData,
   State,
@@ -72,7 +75,6 @@ import {
   filterKeys,
   groups,
   isCacheAdjustable,
-  manufacturer,
   modelFamilyLabel,
   number,
   options,
@@ -122,6 +124,7 @@ const boardZh: Record<string, string> = {
   frontier_cs_2: "FrontierCS 2",
   deepswe_1_1: "DeepSWE v1.1",
 };
+const extraKeys = filterKeys.filter((k) => k !== "models" && k !== "plans");
 const filterLabels: Record<FilterKey, [string, string]> = {
   models: ["Model", "模型"],
   vendors: ["Model developer", "模型厂商"],
@@ -177,31 +180,6 @@ function downloadText(content: string, filename: string, mime: string) {
   a.download = filename;
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
-function CheckBox({
-  checked,
-  mixed = false,
-  onChange,
-  label,
-}: {
-  checked: boolean;
-  mixed?: boolean;
-  onChange: () => void;
-  label: string;
-}) {
-  const ref = useRef<HTMLInputElement>(null);
-  useEffect(() => {
-    if (ref.current) ref.current.indeterminate = mixed;
-  }, [mixed]);
-  return (
-    <input
-      ref={ref}
-      type="checkbox"
-      checked={checked}
-      onChange={onChange}
-      aria-label={label}
-    />
-  );
 }
 const TableRowItem = memo(function TableRowItem({
   row,
@@ -395,7 +373,7 @@ export default function App() {
     document.documentElement.dataset.theme = theme;
     document
       .querySelector('meta[name="theme-color"]')
-      ?.setAttribute("content", theme === "dark" ? "#0f1113" : "#f5f3ed");
+      ?.setAttribute("content", theme === "dark" ? "#0f1113" : "#f5f7fb");
   }, [theme]);
   // Until the user picks a theme explicitly, follow the OS preference.
   useEffect(() => {
@@ -496,10 +474,11 @@ function Explorer({
   const [state, setState] = useState<State>(initial.state);
   const [warning, setWarning] = useState(initial.warning);
   const [panel, setPanel] = useState<
-    "models" | "filters" | "display" | "download" | "share" | "providers" | null
+    "selection" | "filters" | "display" | "download" | "share" | "providers" | null
   >(null);
   const [detail, setDetail] = useState<Row[] | null>(null);
-  const [modelSearch, setModelSearch] = useState("");
+  const [collapsed, setCollapsed] = useState(false);
+  const [toolsSlot, setToolsSlot] = useState<HTMLDivElement | null>(null);
   const [onlyPicked, setOnlyPicked] = useState(false);
   const tableScroll = useRef<HTMLDivElement>(null);
   const [toast, setToast] = useState("");
@@ -586,6 +565,19 @@ function Explorer({
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [activeData, view, selected, selectedModels, vendors, channels, plans, billing, confidence, feeBand],
   );
+  // Preserve picked scores and evidence when the next search filters out
+  // previously added pairs. The current benchmark and configuration still apply.
+  const comparisonRows = useMemo(
+    () => state.picked.length
+      ? rowsFor(activeData, { ...defaultState(), selected: state.picked, view: "table" }, indexedMappings)
+      : [],
+    [activeData, state.picked, indexedMappings],
+  );
+  const selectionPoints = useMemo(
+    () => visiblePoints(activeData, { ...state, models: [], plans: [], selected: null }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [activeData, view, vendors, channels, billing, confidence, feeBand],
+  );
   const axis = useMemo(() => barAxis(activeData, view), [activeData, view]);
   const allowancePoints = useMemo(
     () => activeData.points.filter((p) => p.billing !== "metered" && p.monthly_yi !== null),
@@ -612,18 +604,6 @@ function Explorer({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data, view, selected, selectedModels, vendors, plans, billing, confidence, feeBand]);
   const opts = useMemo(() => options(data), [data]);
-  const selectedIds = useMemo(
-    () => new Set(state.selected ?? data.points.map((p) => p.id)),
-    [state.selected, data],
-  );
-  const models = useMemo(() => {
-    const map = new Map<string, Point[]>();
-    for (const p of activeData.points)
-      map.set(p.model, [...(map.get(p.model) || []), p]);
-    return [...map].sort((a, b) =>
-      a[1][0].model_display.localeCompare(b[1][0].model_display),
-    );
-  }, [activeData]);
   const modelNameBySlug = useMemo(() => {
     const map = new Map<string, string>();
     for (const p of data.points)
@@ -634,9 +614,8 @@ function Explorer({
     const scored = new Set(rows.filter((r) => r.score !== null).map((r) => r.point.id));
     return pts.filter((p) => !scored.has(p.id));
   }, [rows, pts]);
-  const activeFilters = filterKeys.flatMap((k) =>
-    state[k].map((v) => ({ k, v })),
-  );
+  const activeFilters = filterKeys.filter((k) => state[k].length > 0);
+  const extraCount = extraKeys.reduce((n, k) => n + state[k].length, Number(state.cacheRate !== null));
   const togglePick = useCallback((id: string) => {
     setState((s) => ({
       ...s,
@@ -659,17 +638,16 @@ function Explorer({
         ...s,
         selected: [...s.picked],
         models: [],
+        vendors: [],
+        channels: [],
         plans: [],
+        billing: [],
+        confidence: [],
         view: "pareto",
       };
     });
     setOnlyPicked(false);
   }, []);
-  const changeSelection = (ids: string[], checked: boolean) => {
-    const next = new Set(selectedIds);
-    for (const id of ids) checked ? next.add(id) : next.delete(id);
-    patch({ selected: next.size === data.points.length ? null : [...next] });
-  };
   const toggleFilter = useCallback((k: FilterKey, v: string) => {
     setState((s) => ({
       ...s,
@@ -734,10 +712,10 @@ function Explorer({
   }[] = [
     {
       view: "pareto",
-      en: "Price × capability",
-      cn: "价格 × 能力",
-      shortEn: "Capability",
-      shortCn: "价格×能力",
+      en: "Scatterplot",
+      cn: "散点图",
+      shortEn: "Chart",
+      shortCn: "散点图",
       hintEn: "Scored models and the current frontier",
       hintCn: "全部有分模型与当前前沿",
     },
@@ -812,8 +790,90 @@ function Explorer({
     `${state.view}|${state.board}`,
     tableScroll,
   );
+  const title = state.view === "pareto" ? t("Price vs. capability", "价格与能力")
+    : tabs.find((tab) => tab.view === state.view)?.[zh ? "cn" : "en"];
+  const resultCount = state.view === "pareto" ? pts.length : state.view === "table" ? tableShown.length
+    : state.view === "allowance" && state.layout === "cards" ? state.cards.length
+    : state.view === "allowance" && state.layout === "compare" ? completeCompare
+    : onlyPicked ? tableShown.length : shown.length;
+  const resultUnit = state.view === "pareto" ? t(resultCount === 1 ? "point" : "points", "个组合")
+    : state.view === "allowance" && state.layout !== "list" ? t("items", "项") : t("rows", "条");
+  const updated = new Date(String(data.generatedAt).slice(0, 10)).toLocaleDateString(
+    zh ? "zh-CN" : "en-US", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" },
+  );
+  const selectionProps = {
+    points: selectionPoints,
+    allPoints: activeData.points,
+    matches: state.view === "pareto" ? pts : tableShown.map((r) => r.point),
+    state, patch, reset, extraCount, resultCount, more: () => setPanel("filters"),
+  };
   const boardInfo = activeData.boards[state.board];
   const boardVersion = boardInfo.name.match(/\bv\d+(?:\.\d+)+/)?.[0];
+  const selectionButton = (
+    <button className="open-selection" onClick={() => setPanel("selection")}>
+      <FunnelSimple size={17} />{t("Select data", "数据选择")}
+    </button>
+  );
+  const boardContext = (
+    <p className="view-context">
+      <span>
+        {metricLabel(boardInfo.metric, state.lang)}
+        {boardVersion ? ` ${boardVersion}` : ""}
+      </span>
+      <a href={boardInfo.url} target="_blank" rel="noreferrer" title={`${t("Snapshot", "快照")} ${boardInfo.snapshot}`}>
+        {boardInfo.snapshot}
+        <ArrowUpRight size={12} />
+      </a>
+    </p>
+  );
+  const legend = (
+    <OneLineLegend
+      label={t("Access channels", "订阅渠道")}
+      signature={legendCounts.map(([c, n]) => c + n).join("|")}
+      zh={zh}
+      trailing={
+        state.view === "pareto" && state.frontier ? (
+          <span className="frontier-legend">
+            <i />
+            {t("Frontier", "当前前沿")}
+          </span>
+        ) : null
+      }
+    >
+      {legendCounts.map(([c, n]) => {
+        const active = state.channels.includes(c);
+        const muted = state.channels.length > 0 && !active;
+        return (
+          <button
+            key={c}
+            className={`legend-item${active ? " active" : ""}${muted ? " muted" : ""}`}
+            aria-pressed={active}
+            aria-label={`${c} · ${n}`}
+            title={
+              active
+                ? t(`Remove ${c} (${n})`, `取消筛选 ${c}（${n}）`)
+                : t(`Filter by ${c} (${n})`, `筛选 ${c}（${n}）`)
+            }
+            onMouseEnter={() => setHighlight(c)}
+            onMouseLeave={() => setHighlight(null)}
+            onFocus={() => setHighlight(c)}
+            onBlur={() => setHighlight(null)}
+            onClick={() => {
+              setHighlight(null);
+              toggleFilter("channels", c);
+            }}
+          >
+            <i
+              style={{
+                background: dotColors(colors[c] ?? FALLBACK_COLOR, theme === "dark").fill,
+              }}
+            />
+            {c}
+          </button>
+        );
+      })}
+    </OneLineLegend>
+  );
   return (
     <>
       <a className="skip-link" href="#workspace">
@@ -829,33 +889,43 @@ function Explorer({
               patch({ view: "pareto" });
             }}
           >
-            <ChartScatter size={22} weight="bold" />
+            <img src="/favicon.svg" alt="" width="31" height="31" />
             <span>Real API Pricing</span>
-            <small className="brand-tagline">
-              {t("Monthly fee ÷ usable tokens", "订阅月费 ÷ 实际可用 token")}
-            </small>
           </a>
-          <nav aria-label={t("Main navigation", "主导航")}>
-            <button
-              className={state.view !== "method" ? "nav-link current" : "nav-link"}
-              aria-current={state.view !== "method" ? "page" : undefined}
-              onClick={() => patch({ view: "pareto" })}
-            >
-              {t("Explore", "数据探索")}
-            </button>
+          <nav className="view-tabs" aria-label={t("Data views", "数据视图")}>
+            {tabs.map((tab) => (
+              <button
+                key={tab.view}
+                className={state.view === tab.view ? "view-tab active" : "view-tab"}
+                aria-pressed={state.view === tab.view}
+                title={t(tab.hintEn, tab.hintCn)}
+                onClick={() => patch({ view: tab.view })}
+              >
+                {tab.view === "pareto" ? (
+                  <ChartScatter size={19} />
+                ) : tab.view === "price" ? (
+                  <Tag size={19} />
+                ) : tab.view === "allowance" ? (
+                  <Database size={19} />
+                ) : (
+                  <Table size={19} />
+                )}
+                <span className="tab-long">{t(tab.en, tab.cn)}</span>
+                <span className="tab-short">
+                  {t(tab.shortEn, tab.shortCn)}
+                </span>
+              </button>
+            ))}
+          </nav>
+          <div className="header-actions">
             <button
               className={state.view === "method" ? "nav-link current" : "nav-link"}
+              aria-label={t("Methodology", "方法与来源")}
               aria-current={state.view === "method" ? "page" : undefined}
               onClick={() => patch({ view: "method" })}
             >
-              {t("Methodology", "方法与来源")}
+              <BookOpen size={18} /><span>{t("Methodology", "方法与来源")}</span>
             </button>
-          </nav>
-          <div className="header-actions">
-            <span className="header-snapshot">
-              <b>{data.points.length}</b> {t("points", "组合")} ·{" "}
-              {String(data.generatedAt).slice(0, 10)}
-            </span>
             <button
               className="header-contribute header-providers"
               onClick={() => setPanel("providers")}
@@ -865,10 +935,10 @@ function Explorer({
                 "管理我的自定义供应商（本地存储）",
               )}
             >
-              <Storefront size={16} />
+              <Storefront size={19} />
               <span>{t("My providers", "我的供应商")}</span>
             </button>
-            <HeaderActions lang={state.lang} />
+            <i className="header-divider" />
             <button
               className="icon-button theme-toggle"
               onClick={() => onThemeChange(theme === "dark" ? "light" : "dark")}
@@ -879,7 +949,7 @@ function Explorer({
               }
               title={theme === "dark" ? t("Light mode", "浅色模式") : t("Dark mode", "深色模式")}
             >
-              {theme === "dark" ? <Sun size={17} /> : <Moon size={17} />}
+              {theme === "dark" ? <Sun size={19} /> : <Moon size={19} />}
             </button>
             <button
               className="language"
@@ -896,7 +966,7 @@ function Explorer({
               rel="noreferrer"
               aria-label="GitHub"
             >
-              <GithubLogo size={19} />
+              <GithubLogo weight="fill" size={21} />
             </a>
           </div>
         </div>
@@ -926,104 +996,37 @@ function Explorer({
           />
         ) : (
           <>
-            <section
-              className="workspace workspace-solo"
-              id="workspace"
-              tabIndex={-1}
-              aria-label={t("Data explorer", "数据浏览器")}
-            >
-              <div className="workspace-top">
-                <div className="view-tabs" role="group" aria-label={t("Data views", "数据视图")}>
-                  {tabs.map((tab) => (
-                    <button
-                      key={tab.view}
-                      className={state.view === tab.view ? "view-tab active" : "view-tab"}
-                      aria-pressed={state.view === tab.view}
-                      title={t(tab.hintEn, tab.hintCn)}
-                      onClick={() => patch({ view: tab.view })}
-                    >
-                      {tab.view === "pareto" ? (
-                        <ChartScatter size={16} />
-                      ) : tab.view === "price" ? (
-                        <Coins size={16} />
-                      ) : tab.view === "allowance" ? (
-                        <ChartBar size={16} />
-                      ) : (
-                        <Table size={16} />
-                      )}
-                      <span className="tab-long">{t(tab.en, tab.cn)}</span>
-                      <span className="tab-short" aria-hidden="true">
-                        {t(tab.shortEn, tab.shortCn)}
-                      </span>
+            <div className={collapsed ? "workbench-layout is-collapsed" : "workbench-layout"}>
+              <div className="selection-rail">
+                <DataSelection {...selectionProps} onCollapse={() => setCollapsed(true)} />
+              </div>
+              <section className="workspace" id="workspace" tabIndex={-1}
+                aria-label={t("Data explorer", "数据浏览器")}>
+                <div className="workspace-top">
+                  {collapsed && (
+                    <button className="icon-button restore-selection" onClick={() => setCollapsed(false)}
+                      title={t("Show data selection", "展开数据选择")} aria-label={t("Show data selection", "展开数据选择")}>
+                      <SidebarSimple size={19} />
                     </button>
-                  ))}
-                </div>
-
-                <div className="workspace-controls">
-                  <FloatingWorkbench
-                    baseData={data}
-                    activeData={activeData}
-                    state={state}
-                    theme={theme}
-                    opts={opts}
-                    adjustedCount={adjustedCount}
-                    totalCount={totalCount}
-                    selectedCount={selectedIds.size}
-                    onPatch={patch}
-                    onToggleFilter={toggleFilter}
-                    onOpenExactModal={() => setPanel("models")}
-                    onResetAll={reset}
-                  />
-
-                  <div className="chart-actions">
-                    {state.view !== "pareto" && (
-                      <label className="search toolbar-search">
-                        <MagnifyingGlass size={15} />
-                        <input
-                          type="search"
-                          aria-label={t("Search", "搜索")}
-                          placeholder={t("Filter rows…", "过滤列表…")}
-                          value={state.query}
-                          onChange={(e) => patch({ query: e.target.value })}
-                        />
-                        {state.query && (
-                          <button
-                            className="icon-button"
-                            onClick={() => patch({ query: "" })}
-                            aria-label={t("Clear search", "清空搜索")}
-                          >
-                            <X size={13} />
-                          </button>
-                        )}
-                      </label>
-                    )}
-                    <span className="results-count">
-                      {state.view === "pareto" ? (
-                        <>
-                          <b>{pts.length}</b> {t("pts", "点")}
-                        </>
-                      ) : state.view === "allowance" && state.layout === "cards" ? (
-                        <>
-                          <b>{state.cards.length}</b> {t("cards", "项")}
-                        </>
-                      ) : state.view === "allowance" && state.layout === "compare" ? (
-                        <>
-                          <b>{completeCompare}</b> {t("cmp", "项")}
-                        </>
-                      ) : (
-                        <>
-                          <b>{state.view === "table" ? tableShown.length : shown.length}</b>{" "}
-                          {t("rows", "条")}
-                        </>
+                  )}
+                  <div>
+                    <h1>{title}</h1>
+                    <p className="results-count" aria-live="polite">
+                      {resultCount} {resultUnit}
+                      {state.view === "pareto" && noScore.length > 0 && (
+                        <> <span>·</span> {resultCount - noScore.length} {t("scored", "个有评分")}</>
                       )}
-                    </span>
+                      <time> <span>·</span> {t("Updated", "更新于")} {updated}</time>
+                    </p>
+                  </div>
+                  <div className="chart-actions">
                     <button
                       className="icon-button"
                       title={t("Copy a link to this view", "复制当前视图链接")}
                       aria-label={t("Copy a link to this view", "复制当前视图链接")}
                       onClick={() => void copy()}
                     >
-                      <LinkSimple size={17} />
+                      <ShareNetwork size={19} />
                     </button>
                     <button
                       className="icon-button"
@@ -1031,7 +1034,7 @@ function Explorer({
                       aria-label={t("Download", "下载")}
                       onClick={() => setPanel("download")}
                     >
-                      <DownloadSimple size={17} />
+                      <DownloadSimple size={20} />
                     </button>
                     {state.view === "pareto" && (
                       <button
@@ -1040,61 +1043,77 @@ function Explorer({
                         aria-label={t("Chart settings", "图表设置")}
                         onClick={() => setPanel("display")}
                       >
-                        <SlidersHorizontal size={17} />
+                        <GearSix size={20} />
                       </button>
                     )}
                   </div>
                 </div>
-              </div>
-
+                <div className="workspace-toolbar">
+                  {state.view !== "pareto" && selectionButton}
+                  {state.view !== "pareto" && (
+                    <label className="search toolbar-search">
+                      <MagnifyingGlass size={15} />
+                      <input
+                        type="search"
+                        aria-label={t("Search", "搜索")}
+                        placeholder={t("Filter rows…", "过滤列表…")}
+                        value={state.query}
+                        onChange={(e) => patch({ query: e.target.value })}
+                      />
+                      {state.query && (
+                        <button
+                          className="icon-button"
+                          onClick={() => patch({ query: "" })}
+                          aria-label={t("Clear search", "清空搜索")}
+                        >
+                          <X size={13} />
+                        </button>
+                      )}
+                    </label>
+                  )}
+                </div>
                 {scored && (
                   <div className="workspace-subbar">
-                    <div className="board-tabs" role="group" aria-label={t("Leaderboards", "榜单")}>
-                      {Object.keys(activeData.boards).map((id) => (
-                        <button
-                          key={id}
-                          className={state.board === id ? "board-tab selected" : "board-tab"}
-                          aria-pressed={state.board === id}
-                          onClick={() => patch({ board: id })}
-                        >
-                          {(zh ? boardZh : boardLabels)[id] || activeData.boards[id].name}
-                        </button>
-                      ))}
-                    </div>
-                    <div className="subbar-right">
-                      <label
-                        className="config-select"
-                        title={t(
-                          "Scores are reference mappings from public leaderboards, not measurements of each plan.",
-                          "分数是公开榜单的参考映射，并非对各套餐的实测。",
-                        )}
+                    <label className="board-select">
+                      <span className="sr-only">{t("Leaderboard", "榜单")}</span>
+                      <select value={state.board} onChange={(e) => patch({ board: e.target.value })}>
+                        {Object.keys(activeData.boards).map((id) => (
+                          <option key={id} value={id}>
+                            {(zh ? boardZh : boardLabels)[id] || activeData.boards[id].name}
+                          </option>
+                        ))}
+                      </select>
+                      <CaretDown size={14} />
+                    </label>
+                    <label
+                      className="config-select"
+                      title={t(
+                        "Scores are reference mappings from public leaderboards, not measurements of each plan.",
+                        "分数是公开榜单的参考映射，并非对各套餐的实测。",
+                      )}
+                    >
+                      <span className="sr-only">{t("Benchmark configurations", "评测配置")}</span>
+                      <select
+                        value={state.configuration}
+                        onChange={(e) =>
+                          patch({ configuration: e.target.value as State["configuration"] })
+                        }
                       >
-                        <span className="sr-only">{t("Benchmark configurations", "评测配置")}</span>
-                        <select
-                          value={state.configuration}
-                          onChange={(e) =>
-                            patch({ configuration: e.target.value as State["configuration"] })
-                          }
-                        >
-                          <option value="summary">
-                            {t("Best score per model", "每模型最高分")}
-                          </option>
-                          <option value="all">
-                            {t("All configurations", "全部评测配置")}
-                          </option>
-                        </select>
-                      </label>
-                      <p className="view-context">
-                        <span>
-                          {metricLabel(boardInfo.metric, state.lang)}
-                          {boardVersion ? ` ${boardVersion}` : ""}
-                        </span>
-                        <a href={boardInfo.url} target="_blank" rel="noreferrer" title={`${t("Snapshot", "快照")} ${boardInfo.snapshot}`}>
-                          {boardInfo.snapshot}
-                          <ArrowUpRight size={12} />
-                        </a>
-                      </p>
-                    </div>
+                        <option value="summary">
+                          {t("Best score per model", "每模型最高分")}
+                        </option>
+                        <option value="all">
+                          {t("All configurations", "全部评测配置")}
+                        </option>
+                      </select>
+                      <CaretDown size={14} />
+                    </label>
+                    {state.view === "pareto" ? (
+                      <div className="plot-actions">
+                        {selectionButton}
+                        <div ref={setToolsSlot} className="chart-tools-slot" />
+                      </div>
+                    ) : boardContext}
                   </div>
                 )}
 
@@ -1164,13 +1183,15 @@ function Explorer({
                     )}
                     {state.selected !== null && (
                       <button onClick={() => patch({ selected: null })}>
-                        {selectedIds.size} {t("selected points", "已选数据点")}
+                        {state.selected.length} {t("selected points", "已选数据点")}
                         <X size={12} />
                       </button>
                     )}
-                    {activeFilters.map(({ k, v }) => (
-                      <button key={k + v} onClick={() => toggleFilter(k, v)}>
-                        {filterLabels[k][zh ? 1 : 0]}: {filterValue(v, k)}
+                    {activeFilters.map((k) => (
+                      <button key={k} onClick={() => patch({ [k]: [] })}
+                        title={state[k].map((v) => filterValue(v, k)).join(", ")}>
+                        {filterLabels[k][zh ? 1 : 0]}: {state[k].length > 2
+                          ? state[k].length : state[k].map((v) => filterValue(v, k)).join(", ")}
                         <X size={12} />
                       </button>
                     ))}
@@ -1180,52 +1201,7 @@ function Explorer({
                   </div>
                 )}
 
-                <OneLineLegend
-                  label={t("Access channels", "订阅渠道")}
-                  signature={legendCounts.map(([c, n]) => c + n).join("|")}
-                  zh={zh}
-                  trailing={
-                    state.view === "pareto" && state.frontier ? (
-                      <span className="frontier-legend">
-                        <i />
-                        {t("Frontier", "当前前沿")}
-                      </span>
-                    ) : null
-                  }
-                >
-                  {legendCounts.map(([c, n]) => {
-                    const active = state.channels.includes(c);
-                    const muted = state.channels.length > 0 && !active;
-                    return (
-                      <button
-                        key={c}
-                        className={`legend-item${active ? " active" : ""}${muted ? " muted" : ""}`}
-                        aria-pressed={active}
-                        title={
-                          active
-                            ? t(`Stop filtering by ${c}`, `取消只看 ${c}`)
-                            : t(`Show only ${c}`, `只看 ${c}`)
-                        }
-                        onMouseEnter={() => setHighlight(c)}
-                        onMouseLeave={() => setHighlight(null)}
-                        onFocus={() => setHighlight(c)}
-                        onBlur={() => setHighlight(null)}
-                        onClick={() => {
-                          setHighlight(null);
-                          toggleFilter("channels", c);
-                        }}
-                      >
-                        <i
-                          style={{
-                            background: dotColors(colors[c] ?? FALLBACK_COLOR, theme === "dark").fill,
-                          }}
-                        />
-                        {c}
-                        <span className="legend-count">{n}</span>
-                      </button>
-                    );
-                  })}
-                </OneLineLegend>
+                {(state.view !== "pareto" || !gs.length) && legend}
 
                 {(!pts.length || (state.view === "pareto" && !gs.length)) &&
                 !(
@@ -1284,6 +1260,8 @@ function Explorer({
                   />
                 ) : (
                   <Chart
+                    toolsSlot={toolsSlot}
+                    legend={legend}
                     rows={rows}
                     state={state}
                     data={activeData}
@@ -1323,6 +1301,7 @@ function Explorer({
                     ) : (
                       <span />
                     )}
+                    {boardContext}
                     <span className="foot-stats">
                       {gs.length} {t("plotted coordinates", "绘制坐标")} · {front.length}{" "}
                       {t("on the frontier", "前沿坐标")}
@@ -1398,12 +1377,13 @@ function Explorer({
                     />
                   </div>
                 )}
-            </section>
+              </section>
+            </div>
 
             {state.picked.length > 0 && (
               <SelectionCompareBar
                 points={activeData.points}
-                rows={rows}
+                rows={comparisonRows}
                 picked={state.picked}
                 view={state.view}
                 lang={state.lang}
@@ -1435,7 +1415,7 @@ function Explorer({
       <footer className="site-footer">
         <div className="footer-inner">
           <span className="footer-brand">
-            <ChartScatter size={18} weight="bold" />
+            <img src="/favicon.svg" width="20" height="20" alt="" />
             Real API Pricing
           </span>
           <p>{t("Transparent numbers. Informed choices.", "透明的数据，更有依据的选择。")}</p>
@@ -1443,6 +1423,7 @@ function Explorer({
             <button className="link-button" onClick={() => patch({ view: "method" })}>
               {t("Methodology", "方法与来源")}
             </button>
+            <HeaderActions lang={state.lang} />
             <a href={`${REPO}/blob/main/SOURCES.md`} target="_blank" rel="noreferrer">
               {t("Sources & attribution", "来源与署名")}
               <ArrowUpRight size={12} />
@@ -1467,8 +1448,8 @@ function Explorer({
       {panel && (
         <Modal
           title={
-            panel === "models"
-              ? t("Choose models & plans", "选择模型与套餐")
+            panel === "selection"
+              ? t("Data selection", "数据选择")
               : panel === "filters"
                 ? t("Refine your view", "筛选数据")
                 : panel === "display"
@@ -1480,7 +1461,7 @@ function Explorer({
                       : t("Take the data with you", "下载图表与数据")
           }
           onClose={() => setPanel(null)}
-          wide={panel === "models" || panel === "filters" || panel === "providers"}
+          wide={panel === "filters" || panel === "providers"}
           closeLabel={t("Close", "关闭")}
         >
           {panel === "providers" && (
@@ -1491,133 +1472,8 @@ function Explorer({
               lang={state.lang}
             />
           )}
-          {panel === "models" && (
-            <>
-              <p className="panel-description">
-                {t(
-                  "Choose a model, then refine its access channels and plans. All selections update the chart and table together.",
-                  "选择整个模型，或展开选择具体渠道和套餐。图表与表格同步更新。",
-                )}
-              </p>
-              <label className="search">
-                <MagnifyingGlass size={18} />
-                <input
-                  autoFocus
-                  value={modelSearch}
-                  onChange={(e) => setModelSearch(e.target.value)}
-                  placeholder={t(
-                    "Search any model, channel or plan…",
-                    "搜索模型、渠道或套餐…",
-                  )}
-                  aria-label={t("Search model selection", "搜索模型选择")}
-                />
-              </label>
-              <div className="selection-actions">
-                <span>
-                  {selectedIds.size} / {activeData.points.length}{" "}
-                  {t("selected", "已选择")}
-                </span>
-                <button onClick={() => patch({ selected: null })}>
-                  {t("Select all", "全选")}
-                </button>
-                <button onClick={() => patch({ selected: [] })}>
-                  {t("Clear", "清空")}
-                </button>
-                <button
-                  onClick={() => {
-                    patch({ selected: null });
-                    setModelSearch("");
-                  }}
-                >
-                  {t("Restore default", "恢复默认")}
-                </button>
-              </div>
-              <div className="model-list">
-                {models
-                  .filter(([, points]) =>
-                    points.some((p) =>
-                      `${p.model_display} ${p.channel} ${displayPlan(p.plan, state.lang)}`
-                        .toLowerCase()
-                        .includes(modelSearch.toLowerCase()),
-                    ),
-                  )
-                  .map(([id, points]) => {
-                    const selected = points.filter((p) =>
-                      selectedIds.has(p.id),
-                    ).length;
-                    return (
-                      <details key={id} className="model-group">
-                        <summary>
-                          <span onClick={(e) => e.stopPropagation()}>
-                            <CheckBox
-                              checked={selected === points.length}
-                              mixed={selected > 0 && selected < points.length}
-                              onChange={() =>
-                                changeSelection(
-                                  points.map((p) => p.id),
-                                  selected !== points.length,
-                                )
-                              }
-                              label={points[0].model_display}
-                            />
-                          </span>
-                          <span className="model-summary">
-                            <strong className="model-with-logo">
-                              <ProviderLogo provider={manufacturer(points[0].vendor)} />
-                              {points[0].model_display}
-                            </strong>
-                            <small>
-                              {manufacturer(points[0].vendor)} · {points.length}{" "}
-                              {t("plans", "个套餐")}
-                            </small>
-                          </span>
-                          <span className="selection-fraction">
-                            {selected}/{points.length}
-                          </span>
-                          <CaretDown size={14} />
-                        </summary>
-                        <div className="plan-options">
-                          {[...new Set(points.map((p) => p.channel))].map(
-                            (channel) => (
-                              <div key={channel}>
-                                <h4>{channel}</h4>
-                                {points
-                                  .filter((p) => p.channel === channel)
-                                  .map((p) => (
-                                    <label key={p.id}>
-                                      <input
-                                        type="checkbox"
-                                        checked={selectedIds.has(p.id)}
-                                        onChange={() =>
-                                          changeSelection(
-                                            [p.id],
-                                            !selectedIds.has(p.id),
-                                          )
-                                        }
-                                      />
-                                      <span>
-                                        {displayPlan(p.plan, state.lang)}
-                                      </span>
-                                      <small>
-                                        {price(p.real_usd_per_mtok)} / MTok
-                                      </small>
-                                    </label>
-                                  ))}
-                              </div>
-                            ),
-                          )}
-                        </div>
-                      </details>
-                    );
-                  })}
-              </div>
-              <div className="panel-bottom">
-                <button className="primary" onClick={() => setPanel(null)}>
-                  {t("Show selection", "查看所选数据")}
-                  <ArrowUpRight size={16} />
-                </button>
-              </div>
-            </>
+          {panel === "selection" && (
+            <DataSelection {...selectionProps} onDone={() => setPanel(null)} />
           )}
           {panel === "filters" && (
             <>
@@ -1627,8 +1483,10 @@ function Explorer({
                   "同组条件取并集，不同组共同筛选。评测配置筛选影响分数参考，无匹配分数的套餐仍保留在表格中。",
                 )}
               </p>
+              <CacheRateSlider cacheRate={state.cacheRate} onChange={(cacheRate) => patch({ cacheRate })}
+                adjustedCount={adjustedCount} totalCount={totalCount} conventions={data.conventions} lang={state.lang} />
               <div className="filter-grid">
-                {filterKeys.map((k) => (
+                {extraKeys.map((k) => (
                   <fieldset key={k}>
                     <legend>
                       {filterLabels[k][zh ? 1 : 0]}{" "}
@@ -1656,10 +1514,10 @@ function Explorer({
               <div className="panel-bottom">
                 <button
                   onClick={() =>
-                    patch(Object.fromEntries(filterKeys.map((k) => [k, []])))
+                    patch({ ...Object.fromEntries(extraKeys.map((k) => [k, []])), cacheRate: null })
                   }
                 >
-                  {t("Clear all filters", "清除全部筛选")}
+                  {t("Clear extra filters", "清除更多筛选")}
                 </button>
                 <button className="primary" onClick={() => setPanel(null)}>
                   {t("Show results", "查看结果")} · {pts.length}

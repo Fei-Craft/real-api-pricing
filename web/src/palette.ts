@@ -69,10 +69,10 @@ export interface ChartColors {
 const LIGHT: ChartColors = {
   surface: "#ffffff",
   ink: "#16191d",
-  text: "#5b636e",
-  grid: "#eef0f3",
+  text: "#414655",
+  grid: "#e2e6ed",
   gridMajor: "#dfe3e8",
-  axis: "#c9ced6",
+  axis: "#9299a8",
   frontier: FRONTIER_COLOR,
   frontierLabel: FRONTIER_COLOR,
   labelBorder: "#d9dee4",
