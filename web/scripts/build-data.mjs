@@ -3,7 +3,7 @@ import { readFile, writeFile, mkdir, copyFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 import { parse } from "csv-parse/sync";
-import { buildSiteData } from "../../scripts/lib/build-site-data.mjs";
+import { buildSiteData, splitSiteData } from "../../scripts/lib/build-site-data.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const repo = path.resolve(root, "..");
@@ -27,8 +27,13 @@ if (process.env.VERCEL || process.env.CF_PAGES || process.env.WORKERS_CI) {
 const read = async (p) =>
   JSON.parse(await readFile(path.join(repo, p), "utf8"));
 const { data, evidenceToCopy } = await buildSiteData({ repo, parseCsv: parse });
+const { core, details } = splitSiteData(data);
 await mkdir(path.join(out, "evidence"), { recursive: true });
-await writeFile(path.join(out, "site.json"), JSON.stringify(data));
+await Promise.all([
+  writeFile(path.join(out, "site.json"), JSON.stringify(data)),
+  writeFile(path.join(out, "site-core.json"), JSON.stringify(core)),
+  writeFile(path.join(out, "site-details.json"), JSON.stringify(details)),
+]);
 for (const f of [
   "data/adopted.csv",
   "derived/points.json",

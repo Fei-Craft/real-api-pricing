@@ -76,6 +76,35 @@ export interface Configuration {
   mean_cost_usd_per_task?: number | null;
   median_cost_per_task_usd?: number | null;
   median_cost_usd_per_task?: number | null;
+  mapping_kind?: string;
+  mapping_confidence?: string;
+  mapping_note?: string;
+  quota_effort_matched?: boolean | null;
+}
+export interface PointDetails {
+  source?: string;
+  source_en?: string;
+  decision_note?: string;
+  decision_note_en?: string;
+  note?: string;
+  note_en?: string;
+  evidence?: { label: string; url: string }[];
+}
+export interface ConfigurationDetails {
+  source?: string;
+  source_en?: string;
+  record_note_zh?: string;
+  record_note_en?: string;
+  mapping_note?: string;
+  archive?: string;
+  archive_url?: string;
+  checked_at?: string;
+}
+export interface SiteDetails {
+  version: number;
+  generatedAt: string;
+  points: Record<string, PointDetails>;
+  configurations: Record<string, ConfigurationDetails>;
 }
 export interface Mapping extends Omit<Configuration, "model"> {
   point_id: string;

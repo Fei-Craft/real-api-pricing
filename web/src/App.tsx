@@ -27,7 +27,13 @@ import {
 import { ThemeContext, type Theme } from "./theme";
 import Chart from "./Chart";
 import HeaderActions from "./HeaderActions";
-import { unpackData } from "./loadData";
+import {
+  applyDetailsToRows,
+  getCachedSiteDetails,
+  loadSiteDetails,
+  mergeSiteDetails,
+  unpackData,
+} from "./loadData";
 import Ranking from "./Ranking";
 import AllowanceCards from "./AllowanceCards";
 import AllowanceCompare from "./AllowanceCompare";
@@ -53,6 +59,7 @@ import type {
   Point,
   Row,
   SiteData,
+  SiteDetails,
   State,
   View,
 } from "./types";
@@ -379,9 +386,16 @@ function OneLineLegend({
   );
 }
 
+type DetailsStatus = "idle" | "loading" | "loaded" | "error";
+
 export default function App() {
   const [data, setData] = useState<SiteData | null>(null);
   const [loadError, setLoadError] = useState("");
+  const [details, setDetails] = useState<SiteDetails | null>(getCachedSiteDetails);
+  const [detailsStatus, setDetailsStatus] = useState<DetailsStatus>(() =>
+    getCachedSiteDetails() ? "loaded" : "idle",
+  );
+  const [detailsError, setDetailsError] = useState("");
   const [theme, setTheme] = useState<Theme>(localTheme);
   const [customProviders, setCustomProviders] = useState<CustomProvider[]>(
     loadCustomProviders,
@@ -411,7 +425,7 @@ export default function App() {
     let cancelled = false;
     // index.html starts this request before the bundle arrives; reuse it.
     const early = (window as { __siteData?: Promise<unknown> }).__siteData;
-    (early ?? fetch("/data/site.json").then((r) => {
+    (early ?? fetch("/data/site-core.json").then((r) => {
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       return r.json();
     }))
@@ -422,12 +436,40 @@ export default function App() {
       cancelled = true;
     };
   }, []);
+  const ensureDetails = useCallback(() => {
+    const cached = getCachedSiteDetails();
+    if (cached) {
+      setDetails(cached);
+      setDetailsStatus("loaded");
+      setDetailsError("");
+      return Promise.resolve(cached);
+    }
+    setDetailsStatus("loading");
+    setDetailsError("");
+    return loadSiteDetails()
+      .then((loaded) => {
+        setDetails(loaded);
+        setDetailsStatus("loaded");
+        return loaded;
+      })
+      .catch((err) => {
+        setDetailsStatus("error");
+        setDetailsError(String(err));
+        throw err;
+      });
+  }, []);
   const zhBoot = localLanguage() === "zh" || /[#&]lang=zh/.test(location.hash);
+  // Lazy-loaded detail prose merges into published data before custom providers
+  // so custom points inherit benchmark provenance too.
+  const hydrated = useMemo(
+    () => (data && details ? mergeSiteDetails(data, details) : data),
+    [data, details],
+  );
   // User-defined relay providers merge into the published data before any
   // derivation runs, so every view, filter and export sees them natively.
   const merged = useMemo(
-    () => (data ? mergeCustomProviders(data, customProviders) : null),
-    [data, customProviders],
+    () => (hydrated ? mergeCustomProviders(hydrated, customProviders) : null),
+    [hydrated, customProviders],
   );
   if (loadError)
     return (
@@ -449,6 +491,9 @@ export default function App() {
       <Explorer
         data={merged}
         theme={theme}
+        detailsStatus={detailsStatus}
+        detailsError={detailsError}
+        onEnsureDetails={ensureDetails}
         customProviders={customProviders}
         onCustomProvidersChange={updateCustomProviders}
         onThemeChange={(next) => {
@@ -478,12 +523,18 @@ function BootSkeleton() {
 function Explorer({
   data,
   theme,
+  detailsStatus,
+  detailsError,
+  onEnsureDetails,
   customProviders,
   onCustomProvidersChange,
   onThemeChange,
 }: {
   data: SiteData;
   theme: Theme;
+  detailsStatus: DetailsStatus;
+  detailsError: string;
+  onEnsureDetails: () => Promise<SiteDetails>;
   customProviders: CustomProvider[];
   /** Returns false when browser storage rejected the write. */
   onCustomProvidersChange: (providers: CustomProvider[]) => boolean;
@@ -499,6 +550,7 @@ function Explorer({
     "models" | "filters" | "display" | "download" | "share" | "providers" | null
   >(null);
   const [detail, setDetail] = useState<Row[] | null>(null);
+  const [exportingCsv, setExportingCsv] = useState(false);
   const [modelSearch, setModelSearch] = useState("");
   const [onlyPicked, setOnlyPicked] = useState(false);
   const tableScroll = useRef<HTMLDivElement>(null);
@@ -522,6 +574,25 @@ function Explorer({
     () => applyCacheRate(data, state.cacheRate),
     [data, state.cacheRate],
   );
+  useEffect(() => {
+    if (detail && detailsStatus === "idle") {
+      onEnsureDetails().catch(() => {});
+    }
+  }, [detail, detailsStatus, onEnsureDetails]);
+  const resolvedDetail = useMemo(() => {
+    if (!detail) return null;
+    const pointById = new Map(activeData.points.map((p) => [p.id, p]));
+    const mappingByKey = new Map(
+      activeData.mappings.map((m) => [`${m.point_id}|${m.configuration_id}`, m]),
+    );
+    return detail.map((r) => ({
+      ...r,
+      point: pointById.get(r.point.id) ?? r.point,
+      mapping: r.mapping
+        ? (mappingByKey.get(`${r.point.id}|${r.mapping.configuration_id}`) ?? r.mapping)
+        : null,
+    }));
+  }, [detail, activeData]);
   useEffect(() => {
     document.documentElement.lang = state.lang === "zh" ? "zh-CN" : "en";
     document.title = zh
@@ -1737,16 +1808,32 @@ function Explorer({
                 </button>
               ))}
               <button
-                onClick={() =>
-                  downloadText(
-                    csv(shown, state.lang),
-                    "real-api-pricing-selection.csv",
-                    "text/csv;charset=utf-8",
-                  )
-                }
+                disabled={exportingCsv}
+                onClick={async () => {
+                  setExportingCsv(true);
+                  try {
+                    const loaded = await onEnsureDetails();
+                    downloadText(
+                      csv(applyDetailsToRows(shown, loaded), state.lang),
+                      "real-api-pricing-selection.csv",
+                      "text/csv;charset=utf-8",
+                    );
+                  } catch {
+                    setToast(
+                      t(
+                        "Could not load source details for CSV export. Please try again.",
+                        "无法加载来源详情以导出 CSV，请重试。",
+                      ),
+                    );
+                  } finally {
+                    setExportingCsv(false);
+                  }
+                }}
               >
                 <DownloadSimple />
-                {t("Table", "表格")} · CSV
+                {exportingCsv
+                  ? t("Loading…", "加载中…")
+                  : `${t("Table", "表格")} · CSV`}
                 <ArrowUpRight />
               </button>
               <h3>{t("Complete source data", "完整源数据")}</h3>
@@ -1785,7 +1872,7 @@ function Explorer({
           )}
         </Modal>
       )}
-      {detail && (
+      {resolvedDetail && (
         <Modal
           title={t("Behind the number", "数据背后的依据")}
           wide
@@ -1793,13 +1880,18 @@ function Explorer({
           closeLabel={t("Close", "关闭")}
         >
           <Details
-            rows={detail}
+            rows={resolvedDetail}
             data={activeData}
             baseData={data}
             cacheRate={state.cacheRate}
             lang={state.lang}
             pickedSet={pickedSet}
             onTogglePick={togglePick}
+            detailsStatus={detailsStatus}
+            detailsError={detailsError}
+            onRetryDetails={() => {
+              onEnsureDetails().catch(() => {});
+            }}
           />
         </Modal>
       )}
@@ -1814,6 +1906,9 @@ function Details({
   lang,
   pickedSet,
   onTogglePick,
+  detailsStatus,
+  detailsError,
+  onRetryDetails,
 }: {
   rows: Row[];
   data: SiteData;
@@ -1822,6 +1917,9 @@ function Details({
   lang: Lang;
   pickedSet: Set<string>;
   onTogglePick: (id: string) => void;
+  detailsStatus: DetailsStatus;
+  detailsError: string;
+  onRetryDetails: () => void;
 }) {
   const zh = lang === "zh";
   const t = (en: string, cn: string) => (zh ? cn : en);
@@ -1951,6 +2049,30 @@ function Details({
               ) : null}
             </div>
           )}
+          {detailsStatus === "loading" && (
+            <div className="detail-status" role="status" aria-live="polite">
+              <span>
+                {t(
+                  "Loading source notes and evidence…",
+                  "正在加载来源说明与证据链接…",
+                )}
+              </span>
+            </div>
+          )}
+          {detailsStatus === "error" && (
+            <div className="detail-status is-error" role="alert">
+              <span>
+                {t(
+                  "Could not load source notes and evidence details.",
+                  "来源说明与证据详情加载失败。",
+                )}
+                {detailsError ? ` (${detailsError})` : ""}
+              </span>
+              <button type="button" onClick={onRetryDetails}>
+                {t("Retry", "重试")}
+              </button>
+            </div>
+          )}
           <details className="evidence-fold">
             <summary>
               {t(
@@ -1958,9 +2080,15 @@ function Details({
                 "采用依据 · 原始来源文字",
               )}
             </summary>
-            <p className="original-text">
-              {zh ? p.source : (p.source_en ?? p.source)}
-            </p>
+            {p.source ? (
+              <p className="original-text">
+                {zh ? p.source : (p.source_en ?? p.source)}
+              </p>
+            ) : detailsStatus === "loading" ? (
+              <p className="original-text">
+                {t("Loading source text…", "正在加载来源文字…")}
+              </p>
+            ) : null}
             {p.decision_note && (
               <p className="original-text">
                 {zh ? p.decision_note : (p.decision_note_en ?? p.decision_note)}
@@ -2045,11 +2173,15 @@ function Details({
                       "这是参考映射，并非该订阅/API 渠道的评测。产品框架和额度实测推理强度的对应关系未经验证。来源任务成本不等于订阅任务成本。",
                     )}
                   </p>
-                  <p className="original-text">{mappingNoteLabel(m.mapping_note, lang)}</p>
-                  <a href={safeUrl(firstUrl(m.source) ?? m.source)} target="_blank" rel="noreferrer">
-                    {data.boards[m.board]?.name ?? m.board}
-                    <ArrowUpRight size={14} />
-                  </a>
+                  {m.mapping_note ? (
+                    <p className="original-text">{mappingNoteLabel(m.mapping_note, lang)}</p>
+                  ) : null}
+                  {m.source ? (
+                    <a href={safeUrl(firstUrl(m.source) ?? m.source)} target="_blank" rel="noreferrer">
+                      {data.boards[m.board]?.name ?? m.board}
+                      <ArrowUpRight size={14} />
+                    </a>
+                  ) : null}
                   <details className="evidence-fold">
                     <summary>
                       {t("Score source · original record", "分数来源 · 原始记录")}
@@ -2071,10 +2203,14 @@ function Details({
                       <dd>{m.board_label}</dd>
                       <dt>{t("Archived snapshot", "存档快照")}</dt>
                       <dd>
-                        <a href={m.archive_url} target="_blank" rel="noreferrer">
-                          {m.archive}
-                          <ArrowUpRight size={12} />
-                        </a>
+                        {m.archive_url ? (
+                          <a href={m.archive_url} target="_blank" rel="noreferrer">
+                            {m.archive}
+                            <ArrowUpRight size={12} />
+                          </a>
+                        ) : (
+                          m.archive ?? "—"
+                        )}
                       </dd>
                       {recordNote ? (
                         <>
