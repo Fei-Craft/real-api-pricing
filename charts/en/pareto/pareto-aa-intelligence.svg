@@ -296,10 +296,22 @@
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.017415419" data-score="36.4501" data-x="697.539" data-y="533.407" transform="translate(697.539 533.407)"><title>Step 5 · Step Plan Plus (¥99) peak · $0.01742/MTok · 36.4501 · highStep 5 · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#00F4E5" opacity=".68" stroke="#00A69C" stroke-width=".9"/>
 </g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0058782734" data-score="37.6697" data-x="851.266" data-y="521.415" transform="translate(851.266 521.415)"><title>DeepSeek V4.1 Flash · Step Plan Plus (¥99) off-peak · $0.00588/MTok · 37.6697 · mediumDeepSeek V4.1 Flash 1214 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#00F4E5" opacity=".68" stroke="#00A69C" stroke-width=".9"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.01175702" data-score="37.6697" data-x="753.151" data-y="521.415" transform="translate(753.151 521.415)"><title>DeepSeek V4.1 Flash · Step Plan Plus (¥99) peak · $0.01176/MTok · 37.6697 · mediumDeepSeek V4.1 Flash 1214 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#00F4E5" opacity=".68" stroke="#00A69C" stroke-width=".9"/>
+</g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.0035008003" data-score="36.4501" data-x="924.623" data-y="533.407" transform="translate(924.623 533.407)"><title>Step 5 · Step Plan Pro (¥199) off-peak · $0.0035/MTok · 36.4501 · mediumStep 5 · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#00F4E5" opacity=".68" stroke="#00A69C" stroke-width=".9"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.0070015172" data-score="36.4501" data-x="826.516" data-y="533.407" transform="translate(826.516 533.407)"><title>Step 5 · Step Plan Pro (¥199) peak · $0.007/MTok · 36.4501 · mediumStep 5 · Exact served-model reference; quota-measurement effort is unverified.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#00F4E5" opacity=".68" stroke="#00A69C" stroke-width=".9"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0023632037" data-score="37.6697" data-x="980.245" data-y="521.415" transform="translate(980.245 521.415)"><title>DeepSeek V4.1 Flash · Step Plan Pro (¥199) off-peak · $0.00236/MTok · 37.6697 · mediumDeepSeek V4.1 Flash 1214 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#00F4E5" opacity=".68" stroke="#00A69C" stroke-width=".9"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0047264073" data-score="37.6697" data-x="882.136" data-y="521.415" transform="translate(882.136 521.415)"><title>DeepSeek V4.1 Flash · Step Plan Pro (¥199) peak · $0.00473/MTok · 37.6697 · mediumDeepSeek V4.1 Flash 1214 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#00F4E5" opacity=".68" stroke="#00A69C" stroke-width=".9"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.002807657" data-score="36.4501" data-x="955.853" data-y="533.407" transform="translate(955.853 533.407)"><title>Step 5 · Step Plan Max (¥399) off-peak · $0.00281/MTok · 36.4501 · mediumStep 5 · Exact served-model reference; quota-measurement effort is unverified.</title>
@@ -308,16 +320,34 @@
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.0056153139" data-score="36.4501" data-x="857.744" data-y="533.407" transform="translate(857.744 533.407)"><title>Step 5 · Step Plan Max (¥399) peak · $0.00562/MTok · 36.4501 · mediumStep 5 · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#00F4E5" opacity=".68" stroke="#00A69C" stroke-width=".9"/>
 </g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0018953192" data-score="37.6697" data-x="1011.474" data-y="521.415" transform="translate(1011.474 521.415)"><title>DeepSeek V4.1 Flash · Step Plan Max (¥399) off-peak · $0.0019/MTok · 37.6697 · mediumDeepSeek V4.1 Flash 1214 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#00F4E5" opacity=".68" stroke="#00A69C" stroke-width=".9"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0037906262" data-score="37.6697" data-x="913.365" data-y="521.415" transform="translate(913.365 521.415)"><title>DeepSeek V4.1 Flash · Step Plan Max (¥399) peak · $0.00379/MTok · 37.6697 · mediumDeepSeek V4.1 Flash 1214 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#00F4E5" opacity=".68" stroke="#00A69C" stroke-width=".9"/>
+</g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.017239505" data-score="36.4501" data-x="698.976" data-y="533.407" transform="translate(698.976 533.407)"><title>Step 5 · Step Plan Mini · existing ¥49 off-peak · $0.01724/MTok · 36.4501 · mediumStep 5 · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#00F4E5" opacity=".68" stroke="#00A69C" stroke-width=".9"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.034487236" data-score="36.4501" data-x="600.833" data-y="533.407" transform="translate(600.833 533.407)"><title>Step 5 · Step Plan Mini · existing ¥49 peak · $0.03449/MTok · 36.4501 · mediumStep 5 · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#00F4E5" opacity=".68" stroke="#00A69C" stroke-width=".9"/>
 </g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.011638262" data-score="37.6697" data-x="754.588" data-y="521.415" transform="translate(754.588 521.415)"><title>DeepSeek V4.1 Flash · Step Plan Mini · existing ¥49 off-peak · $0.01164/MTok · 37.6697 · mediumDeepSeek V4.1 Flash 1214 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#00F4E5" opacity=".68" stroke="#00A69C" stroke-width=".9"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.023272777" data-score="37.6697" data-x="656.502" data-y="521.415" transform="translate(656.502 521.415)"><title>DeepSeek V4.1 Flash · Step Plan Mini · existing ¥49 peak · $0.02327/MTok · 37.6697 · mediumDeepSeek V4.1 Flash 1214 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#00F4E5" opacity=".68" stroke="#00A69C" stroke-width=".9"/>
+</g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.0024593445" data-score="36.4501" data-x="974.601" data-y="533.407" transform="translate(974.601 533.407)"><title>Step 5 · Step Plan Max · existing ¥699 off-peak · $0.00246/MTok · 36.4501 · mediumStep 5 · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#00F4E5" opacity=".68" stroke="#00A69C" stroke-width=".9"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.0049186772" data-score="36.4501" data-x="876.492" data-y="533.407" transform="translate(876.492 533.407)"><title>Step 5 · Step Plan Max · existing ¥699 peak · $0.00492/MTok · 36.4501 · mediumStep 5 · Exact served-model reference; quota-measurement effort is unverified.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#00F4E5" opacity=".68" stroke="#00A69C" stroke-width=".9"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0016601856" data-score="37.6697" data-x="1030.222" data-y="521.415" transform="translate(1030.222 521.415)"><title>DeepSeek V4.1 Flash · Step Plan Max · existing ¥699 off-peak · $0.00166/MTok · 37.6697 · mediumDeepSeek V4.1 Flash 1214 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#00F4E5" opacity=".68" stroke="#00A69C" stroke-width=".9"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0033203712" data-score="37.6697" data-x="932.113" data-y="521.415" transform="translate(932.113 521.415)"><title>DeepSeek V4.1 Flash · Step Plan Max · existing ¥699 peak · $0.00332/MTok · 37.6697 · mediumDeepSeek V4.1 Flash 1214 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#00F4E5" opacity=".68" stroke="#00A69C" stroke-width=".9"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.018927445" data-score="27.4264" data-x="685.754" data-y="622.140" transform="translate(685.754 622.140)"><title>MiMo V2.6 Pro · MiMo Token Plan Lite (Day) · $6 / CN ¥39 · $0.01893/MTok · 27.4264 · mediumMiMo-V2.6-Pro · Exact served-model reference; quota-measurement effort is unverified.</title>
@@ -376,6 +406,54 @@
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.0029458552" data-score="25.8964" data-x="949.052" data-y="637.185" transform="translate(949.052 637.185)"><title>GLM 5.3 Flash · OpenDesign Go · $0.00295/MTok · 25.8964 · mediumGLM-5.3-Flash (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#087599" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0059552848" data-score="37.6697" data-x="849.424" data-y="521.415" transform="translate(849.424 521.415)"><title>DeepSeek V4.1 Flash · MiniMax M Plan Go (CN) off-peak · $0.00596/MTok · 37.6697 · lowDeepSeek V4.1 Flash 1214 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#E2167E" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.01191057" data-score="37.6697" data-x="751.315" data-y="521.415" transform="translate(751.315 521.415)"><title>DeepSeek V4.1 Flash · MiniMax M Plan Go (CN) peak · $0.01191/MTok · 37.6697 · lowDeepSeek V4.1 Flash 1214 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#E2167E" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0049627373" data-score="37.6697" data-x="875.230" data-y="521.415" transform="translate(875.230 521.415)"><title>DeepSeek V4.1 Flash · MiniMax M Plan Go (CN Annual) off-peak · $0.00496/MTok · 37.6697 · lowDeepSeek V4.1 Flash 1214 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#E2167E" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0099254746" data-score="37.6697" data-x="777.121" data-y="521.415" transform="translate(777.121 521.415)"><title>DeepSeek V4.1 Flash · MiniMax M Plan Go (CN Annual) peak · $0.00993/MTok · 37.6697 · lowDeepSeek V4.1 Flash 1214 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#E2167E" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0048210772" data-score="37.6697" data-x="879.329" data-y="521.415" transform="translate(879.329 521.415)"><title>DeepSeek V4.1 Flash · MiniMax M Plan Explore (CN) off-peak · $0.00482/MTok · 37.6697 · lowDeepSeek V4.1 Flash 1214 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#E2167E" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0096418896" data-score="37.6697" data-x="781.224" data-y="521.415" transform="translate(781.224 521.415)"><title>DeepSeek V4.1 Flash · MiniMax M Plan Explore (CN) peak · $0.00964/MTok · 37.6697 · lowDeepSeek V4.1 Flash 1214 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#E2167E" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0040175643" data-score="37.6697" data-x="905.135" data-y="521.415" transform="translate(905.135 521.415)"><title>DeepSeek V4.1 Flash · MiniMax M Plan Explore (CN Annual) off-peak · $0.00402/MTok · 37.6697 · lowDeepSeek V4.1 Flash 1214 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#E2167E" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.008034908" data-score="37.6697" data-x="807.030" data-y="521.415" transform="translate(807.030 521.415)"><title>DeepSeek V4.1 Flash · MiniMax M Plan Explore (CN Annual) peak · $0.00803/MTok · 37.6697 · lowDeepSeek V4.1 Flash 1214 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#E2167E" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.004750179" data-score="37.6697" data-x="881.426" data-y="521.415" transform="translate(881.426 521.415)"><title>DeepSeek V4.1 Flash · MiniMax M Plan Build (CN) off-peak · $0.00475/MTok · 37.6697 · mediumDeepSeek V4.1 Flash 1214 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#E2167E" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.009500358" data-score="37.6697" data-x="783.317" data-y="521.415" transform="translate(783.317 521.415)"><title>DeepSeek V4.1 Flash · MiniMax M Plan Build (CN) peak · $0.0095/MTok · 37.6697 · mediumDeepSeek V4.1 Flash 1214 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#E2167E" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0039584825" data-score="37.6697" data-x="907.232" data-y="521.415" transform="translate(907.232 521.415)"><title>DeepSeek V4.1 Flash · MiniMax M Plan Build (CN Annual) off-peak · $0.00396/MTok · 37.6697 · lowDeepSeek V4.1 Flash 1214 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#E2167E" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.007916965" data-score="37.6697" data-x="809.123" data-y="521.415" transform="translate(809.123 521.415)"><title>DeepSeek V4.1 Flash · MiniMax M Plan Build (CN Annual) peak · $0.00792/MTok · 37.6697 · lowDeepSeek V4.1 Flash 1214 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#E2167E" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.004784247" data-score="37.6697" data-x="880.414" data-y="521.415" transform="translate(880.414 521.415)"><title>DeepSeek V4.1 Flash · MiniMax M Plan Scale (CN) off-peak · $0.00478/MTok · 37.6697 · lowDeepSeek V4.1 Flash 1214 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#E2167E" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0095684701" data-score="37.6697" data-x="782.306" data-y="521.415" transform="translate(782.306 521.415)"><title>DeepSeek V4.1 Flash · MiniMax M Plan Scale (CN) peak · $0.00957/MTok · 37.6697 · lowDeepSeek V4.1 Flash 1214 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#E2167E" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0039868725" data-score="37.6697" data-x="906.220" data-y="521.415" transform="translate(906.220 521.415)"><title>DeepSeek V4.1 Flash · MiniMax M Plan Scale (CN Annual) off-peak · $0.00399/MTok · 37.6697 · lowDeepSeek V4.1 Flash 1214 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#E2167E" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.007973725" data-score="37.6697" data-x="808.112" data-y="521.415" transform="translate(808.112 521.415)"><title>DeepSeek V4.1 Flash · MiniMax M Plan Scale (CN Annual) peak · $0.00797/MTok · 37.6697 · lowDeepSeek V4.1 Flash 1214 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#E2167E" opacity=".68"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.00033533247" data-score="34.0514" data-x="1256.626" data-y="556.995" transform="translate(1256.626 556.995)"><title>Claude Haiku 5.5 · Pro · $0.00034/MTok · 34.0514 · lowClaude Haiku 5.5 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#CC5A2E" opacity=".68"/>
@@ -499,34 +577,36 @@
 <text x="426.960" y="834.000" font-size="12" fill="#687168" text-anchor="start" font-weight="400" >Kimi</text>
 <rect x="480.79999999999995" y="826" width="8" height="8" fill="#1E1E1E"/>
 <text x="497.800" y="834.000" font-size="12" fill="#687168" text-anchor="start" font-weight="400" >GLM</text>
-<rect x="544.68" y="826" width="8" height="8" fill="#C0142F"/>
-<text x="561.680" y="834.000" font-size="12" fill="#687168" text-anchor="start" font-weight="400" >Alibaba</text>
-<rect x="636.4" y="826" width="8" height="8" fill="#0F766E"/>
-<text x="653.400" y="834.000" font-size="12" fill="#687168" text-anchor="start" font-weight="400" >OpenCode</text>
-<rect x="735.0799999999999" y="826" width="8" height="8" fill="#DBA6FA"/>
-<text x="752.080" y="834.000" font-size="12" fill="#687168" text-anchor="start" font-weight="400" >Command Code</text>
-<rect x="861.5999999999999" y="826" width="8" height="8" fill="#FC8EA7"/>
-<text x="878.600" y="834.000" font-size="12" fill="#687168" text-anchor="start" font-weight="400" >Ollama</text>
-<rect x="946.3599999999999" y="826" width="8" height="8" fill="#4D6BFE"/>
-<text x="963.360" y="834.000" font-size="12" fill="#687168" text-anchor="start" font-weight="400" >DeepSeek</text>
-<rect x="1045.04" y="826" width="8" height="8" fill="#84CC16"/>
-<text x="1062.040" y="834.000" font-size="12" fill="#687168" text-anchor="start" font-weight="400" >Google</text>
-<rect x="1129.8" y="826" width="8" height="8" fill="#FF8A00"/>
-<text x="1146.800" y="834.000" font-size="12" fill="#687168" text-anchor="start" font-weight="400" >Xiaomi</text>
-<rect x="1214.56" y="826" width="8" height="8" fill="#00F4E5"/>
-<text x="1231.560" y="834.000" font-size="12" fill="#687168" text-anchor="start" font-weight="400" >StepFun</text>
-<path transform="translate(1305.82 824.77) scale(0.0910)" d="M0 38.6518V14.8349C7.06768e-06 13.7882 0.545676 12.821 1.43146 12.2977L21.5811 0.392519C22.4669 -0.13084 23.5583 -0.13084 24.444 0.392519L44.5937 12.2977C45.4795 12.821 46.0252 13.7882 46.0252 14.835V26.9983C46.1136 31.0401 48.201 34.9385 51.8723 37.1076C55.5435 39.2767 59.8863 39.1775 63.3509 37.2349L73.6442 31.1533C74.53 30.6299 75.6213 30.6299 76.5071 31.1533L96.6568 43.0584C97.5426 43.5818 98.0882 44.549 98.0882 45.5957V69.406C98.0882 70.4527 97.5426 71.4199 96.6568 71.9433L76.5071 83.8485C75.6213 84.3718 74.53 84.3718 73.6442 83.8485L63.4342 77.816C59.9562 75.8284 55.5738 75.7095 51.8732 77.8959C48.202 80.065 46.1146 83.9633 46.0262 88.005V100.165C46.0262 101.212 45.4805 102.179 44.5947 102.702L24.445 114.607C23.5592 115.131 22.4679 115.131 21.5821 114.607L1.43243 102.702C0.546645 102.179 0.000975341 101.212 0.000975341 100.165V76.3547C0.000982408 75.308 0.546652 74.3408 1.43244 73.8175L21.5821 61.9123C22.4679 61.3889 23.5592 61.3889 24.445 61.9123L34.7616 68.0077C38.2221 69.9367 42.5526 70.0305 46.215 67.8666C49.9155 65.6802 52.0061 61.7367 52.063 57.6605C51.9747 53.6187 49.8872 49.3025 46.216 47.1334C42.5447 44.9643 38.202 45.0635 34.7374 47.0061L24.3967 53.1502C23.5071 53.6788 22.4087 53.6783 21.5196 53.1489L1.42323 41.1841C0.542079 40.6595 -7.06754e-06 39.695 0 38.6518Z" fill="#A1A1AA" opacity="1.0"/>
-<text x="1323.280" y="834.000" font-size="12" fill="#687168" text-anchor="start" font-weight="400" >Devin</text>
-<rect x="57" y="850" width="8" height="8" fill="#0A0ABF"/>
-<text x="74.000" y="858.000" font-size="12" fill="#687168" text-anchor="start" font-weight="400" >Factory</text>
-<rect x="148.72" y="850" width="8" height="8" fill="#087599"/>
-<text x="165.720" y="858.000" font-size="12" fill="#687168" text-anchor="start" font-weight="400" >OpenDesign</text>
-<path d="M270.32 854h22" stroke="#303630" stroke-width="1.65"/>
-<text x="300.320" y="858.000" font-size="12" fill="#687168" text-anchor="start" font-weight="400" >Pareto frontier</text>
-<path d="M435.71999999999997 849l5 5-5 5-5-5Z" fill="none" stroke="#8B958D" stroke-width="1.2"/>
-<text x="449.720" y="858.000" font-size="12" fill="#687168" text-anchor="start" font-weight="400" >Metered API</text>
+<rect x="544.68" y="826" width="8" height="8" fill="#E2167E"/>
+<text x="561.680" y="834.000" font-size="12" fill="#687168" text-anchor="start" font-weight="400" >MiniMax</text>
+<rect x="636.4" y="826" width="8" height="8" fill="#C0142F"/>
+<text x="653.400" y="834.000" font-size="12" fill="#687168" text-anchor="start" font-weight="400" >Alibaba</text>
+<rect x="728.12" y="826" width="8" height="8" fill="#0F766E"/>
+<text x="745.120" y="834.000" font-size="12" fill="#687168" text-anchor="start" font-weight="400" >OpenCode</text>
+<rect x="826.8" y="826" width="8" height="8" fill="#DBA6FA"/>
+<text x="843.800" y="834.000" font-size="12" fill="#687168" text-anchor="start" font-weight="400" >Command Code</text>
+<rect x="953.3199999999999" y="826" width="8" height="8" fill="#FC8EA7"/>
+<text x="970.320" y="834.000" font-size="12" fill="#687168" text-anchor="start" font-weight="400" >Ollama</text>
+<rect x="1038.08" y="826" width="8" height="8" fill="#4D6BFE"/>
+<text x="1055.080" y="834.000" font-size="12" fill="#687168" text-anchor="start" font-weight="400" >DeepSeek</text>
+<rect x="1136.76" y="826" width="8" height="8" fill="#84CC16"/>
+<text x="1153.760" y="834.000" font-size="12" fill="#687168" text-anchor="start" font-weight="400" >Google</text>
+<rect x="1221.52" y="826" width="8" height="8" fill="#FF8A00"/>
+<text x="1238.520" y="834.000" font-size="12" fill="#687168" text-anchor="start" font-weight="400" >Xiaomi</text>
+<rect x="1306.28" y="826" width="8" height="8" fill="#00F4E5"/>
+<text x="1323.280" y="834.000" font-size="12" fill="#687168" text-anchor="start" font-weight="400" >StepFun</text>
+<path transform="translate(56.54 848.77) scale(0.0910)" d="M0 38.6518V14.8349C7.06768e-06 13.7882 0.545676 12.821 1.43146 12.2977L21.5811 0.392519C22.4669 -0.13084 23.5583 -0.13084 24.444 0.392519L44.5937 12.2977C45.4795 12.821 46.0252 13.7882 46.0252 14.835V26.9983C46.1136 31.0401 48.201 34.9385 51.8723 37.1076C55.5435 39.2767 59.8863 39.1775 63.3509 37.2349L73.6442 31.1533C74.53 30.6299 75.6213 30.6299 76.5071 31.1533L96.6568 43.0584C97.5426 43.5818 98.0882 44.549 98.0882 45.5957V69.406C98.0882 70.4527 97.5426 71.4199 96.6568 71.9433L76.5071 83.8485C75.6213 84.3718 74.53 84.3718 73.6442 83.8485L63.4342 77.816C59.9562 75.8284 55.5738 75.7095 51.8732 77.8959C48.202 80.065 46.1146 83.9633 46.0262 88.005V100.165C46.0262 101.212 45.4805 102.179 44.5947 102.702L24.445 114.607C23.5592 115.131 22.4679 115.131 21.5821 114.607L1.43243 102.702C0.546645 102.179 0.000975341 101.212 0.000975341 100.165V76.3547C0.000982408 75.308 0.546652 74.3408 1.43244 73.8175L21.5821 61.9123C22.4679 61.3889 23.5592 61.3889 24.445 61.9123L34.7616 68.0077C38.2221 69.9367 42.5526 70.0305 46.215 67.8666C49.9155 65.6802 52.0061 61.7367 52.063 57.6605C51.9747 53.6187 49.8872 49.3025 46.216 47.1334C42.5447 44.9643 38.202 45.0635 34.7374 47.0061L24.3967 53.1502C23.5071 53.6788 22.4087 53.6783 21.5196 53.1489L1.42323 41.1841C0.542079 40.6595 -7.06754e-06 39.695 0 38.6518Z" fill="#A1A1AA" opacity="1.0"/>
+<text x="74.000" y="858.000" font-size="12" fill="#687168" text-anchor="start" font-weight="400" >Devin</text>
+<rect x="134.8" y="850" width="8" height="8" fill="#0A0ABF"/>
+<text x="151.800" y="858.000" font-size="12" fill="#687168" text-anchor="start" font-weight="400" >Factory</text>
+<rect x="226.52" y="850" width="8" height="8" fill="#087599"/>
+<text x="243.520" y="858.000" font-size="12" fill="#687168" text-anchor="start" font-weight="400" >OpenDesign</text>
+<path d="M348.12 854h22" stroke="#303630" stroke-width="1.65"/>
+<text x="378.120" y="858.000" font-size="12" fill="#687168" text-anchor="start" font-weight="400" >Pareto frontier</text>
+<path d="M513.52 849l5 5-5 5-5-5Z" fill="none" stroke="#8B958D" stroke-width="1.2"/>
+<text x="527.520" y="858.000" font-size="12" fill="#687168" text-anchor="start" font-weight="400" >Metered API</text>
 <text x="56.000" y="898.000" font-size="12" fill="#727B72" text-anchor="start" font-weight="400" >Default month = 4 weeks; Kimi pool = 5×, Droid = 2× weekly · Dollar/credit: 97% cache / 2.5% input / 0.5% output · Direct totals unchanged</text>
-<text x="1384.000" y="898.000" font-size="12" fill="#727B72" text-anchor="end" font-weight="400" >115 subscription positions / 12 API positions / 7 frontier positions</text>
+<text x="1384.000" y="898.000" font-size="12" fill="#727B72" text-anchor="end" font-weight="400" >141 subscription positions / 12 API positions / 7 frontier positions</text>
 <text x="56.000" y="922.000" font-size="11" fill="#929A90" text-anchor="start" font-weight="400" >Claude Max: permanent allowance estimate from Sep 14; Pro: historical Opus 4.8 measurement. Y uses the top archived variant per model.</text>
 <text x="56.000" y="943.000" font-size="11" fill="#929A90" text-anchor="start" font-weight="400" >Subscriptions and metered APIs share one frontier; line segments are visual guides, not purchasable plans.</text>
 <text x="1384.000" y="943.000" font-size="11" fill="#929A90" text-anchor="end" font-weight="400" >artificialanalysis.ai/leaderboards/models</text>
