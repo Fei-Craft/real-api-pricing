@@ -455,3 +455,15 @@ for (const format of ["table", "csv", "json"]) {
     assert.equal(result.stderr, "");
   });
 }
+
+test("entry chunk does not statically import deferred runtime dependencies", () => {
+  const entry = readFileSync(main, "utf8");
+  const staticImports = [...entry.matchAll(/^\s*import\s+(?:[^'"]+\s+from\s+)?["']([^"']+)["'];?/gm)]
+    .map((match) => match[1]!);
+  for (const pkg of ["undici", "zod", "env-paths", "cli-table3", "csv-stringify/sync", "string-width", "wrap-ansi"]) {
+    assert.ok(
+      !staticImports.some((specifier) => specifier === pkg || specifier.startsWith(`${pkg}/`)),
+      `Expected ${pkg} to be absent from cli/dist/main.js top-level imports, found: ${staticImports.join(", ")}`,
+    );
+  }
+});

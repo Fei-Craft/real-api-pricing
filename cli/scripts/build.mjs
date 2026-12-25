@@ -1,4 +1,4 @@
-import { chmod, copyFile, mkdir, writeFile } from "node:fs/promises";
+import { chmod, copyFile, mkdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse } from "csv-parse/sync";
@@ -11,10 +11,12 @@ const { data } = await buildSiteData({ repo, parseCsv: parse });
 await mkdir(path.join(root, "data"), { recursive: true });
 await writeFile(path.join(root, "data/site.json"), JSON.stringify(data));
 await copyFile(path.join(repo, "LICENSE"), path.join(root, "LICENSE"));
+await rm(path.join(root, "dist"), { recursive: true, force: true });
 await build({
   entryPoints: [path.join(root, "src/main.ts")],
-  outfile: path.join(root, "dist/main.js"),
+  outdir: path.join(root, "dist"),
   bundle: true,
+  splitting: true,
   platform: "node",
   target: "node22",
   format: "esm",
