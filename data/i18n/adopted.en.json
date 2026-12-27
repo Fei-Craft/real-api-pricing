@@ -91,6 +91,30 @@
       "en": "Added 3.812B: weekly pool 953M ×4 weeks — measured sources weighted by verification tier (same-frame panel / maintainer panel / continuous series ×3, self-reported share ×2, community verbal ×1); round10's 10% figure and tier, confirmed, changed from not-adopted to weighted-in; round14 new basis: weekly pool ≈$1200~1500 list-worth (Astra), same pool Sol $2200~2500, internal weighting penalizes Astra ~1.9×; the maintainer's own test ≈3.2B/month and lichengzhe's gateway 2.1B~2.3B are kept out of the weights per the ruling — pure verbal and lower-bound-only sources do not enter the mean; implied weight ≈3.38×Sol; same-kind real measurements still spread over 680M~1.56B/week — pools may genuinely differ across accounts, so this value is a weighted center, not a universal constant; not workload-normalized: eight-source weighting, most sources lack a token breakdown"
     },
     {
+      "zh": "维护者本机 Codex Desktop（xhigh，标准速度）零起点打满 5h 窗实测：272 次调用 total 34,405,158 tokens（input 386,388 / cache_read 33,937,928 命中 98.87% / output 80,842 含 reasoning 10,677，含 1 次 compaction 250,206 tok）= 5h 100pp / 周 16pp；chatgpt-gpt63astra-plus-maintainer-2026-12-27.json；https://openai.com/index/introducing-gpt-6-3-astra/；https://developers.openai.com/api/docs/models/gpt-6.3-astra.md",
+      "en": "Maintainer local Codex Desktop (xhigh, standard speed) full 5h-window measurement from clean baseline: 272 calls totaling 34,405,158 tokens (input 386,388 / cache_read 33,937,928, 98.87% hit / output 80,842 incl. 10,677 reasoning, including 1 metered compaction call of 250,206 tokens) = 5h 100pp / weekly 16pp; chatgpt-gpt63astra-plus-maintainer-2026-12-27.json; https://openai.com/index/introducing-gpt-6-3-astra/; https://developers.openai.com/api/docs/models/gpt-6.3-astra.md"
+    },
+    {
+      "zh": "新增6.31亿（2026-12-27 维护者整窗实测，标准档，high）：段 worth $19.9000（cache 33.94M×$0.40＋入0.39M×$8＋出0.08M×$40，最大单次输入 244,737 未触发 >272K 长上下文）÷16%＝周 $124.37 ×4周＝月 $497.50 ÷标准档混合价 $0.788/MTok＝6.31亿/月；周读数 16pp 四舍五入区间 15.5~16.5pp 对应 6.12~6.52亿（整点 15~17pp 对应 5.94~6.73亿），raw 口径 8.6亿留作对照。15 次周跳变点回归印证周池 ≈6.375×5h池；剔除开场前 80 秒 8 轮临时 gpt-6.1-terra 的纯 Astra 段（1%→16% 15pp）斜率周 $128.96（6.55亿/月）高度一致；Guardian 审核（49 次 2.18M）回归不显著。官方宣布 6.3 Astra 为 6.2 Astra 额度 3×，本值 ÷3 还原 6.2 Astra 约 $41.46/周（2.10亿/月），与 2026-11-09 实测 Plus 6.1 Sol $67.94/周 ÷ Astra 1.6× 计权精准交叉印证。",
+      "en": "Added 0.631B/mo (2026-12-27 maintainer full-window measurement, standard workload, high): segment list-worth $19.9000 (cache 33.94M×$0.40 + input 0.39M×$8 + output 0.08M×$40; max single-call input 244,737, no >272K long-context calls) ÷ 16% = $124.37/wk × 4 wk = $497.50/mo ÷ standard blend $0.788/MTok = 0.631B/mo; weekly reading 16pp rounding interval 15.5–16.5pp gives 0.612B–0.652B (integer 15–17pp gives 0.594B–0.673B), raw 0.86B kept for reference. Regression across 15 weekly tick crossings confirms weekly pool ≈ 6.375× 5h pool; clean post-startup Astra-only slope (1%→16%, 15pp, excluding 8 ephemeral gpt-6.1-terra calls in the first 80s) yields $128.96/wk (0.655B/mo); Guardian auto-review (49 calls, 2.18M) is statistically insignificant. OpenAI announced 6.3 Astra has 3× the quota of 6.2 Astra; dividing by 3 recovers ~$41.46/wk (0.210B/mo) for 6.2 Astra, closely matching the 2026-11-09 Plus 6.1 Sol measurement ($67.94/wk ÷ ~1.6× Astra weighting)."
+    },
+    {
+      "zh": "Plus GPT-6.3 Astra 实测 × 严格官方 10×；chatgpt-gpt63astra-plus-maintainer-2026-12-27.json；chatgpt-pro-10x-round1-2026-10-30.json",
+      "en": "Plus GPT-6.3 Astra measurement × strict official 10x; chatgpt-gpt63astra-plus-maintainer-2026-12-27.json; chatgpt-pro-10x-round1-2026-10-30.json"
+    },
+    {
+      "zh": "新增63.13亿（2026-12-27，标准档，medium）：由维护者 Plus 整窗实测未舍入月池（$497.50 ÷ $0.788/MTok = 6.3134亿/月）按 OpenAI 订阅严格 10× 倍率派生；非 Pro 10x 账号独立实测，故标 medium。",
+      "en": "Added 6.313B/mo (2026-12-27, standard workload, medium): derived from the unrounded maintainer Plus full-window monthly pool ($497.50 ÷ $0.788/MTok = 0.63134B/mo) using OpenAI's strict 10x subscription multiplier; not independently measured on a Pro 10x account, hence medium."
+    },
+    {
+      "zh": "Plus GPT-6.3 Astra 实测 × 严格官方 20×；chatgpt-gpt63astra-plus-maintainer-2026-12-27.json",
+      "en": "Plus GPT-6.3 Astra measurement × strict official 20x; chatgpt-gpt63astra-plus-maintainer-2026-12-27.json"
+    },
+    {
+      "zh": "新增126.27亿（2026-12-27，标准档，medium）：由维护者 Plus 整窗实测未舍入月池（$497.50 ÷ $0.788/MTok = 6.3134亿/月）按 OpenAI 订阅严格 20× 倍率派生；非 Pro 20x 账号独立实测，故标 medium。",
+      "en": "Added 12.627B/mo (2026-12-27, standard workload, medium): derived from the unrounded maintainer Plus full-window monthly pool ($497.50 ÷ $0.788/MTok = 0.63134B/mo) using OpenAI's strict 20x subscription multiplier; not independently measured on a Pro 20x account, hence medium."
+    },
+    {
       "zh": "由 Devin Max 共享周池 $200/周（月 $800，2026-11-21/24 维护者确认，锚点 gemini-4-carbon #251）按 GPT-6 Astra 标价 $1/$10/$50 折标准档；历史 2026-09-14 样本见 devin-usage-round4-2026-09-14.json；local-samples-round3-2026-11-21.json；https://docs.devin.ai/desktop/models；https://devin.ai/pricing",
       "en": "Derived from the Devin Max shared weekly pool $200/week ($800/month, maintainer-confirmed 2026-11-21/24, anchored on gemini-4-carbon #251) at GPT-6 Astra list prices $1/$10/$50 under standard workload; historical 2026-09-14 sample in devin-usage-round4-2026-09-14.json; local-samples-round3-2026-11-21.json; https://docs.devin.ai/desktop/models; https://devin.ai/pricing"
     },
@@ -2123,6 +2147,10 @@
       "en": "List cached 0.4/in 8.0/out 40.0 * project standard workload 97.0%/2.50%/0.50%"
     },
     {
+      "zh": "https://developers.openai.com/api/docs/models/gpt-6.3-astra.md；https://openai.com/index/introducing-gpt-6-3-astra/；2026-12-11 发布，维持 GPT-6.2 Astra 短上下文（≤272K）标准标价 $0.40/$8/$40，30m 缓存写 $10 不进标准负载；list-prices-gpt63-astra-2026-12-27.json",
+      "en": "https://developers.openai.com/api/docs/models/gpt-6.3-astra.md; https://openai.com/index/introducing-gpt-6-3-astra/; released 2026-12-11, retains GPT-6.2 Astra short-context (≤272K) standard list pricing $0.40/$8/$40 (30m cache write $10 excluded from standard workload); list-prices-gpt63-astra-2026-12-27.json"
+    },
+    {
       "zh": "https://openai.com/index/introducing-gpt-6-2-astra-sol/；2026-11-17 发布，维持 GPT-6.1 Sol API 三段价；official-gpt-62-astra-sol-api-2026-11-19.json",
       "en": "https://openai.com/index/introducing-gpt-6-2-astra-sol/; launched 2026-11-17, keeping GPT-6.1 Sol API three-part prices; official-gpt-62-astra-sol-api-2026-11-19.json"
     },
@@ -2191,16 +2219,20 @@
       "en": "The main metric on AA-Omniscience v1.1 is Net Score (-100 to 100; 0 means equal correct and wrong answers, and negative values mean more wrong than correct). score uses the raw omniscience net score from the models payload; accuracy and non-hallucination in secondary are fraction x 100."
     },
     {
-      "zh": "AA 自家 Stirrup harness 独立实测的 FrontierCode-AA 2.0（132 题，models 榜载荷 scores['frontiercode-2-0'] 字段，fraction×100）；与 Cognition 官方多 harness 榜分开计分。",
-      "en": "FrontierCode-AA 2.0 independently benchmarked by Artificial Analysis on its own Stirrup harness (132 tasks, scores['frontiercode-2-0'] from the models payload, fraction × 100); scored separately from Cognition's official multi-harness leaderboard."
+      "zh": "FrontierCode-AA 2.0（132 题，AA 开源 Stirrup harness，取 models 榜载荷 scores['frontiercode-2-0'] × 100）。",
+      "en": "FrontierCode-AA 2.0 (132 tasks on AA's open-source Stirrup harness; models payload scores['frontiercode-2-0'] × 100)."
+    },
+    {
+      "zh": "Coding Agent Index v2.1（FrontierCode v2.0 + SWE-Atlas-QnA + Terminal-Bench v4 等权）。分数归属该具名 agent/harness × 模型配置；indexScore 按百分比存储（原始分数 × 100）。",
+      "en": "Coding Agent Index v2.1 (FrontierCode v2.0 + SWE-Atlas-QnA + Terminal-Bench v4 equal weight). Score belongs to this named agent/harness × model configuration; indexScore stored as percent (raw fraction × 100)."
     },
     {
       "zh": "Terminal-Bench 4.1 官方榜记录；分数属于对应的 harness × 模型 × 推理强度配置。",
       "en": "Official Terminal-Bench 4.1 leaderboard row; score belongs to this harness × model × effort configuration."
     },
     {
-      "zh": "FrontierCS 2 官方榜配置；分数为主榜核心指标 FCI。该记录对应具体的模型 × Agent 框架配置。",
-      "en": "Official FrontierCS 2 leaderboard configuration; score is FCI, the site's stated main leaderboard number. The row is specific to this model × agent harness configuration."
+      "zh": "FrontierCS 2 官方榜单配置；分数为官网主榜指标 FCI。该行仅对应此模型 × agent harness 配置。",
+      "en": "Official FrontierCS 2 leaderboard configuration; score is FCI, the site’s stated main leaderboard number. The row is specific to this model × agent harness configuration."
     }
   ]
 }

@@ -1012,6 +1012,7 @@ const EFFORT: Record<string, [string, string]> = {
   high: ["High", "高"],
   xhigh: ["xhigh", "超高"],
   max: ["Max", "最高"],
+  persistent: ["Persistent", "持久"],
   thinking: ["Thinking", "思考"],
 };
 /** Reasoning-effort level in the reader's language; unknown levels stay as published. */

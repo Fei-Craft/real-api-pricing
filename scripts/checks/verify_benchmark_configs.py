@@ -101,34 +101,56 @@ assert not any(c["board"] == "open_design_arena" for c in configs)
 assert indexed["deepseek_v41_flash_offpeak::deepseek-v4.1-flash"]["real_usd_per_mtok"] == 0.00966
 assert indexed["deepseek_v41_flash_peak::deepseek-v4.1-flash"]["real_usd_per_mtok"] == 0.01932
 # DeepSeek V4.1 Flash 1214 (2026-12-14) is a dated build of the same served model;
-# its AA v5.1 and official Terminal-Bench 4.1 rows map to deepseek-v4.1-flash, while older models
-# absent from the AA v5.1 snapshot (such as GPT-6 Astra) stay unscored on AA v5.1.
-assert indexed["opencode_go::deepseek-v4.1-flash"]["aa_intelligence_index__score"] == 37.6697
+# its AA v5.1.1 and official Terminal-Bench 4.1 rows map to deepseek-v4.1-flash, while older models
+# absent from the AA v5.1.1 snapshot (such as GPT-6 Astra or rotated-out Claude 5.5) stay unscored on AA v5.1.1.
+assert indexed["opencode_go::deepseek-v4.1-flash"]["aa_intelligence_index__score"] == 39.565
 assert indexed["opencode_go::deepseek-v4.1-flash"]["terminal_bench_4__score"] == 56.97
 assert indexed["opencode_go::deepseek-v4.1-flash"]["terminal_bench_4__score_is_self_reported"] is False
 assert indexed["chatgpt_plus::gpt-6-astra"]["aa_intelligence_index__score"] is None
-assert indexed["claude_pro::claude-opus-5.5"]["aa_intelligence_index__score"] == 55.1326
-assert indexed["claude_pro::claude-opus-5.5"]["aa_intelligence_index__configuration_count"] == 5
-assert indexed["stepfun_plus_cn_offpeak::step-5"]["aa_intelligence_index__score"] == 36.4501
-assert indexed["stepfun_plus_cn_offpeak::step-5"]["aa_terminal_bench_4__score"] == 44.4444
-assert indexed["google_ai_ultra_5x_us::gemini-4-helium"]["aa_intelligence_index__score"] == 54.7611
+assert indexed["claude_pro::claude-opus-5.5"]["aa_intelligence_index__score"] is None
+assert indexed["claude_pro::claude-opus-5.5"]["aa_coding_agent_index__score"] == 58.1586
+assert indexed["stepfun_plus_cn_offpeak::step-5"]["aa_intelligence_index__score"] == 36.5511
+assert indexed["stepfun_plus_cn_offpeak::step-5"]["aa_terminal_bench_4__score"] == 45.4545
+assert indexed["google_ai_ultra_5x_us::gemini-4-helium"]["aa_intelligence_index__score"] == 55.3116
 assert indexed["google_ai_ultra_5x_us::gemini-4-helium"]["terminal_bench_4__score"] == 60.61
+assert indexed["google_ai_ultra_5x_us::gemini-4-helium"]["frontier_cs_2__score"] == 55.3
+# GPT-6.3 Astra (adopted 2026-12-27): Plus full-window measurement, strict 10x/20x Pro tiers, metered API, and 9 live boards.
+assert indexed["chatgpt_plus::gpt-6.3-astra"]["monthly_yi"] == 6.31
+assert indexed["chatgpt_pro_10x::gpt-6.3-astra"]["monthly_yi"] == 63.13
+assert indexed["chatgpt_pro_20x::gpt-6.3-astra"]["monthly_yi"] == 126.27
+assert indexed["openai_astra63_api::gpt-6.3-astra"]["real_usd_per_mtok"] == 0.788
+assert indexed["chatgpt_plus::gpt-6.3-astra"]["aa_intelligence_index__score"] == 61.4583
+assert indexed["chatgpt_plus::gpt-6.3-astra"]["aa_intelligence_index__configuration_count"] == 6
+assert any(
+    c["board"] == "aa_intelligence_index"
+    and c["model"] == "gpt-6.3-astra"
+    and c["reasoning_effort"] == "persistent"
+    for c in configs
+)
+assert indexed["chatgpt_plus::gpt-6.3-astra"]["aa_omniscience__score"] == 44.9
+assert indexed["chatgpt_plus::gpt-6.3-astra"]["terminal_bench_4__score"] == 68.18
+assert indexed["chatgpt_plus::gpt-6.3-astra"]["aa_terminal_bench_4__score"] == 66.6667
+assert indexed["chatgpt_plus::gpt-6.3-astra"]["aa_frontiercode_2__score"] == 48.362
+assert indexed["chatgpt_plus::gpt-6.3-astra"]["frontier_cs_2__score"] == 68.1
+assert indexed["chatgpt_plus::gpt-6.3-astra"]["arena_code__score"] == 1938
+assert indexed["chatgpt_plus::gpt-6.3-astra"]["arena_agent_mode__score"] == 1395
+assert indexed["chatgpt_plus::gpt-6.3-astra"]["aa_coding_agent_index__score"] == 55.2876
 # AA-Omniscience v1.1 (Net Score, -100..100) and FrontierCS 2 (FCI, agent board).
 omni = [c for c in configs if c["board"] == "aa_omniscience"]
-assert len(omni) == 82 and any(c["score"] < 0 for c in omni)
-assert indexed["claude_pro::claude-opus-5.5"]["aa_omniscience__score"] > 0
+assert len(omni) == 78 and any(c["score"] < 0 for c in omni)
+assert indexed["anthropic_fable52_api::claude-fable-5.2"]["aa_omniscience__score"] > 0
 fcs2 = [c for c in configs if c["board"] == "frontier_cs_2"]
-assert len(fcs2) == 30 and all(c["agent_harness"] for c in fcs2)
-# Upstream omits COST for MiniMax M4 and Step 5 in the Dec 19, 2026 FrontierCS 2 snapshot.
+assert len(fcs2) == 31 and all(c["agent_harness"] for c in fcs2)
+# Upstream omits COST for MiniMax M4 and Step 5 in the Dec 20, 2026 FrontierCS 2 snapshot.
 assert all(
     c["mean_cost_usd_per_task"] is not None
     or c["model"] in {"minimax-m4", "step-5"}
     for c in fcs2
 )
-assert indexed["openai_astra62_api::gpt-6.2-astra"]["frontier_cs_2__score"] == 64.2
+assert indexed["openai_astra62_api::gpt-6.2-astra"]["frontier_cs_2__score"] == 64.7
 # FrontierCode 2.0 (AA, Stirrup harness).
 aa_fc2 = [c for c in configs if c["board"] == "aa_frontiercode_2"]
-assert len(aa_fc2) == 82 and all(c["agent_harness"] == "Artificial Analysis (Stirrup)" for c in aa_fc2)
+assert len(aa_fc2) == 78 and all(c["agent_harness"] == "Artificial Analysis (Stirrup)" for c in aa_fc2)
 assert indexed["anthropic_fable52_api::claude-fable-5.2"]["aa_frontiercode_2__score"] == 49.1276
 assert indexed["opencode_go::minimax-m4"]["aa_frontiercode_2__score"] == 32.9196
 assert indexed["opencode_go::glm-5.4"]["aa_frontiercode_2__score"] == 28.2369
