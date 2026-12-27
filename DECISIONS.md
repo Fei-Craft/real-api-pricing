@@ -3,6 +3,12 @@
 本地 `AGENTS.md`（不入库）只放 Agent 工作流程；口径与规则见 [`CONVENTIONS.md`](CONVENTIONS.md)；本文件记录每条采用值的取舍（旧值 → 新值 → 依据 → 未采来源）。
 最权威的表述仍在 `scripts/build_adopted.py` 的 `decision_note` 和 `data/research/` 证据文件里；本文件是按时间的索引摘要。改数只能改 `build_adopted.py`，改完在这里同步记一笔。
 
+## 2026-12-24 · Command Code GOAT 实测 70 credits = $100 用量（$100 档 0.7 credits/$），解除 $70 美元封顶
+
+- **实测（`goat-credit-ratio-round1-2026-12-24.json`）**：GOAT `deepseek-v4.1-flash`（$100 档）单请求 43 prompt + 16 completion（13 reasoning）、0 cached、04:01 UTC 闲时，列表价 $0.00001605（43×$0.15/1M + 16×$0.60/1M）；`/api/usage/provider-limits` 的 credit 计数（five_hour / weekly / credits 三窗口同步）增加 **0.000011235** → **0.70000 credits/$**。70 credits 月池 = $100 用量，与官方 docs「14 credits … worth up to $20 of usage on a $100 model」及上游 #1227 的 0.727=1/1.375 口径一致。
+- **改 4 条 $100 档 GOAT 采用行（不再 min($70, allowance)，effective=allowance）**：`deepseek-v4.1-flash` 72.464 → **103.52 亿/月**；`glm-5.3-flash` 19.802 → **28.289 亿/月**；`ling-3.1-flash` 9.972 → **14.245 亿/月**；`ling-3.1-flash-1019` 9.972 → **14.245 亿/月**。≤$70 行数值不变、注记不改。
+- **背景**：#147（2026-10-27）已记录 docs 措辞 $70→up to $100 但未裁定；本实测后 `build_adopted.py` 的 `effective_usage` 由 `min($70, allowance)` 改为 `allowance`，删除 `COMMAND_CODE_GOAT_SHARED_USD`。
+
 ## 2026-12-23 · 新增 Step Plan / MiniMax M Plan × DeepSeek V4.1 Flash
 
 - **新增 Step Plan × `deepseek-v4.1-flash`（5 档 × 闲时/忙时 = 10 行，medium）**：2026-12-23 核对官方 `https://platform.stepfun.com/docs/zh/step-plan/pricing.md` 与 `https://platform.stepfun.com/docs/zh/guides/pricing/details.md`。DeepSeek V4.1 Flash 月度独立上限为总 Credit 的 10%（Plus 160M / Pro 800M / Max 2,000M / Mini 老客 40M / Max 老客 4,000M Credit），与 Step 模型共用余额但该模型上限独立；开放平台闲时 cached/input/output ¥0.02/¥1/¥4、忙时 2×，全部 Credit 套餐峰谷 2×/1× 无老客豁免。按标准负载混合价 ¥0.0644/¥0.1288 折算得 Plus 24.845/12.422 亿、Pro 124.224/62.112 亿、Max 310.559/155.28 亿、Mini 老客 6.211/3.106 亿、Max 老客 621.118/310.559 亿（闲时/忙时）。数据日期 2026-12-23 official。证据：`data/research/deepseek-v41-flash-minimax-m-plan-step-plan-2026-12-24.json`。
