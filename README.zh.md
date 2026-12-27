@@ -79,7 +79,7 @@ Coding Agent Index v2.1（快照 2026-12-27）。每个分数对应一组测过�
 
 ![Code Arena](charts/zh/pareto/帕累托_CodeArena榜.svg)
 
-取 WebDev Overall 的 Arena Score（快照 2026-12-24），衡量的是做网页应用，不代表通用编程能力。
+取 WebDev Overall 的 Arena Score（快照 2026-12-23），衡量的是做网页应用，不代表通用编程能力。
 
 ### Agent Arena
 
@@ -87,7 +87,7 @@ Coding Agent Index v2.1（快照 2026-12-27）。每个分数对应一组测过�
 
 ![Agent Arena](charts/zh/pareto/帕累托_AgentArena榜.svg)
 
-Agent Arena Overall（快照 2026-12-24）。自 2026-11-18 起官方改用 Agent Arena Index，与旧版 Net Improvement % 不可直接比较。
+Agent Arena Overall（快照 2026-12-23）。自 2026-11-18 起官方改用 Agent Arena Index，与旧版 Net Improvement % 不可直接比较。
 
 ### Terminal-Bench 4.1
 

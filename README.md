@@ -87,7 +87,7 @@ Coding Agent Index v2.1 (snapshot 2026-12-27). Each score belongs to a tested ha
 
 ![Code Arena](charts/en/pareto/pareto-code-arena.svg)
 
-The WebDev Overall Arena Score (snapshot 2026-12-24). It measures web-app building, not general coding ability.
+The WebDev Overall Arena Score (snapshot 2026-12-23). It measures web-app building, not general coding ability.
 
 ### Agent Arena
 
@@ -95,7 +95,7 @@ The WebDev Overall Arena Score (snapshot 2026-12-24). It measures web-app buildi
 
 ![Agent Arena](charts/en/pareto/pareto-agent-arena.svg)
 
-Agent Arena Overall (snapshot 2026-12-24). Uses the Agent Arena Index adopted on 2026-11-18 (not comparable with the retired Net Improvement % scale).
+Agent Arena Overall (snapshot 2026-12-23). Uses the Agent Arena Index adopted on 2026-11-18 (not comparable with the retired Net Improvement % scale).
 
 ### Terminal-Bench 4.1
 

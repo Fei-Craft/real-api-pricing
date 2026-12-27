@@ -135,6 +135,18 @@ assert indexed["chatgpt_plus::gpt-6.3-astra"]["frontier_cs_2__score"] == 68.1
 assert indexed["chatgpt_plus::gpt-6.3-astra"]["arena_code__score"] == 1938
 assert indexed["chatgpt_plus::gpt-6.3-astra"]["arena_agent_mode__score"] == 1395
 assert indexed["chatgpt_plus::gpt-6.3-astra"]["aa_coding_agent_index__score"] == 55.2876
+# Normalized per-task costs are preserved on AA Intelligence, AA Coding Agent, and official Terminal-Bench 4.1.
+assert indexed["chatgpt_plus::gpt-6.3-astra"]["aa_intelligence_index__mean_cost_usd_per_task"] == 8.7051
+assert indexed["chatgpt_plus::gpt-6.3-astra"]["aa_coding_agent_index__mean_cost_usd_per_task"] == 6.1972
+assert indexed["chatgpt_plus::gpt-6.3-astra"]["aa_coding_agent_index__median_cost_usd_per_task"] == 5.2222
+tb4_official = [c for c in configs if c["board"] == "terminal_bench_4"]
+assert len(tb4_official) == 76
+for c in tb4_official:
+    sec = c["raw_record"].get("secondary", {})
+    if sec.get("totalCostUsd") is not None and (sec.get("nTrials") or 0) > 0:
+        expected_mean = sec["totalCostUsd"] / sec["nTrials"]
+        assert c["mean_cost_usd_per_task"] is not None
+        assert abs(c["mean_cost_usd_per_task"] - expected_mean) <= 1e-5, (c["variant"], c["mean_cost_usd_per_task"], expected_mean)
 # AA-Omniscience v1.1 (Net Score, -100..100) and FrontierCS 2 (FCI, agent board).
 omni = [c for c in configs if c["board"] == "aa_omniscience"]
 assert len(omni) == 78 and any(c["score"] < 0 for c in omni)

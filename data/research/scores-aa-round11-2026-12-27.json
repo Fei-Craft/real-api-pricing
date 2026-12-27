@@ -64,7 +64,9 @@
         "isReasoning": true,
         "deprecated": false,
         "modelCreatorName": "Anthropic",
-        "reasoningEffort": "max"
+        "reasoningEffort": "max",
+        "costPerTaskUsd": 32.6707,
+        "meanCostUsdPerTask": 32.6707
       },
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "checkedAt": "2026-12-27"
@@ -85,7 +87,9 @@
         "isReasoning": true,
         "deprecated": false,
         "modelCreatorName": "OpenAI",
-        "reasoningEffort": "max"
+        "reasoningEffort": "max",
+        "costPerTaskUsd": 8.7051,
+        "meanCostUsdPerTask": 8.7051
       },
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "checkedAt": "2026-12-27"
@@ -106,7 +110,9 @@
         "isReasoning": true,
         "deprecated": false,
         "modelCreatorName": "OpenAI",
-        "reasoningEffort": "persistent"
+        "reasoningEffort": "persistent",
+        "costPerTaskUsd": 30.5284,
+        "meanCostUsdPerTask": 30.5284
       },
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "checkedAt": "2026-12-27"
@@ -127,7 +133,9 @@
         "isReasoning": true,
         "deprecated": false,
         "modelCreatorName": "Google",
-        "reasoningEffort": "xhigh"
+        "reasoningEffort": "xhigh",
+        "costPerTaskUsd": 7.5441,
+        "meanCostUsdPerTask": 7.5441
       },
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "checkedAt": "2026-12-27"
@@ -148,7 +156,9 @@
         "isReasoning": true,
         "deprecated": false,
         "modelCreatorName": "Anthropic",
-        "reasoningEffort": "xhigh"
+        "reasoningEffort": "xhigh",
+        "costPerTaskUsd": 18.2228,
+        "meanCostUsdPerTask": 18.2228
       },
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "checkedAt": "2026-12-27"
@@ -169,7 +179,9 @@
         "isReasoning": true,
         "deprecated": false,
         "modelCreatorName": "OpenAI",
-        "reasoningEffort": "xhigh"
+        "reasoningEffort": "xhigh",
+        "costPerTaskUsd": 3.3755,
+        "meanCostUsdPerTask": 3.3755
       },
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "checkedAt": "2026-12-27"
@@ -190,7 +202,9 @@
         "isReasoning": true,
         "deprecated": false,
         "modelCreatorName": "Anthropic",
-        "reasoningEffort": "high"
+        "reasoningEffort": "high",
+        "costPerTaskUsd": 11.0031,
+        "meanCostUsdPerTask": 11.0031
       },
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "checkedAt": "2026-12-27"
@@ -211,7 +225,9 @@
         "isReasoning": true,
         "deprecated": false,
         "modelCreatorName": "OpenAI",
-        "reasoningEffort": "high"
+        "reasoningEffort": "high",
+        "costPerTaskUsd": 2.3934,
+        "meanCostUsdPerTask": 2.3934
       },
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "checkedAt": "2026-12-27"
@@ -232,7 +248,9 @@
         "isReasoning": true,
         "deprecated": false,
         "modelCreatorName": "Google",
-        "reasoningEffort": "high"
+        "reasoningEffort": "high",
+        "costPerTaskUsd": 4.3637,
+        "meanCostUsdPerTask": 4.3637
       },
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "checkedAt": "2026-12-27"
@@ -253,7 +271,9 @@
         "isReasoning": true,
         "deprecated": false,
         "modelCreatorName": "Google",
-        "reasoningEffort": "high"
+        "reasoningEffort": "high",
+        "costPerTaskUsd": 8.7461,
+        "meanCostUsdPerTask": 8.7461
       },
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "checkedAt": "2026-12-27"
@@ -274,7 +294,9 @@
         "isReasoning": true,
         "deprecated": false,
         "modelCreatorName": "Google",
-        "reasoningEffort": "xhigh"
+        "reasoningEffort": "xhigh",
+        "costPerTaskUsd": 3.7984,
+        "meanCostUsdPerTask": 3.7984
       },
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "checkedAt": "2026-12-27"
@@ -295,7 +317,9 @@
         "isReasoning": true,
         "deprecated": false,
         "modelCreatorName": "OpenAI",
-        "reasoningEffort": "max"
+        "reasoningEffort": "max",
+        "costPerTaskUsd": 1.1421,
+        "meanCostUsdPerTask": 1.1421
       },
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "checkedAt": "2026-12-27"
@@ -316,7 +340,9 @@
         "isReasoning": true,
         "deprecated": false,
         "modelCreatorName": "OpenAI",
-        "reasoningEffort": "medium"
+        "reasoningEffort": "medium",
+        "costPerTaskUsd": 1.2046,
+        "meanCostUsdPerTask": 1.2046
       },
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "checkedAt": "2026-12-27"
@@ -337,7 +363,9 @@
         "isReasoning": true,
         "deprecated": false,
         "modelCreatorName": "Anthropic",
-        "reasoningEffort": "medium"
+        "reasoningEffort": "medium",
+        "costPerTaskUsd": 4.575,
+        "meanCostUsdPerTask": 4.575
       },
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "checkedAt": "2026-12-27"
@@ -358,7 +386,9 @@
         "isReasoning": true,
         "deprecated": false,
         "modelCreatorName": "Google",
-        "reasoningEffort": "medium"
+        "reasoningEffort": "medium",
+        "costPerTaskUsd": 7.4462,
+        "meanCostUsdPerTask": 7.4462
       },
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "checkedAt": "2026-12-27"
@@ -379,7 +409,9 @@
         "isReasoning": true,
         "deprecated": false,
         "modelCreatorName": "OpenAI",
-        "reasoningEffort": "xhigh"
+        "reasoningEffort": "xhigh",
+        "costPerTaskUsd": 0.7326,
+        "meanCostUsdPerTask": 0.7326
       },
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "checkedAt": "2026-12-27"
@@ -400,7 +432,9 @@
         "isReasoning": true,
         "deprecated": false,
         "modelCreatorName": "OpenAI",
-        "reasoningEffort": "high"
+        "reasoningEffort": "high",
+        "costPerTaskUsd": 0.6483,
+        "meanCostUsdPerTask": 0.6483
       },
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "checkedAt": "2026-12-27"
@@ -421,7 +455,9 @@
         "isReasoning": true,
         "deprecated": false,
         "modelCreatorName": "Google",
-        "reasoningEffort": "xhigh"
+        "reasoningEffort": "xhigh",
+        "costPerTaskUsd": 3.7409,
+        "meanCostUsdPerTask": 3.7409
       },
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "checkedAt": "2026-12-27"
@@ -442,7 +478,9 @@
         "isReasoning": true,
         "deprecated": false,
         "modelCreatorName": "Anthropic",
-        "reasoningEffort": "low"
+        "reasoningEffort": "low",
+        "costPerTaskUsd": 3.7401,
+        "meanCostUsdPerTask": 3.7401
       },
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "checkedAt": "2026-12-27"
@@ -463,7 +501,9 @@
         "isReasoning": true,
         "deprecated": false,
         "modelCreatorName": "Google",
-        "reasoningEffort": "medium"
+        "reasoningEffort": "medium",
+        "costPerTaskUsd": 2.1793,
+        "meanCostUsdPerTask": 2.1793
       },
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "checkedAt": "2026-12-27"
@@ -484,7 +524,9 @@
         "isReasoning": true,
         "deprecated": false,
         "modelCreatorName": "Google",
-        "reasoningEffort": "low"
+        "reasoningEffort": "low",
+        "costPerTaskUsd": 8.0504,
+        "meanCostUsdPerTask": 8.0504
       },
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "checkedAt": "2026-12-27"
@@ -505,7 +547,9 @@
         "isReasoning": true,
         "deprecated": false,
         "modelCreatorName": "Google",
-        "reasoningEffort": "high"
+        "reasoningEffort": "high",
+        "costPerTaskUsd": 2.2512,
+        "meanCostUsdPerTask": 2.2512
       },
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "checkedAt": "2026-12-27"
@@ -526,7 +570,9 @@
         "isReasoning": true,
         "deprecated": false,
         "modelCreatorName": "OpenAI",
-        "reasoningEffort": "medium"
+        "reasoningEffort": "medium",
+        "costPerTaskUsd": 0.4736,
+        "meanCostUsdPerTask": 0.4736
       },
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "checkedAt": "2026-12-27"
@@ -547,7 +593,9 @@
         "isReasoning": true,
         "deprecated": false,
         "modelCreatorName": "Google",
-        "reasoningEffort": "high"
+        "reasoningEffort": "high",
+        "costPerTaskUsd": 2.1888,
+        "meanCostUsdPerTask": 2.1888
       },
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "checkedAt": "2026-12-27"
@@ -568,7 +616,9 @@
         "isReasoning": true,
         "deprecated": false,
         "modelCreatorName": "MiniMax",
-        "reasoningEffort": "max"
+        "reasoningEffort": "max",
+        "costPerTaskUsd": 1.7982,
+        "meanCostUsdPerTask": 1.7982
       },
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "checkedAt": "2026-12-27"
@@ -589,7 +639,9 @@
         "isReasoning": true,
         "deprecated": false,
         "modelCreatorName": "Kimi",
-        "reasoningEffort": "max"
+        "reasoningEffort": "max",
+        "costPerTaskUsd": 4.5529,
+        "meanCostUsdPerTask": 4.5529
       },
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "checkedAt": "2026-12-27"
@@ -610,7 +662,9 @@
         "isReasoning": true,
         "deprecated": false,
         "modelCreatorName": "Meta",
-        "reasoningEffort": "max"
+        "reasoningEffort": "max",
+        "costPerTaskUsd": 8.3186,
+        "meanCostUsdPerTask": 8.3186
       },
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "checkedAt": "2026-12-27"
@@ -631,7 +685,9 @@
         "isReasoning": true,
         "deprecated": false,
         "modelCreatorName": "Google",
-        "reasoningEffort": "medium"
+        "reasoningEffort": "medium",
+        "costPerTaskUsd": 0.909,
+        "meanCostUsdPerTask": 0.909
       },
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "checkedAt": "2026-12-27"
@@ -652,7 +708,9 @@
         "isReasoning": true,
         "deprecated": false,
         "modelCreatorName": "DeepSeek",
-        "reasoningEffort": "max"
+        "reasoningEffort": "max",
+        "costPerTaskUsd": 1.1724,
+        "meanCostUsdPerTask": 1.1724
       },
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "checkedAt": "2026-12-27"
@@ -673,7 +731,9 @@
         "isReasoning": true,
         "deprecated": false,
         "modelCreatorName": "Alibaba",
-        "reasoningEffort": null
+        "reasoningEffort": null,
+        "costPerTaskUsd": 3.6498,
+        "meanCostUsdPerTask": 3.6498
       },
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "checkedAt": "2026-12-27"
@@ -694,7 +754,9 @@
         "isReasoning": true,
         "deprecated": false,
         "modelCreatorName": "Google",
-        "reasoningEffort": "low"
+        "reasoningEffort": "low",
+        "costPerTaskUsd": 1.0164,
+        "meanCostUsdPerTask": 1.0164
       },
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "checkedAt": "2026-12-27"
@@ -715,7 +777,9 @@
         "isReasoning": true,
         "deprecated": false,
         "modelCreatorName": "OpenAI",
-        "reasoningEffort": "low"
+        "reasoningEffort": "low",
+        "costPerTaskUsd": 0.4077,
+        "meanCostUsdPerTask": 0.4077
       },
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "checkedAt": "2026-12-27"
@@ -736,7 +800,9 @@
         "isReasoning": true,
         "deprecated": false,
         "modelCreatorName": "MiniMax",
-        "reasoningEffort": "low"
+        "reasoningEffort": "low",
+        "costPerTaskUsd": 1.1947,
+        "meanCostUsdPerTask": 1.1947
       },
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "checkedAt": "2026-12-27"
@@ -757,7 +823,9 @@
         "isReasoning": true,
         "deprecated": false,
         "modelCreatorName": "DeepSeek",
-        "reasoningEffort": "high"
+        "reasoningEffort": "high",
+        "costPerTaskUsd": 1.1385,
+        "meanCostUsdPerTask": 1.1385
       },
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "checkedAt": "2026-12-27"
@@ -778,7 +846,9 @@
         "isReasoning": true,
         "deprecated": false,
         "modelCreatorName": "Z.ai",
-        "reasoningEffort": "max"
+        "reasoningEffort": "max",
+        "costPerTaskUsd": 6.5734,
+        "meanCostUsdPerTask": 6.5734
       },
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "checkedAt": "2026-12-27"
@@ -799,7 +869,9 @@
         "isReasoning": true,
         "deprecated": false,
         "modelCreatorName": "Meta",
-        "reasoningEffort": "high"
+        "reasoningEffort": "high",
+        "costPerTaskUsd": 5.6366,
+        "meanCostUsdPerTask": 5.6366
       },
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "checkedAt": "2026-12-27"
@@ -820,7 +892,9 @@
         "isReasoning": true,
         "deprecated": false,
         "modelCreatorName": "StepFun",
-        "reasoningEffort": null
+        "reasoningEffort": null,
+        "costPerTaskUsd": 1.897,
+        "meanCostUsdPerTask": 1.897
       },
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "checkedAt": "2026-12-27"
@@ -841,7 +915,9 @@
         "isReasoning": true,
         "deprecated": false,
         "modelCreatorName": "Google",
-        "reasoningEffort": "medium"
+        "reasoningEffort": "medium",
+        "costPerTaskUsd": 0.9497,
+        "meanCostUsdPerTask": 0.9497
       },
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "checkedAt": "2026-12-27"
@@ -862,7 +938,9 @@
         "isReasoning": true,
         "deprecated": false,
         "modelCreatorName": "OpenAI",
-        "reasoningEffort": "low"
+        "reasoningEffort": "low",
+        "costPerTaskUsd": 0.2201,
+        "meanCostUsdPerTask": 0.2201
       },
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "checkedAt": "2026-12-27"
@@ -883,7 +961,9 @@
         "isReasoning": true,
         "deprecated": false,
         "modelCreatorName": "Amazon",
-        "reasoningEffort": null
+        "reasoningEffort": null,
+        "costPerTaskUsd": 2.1539,
+        "meanCostUsdPerTask": 2.1539
       },
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "checkedAt": "2026-12-27"
@@ -904,7 +984,9 @@
         "isReasoning": true,
         "deprecated": false,
         "modelCreatorName": "SpaceXAI",
-        "reasoningEffort": "xhigh"
+        "reasoningEffort": "xhigh",
+        "costPerTaskUsd": 16.0742,
+        "meanCostUsdPerTask": 16.0742
       },
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "checkedAt": "2026-12-27"
@@ -925,7 +1007,9 @@
         "isReasoning": true,
         "deprecated": false,
         "modelCreatorName": "Anthropic",
-        "reasoningEffort": "max"
+        "reasoningEffort": "max",
+        "costPerTaskUsd": 2.2751,
+        "meanCostUsdPerTask": 2.2751
       },
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "checkedAt": "2026-12-27"
@@ -946,7 +1030,9 @@
         "isReasoning": true,
         "deprecated": false,
         "modelCreatorName": "SpaceXAI",
-        "reasoningEffort": "high"
+        "reasoningEffort": "high",
+        "costPerTaskUsd": 13.1321,
+        "meanCostUsdPerTask": 13.1321
       },
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "checkedAt": "2026-12-27"
@@ -967,7 +1053,9 @@
         "isReasoning": true,
         "deprecated": false,
         "modelCreatorName": "Tencent",
-        "reasoningEffort": null
+        "reasoningEffort": null,
+        "costPerTaskUsd": 1.1883,
+        "meanCostUsdPerTask": 1.1883
       },
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "checkedAt": "2026-12-27"
@@ -988,7 +1076,9 @@
         "isReasoning": true,
         "deprecated": false,
         "modelCreatorName": "Anthropic",
-        "reasoningEffort": "xhigh"
+        "reasoningEffort": "xhigh",
+        "costPerTaskUsd": 1.3289,
+        "meanCostUsdPerTask": 1.3289
       },
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "checkedAt": "2026-12-27"
@@ -1009,7 +1099,9 @@
         "isReasoning": true,
         "deprecated": false,
         "modelCreatorName": "SpaceXAI",
-        "reasoningEffort": "low"
+        "reasoningEffort": "low",
+        "costPerTaskUsd": 4.3779,
+        "meanCostUsdPerTask": 4.3779
       },
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "checkedAt": "2026-12-27"
@@ -1030,7 +1122,9 @@
         "isReasoning": true,
         "deprecated": false,
         "modelCreatorName": "Thinking Machines",
-        "reasoningEffort": null
+        "reasoningEffort": null,
+        "costPerTaskUsd": 1.3906,
+        "meanCostUsdPerTask": 1.3906
       },
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "checkedAt": "2026-12-27"
@@ -1051,7 +1145,9 @@
         "isReasoning": true,
         "deprecated": false,
         "modelCreatorName": "Xiaomi",
-        "reasoningEffort": null
+        "reasoningEffort": null,
+        "costPerTaskUsd": 0.3224,
+        "meanCostUsdPerTask": 0.3224
       },
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "checkedAt": "2026-12-27"
@@ -1072,7 +1168,9 @@
         "isReasoning": true,
         "deprecated": false,
         "modelCreatorName": "Z.ai",
-        "reasoningEffort": "low"
+        "reasoningEffort": "low",
+        "costPerTaskUsd": 3.4286,
+        "meanCostUsdPerTask": 3.4286
       },
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "checkedAt": "2026-12-27"
@@ -1093,7 +1191,9 @@
         "isReasoning": true,
         "deprecated": false,
         "modelCreatorName": "Anthropic",
-        "reasoningEffort": "high"
+        "reasoningEffort": "high",
+        "costPerTaskUsd": 0.8365,
+        "meanCostUsdPerTask": 0.8365
       },
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "checkedAt": "2026-12-27"
@@ -1114,7 +1214,9 @@
         "isReasoning": true,
         "deprecated": false,
         "modelCreatorName": "Z.ai",
-        "reasoningEffort": "max"
+        "reasoningEffort": "max",
+        "costPerTaskUsd": 0.8081,
+        "meanCostUsdPerTask": 0.8081
       },
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "checkedAt": "2026-12-27"
@@ -1135,7 +1237,9 @@
         "isReasoning": true,
         "deprecated": false,
         "modelCreatorName": "Google",
-        "reasoningEffort": "low"
+        "reasoningEffort": "low",
+        "costPerTaskUsd": 0.2093,
+        "meanCostUsdPerTask": 0.2093
       },
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "checkedAt": "2026-12-27"
@@ -1156,7 +1260,9 @@
         "isReasoning": true,
         "deprecated": false,
         "modelCreatorName": "OpenAI",
-        "reasoningEffort": "max"
+        "reasoningEffort": "max",
+        "costPerTaskUsd": 0.274,
+        "meanCostUsdPerTask": 0.274
       },
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "checkedAt": "2026-12-27"
@@ -1177,7 +1283,9 @@
         "isReasoning": true,
         "deprecated": false,
         "modelCreatorName": "Tencent",
-        "reasoningEffort": null
+        "reasoningEffort": null,
+        "costPerTaskUsd": 0.0675,
+        "meanCostUsdPerTask": 0.0675
       },
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "checkedAt": "2026-12-27"
@@ -1198,7 +1306,9 @@
         "isReasoning": true,
         "deprecated": false,
         "modelCreatorName": "Anthropic",
-        "reasoningEffort": "medium"
+        "reasoningEffort": "medium",
+        "costPerTaskUsd": 0.4626,
+        "meanCostUsdPerTask": 0.4626
       },
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "checkedAt": "2026-12-27"
@@ -1219,7 +1329,9 @@
         "isReasoning": true,
         "deprecated": false,
         "modelCreatorName": "Google",
-        "reasoningEffort": "low"
+        "reasoningEffort": "low",
+        "costPerTaskUsd": 0.4105,
+        "meanCostUsdPerTask": 0.4105
       },
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "checkedAt": "2026-12-27"
@@ -1240,7 +1352,9 @@
         "isReasoning": true,
         "deprecated": false,
         "modelCreatorName": "Google",
-        "reasoningEffort": "minimal"
+        "reasoningEffort": "minimal",
+        "costPerTaskUsd": 0.1499,
+        "meanCostUsdPerTask": 0.1499
       },
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "checkedAt": "2026-12-27"
@@ -1261,7 +1375,9 @@
         "isReasoning": true,
         "deprecated": false,
         "modelCreatorName": "OpenAI",
-        "reasoningEffort": "xhigh"
+        "reasoningEffort": "xhigh",
+        "costPerTaskUsd": 0.16,
+        "meanCostUsdPerTask": 0.16
       },
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "checkedAt": "2026-12-27"
@@ -1282,7 +1398,9 @@
         "isReasoning": true,
         "deprecated": false,
         "modelCreatorName": "OpenAI",
-        "reasoningEffort": "high"
+        "reasoningEffort": "high",
+        "costPerTaskUsd": 0.1059,
+        "meanCostUsdPerTask": 0.1059
       },
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "checkedAt": "2026-12-27"
@@ -1303,7 +1421,9 @@
         "isReasoning": true,
         "deprecated": false,
         "modelCreatorName": "Anthropic",
-        "reasoningEffort": "low"
+        "reasoningEffort": "low",
+        "costPerTaskUsd": 0.1844,
+        "meanCostUsdPerTask": 0.1844
       },
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "checkedAt": "2026-12-27"
@@ -1324,7 +1444,9 @@
         "isReasoning": true,
         "deprecated": false,
         "modelCreatorName": "OpenAI",
-        "reasoningEffort": "medium"
+        "reasoningEffort": "medium",
+        "costPerTaskUsd": 0.0524,
+        "meanCostUsdPerTask": 0.0524
       },
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "checkedAt": "2026-12-27"
@@ -1345,7 +1467,9 @@
         "isReasoning": false,
         "deprecated": false,
         "modelCreatorName": "OpenAI",
-        "reasoningEffort": "non-reasoning"
+        "reasoningEffort": "non-reasoning",
+        "costPerTaskUsd": 0.1577,
+        "meanCostUsdPerTask": 0.1577
       },
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "checkedAt": "2026-12-27"
@@ -1366,7 +1490,9 @@
         "isReasoning": true,
         "deprecated": false,
         "modelCreatorName": "OpenAI",
-        "reasoningEffort": "low"
+        "reasoningEffort": "low",
+        "costPerTaskUsd": 0.0048,
+        "meanCostUsdPerTask": 0.0048
       },
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "checkedAt": "2026-12-27"
@@ -6530,15 +6656,15 @@
         "displayModel": "Gemini 4 Neon (Xhigh)",
         "isUnavailable": false,
         "variantOf": null,
-        "frontierCodeV2": null,
-        "terminalBenchV4": null,
-        "sweAtlasQnA": null,
-        "meanCostUsdPerTask": null,
-        "medianCostPerTaskUsd": null,
-        "agentWallTimeSec": null,
-        "meanSteps": null,
-        "meanTotalTokens": null,
-        "cacheHitRate": null,
+        "frontierCodeV2": 43.0252,
+        "terminalBenchV4": 65.6566,
+        "sweAtlasQnA": 67.7419,
+        "meanCostUsdPerTask": 9.959,
+        "medianCostPerTaskUsd": 7.7624,
+        "agentWallTimeSec": 1828.7585,
+        "meanSteps": 177.2158,
+        "meanTotalTokens": 13871537.3573,
+        "cacheHitRate": 0.9527,
         "hostConfigId": "f547ba043e9627fd184c2e7e5fb35998",
         "versions": {
           "frontiercode-v2.0": {
@@ -6591,15 +6717,15 @@
         "displayModel": "Claude Fable 5.2 (Xhigh, Default Fallback)",
         "isUnavailable": false,
         "variantOf": null,
-        "frontierCodeV2": null,
-        "terminalBenchV4": null,
-        "sweAtlasQnA": null,
-        "meanCostUsdPerTask": null,
-        "medianCostPerTaskUsd": null,
-        "agentWallTimeSec": null,
-        "meanSteps": null,
-        "meanTotalTokens": null,
-        "cacheHitRate": null,
+        "frontierCodeV2": 49.1775,
+        "terminalBenchV4": 64.1414,
+        "sweAtlasQnA": 62.0968,
+        "meanCostUsdPerTask": 15.4693,
+        "medianCostPerTaskUsd": 10.5373,
+        "agentWallTimeSec": 3195.4134,
+        "meanSteps": 94.6521,
+        "meanTotalTokens": 9754403.1098,
+        "cacheHitRate": 0.9431,
         "hostConfigId": "9820ee072540fb8c51becfc2b1f274c8",
         "versions": {
           "frontiercode-v2.0": {
@@ -6652,15 +6778,15 @@
         "displayModel": "Claude Fable 5.2 (High, Default Fallback)",
         "isUnavailable": false,
         "variantOf": null,
-        "frontierCodeV2": null,
-        "terminalBenchV4": null,
-        "sweAtlasQnA": null,
-        "meanCostUsdPerTask": null,
-        "medianCostPerTaskUsd": null,
-        "agentWallTimeSec": null,
-        "meanSteps": null,
-        "meanTotalTokens": null,
-        "cacheHitRate": null,
+        "frontierCodeV2": 48.7378,
+        "terminalBenchV4": 64.1414,
+        "sweAtlasQnA": 61.828,
+        "meanCostUsdPerTask": 7.5068,
+        "medianCostPerTaskUsd": 4.2255,
+        "agentWallTimeSec": 1878.9595,
+        "meanSteps": 54.5703,
+        "meanTotalTokens": 5117806.3658,
+        "cacheHitRate": 0.94,
         "hostConfigId": "37d7db5622db33bcc5c6824d564246e7",
         "versions": {
           "frontiercode-v2.0": {
@@ -6713,15 +6839,15 @@
         "displayModel": "Claude Opus 5.5 (Max, Default Fallback)",
         "isUnavailable": false,
         "variantOf": null,
-        "frontierCodeV2": null,
-        "terminalBenchV4": null,
-        "sweAtlasQnA": null,
-        "meanCostUsdPerTask": null,
-        "medianCostPerTaskUsd": null,
-        "agentWallTimeSec": null,
-        "meanSteps": null,
-        "meanTotalTokens": null,
-        "cacheHitRate": null,
+        "frontierCodeV2": 43.9692,
+        "terminalBenchV4": 64.6465,
+        "sweAtlasQnA": 65.8602,
+        "meanCostUsdPerTask": 12.6132,
+        "medianCostPerTaskUsd": 9.66,
+        "agentWallTimeSec": 3919.2059,
+        "meanSteps": 159.1077,
+        "meanTotalTokens": 15885265.66,
+        "cacheHitRate": 0.9524,
         "hostConfigId": "e594775f1aa1026d8fa9385fa35f68b4",
         "versions": {
           "frontiercode-v2.0": {
@@ -6774,15 +6900,15 @@
         "displayModel": "Claude Sonnet 5.5 (Max, Default Fallback)",
         "isUnavailable": false,
         "variantOf": null,
-        "frontierCodeV2": null,
-        "terminalBenchV4": null,
-        "sweAtlasQnA": null,
-        "meanCostUsdPerTask": null,
-        "medianCostPerTaskUsd": null,
-        "agentWallTimeSec": null,
-        "meanSteps": null,
-        "meanTotalTokens": null,
-        "cacheHitRate": null,
+        "frontierCodeV2": 39.0906,
+        "terminalBenchV4": 65.6566,
+        "sweAtlasQnA": 64.2473,
+        "meanCostUsdPerTask": 11.3986,
+        "medianCostPerTaskUsd": 8.5797,
+        "agentWallTimeSec": 5207.2776,
+        "meanSteps": 249.4072,
+        "meanTotalTokens": 26365824.8076,
+        "cacheHitRate": 0.9518,
         "hostConfigId": "4d278d53a18fbdcb5138d11466ea0b1b",
         "versions": {
           "frontiercode-v2.0": {
@@ -6835,15 +6961,15 @@
         "displayModel": "Claude Fable 5.2 (Max, Default Fallback)",
         "isUnavailable": false,
         "variantOf": null,
-        "frontierCodeV2": null,
-        "terminalBenchV4": null,
-        "sweAtlasQnA": null,
-        "meanCostUsdPerTask": null,
-        "medianCostPerTaskUsd": null,
-        "agentWallTimeSec": null,
-        "meanSteps": null,
-        "meanTotalTokens": null,
-        "cacheHitRate": null,
+        "frontierCodeV2": 43.6035,
+        "terminalBenchV4": 63.1313,
+        "sweAtlasQnA": 60.4839,
+        "meanCostUsdPerTask": 44.2245,
+        "medianCostPerTaskUsd": 39.4675,
+        "agentWallTimeSec": 7767.6023,
+        "meanSteps": 214.4398,
+        "meanTotalTokens": 24031073.6673,
+        "cacheHitRate": 0.9344,
         "hostConfigId": "78442b1eea1f0b696ab08b6d12ec9354",
         "versions": {
           "frontiercode-v2.0": {
@@ -6896,15 +7022,15 @@
         "displayModel": "Gemini 4 Carbon (High)",
         "isUnavailable": false,
         "variantOf": null,
-        "frontierCodeV2": null,
-        "terminalBenchV4": null,
-        "sweAtlasQnA": null,
-        "meanCostUsdPerTask": null,
-        "medianCostPerTaskUsd": null,
-        "agentWallTimeSec": null,
-        "meanSteps": null,
-        "meanTotalTokens": null,
-        "cacheHitRate": null,
+        "frontierCodeV2": 38.0416,
+        "terminalBenchV4": 64.6465,
+        "sweAtlasQnA": 63.7097,
+        "meanCostUsdPerTask": 9.7501,
+        "medianCostPerTaskUsd": 7.3298,
+        "agentWallTimeSec": 2015.4732,
+        "meanSteps": 186.1885,
+        "meanTotalTokens": 15431286.6295,
+        "cacheHitRate": 0.9481,
         "hostConfigId": "7814cb87040ea234c69eca79cd85486d",
         "versions": {
           "frontiercode-v2.0": {
@@ -6957,15 +7083,15 @@
         "displayModel": "GPT-6.3 Astra (Max)",
         "isUnavailable": false,
         "variantOf": null,
-        "frontierCodeV2": null,
-        "terminalBenchV4": null,
-        "sweAtlasQnA": null,
-        "meanCostUsdPerTask": null,
-        "medianCostPerTaskUsd": null,
-        "agentWallTimeSec": null,
-        "meanSteps": null,
-        "meanTotalTokens": null,
-        "cacheHitRate": null,
+        "frontierCodeV2": 44.5936,
+        "terminalBenchV4": 66.1616,
+        "sweAtlasQnA": 55.1075,
+        "meanCostUsdPerTask": 6.1972,
+        "medianCostPerTaskUsd": 5.2222,
+        "agentWallTimeSec": 1360.2927,
+        "meanSteps": 90.1863,
+        "meanTotalTokens": 6577384.9136,
+        "cacheHitRate": 0.971,
         "hostConfigId": "5ed77e67e5fff5913148e72e3ae8da3f",
         "versions": {
           "frontiercode-v2.0": {
@@ -7018,15 +7144,15 @@
         "displayModel": "Gemini 4 Neon (High)",
         "isUnavailable": false,
         "variantOf": null,
-        "frontierCodeV2": null,
-        "terminalBenchV4": null,
-        "sweAtlasQnA": null,
-        "meanCostUsdPerTask": null,
-        "medianCostPerTaskUsd": null,
-        "agentWallTimeSec": null,
-        "meanSteps": null,
-        "meanTotalTokens": null,
-        "cacheHitRate": null,
+        "frontierCodeV2": 41.4185,
+        "terminalBenchV4": 64.6465,
+        "sweAtlasQnA": 59.6774,
+        "meanCostUsdPerTask": 4.097,
+        "medianCostPerTaskUsd": 3.3158,
+        "agentWallTimeSec": 1397.5203,
+        "meanSteps": 139.7422,
+        "meanTotalTokens": 7872942.2287,
+        "cacheHitRate": 0.9302,
         "hostConfigId": "f948d81fa1db740316fb944419e33fd8",
         "versions": {
           "frontiercode-v2.0": {
@@ -7079,15 +7205,15 @@
         "displayModel": "GPT-6.3 Astra (Xhigh)",
         "isUnavailable": false,
         "variantOf": null,
-        "frontierCodeV2": null,
-        "terminalBenchV4": null,
-        "sweAtlasQnA": null,
-        "meanCostUsdPerTask": null,
-        "medianCostPerTaskUsd": null,
-        "agentWallTimeSec": null,
-        "meanSteps": null,
-        "meanTotalTokens": null,
-        "cacheHitRate": null,
+        "frontierCodeV2": 42.7724,
+        "terminalBenchV4": 65.6566,
+        "sweAtlasQnA": 52.4194,
+        "meanCostUsdPerTask": 3.3478,
+        "medianCostPerTaskUsd": 3.062,
+        "agentWallTimeSec": 862.1931,
+        "meanSteps": 66.5979,
+        "meanTotalTokens": 3492590.8212,
+        "cacheHitRate": 0.965,
         "hostConfigId": "daf1acd838198b2c92621a77d40774ba",
         "versions": {
           "frontiercode-v2.0": {
@@ -7140,15 +7266,15 @@
         "displayModel": "GPT-6.3 Astra (High)",
         "isUnavailable": false,
         "variantOf": null,
-        "frontierCodeV2": null,
-        "terminalBenchV4": null,
-        "sweAtlasQnA": null,
-        "meanCostUsdPerTask": null,
-        "medianCostPerTaskUsd": null,
-        "agentWallTimeSec": null,
-        "meanSteps": null,
-        "meanTotalTokens": null,
-        "cacheHitRate": null,
+        "frontierCodeV2": 43.833,
+        "terminalBenchV4": 67.1717,
+        "sweAtlasQnA": 49.7312,
+        "meanCostUsdPerTask": 2.1484,
+        "medianCostPerTaskUsd": 1.8175,
+        "agentWallTimeSec": 631.0107,
+        "meanSteps": 53.7948,
+        "meanTotalTokens": 2098357.8493,
+        "cacheHitRate": 0.965,
         "hostConfigId": "0e83808f70b1124acfd892d02c7ac3f2",
         "versions": {
           "frontiercode-v2.0": {
@@ -7201,15 +7327,15 @@
         "displayModel": "GPT-6.2 Astra (Max)",
         "isUnavailable": false,
         "variantOf": null,
-        "frontierCodeV2": null,
-        "terminalBenchV4": null,
-        "sweAtlasQnA": null,
-        "meanCostUsdPerTask": null,
-        "medianCostPerTaskUsd": null,
-        "agentWallTimeSec": null,
-        "meanSteps": null,
-        "meanTotalTokens": null,
-        "cacheHitRate": null,
+        "frontierCodeV2": 41.6668,
+        "terminalBenchV4": 63.6364,
+        "sweAtlasQnA": 55.1075,
+        "meanCostUsdPerTask": 5.1169,
+        "medianCostPerTaskUsd": 4.6705,
+        "agentWallTimeSec": 1506.7474,
+        "meanSteps": 51.0223,
+        "meanTotalTokens": 4665449.1194,
+        "cacheHitRate": 0.9537,
         "hostConfigId": "7853ef55ffc046be0c351cb5ba7d0290",
         "versions": {
           "frontiercode-v2.0": {
@@ -7262,15 +7388,15 @@
         "displayModel": "GPT-6.2 Astra (Xhigh)",
         "isUnavailable": false,
         "variantOf": null,
-        "frontierCodeV2": null,
-        "terminalBenchV4": null,
-        "sweAtlasQnA": null,
-        "meanCostUsdPerTask": null,
-        "medianCostPerTaskUsd": null,
-        "agentWallTimeSec": null,
-        "meanSteps": null,
-        "meanTotalTokens": null,
-        "cacheHitRate": null,
+        "frontierCodeV2": 43.4791,
+        "terminalBenchV4": 62.1212,
+        "sweAtlasQnA": 53.7634,
+        "meanCostUsdPerTask": 3.1979,
+        "medianCostPerTaskUsd": 2.926,
+        "agentWallTimeSec": 992.3503,
+        "meanSteps": 44.9873,
+        "meanTotalTokens": 3087610.8568,
+        "cacheHitRate": 0.9454,
         "hostConfigId": "d2d75a8abf0ca8d8888f99cff7bee543",
         "versions": {
           "frontiercode-v2.0": {
@@ -7323,15 +7449,15 @@
         "displayModel": "GPT-6 Astra (Max)",
         "isUnavailable": false,
         "variantOf": null,
-        "frontierCodeV2": null,
-        "terminalBenchV4": null,
-        "sweAtlasQnA": null,
-        "meanCostUsdPerTask": null,
-        "medianCostPerTaskUsd": null,
-        "agentWallTimeSec": null,
-        "meanSteps": null,
-        "meanTotalTokens": null,
-        "cacheHitRate": null,
+        "frontierCodeV2": 42.5842,
+        "terminalBenchV4": 57.5758,
+        "sweAtlasQnA": 59.1398,
+        "meanCostUsdPerTask": 7.6255,
+        "medianCostPerTaskUsd": 5.793,
+        "agentWallTimeSec": 1559.4344,
+        "meanSteps": 40.799,
+        "meanTotalTokens": 3474078.6765,
+        "cacheHitRate": 0.9308,
         "hostConfigId": "97f24b3f300fe06034101d053f3a894b",
         "versions": {
           "frontiercode-v2.0": {
@@ -7384,15 +7510,15 @@
         "displayModel": "Claude Fable 5.2 (Medium, Default Fallback)",
         "isUnavailable": false,
         "variantOf": null,
-        "frontierCodeV2": null,
-        "terminalBenchV4": null,
-        "sweAtlasQnA": null,
-        "meanCostUsdPerTask": null,
-        "medianCostPerTaskUsd": null,
-        "agentWallTimeSec": null,
-        "meanSteps": null,
-        "meanTotalTokens": null,
-        "cacheHitRate": null,
+        "frontierCodeV2": 35.82,
+        "terminalBenchV4": 59.596,
+        "sweAtlasQnA": 63.7097,
+        "meanCostUsdPerTask": 2.8904,
+        "medianCostPerTaskUsd": 1.6653,
+        "agentWallTimeSec": 907.7588,
+        "meanSteps": 25.6528,
+        "meanTotalTokens": 1902882.2406,
+        "cacheHitRate": 0.9246,
         "hostConfigId": "b02d0ed1020688cc426aebb910ee1cd8",
         "versions": {
           "frontiercode-v2.0": {
@@ -7445,15 +7571,15 @@
         "displayModel": "Claude Fable 5.1 (Max, Default Fallback)",
         "isUnavailable": false,
         "variantOf": null,
-        "frontierCodeV2": null,
-        "terminalBenchV4": null,
-        "sweAtlasQnA": null,
-        "meanCostUsdPerTask": null,
-        "medianCostPerTaskUsd": null,
-        "agentWallTimeSec": null,
-        "meanSteps": null,
-        "meanTotalTokens": null,
-        "cacheHitRate": null,
+        "frontierCodeV2": 32.9912,
+        "terminalBenchV4": 58.0808,
+        "sweAtlasQnA": 66.3978,
+        "meanCostUsdPerTask": 11.7046,
+        "medianCostPerTaskUsd": 8.995,
+        "agentWallTimeSec": 2180.7128,
+        "meanSteps": 44.0004,
+        "meanTotalTokens": 6684287.3322,
+        "cacheHitRate": 0.9231,
         "hostConfigId": "98e53b1f02eee089dc8221078e300b3e",
         "versions": {
           "frontiercode-v2.0": {
@@ -7506,15 +7632,15 @@
         "displayModel": "Gemini 4 Hydrogen (Xhigh)",
         "isUnavailable": false,
         "variantOf": null,
-        "frontierCodeV2": null,
-        "terminalBenchV4": null,
-        "sweAtlasQnA": null,
-        "meanCostUsdPerTask": null,
-        "medianCostPerTaskUsd": null,
-        "agentWallTimeSec": null,
-        "meanSteps": null,
-        "meanTotalTokens": null,
-        "cacheHitRate": null,
+        "frontierCodeV2": 36.6339,
+        "terminalBenchV4": 60.101,
+        "sweAtlasQnA": 60.2151,
+        "meanCostUsdPerTask": 4.4178,
+        "medianCostPerTaskUsd": 3.2237,
+        "agentWallTimeSec": 1921.7949,
+        "meanSteps": 402.9352,
+        "meanTotalTokens": 18452037.3102,
+        "cacheHitRate": 0.9328,
         "hostConfigId": "8e5d9d2dc96b716e4d0b96706efc4548",
         "versions": {
           "frontiercode-v2.0": {
@@ -7567,15 +7693,15 @@
         "displayModel": "GPT-6.2 Astra (High)",
         "isUnavailable": false,
         "variantOf": null,
-        "frontierCodeV2": null,
-        "terminalBenchV4": null,
-        "sweAtlasQnA": null,
-        "meanCostUsdPerTask": null,
-        "medianCostPerTaskUsd": null,
-        "agentWallTimeSec": null,
-        "meanSteps": null,
-        "meanTotalTokens": null,
-        "cacheHitRate": null,
+        "frontierCodeV2": 42.1627,
+        "terminalBenchV4": 60.101,
+        "sweAtlasQnA": 54.5699,
+        "meanCostUsdPerTask": 2.3718,
+        "medianCostPerTaskUsd": 2.1377,
+        "agentWallTimeSec": 947.3602,
+        "meanSteps": 40.1943,
+        "meanTotalTokens": 2262375.6477,
+        "cacheHitRate": 0.9407,
         "hostConfigId": "f60010d6306ed860deef16152e949af3",
         "versions": {
           "frontiercode-v2.0": {
@@ -7628,15 +7754,15 @@
         "displayModel": "GPT-6.1 Sol (Max)",
         "isUnavailable": false,
         "variantOf": null,
-        "frontierCodeV2": null,
-        "terminalBenchV4": null,
-        "sweAtlasQnA": null,
-        "meanCostUsdPerTask": null,
-        "medianCostPerTaskUsd": null,
-        "agentWallTimeSec": null,
-        "meanSteps": null,
-        "meanTotalTokens": null,
-        "cacheHitRate": null,
+        "frontierCodeV2": 42.493,
+        "terminalBenchV4": 54.0404,
+        "sweAtlasQnA": 59.9462,
+        "meanCostUsdPerTask": 1.5066,
+        "medianCostPerTaskUsd": 1.0401,
+        "agentWallTimeSec": 1313.9731,
+        "meanSteps": 42.978,
+        "meanTotalTokens": 4325533.0688,
+        "cacheHitRate": 0.9271,
         "hostConfigId": "5146f276cbceb4e9fdeb5834609f805b",
         "versions": {
           "frontiercode-v2.0": {
@@ -7689,15 +7815,15 @@
         "displayModel": "Gemini 4 Hydrogen (High)",
         "isUnavailable": false,
         "variantOf": null,
-        "frontierCodeV2": null,
-        "terminalBenchV4": null,
-        "sweAtlasQnA": null,
-        "meanCostUsdPerTask": null,
-        "medianCostPerTaskUsd": null,
-        "agentWallTimeSec": null,
-        "meanSteps": null,
-        "meanTotalTokens": null,
-        "cacheHitRate": null,
+        "frontierCodeV2": 37.5688,
+        "terminalBenchV4": 59.0909,
+        "sweAtlasQnA": 54.5699,
+        "meanCostUsdPerTask": 2.2478,
+        "medianCostPerTaskUsd": 1.7248,
+        "agentWallTimeSec": 1139.8683,
+        "meanSteps": 197.0948,
+        "meanTotalTokens": 9333787.4901,
+        "cacheHitRate": 0.9349,
         "hostConfigId": "eda1b3d9096e5f5cda6b3b4b4228d387",
         "versions": {
           "frontiercode-v2.0": {
@@ -7750,15 +7876,15 @@
         "displayModel": "Gemini Helium (Xhigh)",
         "isUnavailable": false,
         "variantOf": null,
-        "frontierCodeV2": null,
-        "terminalBenchV4": null,
-        "sweAtlasQnA": null,
-        "meanCostUsdPerTask": null,
-        "medianCostPerTaskUsd": null,
-        "agentWallTimeSec": null,
-        "meanSteps": null,
-        "meanTotalTokens": null,
-        "cacheHitRate": null,
+        "frontierCodeV2": 39.679,
+        "terminalBenchV4": 59.596,
+        "sweAtlasQnA": 51.0753,
+        "meanCostUsdPerTask": 1.7178,
+        "medianCostPerTaskUsd": 1.2021,
+        "agentWallTimeSec": 941.6431,
+        "meanSteps": 122.2261,
+        "meanTotalTokens": 6295720.1477,
+        "cacheHitRate": 0.9232,
         "hostConfigId": "e6d81713c081507d87f06f0f1f530544",
         "versions": {
           "frontiercode-v2.0": {
@@ -7811,15 +7937,15 @@
         "displayModel": "GPT-6.3 Astra (Medium)",
         "isUnavailable": false,
         "variantOf": null,
-        "frontierCodeV2": null,
-        "terminalBenchV4": null,
-        "sweAtlasQnA": null,
-        "meanCostUsdPerTask": null,
-        "medianCostPerTaskUsd": null,
-        "agentWallTimeSec": null,
-        "meanSteps": null,
-        "meanTotalTokens": null,
-        "cacheHitRate": null,
+        "frontierCodeV2": 39.9661,
+        "terminalBenchV4": 63.1313,
+        "sweAtlasQnA": 46.7742,
+        "meanCostUsdPerTask": 1.0543,
+        "medianCostPerTaskUsd": 0.8669,
+        "agentWallTimeSec": 483.6939,
+        "meanSteps": 38.0658,
+        "meanTotalTokens": 897324.4024,
+        "cacheHitRate": 0.954,
         "hostConfigId": "8c895278ebc286c44186261ca2b8ec96",
         "versions": {
           "frontiercode-v2.0": {
@@ -7872,15 +7998,15 @@
         "displayModel": "GPT-6.2 Sol (Xhigh)",
         "isUnavailable": false,
         "variantOf": null,
-        "frontierCodeV2": null,
-        "terminalBenchV4": null,
-        "sweAtlasQnA": null,
-        "meanCostUsdPerTask": null,
-        "medianCostPerTaskUsd": null,
-        "agentWallTimeSec": null,
-        "meanSteps": null,
-        "meanTotalTokens": null,
-        "cacheHitRate": null,
+        "frontierCodeV2": 40.4364,
+        "terminalBenchV4": 57.5758,
+        "sweAtlasQnA": 51.3441,
+        "meanCostUsdPerTask": 0.898,
+        "medianCostPerTaskUsd": 0.7908,
+        "agentWallTimeSec": 755.8247,
+        "meanSteps": 42.6274,
+        "meanTotalTokens": 3261840.4157,
+        "cacheHitRate": 0.9437,
         "hostConfigId": "2b66aa9f8afa482977259846d9b207ba",
         "versions": {
           "frontiercode-v2.0": {
@@ -7933,15 +8059,15 @@
         "displayModel": "GPT-6.2 Astra (Medium)",
         "isUnavailable": false,
         "variantOf": null,
-        "frontierCodeV2": null,
-        "terminalBenchV4": null,
-        "sweAtlasQnA": null,
-        "meanCostUsdPerTask": null,
-        "medianCostPerTaskUsd": null,
-        "agentWallTimeSec": null,
-        "meanSteps": null,
-        "meanTotalTokens": null,
-        "cacheHitRate": null,
+        "frontierCodeV2": 39.8701,
+        "terminalBenchV4": 53.5354,
+        "sweAtlasQnA": 53.7634,
+        "meanCostUsdPerTask": 1.2022,
+        "medianCostPerTaskUsd": 0.9271,
+        "agentWallTimeSec": 695.3198,
+        "meanSteps": 30.0952,
+        "meanTotalTokens": 1017093.9433,
+        "cacheHitRate": 0.919,
         "hostConfigId": "eae5a29e0ed56a9c2aa5b6e82dd082e2",
         "versions": {
           "frontiercode-v2.0": {
@@ -7994,15 +8120,15 @@
         "displayModel": "DeepSeek V4.1 Flash 1214 (Max)",
         "isUnavailable": false,
         "variantOf": null,
-        "frontierCodeV2": null,
-        "terminalBenchV4": null,
-        "sweAtlasQnA": null,
-        "meanCostUsdPerTask": null,
-        "medianCostPerTaskUsd": null,
-        "agentWallTimeSec": null,
-        "meanSteps": null,
-        "meanTotalTokens": null,
-        "cacheHitRate": null,
+        "frontierCodeV2": 29.4864,
+        "terminalBenchV4": 54.0404,
+        "sweAtlasQnA": 63.4409,
+        "meanCostUsdPerTask": 0.4342,
+        "medianCostPerTaskUsd": 0.2365,
+        "agentWallTimeSec": 1162.7364,
+        "meanSteps": 78.6577,
+        "meanTotalTokens": 15696555.7928,
+        "cacheHitRate": 0.9711,
         "hostConfigId": "d20d174e8840a19217422250b19d1368",
         "versions": {
           "frontiercode-v2.0": {
@@ -8055,15 +8181,15 @@
         "displayModel": "Kimi K3.1 Pro (Max)",
         "isUnavailable": false,
         "variantOf": null,
-        "frontierCodeV2": null,
-        "terminalBenchV4": null,
-        "sweAtlasQnA": null,
-        "meanCostUsdPerTask": null,
-        "medianCostPerTaskUsd": null,
-        "agentWallTimeSec": null,
-        "meanSteps": null,
-        "meanTotalTokens": null,
-        "cacheHitRate": null,
+        "frontierCodeV2": 22.0219,
+        "terminalBenchV4": 67.1717,
+        "sweAtlasQnA": 56.7204,
+        "meanCostUsdPerTask": 2.9446,
+        "medianCostPerTaskUsd": 1.9006,
+        "agentWallTimeSec": 2508.5291,
+        "meanSteps": 185.2249,
+        "meanTotalTokens": 8893459.6281,
+        "cacheHitRate": 0.9577,
         "hostConfigId": "291529f5989be92da6395f4bb93da395",
         "versions": {
           "frontiercode-v2.0": {
@@ -8116,15 +8242,15 @@
         "displayModel": "GPT-6.2 Sol (Max)",
         "isUnavailable": false,
         "variantOf": null,
-        "frontierCodeV2": null,
-        "terminalBenchV4": null,
-        "sweAtlasQnA": null,
-        "meanCostUsdPerTask": null,
-        "medianCostPerTaskUsd": null,
-        "agentWallTimeSec": null,
-        "meanSteps": null,
-        "meanTotalTokens": null,
-        "cacheHitRate": null,
+        "frontierCodeV2": 41.5341,
+        "terminalBenchV4": 58.0808,
+        "sweAtlasQnA": 46.2366,
+        "meanCostUsdPerTask": 1.2157,
+        "medianCostPerTaskUsd": 1.072,
+        "agentWallTimeSec": 1051.3765,
+        "meanSteps": 45.1366,
+        "meanTotalTokens": 4254921.7444,
+        "cacheHitRate": 0.9464,
         "hostConfigId": "eb55a750b7784b3f03c16efc3c39e1ff",
         "versions": {
           "frontiercode-v2.0": {
@@ -8177,15 +8303,15 @@
         "displayModel": "Claude Fable 5.2 (Low, Default Fallback)",
         "isUnavailable": false,
         "variantOf": null,
-        "frontierCodeV2": null,
-        "terminalBenchV4": null,
-        "sweAtlasQnA": null,
-        "meanCostUsdPerTask": null,
-        "medianCostPerTaskUsd": null,
-        "agentWallTimeSec": null,
-        "meanSteps": null,
-        "meanTotalTokens": null,
-        "cacheHitRate": null,
+        "frontierCodeV2": 30.9115,
+        "terminalBenchV4": 53.0303,
+        "sweAtlasQnA": 59.9462,
+        "meanCostUsdPerTask": 2.495,
+        "medianCostPerTaskUsd": 1.3758,
+        "agentWallTimeSec": 801.2337,
+        "meanSteps": 22.1848,
+        "meanTotalTokens": 1638980.6032,
+        "cacheHitRate": 0.9204,
         "hostConfigId": "09e56f8cd938c59b1a9a600141535ab0",
         "versions": {
           "frontiercode-v2.0": {
@@ -8238,15 +8364,15 @@
         "displayModel": "GPT-6.2 Sol (High)",
         "isUnavailable": false,
         "variantOf": null,
-        "frontierCodeV2": null,
-        "terminalBenchV4": null,
-        "sweAtlasQnA": null,
-        "meanCostUsdPerTask": null,
-        "medianCostPerTaskUsd": null,
-        "agentWallTimeSec": null,
-        "meanSteps": null,
-        "meanTotalTokens": null,
-        "cacheHitRate": null,
+        "frontierCodeV2": 38.2927,
+        "terminalBenchV4": 53.5354,
+        "sweAtlasQnA": 50.5376,
+        "meanCostUsdPerTask": 0.7638,
+        "medianCostPerTaskUsd": 0.648,
+        "agentWallTimeSec": 635.3757,
+        "meanSteps": 42.3476,
+        "meanTotalTokens": 2960996.7048,
+        "cacheHitRate": 0.9433,
         "hostConfigId": "c4f606fc3bab9772d3e2ab6c95ebed5a",
         "versions": {
           "frontiercode-v2.0": {
@@ -8299,15 +8425,15 @@
         "displayModel": "Gemini Helium (High)",
         "isUnavailable": false,
         "variantOf": null,
-        "frontierCodeV2": null,
-        "terminalBenchV4": null,
-        "sweAtlasQnA": null,
-        "meanCostUsdPerTask": null,
-        "medianCostPerTaskUsd": null,
-        "agentWallTimeSec": null,
-        "meanSteps": null,
-        "meanTotalTokens": null,
-        "cacheHitRate": null,
+        "frontierCodeV2": 35.0763,
+        "terminalBenchV4": 59.596,
+        "sweAtlasQnA": 45.9677,
+        "meanCostUsdPerTask": 1.2709,
+        "medianCostPerTaskUsd": 0.9224,
+        "agentWallTimeSec": 829.1953,
+        "meanSteps": 115.4744,
+        "meanTotalTokens": 4834302.1528,
+        "cacheHitRate": 0.9245,
         "hostConfigId": "2f5da45a001605bc8eb5cc075b9d05b8",
         "versions": {
           "frontiercode-v2.0": {
@@ -8360,15 +8486,15 @@
         "displayModel": "Claude Opus 5.5 (Medium, Default Fallback)",
         "isUnavailable": false,
         "variantOf": null,
-        "frontierCodeV2": null,
-        "terminalBenchV4": null,
-        "sweAtlasQnA": null,
-        "meanCostUsdPerTask": null,
-        "medianCostPerTaskUsd": null,
-        "agentWallTimeSec": null,
-        "meanSteps": null,
-        "meanTotalTokens": null,
-        "cacheHitRate": null,
+        "frontierCodeV2": 25.9931,
+        "terminalBenchV4": 54.0404,
+        "sweAtlasQnA": 60.4839,
+        "meanCostUsdPerTask": 1.8813,
+        "medianCostPerTaskUsd": 1.077,
+        "agentWallTimeSec": 1041.747,
+        "meanSteps": 39.504,
+        "meanTotalTokens": 2797393.9544,
+        "cacheHitRate": 0.9489,
         "hostConfigId": "50bbc9b99245e3d4c258a6fbd7af8575",
         "versions": {
           "frontiercode-v2.0": {
@@ -8421,15 +8547,15 @@
         "displayModel": "DeepSeek V4.1 Flash 1214 (High)",
         "isUnavailable": false,
         "variantOf": null,
-        "frontierCodeV2": null,
-        "terminalBenchV4": null,
-        "sweAtlasQnA": null,
-        "meanCostUsdPerTask": null,
-        "medianCostPerTaskUsd": null,
-        "agentWallTimeSec": null,
-        "meanSteps": null,
-        "meanTotalTokens": null,
-        "cacheHitRate": null,
+        "frontierCodeV2": 25.1483,
+        "terminalBenchV4": 55.0505,
+        "sweAtlasQnA": 59.4086,
+        "meanCostUsdPerTask": 0.3621,
+        "medianCostPerTaskUsd": 0.1749,
+        "agentWallTimeSec": 1006.6021,
+        "meanSteps": 67.041,
+        "meanTotalTokens": 12925179.9776,
+        "cacheHitRate": 0.9634,
         "hostConfigId": "f2a45db5e76fe3bbb8d860dd7a5d63a2",
         "versions": {
           "frontiercode-v2.0": {
@@ -8482,15 +8608,15 @@
         "displayModel": "Gemini 4 Argon (High)",
         "isUnavailable": false,
         "variantOf": null,
-        "frontierCodeV2": null,
-        "terminalBenchV4": null,
-        "sweAtlasQnA": null,
-        "meanCostUsdPerTask": null,
-        "medianCostPerTaskUsd": null,
-        "agentWallTimeSec": null,
-        "meanSteps": null,
-        "meanTotalTokens": null,
-        "cacheHitRate": null,
+        "frontierCodeV2": 24.8245,
+        "terminalBenchV4": 56.5657,
+        "sweAtlasQnA": 55.1075,
+        "meanCostUsdPerTask": 9.4671,
+        "medianCostPerTaskUsd": 6.4433,
+        "agentWallTimeSec": 2267.4381,
+        "meanSteps": 170.7882,
+        "meanTotalTokens": 16463650.544,
+        "cacheHitRate": 0.87,
         "hostConfigId": "bdeb89e3a86551106e671c63fa1415bc",
         "versions": {
           "frontiercode-v2.0": {
@@ -8543,15 +8669,15 @@
         "displayModel": "GPT-6.2 Sol (Medium)",
         "isUnavailable": false,
         "variantOf": null,
-        "frontierCodeV2": null,
-        "terminalBenchV4": null,
-        "sweAtlasQnA": null,
-        "meanCostUsdPerTask": null,
-        "medianCostPerTaskUsd": null,
-        "agentWallTimeSec": null,
-        "meanSteps": null,
-        "meanTotalTokens": null,
-        "cacheHitRate": null,
+        "frontierCodeV2": 36.2912,
+        "terminalBenchV4": 49.4949,
+        "sweAtlasQnA": 50.2688,
+        "meanCostUsdPerTask": 0.5718,
+        "medianCostPerTaskUsd": 0.4361,
+        "agentWallTimeSec": 505.9371,
+        "meanSteps": 40.3598,
+        "meanTotalTokens": 2283352.0039,
+        "cacheHitRate": 0.9376,
         "hostConfigId": "2827f8a25558cdb94dfada79c70b0d8c",
         "versions": {
           "frontiercode-v2.0": {
@@ -8604,15 +8730,15 @@
         "displayModel": "Muse Wonder (Max)",
         "isUnavailable": false,
         "variantOf": null,
-        "frontierCodeV2": null,
-        "terminalBenchV4": null,
-        "sweAtlasQnA": null,
-        "meanCostUsdPerTask": null,
-        "medianCostPerTaskUsd": null,
-        "agentWallTimeSec": null,
-        "meanSteps": null,
-        "meanTotalTokens": null,
-        "cacheHitRate": null,
+        "frontierCodeV2": 24.3917,
+        "terminalBenchV4": 47.4747,
+        "sweAtlasQnA": 61.5591,
+        "meanCostUsdPerTask": 7.592,
+        "medianCostPerTaskUsd": 4.7617,
+        "agentWallTimeSec": 1632.3394,
+        "meanSteps": 201.0939,
+        "meanTotalTokens": 15991791.1685,
+        "cacheHitRate": 0.9381,
         "hostConfigId": "f83b8dc1b834e06b1dd1142e29bc77fc",
         "versions": {
           "frontiercode-v2.0": {
@@ -8665,15 +8791,15 @@
         "displayModel": "Grok 4.7 (Xhigh)",
         "isUnavailable": false,
         "variantOf": null,
-        "frontierCodeV2": null,
-        "terminalBenchV4": null,
-        "sweAtlasQnA": null,
-        "meanCostUsdPerTask": null,
-        "medianCostPerTaskUsd": null,
-        "agentWallTimeSec": null,
-        "meanSteps": null,
-        "meanTotalTokens": null,
-        "cacheHitRate": null,
+        "frontierCodeV2": 29.6926,
+        "terminalBenchV4": 32.3232,
+        "sweAtlasQnA": 62.9032,
+        "meanCostUsdPerTask": 15.3499,
+        "medianCostPerTaskUsd": 7.7384,
+        "agentWallTimeSec": 2197.9587,
+        "meanSteps": 174.243,
+        "meanTotalTokens": 17067118.8291,
+        "cacheHitRate": 0.9531,
         "hostConfigId": "7989f86ae8d744efb7608655672ab296",
         "versions": {
           "frontiercode-v2.0": {
@@ -8726,15 +8852,15 @@
         "displayModel": "GLM-5.3 (Max)",
         "isUnavailable": false,
         "variantOf": null,
-        "frontierCodeV2": null,
-        "terminalBenchV4": null,
-        "sweAtlasQnA": null,
-        "meanCostUsdPerTask": null,
-        "medianCostPerTaskUsd": null,
-        "agentWallTimeSec": null,
-        "meanSteps": null,
-        "meanTotalTokens": null,
-        "cacheHitRate": null,
+        "frontierCodeV2": 21.3465,
+        "terminalBenchV4": 40.404,
+        "sweAtlasQnA": 58.6022,
+        "meanCostUsdPerTask": 5.4091,
+        "medianCostPerTaskUsd": 2.7428,
+        "agentWallTimeSec": 3167.2061,
+        "meanSteps": 114.0096,
+        "meanTotalTokens": 17732690.957,
+        "cacheHitRate": 0.9665,
         "hostConfigId": "5188996d2a6dad5165cdeebb51f983fe",
         "versions": {
           "frontiercode-v2.0": {
@@ -8787,15 +8913,15 @@
         "displayModel": "Muse Ember (Max)",
         "isUnavailable": false,
         "variantOf": null,
-        "frontierCodeV2": null,
-        "terminalBenchV4": null,
-        "sweAtlasQnA": null,
-        "meanCostUsdPerTask": null,
-        "medianCostPerTaskUsd": null,
-        "agentWallTimeSec": null,
-        "meanSteps": null,
-        "meanTotalTokens": null,
-        "cacheHitRate": null,
+        "frontierCodeV2": 20.7928,
+        "terminalBenchV4": 43.4343,
+        "sweAtlasQnA": 54.8387,
+        "meanCostUsdPerTask": 0.2164,
+        "medianCostPerTaskUsd": 0.1165,
+        "agentWallTimeSec": 1191.1556,
+        "meanSteps": 225.4252,
+        "meanTotalTokens": 21159542.4485,
+        "cacheHitRate": 0.9623,
         "hostConfigId": "ab4f6cb89f990484067eca06109875b3",
         "versions": {
           "frontiercode-v2.0": {
@@ -8848,15 +8974,15 @@
         "displayModel": "Kimi K3.1 Pro (High)",
         "isUnavailable": false,
         "variantOf": null,
-        "frontierCodeV2": null,
-        "terminalBenchV4": null,
-        "sweAtlasQnA": null,
-        "meanCostUsdPerTask": null,
-        "medianCostPerTaskUsd": null,
-        "agentWallTimeSec": null,
-        "meanSteps": null,
-        "meanTotalTokens": null,
-        "cacheHitRate": null,
+        "frontierCodeV2": 17.0229,
+        "terminalBenchV4": 42.9293,
+        "sweAtlasQnA": 57.2581,
+        "meanCostUsdPerTask": 2.499,
+        "medianCostPerTaskUsd": 1.3746,
+        "agentWallTimeSec": 1406.3841,
+        "meanSteps": 171.5414,
+        "meanTotalTokens": 7827465.8466,
+        "cacheHitRate": 0.9691,
         "hostConfigId": "d2f54148e4c482373e6da4230a464711",
         "versions": {
           "frontiercode-v2.0": {
@@ -8909,15 +9035,15 @@
         "displayModel": "GPT-6.2 Sol (Low)",
         "isUnavailable": false,
         "variantOf": null,
-        "frontierCodeV2": null,
-        "terminalBenchV4": null,
-        "sweAtlasQnA": null,
-        "meanCostUsdPerTask": null,
-        "medianCostPerTaskUsd": null,
-        "agentWallTimeSec": null,
-        "meanSteps": null,
-        "meanTotalTokens": null,
-        "cacheHitRate": null,
+        "frontierCodeV2": 28.0978,
+        "terminalBenchV4": 40.9091,
+        "sweAtlasQnA": 42.4731,
+        "meanCostUsdPerTask": 0.3253,
+        "medianCostPerTaskUsd": 0.2149,
+        "agentWallTimeSec": 431.7272,
+        "meanSteps": 33.6586,
+        "meanTotalTokens": 1305458.7343,
+        "cacheHitRate": 0.9074,
         "hostConfigId": "8178a0ab530e25e65f53d836ef248eae",
         "versions": {
           "frontiercode-v2.0": {
@@ -8970,15 +9096,15 @@
         "displayModel": "DeepSeek V4.1 Flash 1017 (Max)",
         "isUnavailable": false,
         "variantOf": null,
-        "frontierCodeV2": null,
-        "terminalBenchV4": null,
-        "sweAtlasQnA": null,
-        "meanCostUsdPerTask": null,
-        "medianCostPerTaskUsd": null,
-        "agentWallTimeSec": null,
-        "meanSteps": null,
-        "meanTotalTokens": null,
-        "cacheHitRate": null,
+        "frontierCodeV2": 20.6592,
+        "terminalBenchV4": 28.2828,
+        "sweAtlasQnA": 61.5591,
+        "meanCostUsdPerTask": 0.321,
+        "medianCostPerTaskUsd": 0.1735,
+        "agentWallTimeSec": 1886.6547,
+        "meanSteps": 99.4358,
+        "meanTotalTokens": 16687151.2384,
+        "cacheHitRate": 0.9531,
         "hostConfigId": "4553886307abc03b6a785a5e0a54bcec",
         "versions": {
           "frontiercode-v2.0": {
@@ -9031,15 +9157,15 @@
         "displayModel": "GLM-5.3-Flash (Max)",
         "isUnavailable": false,
         "variantOf": null,
-        "frontierCodeV2": null,
-        "terminalBenchV4": null,
-        "sweAtlasQnA": null,
-        "meanCostUsdPerTask": null,
-        "medianCostPerTaskUsd": null,
-        "agentWallTimeSec": null,
-        "meanSteps": null,
-        "meanTotalTokens": null,
-        "cacheHitRate": null,
+        "frontierCodeV2": 17.5107,
+        "terminalBenchV4": 38.3838,
+        "sweAtlasQnA": 54.5699,
+        "meanCostUsdPerTask": 0.8328,
+        "medianCostPerTaskUsd": 0.3835,
+        "agentWallTimeSec": 2733.9159,
+        "meanSteps": 105.105,
+        "meanTotalTokens": 15223140.0042,
+        "cacheHitRate": 0.9631,
         "hostConfigId": "d04b23380964b9c6f01543ad9c6ae5cf",
         "versions": {
           "frontiercode-v2.0": {
@@ -9092,15 +9218,15 @@
         "displayModel": "Muse Spark 1.3 (Max)",
         "isUnavailable": false,
         "variantOf": null,
-        "frontierCodeV2": null,
-        "terminalBenchV4": null,
-        "sweAtlasQnA": null,
-        "meanCostUsdPerTask": null,
-        "medianCostPerTaskUsd": null,
-        "agentWallTimeSec": null,
-        "meanSteps": null,
-        "meanTotalTokens": null,
-        "cacheHitRate": null,
+        "frontierCodeV2": 21.9118,
+        "terminalBenchV4": 29.798,
+        "sweAtlasQnA": 58.6022,
+        "meanCostUsdPerTask": 4.3373,
+        "medianCostPerTaskUsd": 1.5388,
+        "agentWallTimeSec": 1466.6127,
+        "meanSteps": 214.6074,
+        "meanTotalTokens": 19965955.6951,
+        "cacheHitRate": 0.9665,
         "hostConfigId": "8180f45e6f53fc70033de79909aa3b6c",
         "versions": {
           "frontiercode-v2.0": {
@@ -9153,15 +9279,15 @@
         "displayModel": "GPT-6.2 Astra (Low)",
         "isUnavailable": false,
         "variantOf": null,
-        "frontierCodeV2": null,
-        "terminalBenchV4": null,
-        "sweAtlasQnA": null,
-        "meanCostUsdPerTask": null,
-        "medianCostPerTaskUsd": null,
-        "agentWallTimeSec": null,
-        "meanSteps": null,
-        "meanTotalTokens": null,
-        "cacheHitRate": null,
+        "frontierCodeV2": 26.5052,
+        "terminalBenchV4": 43.9394,
+        "sweAtlasQnA": 36.2903,
+        "meanCostUsdPerTask": 0.7042,
+        "medianCostPerTaskUsd": 0.5084,
+        "agentWallTimeSec": 469.2912,
+        "meanSteps": 23.9592,
+        "meanTotalTokens": 551427.5405,
+        "cacheHitRate": 0.8925,
         "hostConfigId": "e7d93c34f5c806bec7608750fc56e91a",
         "versions": {
           "frontiercode-v2.0": {
@@ -9214,15 +9340,15 @@
         "displayModel": "GPT-6.3 Astra (Low)",
         "isUnavailable": false,
         "variantOf": null,
-        "frontierCodeV2": null,
-        "terminalBenchV4": null,
-        "sweAtlasQnA": null,
-        "meanCostUsdPerTask": null,
-        "medianCostPerTaskUsd": null,
-        "agentWallTimeSec": null,
-        "meanSteps": null,
-        "meanTotalTokens": null,
-        "cacheHitRate": null,
+        "frontierCodeV2": 26.3566,
+        "terminalBenchV4": 43.9394,
+        "sweAtlasQnA": 32.7957,
+        "meanCostUsdPerTask": 0.5203,
+        "medianCostPerTaskUsd": 0.4645,
+        "agentWallTimeSec": 363.5063,
+        "meanSteps": 25.4058,
+        "meanTotalTokens": 354655.826,
+        "cacheHitRate": 0.946,
         "hostConfigId": "bfc98a2316b83cc166359582d5a49452",
         "versions": {
           "frontiercode-v2.0": {
@@ -9275,15 +9401,15 @@
         "displayModel": "Gemini Helium (Medium)",
         "isUnavailable": false,
         "variantOf": null,
-        "frontierCodeV2": null,
-        "terminalBenchV4": null,
-        "sweAtlasQnA": null,
-        "meanCostUsdPerTask": null,
-        "medianCostPerTaskUsd": null,
-        "agentWallTimeSec": null,
-        "meanSteps": null,
-        "meanTotalTokens": null,
-        "cacheHitRate": null,
+        "frontierCodeV2": 23.7533,
+        "terminalBenchV4": 46.9697,
+        "sweAtlasQnA": 30.6452,
+        "meanCostUsdPerTask": 0.6294,
+        "medianCostPerTaskUsd": 0.4249,
+        "agentWallTimeSec": 500.4326,
+        "meanSteps": 82.48,
+        "meanTotalTokens": 2278254.3242,
+        "cacheHitRate": 0.8972,
         "hostConfigId": "1565d634ee3ad94edd4724e6f8cbd0e6",
         "versions": {
           "frontiercode-v2.0": {
@@ -9336,15 +9462,15 @@
         "displayModel": "Qwen3.8 Max",
         "isUnavailable": false,
         "variantOf": null,
-        "frontierCodeV2": null,
-        "terminalBenchV4": null,
-        "sweAtlasQnA": null,
-        "meanCostUsdPerTask": null,
-        "medianCostPerTaskUsd": null,
-        "agentWallTimeSec": null,
-        "meanSteps": null,
-        "meanTotalTokens": null,
-        "cacheHitRate": null,
+        "frontierCodeV2": 24.8286,
+        "terminalBenchV4": 17.1717,
+        "sweAtlasQnA": 56.1828,
+        "meanCostUsdPerTask": 4.0253,
+        "medianCostPerTaskUsd": 2.7139,
+        "agentWallTimeSec": 4886.4034,
+        "meanSteps": 118.8441,
+        "meanTotalTokens": 9635768.5933,
+        "cacheHitRate": 0.9456,
         "hostConfigId": "6e872dc3aa0bc90635d8ae831e28f074",
         "versions": {
           "frontiercode-v2.0": {
@@ -9397,15 +9523,15 @@
         "displayModel": "Claude Haiku 5.5 (Max)",
         "isUnavailable": false,
         "variantOf": null,
-        "frontierCodeV2": null,
-        "terminalBenchV4": null,
-        "sweAtlasQnA": null,
-        "meanCostUsdPerTask": null,
-        "medianCostPerTaskUsd": null,
-        "agentWallTimeSec": null,
-        "meanSteps": null,
-        "meanTotalTokens": null,
-        "cacheHitRate": null,
+        "frontierCodeV2": 23.084,
+        "terminalBenchV4": 31.8182,
+        "sweAtlasQnA": 33.871,
+        "meanCostUsdPerTask": 2.254,
+        "medianCostPerTaskUsd": 1.6673,
+        "agentWallTimeSec": 4645.8647,
+        "meanSteps": 109.2574,
+        "meanTotalTokens": 12414138.9249,
+        "cacheHitRate": 0.9021,
         "hostConfigId": "2b8b120200b4dc63bb579d5a53b52b70",
         "versions": {
           "frontiercode-v2.0": {
@@ -9458,15 +9584,15 @@
         "displayModel": "Claude Sonnet 5.5 (Medium, Default Fallback)",
         "isUnavailable": false,
         "variantOf": null,
-        "frontierCodeV2": null,
-        "terminalBenchV4": null,
-        "sweAtlasQnA": null,
-        "meanCostUsdPerTask": null,
-        "medianCostPerTaskUsd": null,
-        "agentWallTimeSec": null,
-        "meanSteps": null,
-        "meanTotalTokens": null,
-        "cacheHitRate": null,
+        "frontierCodeV2": 12.1511,
+        "terminalBenchV4": 33.8384,
+        "sweAtlasQnA": 42.4731,
+        "meanCostUsdPerTask": 0.6311,
+        "medianCostPerTaskUsd": 0.3008,
+        "agentWallTimeSec": 666.9676,
+        "meanSteps": 24.914,
+        "meanTotalTokens": 1745646.9794,
+        "cacheHitRate": 0.9556,
         "hostConfigId": "45dbb3a650507c245c8c41f002b48efb",
         "versions": {
           "frontiercode-v2.0": {
@@ -9519,15 +9645,15 @@
         "displayModel": "GPT-6 Luna (Max)",
         "isUnavailable": false,
         "variantOf": null,
-        "frontierCodeV2": null,
-        "terminalBenchV4": null,
-        "sweAtlasQnA": null,
-        "meanCostUsdPerTask": null,
-        "medianCostPerTaskUsd": null,
-        "agentWallTimeSec": null,
-        "meanSteps": null,
-        "meanTotalTokens": null,
-        "cacheHitRate": null,
+        "frontierCodeV2": 24.089,
+        "terminalBenchV4": 15.1515,
+        "sweAtlasQnA": 38.4409,
+        "meanCostUsdPerTask": 0.1922,
+        "medianCostPerTaskUsd": 0.1125,
+        "agentWallTimeSec": 1411.6254,
+        "meanSteps": 88.8331,
+        "meanTotalTokens": 10141373.673,
+        "cacheHitRate": 0.9569,
         "hostConfigId": "44059b1749b7773326c3ee04acbfaba2",
         "versions": {
           "frontiercode-v2.0": {
@@ -9580,15 +9706,15 @@
         "displayModel": "Gemini Helium (Low)",
         "isUnavailable": false,
         "variantOf": null,
-        "frontierCodeV2": null,
-        "terminalBenchV4": null,
-        "sweAtlasQnA": null,
-        "meanCostUsdPerTask": null,
-        "medianCostPerTaskUsd": null,
-        "agentWallTimeSec": null,
-        "meanSteps": null,
-        "meanTotalTokens": null,
-        "cacheHitRate": null,
+        "frontierCodeV2": 8.5863,
+        "terminalBenchV4": 13.6364,
+        "sweAtlasQnA": 19.086,
+        "meanCostUsdPerTask": 0.299,
+        "medianCostPerTaskUsd": 0.1919,
+        "agentWallTimeSec": 231.7543,
+        "meanSteps": 47.1407,
+        "meanTotalTokens": 654207.281,
+        "cacheHitRate": 0.8301,
         "hostConfigId": "3ce0ef67d90f20b548ea364d86088124",
         "versions": {
           "frontiercode-v2.0": {
