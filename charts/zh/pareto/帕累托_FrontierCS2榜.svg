@@ -631,6 +631,15 @@
 <g class="point" data-billing="metered" data-frontier="false" data-price="0.14775" data-score="48.8" data-x="467.594" data-y="383.005" transform="translate(467.594 383.005)"><title>Gemini 4 Hydrogen · Gemini 4 Hydrogen API · $0.14775/MTok · 48.8 · highAntigravity - Gemini 4 Hydrogen · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <path d="M0 -5.5L5.5 0 0 5.5 -5.5 0Z" fill="white" stroke="#84CC16" stroke-width="1.5" opacity=".68"/>
 </g>
+<g class="point" data-billing="metered" data-frontier="false" data-price="0.294" data-score="33.8" data-x="357.142" data-y="479.992" transform="translate(357.142 479.992)"><title>Kimi K3.1 Pro (v1) · Kimi K3.1 Pro API · $0.294/MTok · 33.8 · highKimi Code - Kimi K3.1 Pro · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<path d="M0 -5.5L5.5 0 0 5.5 -5.5 0Z" fill="white" stroke="#0EA5E9" stroke-width="1.5" opacity=".68"/>
+</g>
+<g class="point" data-billing="metered" data-frontier="false" data-price="0.0213" data-score="3.6" data-x="778.506" data-y="675.258" transform="translate(778.506 675.258)"><title>MiniMax M3.1 Flash · MiniMax M3.1 Flash API · $0.0213/MTok · 3.6 · highClaude Code - MiniMax-M3.1-Flash · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<path d="M0 -5.5L5.5 0 0 5.5 -5.5 0Z" fill="white" stroke="#E2167E" stroke-width="1.5" opacity=".68"/>
+</g>
+<g class="point" data-billing="metered" data-frontier="false" data-price="0.084" data-score="48.7" data-x="558.245" data-y="383.652" transform="translate(558.245 383.652)"><title>MiniMax M4 · MiniMax M4 API · $0.084/MTok · 48.7 · highClaude Code - MiniMax M4 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<path d="M0 -5.5L5.5 0 0 5.5 -5.5 0Z" fill="white" stroke="#E2167E" stroke-width="1.5" opacity=".68"/>
+</g>
 <g class="front-label" data-model="gpt-6.3-astra">
 <path d="M811.263,260.682Q811.263,269.216 760.059,269.216" stroke="#C4CDC3" stroke-width=".8" fill="none"/>
 <text x="754.059" y="282.216" font-size="16" fill="#343C34" text-anchor="end" font-weight="400" class="label-name">Codex CLI · GPT-6.3 Astra</text>
@@ -704,7 +713,7 @@
 <path d="M299.6 849l5 5-5 5-5-5Z" fill="none" stroke="#8B958D" stroke-width="1.2"/>
 <text x="313.600" y="858.000" font-size="12" fill="#687168" text-anchor="start" font-weight="400" >按量 API</text>
 <text x="56.000" y="898.000" font-size="12" fill="#727B72" text-anchor="start" font-weight="400" >默认月=4周；Kimi月池=周池×5，Droid月=周×2 · 美元/credits换算：缓存97% / 输入2.5% / 输出0.5% · 直接total实测不重算</text>
-<text x="1384.000" y="898.000" font-size="12" fill="#727B72" text-anchor="end" font-weight="400" >173 个订阅位置 / 13 个 API 位置 / 6 个前沿位置</text>
+<text x="1384.000" y="898.000" font-size="12" fill="#727B72" text-anchor="end" font-weight="400" >173 个订阅位置 / 16 个 API 位置 / 6 个前沿位置</text>
 <text x="56.000" y="922.000" font-size="11" fill="#929A90" text-anchor="start" font-weight="400" >最高存档配置参考；标注harness与effort。产品/额度实测配置未对齐，不代表各渠道的实测成绩。</text>
 <text x="56.000" y="943.000" font-size="11" fill="#929A90" text-anchor="start" font-weight="400" >订阅与按量API共同参与前沿；连线中间不代表可购套餐。完整出处与假设见项目核对报告。</text>
 <text x="1384.000" y="943.000" font-size="11" fill="#929A90" text-anchor="end" font-weight="400" >frontier-cs.org/</text>

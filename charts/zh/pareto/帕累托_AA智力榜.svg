@@ -480,6 +480,12 @@
 <g class="point" data-billing="metered" data-frontier="false" data-price="0.14775" data-score="50.8868" data-x="416.509" data-y="391.446" transform="translate(416.509 391.446)"><title>Gemini 4 Hydrogen · Gemini 4 Hydrogen API · $0.14775/MTok · 50.8868 · highGemini 4 Hydrogen (xhigh) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <path d="M0 -5.5L5.5 0 0 5.5 -5.5 0Z" fill="white" stroke="#84CC16" stroke-width="1.5" opacity=".68"/>
 </g>
+<g class="point" data-billing="metered" data-frontier="false" data-price="0.294" data-score="43.1575" data-x="321.352" data-y="467.451" transform="translate(321.352 467.451)"><title>Kimi K3.1 Pro (v1) · Kimi K3.1 Pro API · $0.294/MTok · 43.1575 · highKimi K3.1 Pro (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<path d="M0 -5.5L5.5 0 0 5.5 -5.5 0Z" fill="white" stroke="#0EA5E9" stroke-width="1.5" opacity=".68"/>
+</g>
+<g class="point" data-billing="metered" data-frontier="false" data-price="0.084" data-score="43.3938" data-x="494.607" data-y="465.128" transform="translate(494.607 465.128)"><title>MiniMax M4 · MiniMax M4 API · $0.084/MTok · 43.3938 · highMiniMax-M4 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<path d="M0 -5.5L5.5 0 0 5.5 -5.5 0Z" fill="white" stroke="#E2167E" stroke-width="1.5" opacity=".68"/>
+</g>
 <g class="front-label" data-model="claude-fable-5.2">
 <path d="M396.285,270.809Q396.285,256.290 386.605,256.290" stroke="#C4CDC3" stroke-width=".8" fill="none"/>
 <text x="380.605" y="237.290" font-size="16" fill="#343C34" text-anchor="end" font-weight="400" class="label-name">Claude Fable 5.2 · max</text>
@@ -555,7 +561,7 @@
 <path d="M391.32 849l5 5-5 5-5-5Z" fill="none" stroke="#8B958D" stroke-width="1.2"/>
 <text x="405.320" y="858.000" font-size="12" fill="#687168" text-anchor="start" font-weight="400" >按量 API</text>
 <text x="56.000" y="898.000" font-size="12" fill="#727B72" text-anchor="start" font-weight="400" >默认月=4周；Kimi月池=周池×5，Droid月=周×2 · 美元/credits换算：缓存97% / 输入2.5% / 输出0.5% · 直接total实测不重算</text>
-<text x="1384.000" y="898.000" font-size="12" fill="#727B72" text-anchor="end" font-weight="400" >128 个订阅位置 / 11 个 API 位置 / 6 个前沿位置</text>
+<text x="1384.000" y="898.000" font-size="12" fill="#727B72" text-anchor="end" font-weight="400" >128 个订阅位置 / 13 个 API 位置 / 6 个前沿位置</text>
 <text x="56.000" y="922.000" font-size="11" fill="#929A90" text-anchor="start" font-weight="400" >Claude Max：9/14 起永久额度估算；Pro：Opus 5 周池面板反推。Y 取同模型存档最高分变体。</text>
 <text x="56.000" y="943.000" font-size="11" fill="#929A90" text-anchor="start" font-weight="400" >订阅与按量API共同参与前沿；连线中间不代表可购套餐。完整出处与假设见项目核对报告。</text>
 <text x="1384.000" y="943.000" font-size="11" fill="#929A90" text-anchor="end" font-weight="400" >artificialanalysis.ai/leaderboards/models</text>
