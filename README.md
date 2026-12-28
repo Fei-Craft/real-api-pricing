@@ -17,7 +17,7 @@ AI coding subscriptions sell a monthly fee, not a per-token price. This project 
 - The black line is the Pareto frontier: for every point on it, no other point is both cheaper and higher-scoring.
 - Subscription prices assume you use the whole allowance. Use half of it and your real price doubles.
 
-Snapshot: <!-- stat:snapshot -->2026-12-28<!-- /stat --> · <!-- stat:points_total -->446<!-- /stat --> plan × model points · [all charts, SVG / PNG, both languages](charts/README.md)
+Snapshot: <!-- stat:snapshot -->2026-12-28<!-- /stat --> · <!-- stat:points_total -->450<!-- /stat --> plan × model points · [all charts, SVG / PNG, both languages](charts/README.md)
 
 ## Query from the terminal
 
@@ -141,7 +141,7 @@ Pass@1 on 113 tasks, official rows run on mini-swe-agent (snapshot 2026-09-22). 
 
 ### Real price
 
-All <!-- stat:points_priced -->445<!-- /stat --> priced subscription and API points on one $/MTok scale.
+All <!-- stat:points_priced -->449<!-- /stat --> priced subscription and API points on one $/MTok scale.
 
 [SVG](charts/en/overview/real-price-overview.svg) · [PNG](charts/en/overview/real-price-overview.png) · [Table](charts/en/overview/real-price-overview-table.txt) · [中文 SVG](charts/zh/overview/单价总览.svg) · [中文 PNG](charts/zh/overview/单价总览.png) · [中文表](charts/zh/overview/单价总览表.txt)
 
@@ -169,29 +169,29 @@ Chinese charts count tokens in 亿 (100 million): 77.37 亿 = 7.737 billion.
 
 | Points | Count |
 |---|---:|
-| All plan × model points | <!-- stat:points_total -->446<!-- /stat --> |
+| All plan × model points | <!-- stat:points_total -->450<!-- /stat --> |
 | Subscriptions with a monthly allowance | <!-- stat:points_allowance -->416<!-- /stat --> |
 | Free during a promotion (≈$0) | <!-- stat:points_unmetered -->1<!-- /stat --> |
-| Metered APIs at list price | <!-- stat:points_metered -->29<!-- /stat --> |
+| Metered APIs at list price | <!-- stat:points_metered -->33<!-- /stat --> |
 
 | Leaderboard | Scored points |
 |---|---:|
-| AA Intelligence | <!-- stat:scored_aa_intelligence_index -->142<!-- /stat --> |
-| AA-Omniscience v1.1 | <!-- stat:scored_aa_omniscience -->170<!-- /stat --> |
-| AA Coding Agent | <!-- stat:scored_aa_coding_agent_index -->171<!-- /stat --> |
-| Code Arena | <!-- stat:scored_arena_code -->372<!-- /stat --> |
-| Agent Arena | <!-- stat:scored_arena_agent_mode -->298<!-- /stat --> |
-| Terminal-Bench 4.1 | <!-- stat:scored_terminal_bench_4 -->296<!-- /stat --> |
-| Terminal-Bench 4.1 (AA) | <!-- stat:scored_aa_terminal_bench_4 -->189<!-- /stat --> |
-| FrontierCode 2.0 (AA) | <!-- stat:scored_aa_frontiercode_2 -->170<!-- /stat --> |
-| FrontierCS 2 | <!-- stat:scored_frontier_cs_2 -->187<!-- /stat --> |
+| AA Intelligence | <!-- stat:scored_aa_intelligence_index -->144<!-- /stat --> |
+| AA-Omniscience v1.1 | <!-- stat:scored_aa_omniscience -->173<!-- /stat --> |
+| AA Coding Agent | <!-- stat:scored_aa_coding_agent_index -->172<!-- /stat --> |
+| Code Arena | <!-- stat:scored_arena_code -->375<!-- /stat --> |
+| Agent Arena | <!-- stat:scored_arena_agent_mode -->301<!-- /stat --> |
+| Terminal-Bench 4.1 | <!-- stat:scored_terminal_bench_4 -->297<!-- /stat --> |
+| Terminal-Bench 4.1 (AA) | <!-- stat:scored_aa_terminal_bench_4 -->192<!-- /stat --> |
+| FrontierCode 2.0 (AA) | <!-- stat:scored_aa_frontiercode_2 -->173<!-- /stat --> |
+| FrontierCS 2 | <!-- stat:scored_frontier_cs_2 -->190<!-- /stat --> |
 | DeepSWE v1.1 | <!-- stat:scored_deepswe_1_1 -->244<!-- /stat --> |
 
 The largest plan families are Command Code GOAT (<!-- stat:plans_command_code_goat -->70<!-- /stat --> points), MiMo Token Plan (<!-- stat:plans_mimo_token -->32<!-- /stat -->), OpenCode Go (<!-- stat:plans_opencode_go -->29<!-- /stat -->), Droid Max (<!-- stat:plans_droid_max -->27<!-- /stat -->), Ollama (<!-- stat:plans_ollama -->22<!-- /stat -->) and Step Plan (<!-- stat:plans_step_plan -->30<!-- /stat -->).
 
 **Downloads:** [adopted values (CSV)](data/adopted.csv) · [computed points (CSV)](derived/points.csv) / [JSON](derived/points.json) · [data notes](data/README.md) · [dated evidence](data/research/)
 
-**Every benchmark configuration**, not just the highest per model: the [configuration archive](derived/benchmark-configurations.json) ([CSV](derived/benchmark-configurations.csv)) keeps all <!-- stat:configs_total -->681<!-- /stat --> records with their original labels, harness, effort, score intervals and task costs. The [plan-to-configuration mappings](derived/benchmark-points.json) ([CSV](derived/benchmark-points.csv)) hold <!-- stat:refs_total -->3743<!-- /stat --> explicit references. Unknown harnesses, efforts and intervals stay empty instead of being guessed. The [all-configuration interactive chart](charts/zh/pareto/帕累托交互图.html) (Chinese; download and open locally, needs network access for Plotly) lets you switch between configurations and effort levels.
+**Every benchmark configuration**, not just the highest per model: the [configuration archive](derived/benchmark-configurations.json) ([CSV](derived/benchmark-configurations.csv)) keeps all <!-- stat:configs_total -->681<!-- /stat --> records with their original labels, harness, effort, score intervals and task costs. The [plan-to-configuration mappings](derived/benchmark-points.json) ([CSV](derived/benchmark-points.csv)) hold <!-- stat:refs_total -->3779<!-- /stat --> explicit references. Unknown harnesses, efforts and intervals stay empty instead of being guessed. The [all-configuration interactive chart](charts/zh/pareto/帕累托交互图.html) (Chinese; download and open locally, needs network access for Plotly) lets you switch between configurations and effort levels.
 
 ## Known limitations
 

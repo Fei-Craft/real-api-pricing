@@ -568,6 +568,9 @@
 <g class="point" data-billing="metered" data-frontier="false" data-price="0.14775" data-score="52.3167" data-x="418.737" data-y="353.277" transform="translate(418.737 353.277)"><title>Gemini 4 Hydrogen · Gemini 4 Hydrogen API · $0.14775/MTok · 52.3167 · highAntigravity CLI - Gemini 4 Hydrogen (Xhigh) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <path d="M0 -5.5L5.5 0 0 5.5 -5.5 0Z" fill="white" stroke="#84CC16" stroke-width="1.5" opacity=".68"/>
 </g>
+<g class="point" data-billing="metered" data-frontier="false" data-price="0.294" data-score="48.638" data-x="323.810" data-y="398.970" transform="translate(323.810 398.970)"><title>Kimi K3.1 Pro (v1) · Kimi K3.1 Pro API · $0.294/MTok · 48.638 · highKimi Code CLI - Kimi K3.1 Pro (Max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<path d="M0 -5.5L5.5 0 0 5.5 -5.5 0Z" fill="white" stroke="#0EA5E9" stroke-width="1.5" opacity=".68"/>
+</g>
 <g class="front-label" data-model="gemini-4-neon">
 <path d="M810.166,258.591Q810.166,229.649 799.397,229.649" stroke="#C4CDC3" stroke-width=".8" fill="none"/>
 <text x="793.397" y="210.649" font-size="16" fill="#343C34" text-anchor="end" font-weight="400" class="label-name">Antigravity CLI · Gemini 4 Neon · xhigh</text>
@@ -637,7 +640,7 @@
 <path d="M391.32 849l5 5-5 5-5-5Z" fill="none" stroke="#8B958D" stroke-width="1.2"/>
 <text x="405.320" y="858.000" font-size="12" fill="#687168" text-anchor="start" font-weight="400" >按量 API</text>
 <text x="56.000" y="898.000" font-size="12" fill="#727B72" text-anchor="start" font-weight="400" >默认月=4周；Kimi月池=周池×5，Droid月=周×2 · 美元/credits换算：缓存97% / 输入2.5% / 输出0.5% · 直接total实测不重算</text>
-<text x="1384.000" y="898.000" font-size="12" fill="#727B72" text-anchor="end" font-weight="400" >155 个订阅位置 / 15 个 API 位置 / 5 个前沿位置</text>
+<text x="1384.000" y="898.000" font-size="12" fill="#727B72" text-anchor="end" font-weight="400" >155 个订阅位置 / 16 个 API 位置 / 5 个前沿位置</text>
 <text x="56.000" y="922.000" font-size="11" fill="#929A90" text-anchor="start" font-weight="400" >最高存档配置参考；标注harness与effort。产品/额度实测配置未对齐，不代表各渠道的实测成绩。</text>
 <text x="56.000" y="943.000" font-size="11" fill="#929A90" text-anchor="start" font-weight="400" >订阅与按量API共同参与前沿；连线中间不代表可购套餐。完整出处与假设见项目核对报告。</text>
 <text x="1384.000" y="943.000" font-size="11" fill="#929A90" text-anchor="end" font-weight="400" >artificialanalysis.ai/agents/coding-agents</text>
