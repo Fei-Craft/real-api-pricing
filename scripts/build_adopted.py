@@ -2369,6 +2369,10 @@ METERED = [
     ("google_ai_neon_api", "Gemini 4 Neon API", "gemini-4-neon", 0.15, 3.0, 15.0, "https://ai.google.dev/gemini-api/docs/pricing；2026-11-18 发布常设标价 $0.15/$3/$15；list-prices-nov2026-round1-2026-11-21.json"),
     ("google_ai_argon_api", "Gemini 4 Argon API", "gemini-4-argon", 0.2, 4.0, 20.0, "https://ai.google.dev/gemini-api/docs/pricing；2026-12-01 08:00 UTC 导入价（$0.10/$2/$10）到期，恢复常设 $0.20/$4/$20；list-prices-dec2026-round1-2026-12-02.json"),
     ("google_ai_hydrogen_api", "Gemini 4 Hydrogen API", "gemini-4-hydrogen", 0.075, 1.5, 7.5, "https://ai.google.dev/gemini-api/docs/pricing；付费档常设标价 $0.075/$1.50/$7.50（免费档限流且用于改进产品，不作按量价）；list-prices-nov2026-round1-2026-11-21.json"),
+    ("kimi_k31_pro_api", "Kimi K3.1 Pro API", "kimi-k3.1-pro", 0.2, 2.0, 10.0, "https://opencode.ai/docs/console/go；opencode-go-kimi-k31-pro-round1-2026-10-24.json；opencode-go-kimi-k31-pro-limit-round2-2026-11-25.json；与 KIMI_K31_PRO_LIST 一致，cache write $2/MTok 不进标准负载"),
+    ("kimi_k32_flash_api", "Kimi K3.2 Flash API", "kimi-k3.2-flash", 0.006, 0.30, 1.20, "https://opencode.ai/inference/go/v1/models；opencode-go-kimi-k32-flash-round1-2026-12-23.json；2026-12-22 发布，cache write $0.30/MTok 不进标准负载"),
+    ("minimax_m31_flash_api", "MiniMax M3.1 Flash API", "minimax-m3.1-flash", 0.015, 0.15, 0.60, "https://opencode.ai/docs/console/go；opencode-go-minimax-m31-flash-round1-2026-10-23.json"),
+    ("minimax_m4_api", "MiniMax M4 API", "minimax-m4", 0.05, 0.80, 3.10, "https://opencode.ai/docs/console/go；opencode-go-glm54-m4-round1-2026-12-04.json；goat-inkling-m4-savant-round1-2026-12-04.json"),
 ]
 METERED_PROMO_UNTIL = {}
 
@@ -2531,6 +2535,10 @@ DATA_DATES = {
     ("google_ai_neon_api", "gemini-4-neon"): ("2026-11-18", "official"),
     ("google_ai_argon_api", "gemini-4-argon"): ("2026-12-01", "official"),
     ("google_ai_hydrogen_api", "gemini-4-hydrogen"): ("2026-11-18", "official"),
+    ("kimi_k31_pro_api", "kimi-k3.1-pro"): ("2026-10-24", "official"),
+    ("kimi_k32_flash_api", "kimi-k3.2-flash"): ("2026-12-22", "official"),
+    ("minimax_m31_flash_api", "minimax-m3.1-flash"): ("2026-10-23", "official"),
+    ("minimax_m4_api", "minimax-m4"): ("2026-12-03", "official"),
     # 派生行里锚点不止一个、不能简单沿用 DERIVED 基准行的，显式给日期与锚点
     ("chatgpt_pro_10x", "gpt-5.6-sol"): ("2026-07-30~2026-10-30", "derived",
                                         "ChatGPT Plus · gpt-5.6-sol；官方 $100 档倍率 5x→10x 复核 2026-10-30"),
