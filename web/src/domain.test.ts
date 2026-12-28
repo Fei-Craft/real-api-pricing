@@ -376,6 +376,17 @@ test("FrontierCode 2.0 (AA) exposes Stirrup harness, effort levels, and newly sc
     [...new Set(nonReasoning.map((r) => r.point.model))].sort(),
     ["deepseek-v4-pro", "gpt-6-luna"],
   );
+
+  const astra63 = aaRows.find((r) => r.point.id === "chatgpt_plus::gpt-6.3-astra");
+  assert.ok(astra63 && astra63.score === 48.362);
+  assert.equal(astra63!.point.monthly_yi, 6.31);
+  assert.equal(astra63!.point.confidence, "high");
+  const astra63Pro10 = data.points.find((p) => p.id === "chatgpt_pro_10x::gpt-6.3-astra")!;
+  const astra63Pro20 = data.points.find((p) => p.id === "chatgpt_pro_20x::gpt-6.3-astra")!;
+  assert.equal(astra63Pro10.monthly_yi, 63.13);
+  assert.equal(astra63Pro10.confidence, "medium");
+  assert.equal(astra63Pro20.monthly_yi, 126.27);
+  assert.equal(astra63Pro20.confidence, "medium");
 });
 test("OpenCode Go DeepSeek V4.1 Flash uses the $100 per-model limit", () => {
   const p = data.points.find((p) => p.id === "opencode_go::deepseek-v4.1-flash")!;
@@ -710,6 +721,8 @@ test("Language conversion only changes display units and labels", () => {
   for (const e of new Set(data.configurations.map((c) => c.reasoning_effort)))
     if (e !== null) assert.notEqual(effortLabel(e, "zh"), e, `${e} is translated`);
   assert.equal(effortLabel("xhigh", "zh"), "超高");
+  assert.equal(effortLabel("persistent", "zh"), "持久");
+  assert.equal(effortLabel("persistent", "en"), "Persistent");
   assert.equal(effortLabel("max", "en"), "Max");
   assert.equal(effortLabel(null, "zh"), null);
 });
@@ -939,7 +952,7 @@ test("Chart search model and plan locks cover every matching group uncapped", ()
 });
 test("Chart search candidates match each kind against its own scope", () => {
   const gs = groups(
-    rowsFor(data, { ...defaultState(), configuration: "all" }),
+    rowsFor(data, { ...defaultState(), board: "arena_code", configuration: "all" }),
   );
   // "cursor" is a channel: it must list Cursor plans but never the Grok model,
   // whose model-level lock would mark Grok points on other channels too.

@@ -32,6 +32,9 @@ for name, row in current_score_records(archives):
         expected = source["intelligenceIndex"]
         assert secondary["intelligenceIndexIsEstimated"] == bool(source.get("intelligenceIndexIsEstimated", False))
         assert row["variantLabel"] == (source.get("shortName") or source["name"])
+        if source.get("intelligenceIndexCostPerTask") is not None:
+            assert secondary.get("meanCostUsdPerTask") is not None
+            assert abs(secondary["meanCostUsdPerTask"] - source["intelligenceIndexCostPerTask"]) <= 0.0001
     elif row["boardId"] == "aa_omniscience":
         source = next(r for r in raw if (r.get("id") == secondary["modelId"] if "modelId" in secondary else r["slug"] == secondary["slug"]))
         expected = source["omniscience"]
@@ -61,6 +64,14 @@ for name, row in current_score_records(archives):
         if "model" in source and isinstance(source["model"], dict) and "effort" in source["model"]:
             eff = source["model"]["effort"]
             assert secondary["reasoningEffort"] == (eff["slug"].lower() if isinstance(eff, dict) and eff.get("slug") else None)
+        mean_cost = (source.get("mean") or {}).get("costUsd")
+        if mean_cost is not None:
+            assert secondary.get("meanCostUsdPerTask") is not None
+            assert abs(secondary["meanCostUsdPerTask"] - mean_cost) <= 0.0001
+        median_cost = ((source.get("percentiles") or {}).get("costUsd") or {}).get("p50")
+        if median_cost is not None:
+            assert secondary.get("medianCostPerTaskUsd") is not None
+            assert abs(secondary["medianCostPerTaskUsd"] - median_cost) <= 0.0001
     assert abs(row["score"] - expected) <= 0.000051, (row, expected)
     assert row["checkedAt"] == raw_archives[name]["collectedAt"]
     assert row["source"].startswith("https://artificialanalysis.ai/")

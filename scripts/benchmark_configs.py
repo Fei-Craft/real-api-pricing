@@ -23,7 +23,7 @@ OPEN_DESIGN_MODELS = {
     "Muse Spark 1.3": "muse-spark-1.3",
     "Kimi K3": "kimi-k3",
 }
-EFFORT = re.compile(r"(?<![a-z0-9])(xhigh|high|medium|low|minimal|max|none|thinking)(?![a-z0-9])", re.I)
+EFFORT = re.compile(r"(?<![a-z0-9])(persistent|xhigh|high|medium|low|minimal|max|none|thinking)(?![a-z0-9])", re.I)
 MODEL_NAME_MAX = re.compile(r"\bqwen\s*\d+(?:[.-]\d+)?[\s-]+max\b", re.I)
 
 # 我们自己的 RSC 抽取器（extract_all.py，只在 gitignore 的 _build/ 下，未入库）把一个

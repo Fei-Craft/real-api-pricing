@@ -82,11 +82,21 @@ CHATGPT_PLUS_SOL61_WEEK_20261109_PP = 67.0
 # GPT-5.6 Luna Plus —— chatgpt-luna-adoption-round6 样本分项（cache_read 109,356,416 / input 2,941,040 / output 369,313）
 CHATGPT_PLUS_LUNA_SEGMENT = {"input": 2_941_040, "output": 369_313, "cache_read": 109_356_416}
 assert sum(CHATGPT_PLUS_LUNA_SEGMENT.values()) == CHATGPT_PLUS_LUNA_USED_TOKENS
+# GPT-6.3 Astra（2026-12-11 发布，官方公告 Plus/Pro/Business 额度为 6.2 Astra 的 3×）Plus ——
+#   2026-12-26 19:28 PST 基线零起点（5h 100%、周 100%）→ 2026-12-27 05:52 PST 实打满 5h 窗（5h 0%、周 84%，Δ7d=16pp）；
+#   按 token_usage_record 唯一 response_id 去重（272 次，含 1 次被 token_count 漏记的 250,206 tok compaction 调用，0 次超 272K）：
+#   uncached 386,388 / cached 33,937,928（命中 98.87%）/ output 80,842（含 reasoning 10,677）= 34,405,158 tok，
+#   按短上下文官方标价 $0.40/$8/$40 折 list-worth $19.9000；整窗 ÷16% ×4周 = $497.50 ÷ 标准档 $0.788 = 6.31 亿/月。
+CHATGPT_PLUS_ASTRA63_SEGMENT = {"input": 386_388, "output": 80_842, "cache_read": 33_937_928}
+CHATGPT_PLUS_ASTRA63_USED_TOKENS = 34_405_158
+CHATGPT_PLUS_ASTRA63_USED_FRACTION = 0.16
+assert sum(CHATGPT_PLUS_ASTRA63_SEGMENT.values()) == CHATGPT_PLUS_ASTRA63_USED_TOKENS
 # 实测样本统一折算价目（cached, input, output，USD/MTok）——2026-09-30 裁定：
 #   带 token 分项的实测样本按该模型标价折 list-worth 再按负载档混合价换算
 GPT6_SOL_LIST = (0.2, 2.0, 10.0)       # $2/$10 为 AA 页标价；cached 按 0.1× 推定
 GPT6_LUNA_LIST = (0.01, 0.1, 0.5)      # scores-gpt6luna-round1 存档 AA 标价；cached 按 0.1× 推定
 GPT61_SOL_LIST = (0.1, 2.0, 10.0)      # GPT-6.1 Sol 官方价：learn.chatgpt.com token rates credits 2.5/50/250 ÷25；developers.openai.com $2/$0.10/$10（cached=输入5%，写$2.5段内为0）
+GPT63_ASTRA_LIST = (0.4, 8.0, 40.0)    # GPT-6.3 Astra 官方标价（≤272K）：developers.openai.com/api/docs/models/gpt-6.3-astra.md（与 6.2 Astra 同价，标准混合 $0.788/MTok）
 GPT56_LUNA_LIST = (0.02, 0.2, 1.2)     # METERED openai_luna_api（1:10:60）
 GROK_LIST = (0.5, 2.0, 6.0)            # Grok 4.6/4.7 <200K 官方 API 价（docs.x.ai）
 GEMINI_FLASH_LIST = (0.075, 0.75, 3.75)  # Gemini Flash 引入价至 2026-12-31（gemini-weekly-round7）
@@ -499,6 +509,24 @@ def chatgpt_luna_raw_monthly_yi() -> float:
 def chatgpt_astra_monthly_yi() -> float:
     return round(
         CHATGPT_PLUS_ASTRA_USED_TOKENS / CHATGPT_PLUS_ASTRA_USED_FRACTION
+        * MONTH_WEEKS / YI,
+        2,
+    )
+
+
+def chatgpt_astra63_monthly_yi(plan_multiplier: float = 1) -> float:
+    # 段 worth $19.9000 ÷16% ×4周 = 月 $497.50 ÷ 标准档混合价 $0.788/MTok（整窗口径，2026-12-27 维护者拍板）
+    return round(
+        worth_usd(CHATGPT_PLUS_ASTRA63_SEGMENT, GPT63_ASTRA_LIST) / CHATGPT_PLUS_ASTRA63_USED_FRACTION
+        * MONTH_WEEKS / blended(*GPT63_ASTRA_LIST) * 1e6 * plan_multiplier / YI,
+        2,
+    )
+
+
+def chatgpt_astra63_raw_monthly_yi() -> float:
+    # raw total 口径 8.60 亿，留作对照
+    return round(
+        CHATGPT_PLUS_ASTRA63_USED_TOKENS / CHATGPT_PLUS_ASTRA63_USED_FRACTION
         * MONTH_WEEKS / YI,
         2,
     )
@@ -2000,6 +2028,17 @@ SUBS = [
     ("chatgpt_plus", "ChatGPT Plus", 20, "USD", "gpt-6.1-sol", chatgpt_sol61_monthly_yi(), "high", "维护者本机 Codex，2026-11-09 周窗两条标准负载读数等权中点（旧 31pp / 8.70 亿不入权；整周 67% used 外推 2.151 亿、$38.47 已丢弃、不作输入）：日志 6 点 65%→71% 标准负载 4.08 亿、$73.17；7 点下降标准负载 3.50 亿、$62.71；local-samples-round1-2026-11-09.json", f"8.70→{chatgpt_sol61_monthly_yi():g}亿（2026-11-10）：两条标准负载周读数等权中点。旧 31pp / 8.70 亿不入权。整周按 67% used 外推的 2.151 亿、$38.47 已丢弃，不是输入。日志 6 点 65%→71%：4.08 亿、$73.17；7 点下降：3.50 亿、$62.71。中点周池 {chatgpt_sol61_weekly_standard_load_yi():g} 亿、${chatgpt_sol61_weekly_api_usd():.2f} ×{MONTH_WEEKS:g}周＝{chatgpt_sol61_monthly_yi():g} 亿/月。不采：旧 31pp 与 $25.77/67pp 合并的 8.09 亿，以及把 2.151 亿算进中点的 12.48 亿。Pro 5x/20x 不派生。证据：local-samples-round1-2026-11-09.json。以下为原决策——7.75→8.7亿（2026-09-30 裁定带分项实测统一折算，并入第三段60%→50%后整体重算）：段 worth ${worth_usd(CHATGPT_PLUS_SOL61_SEGMENT, GPT61_SOL_LIST):.4f}（cache 52.54M×$0.10＋入2.74M×$2＋出0.25M×$10）÷31%×4周＝${worth_usd(CHATGPT_PLUS_SOL61_SEGMENT, GPT61_SOL_LIST)/0.31*4:.2f} ÷标准档混合价${blended(*GPT61_SOL_LIST):.3f}/MTok；GPT-6.1 Sol 官方价 $0.10/$2/$10（learn.chatgpt.com credits 2.5/50/250 ÷25，cached=输入5%，取代先按 6-Sol $0.2 假设的 8.96亿；若仍按 6-Sol 价为 8.14亿留作对照）；raw 口径 {chatgpt_sol61_raw_monthly_yi():g} 留作对照。；疑点（2026-10-01 裁定先记录、按整段 81%→50% 采用）：第三段 60%→50% 每 1% $0.330，比前两段 $0.476/$0.473 低约 30%，10pp 整数读数取整（约 ±10%）不足以解释，原因未明。缓存读价经2026-10-01 确认：GPT-6.1 Sol $0.10、GPT-6 Sol $0.20。原采用决策——新增{chatgpt_sol61_raw_monthly_yi():g}亿：整段55,532,850÷31%×4周（=81%→65%段30,109,568÷16pp + 65%→60%段10,562,908÷5pp + 60%→50%段14,860,374÷10pp，三段边界拼合且分量逐项吻合）；面板整数%读数Δpp30~32折算口径对应8.43~8.99亿；截图标题82%/32pp起始读数经更正为81%；按6.1官方credits档反推周池1,071cr（$42.85），linux.do观察Plus约3,426cr/周与Pro20x同池Sol-worth÷20更接近5.6等价费率下的$119.6/周——订阅内计费率或池口径差异记入不确定性；分段密度（6.1价）：seg1 $0.476/pp、seg2 $0.473/pp、seg3 $0.330/pp；Pro 5x/20x不派生（沿Sol裁定）；暂无榜分，有分后补supplement"),
     # Pro20x Astra —— round12 因三源分歧2.7×暂不挂点；round13 维护者转交的同框批次（g5a/g8）+ sdmat 使 8 亿簇达 5 条独立来源，裁决收敛
     ("chatgpt_pro_20x", "ChatGPT Pro 20x", 200, "USD", "gpt-6-astra", CHATGPT_PRO20X_ASTRA_MONTHLY_YI, "medium", "8条实测源加权：Observatory 8.53、round10截图13.8、round13同框7.52、round14维护者面板10.0、msg7086 8.07、round14图4(2/3周)8.18、图2自述9.25、图3后台10.3亿/周；chatgpt-astra-round12/13/14", f"新增{CHATGPT_PRO20X_ASTRA_MONTHLY_YI:g}亿：周池{CHATGPT_PRO20X_ASTRA_WEEK_YI:g}亿×{MONTH_WEEKS:g}周——实测源按验证等级加权（面板同框/维护者面板/连续序列×3、自述份额×2、社区口述×1），round10的10%与档位经确认由不采改为入权；round14新口径：周池≈$1200~1500 list-worth（Astra），同池Sol $2200~2500，内部计权对Astra惩罚~1.9×；维护者自测≈32亿/月与lichengzhe网关21~23亿按裁定不入权，纯口述与仅下限源不进均值；隐含权重≈{CHATGPT_PRO20X_SOL_MONTHLY_YI/4/CHATGPT_PRO20X_ASTRA_WEEK_YI:.2f}×Sol；同源真实测量仍散布6.8~15.6亿/周，账号间池子可能本就不同，此值为加权中心而非普适常数；未折算：八源加权、多数来源无 token 分项"),
+    # GPT-6.3 Astra（2026-12-11 发布，官方 Plus/Pro/Business 额度为 6.2 Astra 的 3×）——
+    #   2026-12-27 维护者本机 Plus 零起点打满 5h 窗实测（5h 100%→0%、周 100%→84%）；Pro 10x / 20x 按严格官方 10× / 20× 派生（medium）
+    ("chatgpt_plus", "ChatGPT Plus", 20, "USD", "gpt-6.3-astra", chatgpt_astra63_monthly_yi(), "high",
+     "维护者本机 Codex Desktop（xhigh，标准速度）零起点打满 5h 窗实测：272 次调用 total 34,405,158 tokens（input 386,388 / cache_read 33,937,928 命中 98.87% / output 80,842 含 reasoning 10,677，含 1 次 compaction 250,206 tok）= 5h 100pp / 周 16pp；chatgpt-gpt63astra-plus-maintainer-2026-12-27.json；https://openai.com/index/introducing-gpt-6-3-astra/；https://developers.openai.com/api/docs/models/gpt-6.3-astra.md",
+     f"新增{chatgpt_astra63_monthly_yi():g}亿（2026-12-27 维护者整窗实测，标准档，high）：段 worth ${worth_usd(CHATGPT_PLUS_ASTRA63_SEGMENT, GPT63_ASTRA_LIST):.4f}（cache 33.94M×$0.40＋入0.39M×$8＋出0.08M×$40，最大单次输入 244,737 未触发 >272K 长上下文）÷16%＝周 ${worth_usd(CHATGPT_PLUS_ASTRA63_SEGMENT, GPT63_ASTRA_LIST)/CHATGPT_PLUS_ASTRA63_USED_FRACTION:.2f} ×{MONTH_WEEKS:g}周＝月 ${worth_usd(CHATGPT_PLUS_ASTRA63_SEGMENT, GPT63_ASTRA_LIST)/CHATGPT_PLUS_ASTRA63_USED_FRACTION*MONTH_WEEKS:.2f} ÷标准档混合价 ${blended(*GPT63_ASTRA_LIST):.3f}/MTok＝{chatgpt_astra63_monthly_yi():g}亿/月；周读数 16pp 四舍五入区间 15.5~16.5pp 对应 6.12~6.52亿（整点 15~17pp 对应 5.94~6.73亿），raw 口径 {chatgpt_astra63_raw_monthly_yi():g}亿留作对照。15 次周跳变点回归印证周池 ≈6.375×5h池；剔除开场前 80 秒 8 轮临时 gpt-6.1-terra 的纯 Astra 段（1%→16% 15pp）斜率周 $128.96（6.55亿/月）高度一致；Guardian 审核（49 次 2.18M）回归不显著。官方宣布 6.3 Astra 为 6.2 Astra 额度 3×，本值 ÷3 还原 6.2 Astra 约 $41.46/周（2.10亿/月），与 2026-11-09 实测 Plus 6.1 Sol $67.94/周 ÷ Astra 1.6× 计权精准交叉印证。"),
+    ("chatgpt_pro_10x", "ChatGPT Pro 10x", 100, "USD", "gpt-6.3-astra", chatgpt_astra63_monthly_yi(10), "medium",
+     "Plus GPT-6.3 Astra 实测 × 严格官方 10×；chatgpt-gpt63astra-plus-maintainer-2026-12-27.json；chatgpt-pro-10x-round1-2026-10-30.json",
+     f"新增{chatgpt_astra63_monthly_yi(10):g}亿（2026-12-27，标准档，medium）：由维护者 Plus 整窗实测未舍入月池（$497.50 ÷ $0.788/MTok = 6.3134亿/月）按 OpenAI 订阅严格 10× 倍率派生；非 Pro 10x 账号独立实测，故标 medium。"),
+    ("chatgpt_pro_20x", "ChatGPT Pro 20x", 200, "USD", "gpt-6.3-astra", chatgpt_astra63_monthly_yi(20), "medium",
+     "Plus GPT-6.3 Astra 实测 × 严格官方 20×；chatgpt-gpt63astra-plus-maintainer-2026-12-27.json",
+     f"新增{chatgpt_astra63_monthly_yi(20):g}亿（2026-12-27，标准档，medium）：由维护者 Plus 整窗实测未舍入月池（$497.50 ÷ $0.788/MTok = 6.3134亿/月）按 OpenAI 订阅严格 20× 倍率派生；非 Pro 20x 账号独立实测，故标 medium。"),
     # Devin Max ($200/月) —— 2026-11-24 维护者确认周池统一按 $200/周（月 $800）重算；锚点为 2026-11-21 Gemini 4 Carbon（#251）。
     #   其余 6 款主力模型按 $800/月 ÷ 各模型所属负载档混合价派生（low），历史 2026-09 Astra/Opus 5.5 样本留注归档。
     ("devin_max", "Devin Max", 200, "USD", "gpt-6-astra", devin_max_pool_monthly_yi(blended(*GPT6_ASTRA_LIST)), "low",
@@ -2322,6 +2361,7 @@ METERED = [
     ("anthropic_sonnet55_api", "Claude Sonnet 5.5 API", "claude-sonnet-5.5", 0.1, 2.0, 10.0, "platform.claude.com/docs/en/about-claude/pricing；2026-09-28 发布价 cache read $0.20（同 Sonnet 5），Haiku 5.5 发布日降至 $0.10=base input×0.05（同 Opus 5.5 口径）；in/out 与写 $2.5/5m 不变；claude-haiku55-round1-2026-10-08.json"),
     ("anthropic_haiku55_api", "Claude Haiku 5.5 API", "claude-haiku-5.5", 0.01, 0.1, 0.5, "platform.claude.com/docs/en/about-claude/pricing；2026-10-08 发布，迄今最便宜最快迷你模型，官方称平均比 Haiku 4.5 便宜 ~75%；≤100K 档 cached $0.01/in $0.10/out $0.50、写 $0.125/5m；>100K 档 5×（cached $0.05/in $0.50/out $2.50、写 $0.625/5m）；按 90/10 分段混合；claude-haiku55-round1-2026-10-08.json"),
     ("openai_astra62_api", "GPT-6.2 Astra API", "gpt-6.2-astra", 0.4, 8.0, 40.0, "https://developers.openai.com/api/docs/models/gpt-6.2-astra.md；https://openai.com/index/introducing-gpt-6-2-astra-sol/；2026-11-17 发布，较 GPT-6 Astra 降价 20%，30m 缓存写 $10 不进标准负载；official-gpt-62-astra-sol-api-2026-11-19.json"),
+    ("openai_astra63_api", "GPT-6.3 Astra API", "gpt-6.3-astra", 0.4, 8.0, 40.0, "https://developers.openai.com/api/docs/models/gpt-6.3-astra.md；https://openai.com/index/introducing-gpt-6-3-astra/；2026-12-11 发布，维持 GPT-6.2 Astra 短上下文（≤272K）标准标价 $0.40/$8/$40，30m 缓存写 $10 不进标准负载；list-prices-gpt63-astra-2026-12-27.json"),
     ("openai_sol62_api", "GPT-6.2 Sol API", "gpt-6.2-sol", 0.1, 2.0, 10.0, "https://openai.com/index/introducing-gpt-6-2-astra-sol/；2026-11-17 发布，维持 GPT-6.1 Sol API 三段价；official-gpt-62-astra-sol-api-2026-11-19.json"),
     ("openai_terra_api", "GPT-5.6 Terra API", "gpt-5.6-terra", 0.2, 2.0, 12.0, "developers.openai.com"),
     ("openai_luna_api", "GPT-5.6 Luna API", "gpt-5.6-luna", 0.02, 0.2, 1.2, "developers.openai.com"),
@@ -2408,6 +2448,7 @@ DATA_DATES = {
     ("chatgpt_plus", "gpt-6-sol"): ("2026-09-24", "sample"),
     ("chatgpt_plus", "gpt-6-luna"): ("2026-09-27~2026-09-28", "sample"),
     ("chatgpt_plus", "gpt-6.1-sol"): ("2026-11-09", "sample"),
+    ("chatgpt_plus", "gpt-6.3-astra"): ("2026-12-27", "sample"),
     ("chatgpt_pro_20x", "gpt-6-astra"): ("2026-09-07~2026-09-21", "sample"),
     ("devin_max", "gemini-4-carbon"): ("2026-11-20~2026-11-21", "sample"),
     ("devin_pro", "claude-sonnet-5.5"): ("2026-10-31", "sample"),
@@ -2471,6 +2512,7 @@ DATA_DATES = {
     ("openai_terra_api", "gpt-5.6-terra"): ("2026-09-05", "official"),
     ("openai_luna_api", "gpt-5.6-luna"): ("2026-09-05", "official"),
     ("openai_astra62_api", "gpt-6.2-astra"): ("2026-11-17", "official"),
+    ("openai_astra63_api", "gpt-6.3-astra"): ("2026-12-11", "official"),
     ("openai_sol62_api", "gpt-6.2-sol"): ("2026-11-17", "official"),
     ("xai_grok46_api", "grok-4.6"): ("2026-09-05", "official"),
     ("xai_grok47_api", "grok-4.7"): ("2026-09-22", "official"),
@@ -2521,6 +2563,8 @@ DATA_DATE_INHERIT = {
     ("minimax_m_plan_scale_cn_annual_offpeak", "deepseek-v4.1-flash"): ("minimax_m_plan_build_cn_offpeak", "deepseek-v4.1-flash"),
     ("minimax_m_plan_scale_cn_annual_peak", "deepseek-v4.1-flash"): ("minimax_m_plan_build_cn_peak", "deepseek-v4.1-flash"),
     ("chatgpt_pro_20x", "gpt-5.6-luna"): ("chatgpt_plus", "gpt-5.6-luna"),
+    ("chatgpt_pro_10x", "gpt-6.3-astra"): ("chatgpt_plus", "gpt-6.3-astra"),
+    ("chatgpt_pro_20x", "gpt-6.3-astra"): ("chatgpt_plus", "gpt-6.3-astra"),
     ("supergrok_plus", "grok-4.6"): ("supergrok", "grok-4.6"),
     ("supergrok_heavy", "grok-4.6"): ("supergrok", "grok-4.6"),
     ("supergrok_plus", "grok-4.7"): ("supergrok", "grok-4.7"),
@@ -2628,8 +2672,8 @@ def workload_of(pid: str, billing: str, model: str = "") -> str:
         return "standard"
     if (pid, model) in (("devin_max", "gpt-6-astra"), ("devin_max", "gpt-6.1-sol")):
         return "standard"
-    if (pid == "chatgpt_plus" and model in ("gpt-6-sol", "gpt-6-luna", "gpt-6.1-sol", "gpt-5.6-luna")) \
-            or (pid in ("chatgpt_pro_10x", "chatgpt_pro_20x") and model == "gpt-5.6-luna"):
+    if (pid == "chatgpt_plus" and model in ("gpt-6-sol", "gpt-6-luna", "gpt-6.1-sol", "gpt-5.6-luna", "gpt-6.3-astra")) \
+            or (pid in ("chatgpt_pro_10x", "chatgpt_pro_20x") and model in ("gpt-5.6-luna", "gpt-6.3-astra")):
         return "standard"
     if pid in ("kimi_allegro_cn", "kimi_max_cn", "kimi_ultra_cn") and model == "kimi-k3":
         return "standard"
