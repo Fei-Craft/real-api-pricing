@@ -2195,6 +2195,30 @@
       "en": "List cached 0.075/in 1.5/out 7.5 * project standard workload 97.0%/2.50%/0.50%"
     },
     {
+      "zh": "https://opencode.ai/docs/console/go；opencode-go-kimi-k31-pro-round1-2026-10-24.json；opencode-go-kimi-k31-pro-limit-round2-2026-11-25.json；与 KIMI_K31_PRO_LIST 一致，cache write $2/MTok 不进标准负载",
+      "en": "https://opencode.ai/docs/console/go; opencode-go-kimi-k31-pro-round1-2026-10-24.json; opencode-go-kimi-k31-pro-limit-round2-2026-11-25.json; matches KIMI_K31_PRO_LIST, cache write $2/MTok excluded from standard workload"
+    },
+    {
+      "zh": "标价 cached 0.2/in 2.0/out 10.0 × 项目统一标准负载 97.0%/2.50%/0.50%",
+      "en": "List price cached 0.2/in 2.0/out 10.0 × standard project workload 97.0%/2.50%/0.50%"
+    },
+    {
+      "zh": "https://opencode.ai/inference/go/v1/models；opencode-go-kimi-k32-flash-round1-2026-12-23.json；2026-12-22 发布，cache write $0.30/MTok 不进标准负载",
+      "en": "https://opencode.ai/inference/go/v1/models; opencode-go-kimi-k32-flash-round1-2026-12-23.json; released 2026-12-22, cache write $0.30/MTok excluded from standard workload"
+    },
+    {
+      "zh": "标价 cached 0.006/in 0.3/out 1.2 × 项目统一标准负载 97.0%/2.50%/0.50%",
+      "en": "List price cached 0.006/in 0.3/out 1.2 × standard project workload 97.0%/2.50%/0.50%"
+    },
+    {
+      "zh": "标价 cached 0.015/in 0.15/out 0.6 × 项目统一标准负载 97.0%/2.50%/0.50%",
+      "en": "List price cached 0.015/in 0.15/out 0.6 × standard project workload 97.0%/2.50%/0.50%"
+    },
+    {
+      "zh": "标价 cached 0.05/in 0.8/out 3.1 × 项目统一标准负载 97.0%/2.50%/0.50%",
+      "en": "List price cached 0.05/in 0.8/out 3.1 × standard project workload 97.0%/2.50%/0.50%"
+    },
+    {
       "zh": "官方模型卡（MIT）第 3 节 Evaluation Results 表 DeepSWE v1.1 行：Pro 71.9 / Flash 67.9 / V2.5 Pro 19.0。同一模型的 DeepSWE 数字有三个互相矛盾的口径，按只记录不择一的规矩全部登记：①模型卡 71.9（本档采用，与 DeepSeek V4.1 Flash 自报同为模型卡口径）；②官方发布页 mimo.mi.com/docs/en-US/news/latest/v2-6 记 RL 曲线 58.4→72.6；③第三方 orcarouter 读小米 Live 面板终点 72.57（面板图注 mini-swe-agent, avg@3）。差异来自 checkpoint 选取、取整与 avg@k，②③未采用。官方榜无 MiMo 行。",
       "en": "The official model card (MIT), section 3 Evaluation Results table, DeepSWE v1.1 row: Pro 71.9 / Flash 67.9 / V2.5 Pro 19.0. The same model has three mutually contradictory DeepSWE figures; per the record-all-choose-none rule all three are registered: ①the model card 71.9 (adopted for this tier — the same model-card basis as DeepSeek V4.1 Flash's self-report); ②the official release page mimo.mi.com/docs/en-US/news/latest/v2-6 records an RL curve 58.4→72.6; ③the third-party orcarouter read the Xiaomi Live panel endpoint 72.57 (panel captioned mini-swe-agent, avg@3). The differences come from checkpoint selection, rounding and avg@k; ② and ③ were not adopted. The official board has no MiMo row."
     },
