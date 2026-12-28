@@ -2197,7 +2197,7 @@ z
      <use xlink:href="#NotoSansCJKsc-Regular-29" transform="translate(534.125 0)"/>
      <use xlink:href="#NotoSansCJKsc-Regular-3e" transform="translate(606.921875 0)"/>
     </g>
-    <!-- 得分: 58.6396 -->
+    <!-- 得分: 58.8079 -->
     <g style="fill: #20252b" transform="translate(686.441739 370.347727) scale(0.11 -0.11)">
      <defs>
       <path id="NotoSansCJKsc-Regular-19" d="M 1792 -83 
@@ -2225,6 +2225,16 @@ C 2125 2010 2701 1779 2701 1146
 C 2701 678 2342 352 1798 352 
 z
 " transform="scale(0.015625)"/>
+      <path id="NotoSansCJKsc-Regular-18" d="M 1267 0 
+L 1875 0 
+C 1952 1837 2150 2931 3251 4339 
+L 3251 4691 
+L 314 4691 
+L 314 4192 
+L 2592 4192 
+C 1670 2912 1350 1779 1267 0 
+z
+" transform="scale(0.015625)"/>
      </defs>
      <use xlink:href="#NotoSansCJKsc-Regular-4402"/>
      <use xlink:href="#NotoSansCJKsc-Regular-2b87" transform="translate(100 0)"/>
@@ -2233,10 +2243,10 @@ z
      <use xlink:href="#NotoSansCJKsc-Regular-16" transform="translate(250.203125 0)"/>
      <use xlink:href="#NotoSansCJKsc-Regular-19" transform="translate(305.703125 0)"/>
      <use xlink:href="#NotoSansCJKsc-Regular-f" transform="translate(361.203125 0)"/>
-     <use xlink:href="#NotoSansCJKsc-Regular-17" transform="translate(389 0)"/>
-     <use xlink:href="#NotoSansCJKsc-Regular-14" transform="translate(444.5 0)"/>
-     <use xlink:href="#NotoSansCJKsc-Regular-1a" transform="translate(500 0)"/>
-     <use xlink:href="#NotoSansCJKsc-Regular-17" transform="translate(555.5 0)"/>
+     <use xlink:href="#NotoSansCJKsc-Regular-19" transform="translate(389 0)"/>
+     <use xlink:href="#NotoSansCJKsc-Regular-11" transform="translate(444.5 0)"/>
+     <use xlink:href="#NotoSansCJKsc-Regular-18" transform="translate(500 0)"/>
+     <use xlink:href="#NotoSansCJKsc-Regular-1a" transform="translate(555.5 0)"/>
     </g>
    </g>
    <g id="text_12">
@@ -4084,7 +4094,7 @@ z
    </g>
   </g>
   <g id="text_16">
-   <!-- Artificial Analysis Coding Agent Index v2.1 | Coding Agent Index | 2026-12-20 -->
+   <!-- Artificial Analysis Coding Agent Index v2.1 | Coding Agent Index | 2026-12-27 -->
    <g style="fill: #505a64" transform="translate(473.596094 54) scale(0.1 -0.1)">
     <defs>
      <path id="NotoSansCJKsc-Regular-e65f" d="M 2669 0 
@@ -4116,6 +4126,16 @@ C 1005 5178 685 4736 685 4032
 L 685 3475 
 L 211 3443 
 L 211 3002 
+z
+" transform="scale(0.015625)"/>
+     <path id="NotoSansCJKsc-Regular-f6b8" d="M 1267 0 
+L 1875 0 
+C 1952 1779 2176 2822 3251 4205 
+L 3251 4563 
+L 314 4563 
+L 314 4058 
+L 2592 4058 
+C 1690 2810 1350 1722 1267 0 
 z
 " transform="scale(0.015625)"/>
     </defs>
@@ -4194,7 +4214,7 @@ z
     <use xlink:href="#NotoSansCJKsc-Regular-f6b3" transform="translate(3286.875 0)"/>
     <use xlink:href="#NotoSansCJKsc-Regular-e" transform="translate(3342.375 0)"/>
     <use xlink:href="#NotoSansCJKsc-Regular-f6b3" transform="translate(3377.078125 0)"/>
-    <use xlink:href="#NotoSansCJKsc-Regular-f6b1" transform="translate(3432.578125 0)"/>
+    <use xlink:href="#NotoSansCJKsc-Regular-f6b8" transform="translate(3432.578125 0)"/>
    </g>
   </g>
   <g id="text_17">
@@ -8585,16 +8605,6 @@ L 6022 4800
 L 3642 4800 
 C 3552 4986 3398 5235 3251 5421 
 L 2784 5299 
-z
-" transform="scale(0.015625)"/>
-     <path id="NotoSansCJKsc-Regular-f6b8" d="M 1267 0 
-L 1875 0 
-C 1952 1779 2176 2822 3251 4205 
-L 3251 4563 
-L 314 4563 
-L 314 4058 
-L 2592 4058 
-C 1690 2810 1350 1722 1267 0 
 z
 " transform="scale(0.015625)"/>
      <path id="NotoSansCJKsc-Regular-3a" d="M 1402 0 
