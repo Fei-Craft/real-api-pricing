@@ -3,6 +3,13 @@
 本地 `AGENTS.md`（不入库）只放 Agent 工作流程；口径与规则见 [`CONVENTIONS.md`](CONVENTIONS.md)；本文件记录每条采用值的取舍（旧值 → 新值 → 依据 → 未采来源）。
 最权威的表述仍在 `scripts/build_adopted.py` 的 `decision_note` 和 `data/research/` 证据文件里；本文件是按时间的索引摘要。改数只能改 `build_adopted.py`，改完在这里同步记一笔。
 
+## 2026-12-24 · Code Arena WebDev Overall 快照刷新至 2026-12-21（新增 Kimi K3.2 Flash、Muse Ember 1.1 映射）
+
+- **`scores-code-arena-round6-2026-12-24.json`**：官方 Hugging Face `lmarena-ai/leaderboard-dataset`（commit `f75317c18490a8c9b37ec514b6812d2223fb4f00`；webdev/latest，category=overall，快照 2026-12-21）：Overall 由 173 增至 **176** 行（+`Kimi K3.2 Flash (Max)`、`Mistral 5 Flash (max)`、`Mistral 5 Nano (max)`，无删除）；映射 82→**84** 条 / 73→**75** 模型。
+  - 新增映射：`Kimi K3.2 Flash (Max)` → `kimi-k3.2-flash`，`Muse Ember 1.1 (Max)` → `muse-ember-1.1`（两行采用见 #342）。
+  - 未映射：`GPT-6.3 Astra (Max)`（#316 未合入）；`Mistral 5 Flash (max)` / `Mistral 5 Nano (max)`（无采用行）；既有 `Qwen3.8-Flash-Next`、`Step 5 Preview (High)` 等按「近名不借」原则不变。
+  - 82 条既有映射标签中 25 条整数分随新投票快照变化；全量 raw 载荷 176 行与 notFound 92 条归档。
+
 ## 2026-12-23 · 新增 Step Plan / MiniMax M Plan × DeepSeek V4.1 Flash
 
 - **新增 Step Plan × `deepseek-v4.1-flash`（5 档 × 闲时/忙时 = 10 行，medium）**：2026-12-23 核对官方 `https://platform.stepfun.com/docs/zh/step-plan/pricing.md` 与 `https://platform.stepfun.com/docs/zh/guides/pricing/details.md`。DeepSeek V4.1 Flash 月度独立上限为总 Credit 的 10%（Plus 160M / Pro 800M / Max 2,000M / Mini 老客 40M / Max 老客 4,000M Credit），与 Step 模型共用余额但该模型上限独立；开放平台闲时 cached/input/output ¥0.02/¥1/¥4、忙时 2×，全部 Credit 套餐峰谷 2×/1× 无老客豁免。按标准负载混合价 ¥0.0644/¥0.1288 折算得 Plus 24.845/12.422 亿、Pro 124.224/62.112 亿、Max 310.559/155.28 亿、Mini 老客 6.211/3.106 亿、Max 老客 621.118/310.559 亿（闲时/忙时）。数据日期 2026-12-23 official。证据：`data/research/deepseek-v41-flash-minimax-m-plan-step-plan-2026-12-24.json`。
