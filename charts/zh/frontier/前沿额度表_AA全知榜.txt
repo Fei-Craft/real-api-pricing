@@ -1,4 +1,4 @@
-AA-Omniscience v1.1 | Net Score | 2026-12-20
+AA-Omniscience v1.1 | Net Score | 2026-12-27
 前沿按全量订阅/API（含不计额度的 ≈$0 促销点，与帕累托图一致）的单价与得分筛选，非额度排名；同价同分套餐均保留；缺分模型不参与，估算不确定性未纳入筛选。
 订阅额度总览 · 套餐 × 实际服务模型
 默认月 = 4 周，Kimi独立月池 = 周池×5，Droid 月 = 周×2；饱和使用；全口径 token；按量 API 无月额度
@@ -13,5 +13,4 @@ AA-Omniscience v1.1 | Net Score | 2026-12-20
 2     Step Plan Max (老客 ¥699) 闲时  CNY 699     Step 5            419.287     0.00246  medium  32.1333    Step 5                  —        —         model_configuration_reference
 3     Google AI Ultra 20x             USD 199.99  Gemini 4 Helium   369.38      0.00541  medium  47.9667    Gemini Helium (xhigh)   —        xhigh     model_configuration_reference
 4     Google AI Ultra 20x             USD 199.99  Gemini 4 Neon     239.95      0.00833  high    54.7667    Gemini 4 Neon (xhigh)   —        xhigh     model_configuration_reference
-5     Claude Max 5x (9/14+)           USD 100     Claude Opus 5.5   183.34      0.00545  medium  48.1333    Claude Opus 5.5 (max)   —        max       model_configuration_reference
-6     Devin Max                       USD 200     Claude Fable 5.2  12.42       0.16103  low     66.7667    Claude Fable 5.2 (max)  —        max       model_configuration_reference
+5     Devin Max                       USD 200     Claude Fable 5.2  12.42       0.16103  low     66.7667    Claude Fable 5.2 (max)  —        max       model_configuration_reference
