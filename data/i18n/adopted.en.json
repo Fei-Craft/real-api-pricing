@@ -779,10 +779,6 @@
       "en": "Added 0.1786B: model monthly Usage $15 / unified standard-workload weighted price; 2026-12-04 new paid row; Go monthly limit $15 (Plus $60 / Teams $20), three-part price $0.05/$0.80/$3.10; opencode-go-glm54-m4-round1-2026-12-04.json. Official request counts serve only as a cross-check and are no longer the primary allowance figure; allowances of different models in the same plan are not additive"
     },
     {
-      "zh": "新增110.294亿：模型月Usage $60 ÷ 统一标准负载加权价；官网单档。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加",
-      "en": "Added 11.0294B: model monthly Usage $60 ÷ project standard-workload weighted price; single official tier. The official request counts serve only as a cross-check and are no longer the primary allowance figure; allowances of different models in the same plan are not additive"
-    },
-    {
       "zh": "新增1.13亿：模型月Usage $15 ÷ 统一标准负载加权价；new official row (2026-11-17); Go monthly $15; cache write $1.875/5m excluded from standard workload; opencode-go-qwen4-max-round2-2026-11-17.json。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加",
       "en": "Added 113M: per-model monthly Usage $15 / project standard-workload blended price; new official row (2026-11-17); Go monthly $15; cache write $1.875/5m excluded from standard workload; opencode-go-qwen4-max-round2-2026-11-17.json. Official request estimates are kept as cross-checks only; per-model allowances within the plan do not add"
     },
@@ -821,6 +817,30 @@
     {
       "zh": "新增1.107亿：模型月Usage $15 ÷ 统一标准负载加权价；2026-12-01 正式版替代 step-5-preview；Go 月限额 $15（Plus $60 / Teams $20）、三段价 $0.10/$1/$2.70 不变；opencode-go-hy4-flash-step5-round1-2026-12-01.json。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加",
       "en": "Added 110.7M/mo: $15 per-model monthly usage / standard-workload blended price; GA replaced step-5-preview on 2026-12-01 with unchanged monthly limit (Go $15 / Plus $60 / Teams $20) and rates ($0.10/$1/$2.70); opencode-go-hy4-flash-step5-round1-2026-12-01.json. Official request estimates are used for cross-checks only; per-model allowances are not additive."
+    },
+    {
+      "zh": "新增7.764亿：模型月Usage $15 ÷ 统一标准负载加权价；2026-12-23 新增付费行；Go 月限额 $15（Plus $60 / Teams $20），三段价 $0.006/$0.30/$1.20（cache write $0.30 不进标准负载）；opencode-go-kimi-k32-flash-round1-2026-12-23.json。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加",
+      "en": "Added 776.4M: model monthly Usage $15 / unified standard-workload weighted price; 2026-12-23 new paid row; Go monthly limit $15 (Plus $60 / Teams $20), three-part price $0.006/$0.30/$1.20 (cache write $0.30 excluded from the standard workload); opencode-go-kimi-k32-flash-round1-2026-12-23.json. Official request counts serve only as a cross-check and are no longer the primary allowance figure; allowances of different models in the same plan are not additive"
+    },
+    {
+      "zh": "新增0.323亿：模型月Usage $20 ÷ 统一标准负载加权价；2026-12-21 models API 新增、2026-12-23 落地页首次列出；Go 月限额 $20（Plus $80 / Teams $25），三段价 $0.52/$2.80/$8.80；opencode-go-glm53-kimi-fast-round1-2026-12-21.json；opencode-go-kimi-k32-flash-round1-2026-12-23.json。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加",
+      "en": "Added 32.3M: model monthly Usage $20 / unified standard-workload weighted price; added in the models API 2026-12-21, first listed on the landing page 2026-12-23; Go monthly limit $20 (Plus $80 / Teams $25), three-part price $0.52/$2.80/$8.80; opencode-go-glm53-kimi-fast-round1-2026-12-21.json; opencode-go-kimi-k32-flash-round1-2026-12-23.json. Official request counts serve only as a cross-check and are no longer the primary allowance figure; allowances of different models in the same plan are not additive"
+    },
+    {
+      "zh": "新增0.34亿：模型月Usage $20 ÷ 统一标准负载加权价；2026-12-21 models API 新增、2026-12-23 落地页首次列出；Go 月限额 $20（Plus $80 / Teams $25），三段价 $0.40/$4.00/$20.00（cache write $4 不进标准负载）；opencode-go-glm53-kimi-fast-round1-2026-12-21.json；opencode-go-kimi-k32-flash-round1-2026-12-23.json。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加",
+      "en": "Added 34M: model monthly Usage $20 / unified standard-workload weighted price; added in the models API 2026-12-21, first listed on the landing page 2026-12-23; Go monthly limit $20 (Plus $80 / Teams $25), three-part price $0.40/$4.00/$20.00 (cache write $4 excluded from the standard workload); opencode-go-glm53-kimi-fast-round1-2026-12-21.json; opencode-go-kimi-k32-flash-round1-2026-12-23.json. Official request counts serve only as a cross-check and are no longer the primary allowance figure; allowances of different models in the same plan are not additive"
+    },
+    {
+      "zh": "新增10.352亿：模型月Usage $20 ÷ 统一标准负载加权价；2026-12-23 落地页首次列出（models API 自 2026-12-16 起）；Go 月限额 $20（Plus $80 / Teams $25），闲时三段价 $0.006/$0.30/$1.20，峰时 2×；opencode-go-dsv41-flash-fast-round2-2026-12-16.json；opencode-go-kimi-k32-flash-round1-2026-12-23.json。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加",
+      "en": "Added 1.0352B: model monthly Usage $20 / unified standard-workload weighted price; first listed on the landing page 2026-12-23 (models API since 2026-12-16); Go monthly limit $20 (Plus $80 / Teams $25), off-peak three-part price $0.006/$0.30/$1.20, peak 2x; opencode-go-dsv41-flash-fast-round2-2026-12-16.json; opencode-go-kimi-k32-flash-round1-2026-12-23.json. Official request counts serve only as a cross-check and are no longer the primary allowance figure; allowances of different models in the same plan are not additive"
+    },
+    {
+      "zh": "新增110.294亿：模型月Usage $60 ÷ 统一标准负载加权价；2026-12-17 由限时免费转为正式付费行；Go 月限额 $60（Plus $240 / Teams $65），三段价 $0.002/$0.07/$0.35；opencode-go-muse-ember-1-1-round1-2026-12-17.json。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加",
+      "en": "Added 11.0294B: model monthly Usage $60 / unified standard-workload weighted price; converted from a limited-time free entry to a regular paid row on 2026-12-17; Go monthly limit $60 (Plus $240 / Teams $65), three-part price $0.002/$0.07/$0.35; opencode-go-muse-ember-1-1-round1-2026-12-17.json. Official request counts serve only as a cross-check and are no longer the primary allowance figure; allowances of different models in the same plan are not additive"
+    },
+    {
+      "zh": "新增20.408亿：模型月Usage $30 ÷ 统一标准负载加权价；2026-12-24 新增付费行；Go 月限额 $30（Plus $120 / Teams $35），三段价 $0.01/$0.10/$0.50；limited regions；opencode-go-subq-savant-14-15-round1-2026-12-24.json。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加",
+      "en": "Added 2.0408B: model monthly Usage $30 / unified standard-workload weighted price; 2026-12-24 new paid row; Go monthly limit $30 (Plus $120 / Teams $35), three-part price $0.01/$0.10/$0.50; limited regions; opencode-go-subq-savant-14-15-round1-2026-12-24.json. Official request counts serve only as a cross-check and are no longer the primary allowance figure; allowances of different models in the same plan are not additive"
     },
     {
       "zh": "新增0.263亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；官网三段价；credits $70→$20（2026-10-20）。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
