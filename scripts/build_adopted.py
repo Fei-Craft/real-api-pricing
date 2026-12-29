@@ -1959,17 +1959,25 @@ def open_design_rows() -> list[tuple]:
     return rows
 
 
-# MiniMax M Plan 国内站 × DeepSeek V4.1 Flash（2026-12-24 修正）：
+# MiniMax M Plan 国内/国际站 × DeepSeek V4.1 Flash / MiniMax M4 / MiniMax M3.1 Flash（2026-12-29 更新）：
 # 四档 Go ¥49/年付¥490（1×）、Explore ¥119/¥1190（3×）、Build ¥469/¥4690（12×）、Scale ¥1299/¥12990（33×），
-# 四档均支持 DeepSeek V4.1 Flash；Go/Explore/Build 该模型只耗周额度无 5h 限额，Scale 全模型仅周额度。
-# M Plan 按 API 标价从共享周额度扣减，DeepSeek 沿用官方峰谷 2×/1×（工作日 09:00–12:00、14:00–18:00 北京时间，节假日除外）。
-# 2026-12-13 @klarkxy 实测 469 Build 档 DeepSeek Flash：API 价值约 ¥5.21 约消耗周额 2.3%（反推周额约 ¥226.5），
-# 与其此前数据「周额≈套餐价一半」一致（¥469×0.5=¥234.5/周，月化4周=2×月费；等效 0.5× 官方 API）；
-# 采用 Build 锚月 worth ¥938（¥469×0.5×4周）并按官方相对用量 Go 1×/Explore 3×/Build 12×/Scale 33× 派生其他档位。
-# 旧 M3.1 实测反推的 Go 月 worth ¥292.96（约 6×月费）与本次直接实测冲突，不用于本模型；既有 M3.1 六行 raw/measured 不改。
+# 按 API 标价从共享周额度扣减；2026-12-27 四次 100pp 满周打空实测（minimax-m-plan-build-cn-global-round1-2026-12-27.json）
+# 将 Build 锚由旧 2.3% 样本半价规则（¥234.5/周）升级为满周实测：
+#   - MM01 Build CN Annual × DeepSeek V4.1 Flash（两整周 200pp，¥243.0 与 ¥251.4/周 → 均值 ¥247.2/周，0.527× 月费）；
+#     工作日 09:00–12:00 / 14:00–18:00 北京时间 2× 忙时加价，无夜间 0.5× 折扣。
+#   - MM02 Build Global ($132/月) × DeepSeek V4.1 Flash（100pp 满周，$69.138/周纯 DS、含 10 次 M4 为 $70.358/周，0.524×–0.533× 月费）；
+#     同样严格执行北京时间工作日 2× 忙时加价。
+#   - MM01 Build CN Annual × MiniMax M4（100pp 满周 2,996 次调用，日间 1× 基准 ¥251.84/周，0.537× 月费）；
+#     第一方 M4 走日间 1×（09:00–23:00 CST）/ 夜间 0.5×（23:00–09:00 CST），无工作日 2× 忙时加价。
+#   - MiniMax M3.1 Flash（正式名）：官方 CN 标价 ¥0.10/¥1.00/¥4.00（标准混合价 ¥0.142/MTok），按 MM01 日间 1× 共享周池派生（low）；
+#     既有 6 条 minimax-m3.1-flash-preview 历史 raw 行保留不动。
 MINIMAX_M_PLAN_DEEPSEEK_EVIDENCE = "deepseek-v41-flash-minimax-m-plan-step-plan-2026-12-24.json"
-MINIMAX_M_PLAN_BUILD_WEEKLY_CNY = 469 * 0.5
-MINIMAX_M_PLAN_BUILD_MONTHLY_CNY = MINIMAX_M_PLAN_BUILD_WEEKLY_CNY * MONTH_WEEKS
+MINIMAX_M_PLAN_FULLBURN_EVIDENCE = "minimax-m-plan-build-cn-global-round1-2026-12-27.json"
+MINIMAX_M_PLAN_DS_BUILD_WEEKLY_CNY = (243.0 + 251.4) / 2
+MINIMAX_M_PLAN_DS_BUILD_MONTHLY_CNY = MINIMAX_M_PLAN_DS_BUILD_WEEKLY_CNY * MONTH_WEEKS
+MINIMAX_M_PLAN_DS_GLOBAL_BUILD_WEEKLY_USD = 69.138
+MINIMAX_M_PLAN_M4_BUILD_WEEKLY_CNY = 251.84
+MINIMAX_M_PLAN_M4_BUILD_MONTHLY_CNY = MINIMAX_M_PLAN_M4_BUILD_WEEKLY_CNY * MONTH_WEEKS
 MINIMAX_M_PLAN_SOURCE = (
     "https://platform.minimax.cn/docs/m-plan/faq；"
     "https://platform.minimax.cn/docs/m-plan/intro；"
@@ -1977,8 +1985,12 @@ MINIMAX_M_PLAN_SOURCE = (
     "https://platform.minimax.cn/docs/guides/pricing-paygo；"
     "https://www.minimax.cn/public/api/openplatform/charge/combo/products?biz_line=2&cycle_type=1&resource_package_type=7；"
     "https://www.minimax.cn/public/api/openplatform/charge/combo/products?biz_line=2&cycle_type=3&resource_package_type=7；"
-    "https://x.com/klarkxy；"
-    f"{MINIMAX_M_PLAN_DEEPSEEK_EVIDENCE}"
+    f"{MINIMAX_M_PLAN_DEEPSEEK_EVIDENCE}；"
+    f"{MINIMAX_M_PLAN_FULLBURN_EVIDENCE}"
+)
+MINIMAX_M_PLAN_GLOBAL_SOURCE = (
+    "https://platform.minimax.io/docs/m-plan/faq；"
+    f"{MINIMAX_M_PLAN_FULLBURN_EVIDENCE}"
 )
 MINIMAX_M_PLAN_DEEPSEEK_TIERS = (
     ("go", "Go", 49, 490, 1),
@@ -1989,10 +2001,15 @@ MINIMAX_M_PLAN_DEEPSEEK_TIERS = (
 
 
 def minimax_m_plan_rows() -> list[tuple]:
-    blend_cny = blended(0.02, 1.0, 4.0)
+    blend_ds_cny = blended(0.02, 1.0, 4.0)
+    blend_ds_usd = blended(0.003, 0.15, 0.60)
+    blend_m4_cny = blended(0.30, 5.0, 20.0)
+    blend_m31_cny = blended(0.10, 1.0, 4.0)
     rows = []
+
+    # 1. MiniMax M Plan CN × DeepSeek V4.1 Flash（16 行：4 档 × 月/年付 × 闲/忙时，由 MM01 200pp 满周实测锚更新）
     for tier, tier_name, monthly_cny, annual_cny, multiplier in MINIMAX_M_PLAN_DEEPSEEK_TIERS:
-        monthly_worth = MINIMAX_M_PLAN_BUILD_MONTHLY_CNY * multiplier / 12
+        monthly_worth = MINIMAX_M_PLAN_DS_BUILD_MONTHLY_CNY * multiplier / 12
         worth_s = f"{monthly_worth:.4f}".rstrip("0").rstrip(".")
         cost_ratio = monthly_worth / monthly_cny
         for annual in (False, True):
@@ -2000,9 +2017,9 @@ def minimax_m_plan_rows() -> list[tuple]:
             base_pid = f"minimax_m_plan_{tier}_cn" + ("_annual" if annual else "")
             base_label = f"MiniMax M Plan {tier_name} (CN{' Annual' if annual else ''})"
             for band, band_label, burn_mult in (("offpeak", "闲时", 1), ("peak", "忙时", 2)):
-                yi = round(monthly_worth / (blend_cny * burn_mult) / 100, 3)
+                yi = round(monthly_worth / (blend_ds_cny * burn_mult) / 100, 3)
                 period_desc = (
-                    "闲时 1×（工作日 09:00–12:00、14:00–18:00 北京时间之外，节假日除外）"
+                    "闲时 1×（工作日 09:00–12:00、14:00–18:00 北京时间之外，节假日除外；实测确认无夜间 0.5× 折扣）"
                     if burn_mult == 1 else
                     "忙时 2×（工作日 09:00–12:00、14:00–18:00 北京时间，节假日除外）"
                 )
@@ -2010,25 +2027,115 @@ def minimax_m_plan_rows() -> list[tuple]:
                     f"年付¥{annual_cny}，月比较费=年费/12；需整年预付，不是按月售价；"
                     "假设同档年付与月付周池相同，不是一次发放全年 token。"
                     if annual else
-                    f"月付常规价¥{monthly_cny}。"
+                    f"月付常规价¥{monthly_cny}，沿用同档年付满周实测周池。"
                 )
-                conf = "medium" if tier == "build" and not annual else "low"
+                if tier == "build" and annual:
+                    conf = "high"
+                elif tier == "build":
+                    conf = "medium"
+                else:
+                    conf = "low"
                 note = (
-                    f"新增{yi:g}亿（2026-12-13 社区实测+维护者口径）：M Plan {tier_name} 月付¥{monthly_cny} / 年付¥{annual_cny}，"
-                    f"官方相对用量 Go 1×/Explore 3×/Build 12×/Scale 33×；按 Build ¥469 档周额≈月费一半（¥234.5，4周=2×月费，"
-                    f"实测约¥226.5）折算本档月 API-worth：Build 锚月 worth ¥938（¥469×0.5×4周）× {multiplier}/12 = ¥{worth_s}"
-                    f"（约为本档月费 {cost_ratio:.2f}×）；M Plan 按 API 标价扣减，DeepSeek V4.1 Flash（1214）四档均支持，"
-                    "Go/Explore/Build 该模型只耗周额度、无 5h 限额，Scale 全模型仅周额度；"
-                    f"÷ DeepSeek 标准负载 {STANDARD_MIX['cache']:.0%}/{STANDARD_MIX['input']:.1%}/{STANDARD_MIX['output']:.1%} "
-                    f"混合价 ¥{blend_cny:.4f}/M（cached/input/output=¥0.02/¥1/¥4），{period_desc} → "
-                    f"¥{blend_cny * burn_mult:.4f}/M；月 ¥{worth_s} ÷ ¥{blend_cny * burn_mult:.4f}/M = {yi:g}亿/月。{billing_desc}"
-                    "旧 M3.1 反推锚（Go 月 worth ¥292.96）与本次实测冲突不采用；既有 M3.1 六行不改。"
-                    f"证据：{MINIMAX_M_PLAN_DEEPSEEK_EVIDENCE}"
+                    f"更新至{yi:g}亿（2026-12-29，MM01 200pp 满周实测升级旧半价锚）：M Plan {tier_name} 月付¥{monthly_cny} / 年付¥{annual_cny}，"
+                    f"官方相对用量 Go 1×/Explore 3×/Build 12×/Scale 33×；MM01 Build 年付两整周 100% 纯 DeepSeek-Flash 打空"
+                    f"（33,114 次调用：周1 ¥243.0、周2 ¥251.4，均值 ¥247.2/周＝月费 0.527×，较旧 ¥234.5 半价锚 +5.4%），"
+                    f"折本档月 API-worth ¥988.8 × {multiplier}/12 = ¥{worth_s}（约为月费 {cost_ratio:.2f}×）；"
+                    f"÷ DeepSeek 标准负载混合价 ¥{blend_ds_cny:.4f}/M（cached/input/output=¥0.02/¥1/¥4），{period_desc} → "
+                    f"¥{blend_ds_cny * burn_mult:.4f}/M；月 ¥{worth_s} ÷ ¥{blend_ds_cny * burn_mult:.4f}/M = {yi:g}亿/月。{billing_desc}"
+                    f"证据：{MINIMAX_M_PLAN_FULLBURN_EVIDENCE}；{MINIMAX_M_PLAN_DEEPSEEK_EVIDENCE}"
                 )
                 rows.append((f"{base_pid}_{band}", f"{base_label} {band_label}", price, "CNY",
                              "deepseek-v4.1-flash", yi, conf, MINIMAX_M_PLAN_SOURCE, note))
-    if len(rows) != 16 or len({r[0] for r in rows}) != 16:
-        raise ValueError("Expected exactly 16 unique MiniMax M Plan DeepSeek V4.1 Flash rows.")
+
+    # 2. MiniMax M Plan Build (Global) × DeepSeek V4.1 Flash（2 行：闲/忙时，MM02 100pp 满周实测）
+    global_monthly_usd = MINIMAX_M_PLAN_DS_GLOBAL_BUILD_WEEKLY_USD * MONTH_WEEKS
+    for band, band_label, burn_mult in (("offpeak", "闲时", 1), ("peak", "忙时", 2)):
+        yi = round(global_monthly_usd / (blend_ds_usd * burn_mult) / 100, 3)
+        period_desc = (
+            "闲时 1×（北京时间工作日 09:00–12:00、14:00–18:00 之外）"
+            if burn_mult == 1 else
+            "忙时 2×（北京时间工作日 09:00–12:00、14:00–18:00，4 段 100pp 实测证实国际站同样执行北京时间 2× 忙时，wCV=2.56%）"
+        )
+        note = (
+            f"新增{yi:g}亿（2026-12-29，MM02 100pp 满周实测，标准档，high）：国际站 M Plan Build $132/月，"
+            f"2026-12-23~12-26 完整 100pp 打空（25,980 次 DeepSeek-Flash 占 99.96%，另有 10 次 M4 约 $1.22），"
+            f"纯 DS 周池 ${MINIMAX_M_PLAN_DS_GLOBAL_BUILD_WEEKLY_USD:.3f}/周（月 ${global_monthly_usd:.2f}＝月费 0.524×/周；"
+            f"含 10 次 M4 为 $70.358/周 → 闲时 291.34 亿留作对照），"
+            f"÷ 国际站 DeepSeek 标准负载混合价 ${blend_ds_usd:.5f}/M（$0.003/$0.15/$0.60），{period_desc} → "
+            f"${blend_ds_usd * burn_mult:.5f}/M＝{yi:g}亿/月。证据：{MINIMAX_M_PLAN_FULLBURN_EVIDENCE}"
+        )
+        rows.append((f"minimax_m_plan_build_global_{band}", f"MiniMax M Plan Build (Global) {band_label}", 132, "USD",
+                     "deepseek-v4.1-flash", yi, "high", MINIMAX_M_PLAN_GLOBAL_SOURCE, note))
+
+    # 3. MiniMax M Plan CN × MiniMax M4（16 行：4 档 × 月/年付 × 日间 1× / 夜间 0.5×，MM01 100pp 满周实测）
+    for tier, tier_name, monthly_cny, annual_cny, multiplier in MINIMAX_M_PLAN_DEEPSEEK_TIERS:
+        monthly_worth = MINIMAX_M_PLAN_M4_BUILD_MONTHLY_CNY * multiplier / 12
+        worth_s = f"{monthly_worth:.4f}".rstrip("0").rstrip(".")
+        cost_ratio = monthly_worth / monthly_cny
+        for annual in (False, True):
+            price = annual_cny / 12 if annual else monthly_cny
+            base_pid = f"minimax_m_plan_{tier}_cn" + ("_annual" if annual else "")
+            base_label = f"MiniMax M Plan {tier_name} (CN{' Annual' if annual else ''})"
+            for band, band_label, burn_mult in (("day", "日间", 1.0), ("night", "夜间", 0.5)):
+                yi = round(monthly_worth / (blend_m4_cny * burn_mult) / 100, 3)
+                period_desc = (
+                    "日间 1×（09:00–23:00 CST；实测确认无工作日 2× 忙时加价）"
+                    if burn_mult == 1.0 else
+                    "夜间 0.5×（23:00–09:00 CST；19 个 5pp 分箱实测套 0.5× 后 wCV 由 0.304 降至 0.0854，同池用量翻倍）"
+                )
+                billing_desc = (
+                    f"年付¥{annual_cny}，月比较费=年费/12；需整年预付，不是按月售价；"
+                    "假设同档年付与月付周池相同，不是一次发放全年 token。"
+                    if annual else
+                    f"月付常规价¥{monthly_cny}，沿用同档年付满周实测周池。"
+                )
+                if tier == "build" and annual:
+                    conf = "high"
+                elif tier == "build":
+                    conf = "medium"
+                else:
+                    conf = "low"
+                note = (
+                    f"新增{yi:g}亿（2026-12-29，MM01 100pp 纯 M4 满周实测，标准档）：M Plan {tier_name} 月付¥{monthly_cny} / 年付¥{annual_cny}，"
+                    f"官方相对用量 Go 1×/Explore 3×/Build 12×/Scale 33×；MM01 Build 年付 2026-12-17~12-18 完整 100pp 纯 MiniMax-M4 打空"
+                    f"（2,996 次调用，含首读前 34 次 ¥2.50，日间基准 ¥251.84/周＝月费 0.537×；不含首读前 ¥249.34/周），"
+                    f"折本档日间月 API-worth ¥1,007.36 × {multiplier}/12 = ¥{worth_s}（约为月费 {cost_ratio:.2f}×）；"
+                    f"÷ 国内 M4 标准负载混合价 ¥{blend_m4_cny:.3f}/M（cached/input/output=¥0.30/¥5.00/¥20.00），{period_desc} → "
+                    f"¥{blend_m4_cny * burn_mult:.3f}/M＝{yi:g}亿/月。{billing_desc}"
+                    f"证据：{MINIMAX_M_PLAN_FULLBURN_EVIDENCE}"
+                )
+                rows.append((f"{base_pid}_{band}", f"{base_label} {band_label}", price, "CNY",
+                             "minimax-m4", yi, conf, MINIMAX_M_PLAN_SOURCE, note))
+
+    # 4. MiniMax M Plan CN × MiniMax M3.1 Flash 正式名（8 行：4 档 × 月/年付，按同共享周池日间 1× 基准派生；保留旧 preview 6 行不动）
+    for tier, tier_name, monthly_cny, annual_cny, multiplier in MINIMAX_M_PLAN_DEEPSEEK_TIERS:
+        monthly_worth = MINIMAX_M_PLAN_M4_BUILD_MONTHLY_CNY * multiplier / 12
+        worth_s = f"{monthly_worth:.4f}".rstrip("0").rstrip(".")
+        cost_ratio = monthly_worth / monthly_cny
+        for annual in (False, True):
+            price = annual_cny / 12 if annual else monthly_cny
+            base_pid = f"minimax_m_plan_{tier}_cn" + ("_annual" if annual else "")
+            base_label = f"MiniMax M Plan {tier_name} (CN{' Annual' if annual else ''})"
+            yi = round(monthly_worth / blend_m31_cny / 100, 3)
+            billing_desc = (
+                f"年付¥{annual_cny}，月比较费=年费/12；需整年预付，不是按月售价；"
+                "假设同档年付与月付周池相同，不是一次发放全年 token。"
+                if annual else
+                f"月付常规价¥{monthly_cny}。"
+            )
+            note = (
+                f"新增{yi:g}亿（2026-12-29，同共享周池按正式标价派生，标准档，low）：M Plan {tier_name} 月付¥{monthly_cny} / 年付¥{annual_cny}，"
+                f"沿用 MM01 Build 年付 100pp 实测日间 1× 共享周池（¥251.84/周，月 ¥1,007.36 × {multiplier}/12 = ¥{worth_s}，"
+                f"约为月费 {cost_ratio:.2f}×），÷ 国内官方 M3.1 Flash 标价标准负载混合价 ¥{blend_m31_cny:.3f}/M"
+                f"（cached/input/output=¥0.10/¥1.00/¥4.00）＝{yi:g}亿/月；保守按日间 1× 计（未单独实测 M3.1 Flash 是否享夜间 0.5×）；"
+                f"保留 2026-10-01 的 6 条 minimax-m3.1-flash-preview 历史 raw 行作对照不改动。{billing_desc}"
+                f"证据：{MINIMAX_M_PLAN_FULLBURN_EVIDENCE}；{MINIMAX_M_PLAN_DEEPSEEK_EVIDENCE}"
+            )
+            rows.append((base_pid, base_label, price, "CNY",
+                         "minimax-m3.1-flash", yi, "low", MINIMAX_M_PLAN_SOURCE, note))
+
+    if len(rows) != 42 or len({(r[0], r[4]) for r in rows}) != 42:
+        raise ValueError("Expected exactly 42 unique MiniMax M Plan rows.")
     return rows
 
 
@@ -2484,8 +2591,12 @@ DATA_DATES = {
                  "mimo-v2.6-flash", "deepseek-v4-pro", "deepseek-v4-flash", "glm-5.3-flash",
                  "kimi-k2.7-code", "hy4-preview", "deepseek-v4-flash-vision-exp")},
     ("minimax_m_plan_go_cn", "minimax-m3.1-flash-preview"): ("2026-10-01", "sample"),
-    ("minimax_m_plan_build_cn_offpeak", "deepseek-v4.1-flash"): ("2026-12-13", "sample"),
-    ("minimax_m_plan_build_cn_peak", "deepseek-v4.1-flash"): ("2026-12-13", "sample"),
+    ("minimax_m_plan_build_cn_annual_offpeak", "deepseek-v4.1-flash"): ("2026-12-23~2026-12-26", "sample"),
+    ("minimax_m_plan_build_cn_annual_peak", "deepseek-v4.1-flash"): ("2026-12-23~2026-12-26", "sample"),
+    ("minimax_m_plan_build_global_offpeak", "deepseek-v4.1-flash"): ("2026-12-23~2026-12-26", "sample"),
+    ("minimax_m_plan_build_global_peak", "deepseek-v4.1-flash"): ("2026-12-23~2026-12-26", "sample"),
+    ("minimax_m_plan_build_cn_annual_day", "minimax-m4"): ("2026-12-17~2026-12-18", "sample"),
+    ("minimax_m_plan_build_cn_annual_night", "minimax-m4"): ("2026-12-17~2026-12-18", "sample"),
     ("chatgpt_plus", "gpt-5.6-sol"): ("2026-07-30", "sample"),
     ("chatgpt_pro_20x", "gpt-5.6-sol"): ("2026-06-10~2026-09-06", "sample"),
     ("chatgpt_plus", "gpt-5.6-luna"): ("2026-09-08", "sample"),
@@ -2599,20 +2710,42 @@ DATA_DATE_INHERIT = {
     ("minimax_m_plan_explore_cn_annual", "minimax-m3.1-flash-preview"): ("minimax_m_plan_go_cn", "minimax-m3.1-flash-preview"),
     ("minimax_m_plan_build_cn", "minimax-m3.1-flash-preview"): ("minimax_m_plan_go_cn", "minimax-m3.1-flash-preview"),
     ("minimax_m_plan_build_cn_annual", "minimax-m3.1-flash-preview"): ("minimax_m_plan_go_cn", "minimax-m3.1-flash-preview"),
-    ("minimax_m_plan_go_cn_offpeak", "deepseek-v4.1-flash"): ("minimax_m_plan_build_cn_offpeak", "deepseek-v4.1-flash"),
-    ("minimax_m_plan_go_cn_peak", "deepseek-v4.1-flash"): ("minimax_m_plan_build_cn_peak", "deepseek-v4.1-flash"),
-    ("minimax_m_plan_go_cn_annual_offpeak", "deepseek-v4.1-flash"): ("minimax_m_plan_build_cn_offpeak", "deepseek-v4.1-flash"),
-    ("minimax_m_plan_go_cn_annual_peak", "deepseek-v4.1-flash"): ("minimax_m_plan_build_cn_peak", "deepseek-v4.1-flash"),
-    ("minimax_m_plan_explore_cn_offpeak", "deepseek-v4.1-flash"): ("minimax_m_plan_build_cn_offpeak", "deepseek-v4.1-flash"),
-    ("minimax_m_plan_explore_cn_peak", "deepseek-v4.1-flash"): ("minimax_m_plan_build_cn_peak", "deepseek-v4.1-flash"),
-    ("minimax_m_plan_explore_cn_annual_offpeak", "deepseek-v4.1-flash"): ("minimax_m_plan_build_cn_offpeak", "deepseek-v4.1-flash"),
-    ("minimax_m_plan_explore_cn_annual_peak", "deepseek-v4.1-flash"): ("minimax_m_plan_build_cn_peak", "deepseek-v4.1-flash"),
-    ("minimax_m_plan_build_cn_annual_offpeak", "deepseek-v4.1-flash"): ("minimax_m_plan_build_cn_offpeak", "deepseek-v4.1-flash"),
-    ("minimax_m_plan_build_cn_annual_peak", "deepseek-v4.1-flash"): ("minimax_m_plan_build_cn_peak", "deepseek-v4.1-flash"),
-    ("minimax_m_plan_scale_cn_offpeak", "deepseek-v4.1-flash"): ("minimax_m_plan_build_cn_offpeak", "deepseek-v4.1-flash"),
-    ("minimax_m_plan_scale_cn_peak", "deepseek-v4.1-flash"): ("minimax_m_plan_build_cn_peak", "deepseek-v4.1-flash"),
-    ("minimax_m_plan_scale_cn_annual_offpeak", "deepseek-v4.1-flash"): ("minimax_m_plan_build_cn_offpeak", "deepseek-v4.1-flash"),
-    ("minimax_m_plan_scale_cn_annual_peak", "deepseek-v4.1-flash"): ("minimax_m_plan_build_cn_peak", "deepseek-v4.1-flash"),
+    ("minimax_m_plan_go_cn_offpeak", "deepseek-v4.1-flash"): ("minimax_m_plan_build_cn_annual_offpeak", "deepseek-v4.1-flash"),
+    ("minimax_m_plan_go_cn_peak", "deepseek-v4.1-flash"): ("minimax_m_plan_build_cn_annual_peak", "deepseek-v4.1-flash"),
+    ("minimax_m_plan_go_cn_annual_offpeak", "deepseek-v4.1-flash"): ("minimax_m_plan_build_cn_annual_offpeak", "deepseek-v4.1-flash"),
+    ("minimax_m_plan_go_cn_annual_peak", "deepseek-v4.1-flash"): ("minimax_m_plan_build_cn_annual_peak", "deepseek-v4.1-flash"),
+    ("minimax_m_plan_explore_cn_offpeak", "deepseek-v4.1-flash"): ("minimax_m_plan_build_cn_annual_offpeak", "deepseek-v4.1-flash"),
+    ("minimax_m_plan_explore_cn_peak", "deepseek-v4.1-flash"): ("minimax_m_plan_build_cn_annual_peak", "deepseek-v4.1-flash"),
+    ("minimax_m_plan_explore_cn_annual_offpeak", "deepseek-v4.1-flash"): ("minimax_m_plan_build_cn_annual_offpeak", "deepseek-v4.1-flash"),
+    ("minimax_m_plan_explore_cn_annual_peak", "deepseek-v4.1-flash"): ("minimax_m_plan_build_cn_annual_peak", "deepseek-v4.1-flash"),
+    ("minimax_m_plan_build_cn_offpeak", "deepseek-v4.1-flash"): ("minimax_m_plan_build_cn_annual_offpeak", "deepseek-v4.1-flash"),
+    ("minimax_m_plan_build_cn_peak", "deepseek-v4.1-flash"): ("minimax_m_plan_build_cn_annual_peak", "deepseek-v4.1-flash"),
+    ("minimax_m_plan_scale_cn_offpeak", "deepseek-v4.1-flash"): ("minimax_m_plan_build_cn_annual_offpeak", "deepseek-v4.1-flash"),
+    ("minimax_m_plan_scale_cn_peak", "deepseek-v4.1-flash"): ("minimax_m_plan_build_cn_annual_peak", "deepseek-v4.1-flash"),
+    ("minimax_m_plan_scale_cn_annual_offpeak", "deepseek-v4.1-flash"): ("minimax_m_plan_build_cn_annual_offpeak", "deepseek-v4.1-flash"),
+    ("minimax_m_plan_scale_cn_annual_peak", "deepseek-v4.1-flash"): ("minimax_m_plan_build_cn_annual_peak", "deepseek-v4.1-flash"),
+    ("minimax_m_plan_go_cn_day", "minimax-m4"): ("minimax_m_plan_build_cn_annual_day", "minimax-m4"),
+    ("minimax_m_plan_go_cn_night", "minimax-m4"): ("minimax_m_plan_build_cn_annual_night", "minimax-m4"),
+    ("minimax_m_plan_go_cn_annual_day", "minimax-m4"): ("minimax_m_plan_build_cn_annual_day", "minimax-m4"),
+    ("minimax_m_plan_go_cn_annual_night", "minimax-m4"): ("minimax_m_plan_build_cn_annual_night", "minimax-m4"),
+    ("minimax_m_plan_explore_cn_day", "minimax-m4"): ("minimax_m_plan_build_cn_annual_day", "minimax-m4"),
+    ("minimax_m_plan_explore_cn_night", "minimax-m4"): ("minimax_m_plan_build_cn_annual_night", "minimax-m4"),
+    ("minimax_m_plan_explore_cn_annual_day", "minimax-m4"): ("minimax_m_plan_build_cn_annual_day", "minimax-m4"),
+    ("minimax_m_plan_explore_cn_annual_night", "minimax-m4"): ("minimax_m_plan_build_cn_annual_night", "minimax-m4"),
+    ("minimax_m_plan_build_cn_day", "minimax-m4"): ("minimax_m_plan_build_cn_annual_day", "minimax-m4"),
+    ("minimax_m_plan_build_cn_night", "minimax-m4"): ("minimax_m_plan_build_cn_annual_night", "minimax-m4"),
+    ("minimax_m_plan_scale_cn_day", "minimax-m4"): ("minimax_m_plan_build_cn_annual_day", "minimax-m4"),
+    ("minimax_m_plan_scale_cn_night", "minimax-m4"): ("minimax_m_plan_build_cn_annual_night", "minimax-m4"),
+    ("minimax_m_plan_scale_cn_annual_day", "minimax-m4"): ("minimax_m_plan_build_cn_annual_day", "minimax-m4"),
+    ("minimax_m_plan_scale_cn_annual_night", "minimax-m4"): ("minimax_m_plan_build_cn_annual_night", "minimax-m4"),
+    ("minimax_m_plan_go_cn", "minimax-m3.1-flash"): ("minimax_m_plan_build_cn_annual_day", "minimax-m4"),
+    ("minimax_m_plan_go_cn_annual", "minimax-m3.1-flash"): ("minimax_m_plan_build_cn_annual_day", "minimax-m4"),
+    ("minimax_m_plan_explore_cn", "minimax-m3.1-flash"): ("minimax_m_plan_build_cn_annual_day", "minimax-m4"),
+    ("minimax_m_plan_explore_cn_annual", "minimax-m3.1-flash"): ("minimax_m_plan_build_cn_annual_day", "minimax-m4"),
+    ("minimax_m_plan_build_cn", "minimax-m3.1-flash"): ("minimax_m_plan_build_cn_annual_day", "minimax-m4"),
+    ("minimax_m_plan_build_cn_annual", "minimax-m3.1-flash"): ("minimax_m_plan_build_cn_annual_day", "minimax-m4"),
+    ("minimax_m_plan_scale_cn", "minimax-m3.1-flash"): ("minimax_m_plan_build_cn_annual_day", "minimax-m4"),
+    ("minimax_m_plan_scale_cn_annual", "minimax-m3.1-flash"): ("minimax_m_plan_build_cn_annual_day", "minimax-m4"),
     ("chatgpt_pro_20x", "gpt-5.6-luna"): ("chatgpt_plus", "gpt-5.6-luna"),
     ("chatgpt_pro_10x", "gpt-6.3-astra"): ("chatgpt_plus", "gpt-6.3-astra"),
     ("chatgpt_pro_20x", "gpt-6.3-astra"): ("chatgpt_plus", "gpt-6.3-astra"),
@@ -2724,7 +2857,7 @@ def workload_of(pid: str, billing: str, model: str = "") -> str:
         return "standard"
     if pid.startswith("stepfun_") or (pid, model) == ("google_ai_pro_us", "gemini-3.6-flash"):
         return "lowCache"
-    if pid.startswith("minimax_m_plan_") and model == "deepseek-v4.1-flash":
+    if pid.startswith("minimax_m_plan_") and model in ("deepseek-v4.1-flash", "minimax-m4", "minimax-m3.1-flash"):
         return "standard"
     if pid.startswith("google_") and model == "gemini-4-helium":
         return "geminiHelium"

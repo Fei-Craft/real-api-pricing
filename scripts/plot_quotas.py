@@ -159,6 +159,9 @@ def plan_name(row: dict, language: str) -> str:
             "闲时": "Off-peak",
             "中间值": "Midpoint",
             "忙时": "Peak",
+            "日间": "Day",
+            "夜间0.8×": "Night 0.8x",
+            "夜间": "Night",
         }.items():
             name = name.replace(original, translated)
         if row["plan_id"].startswith("kimi_"):
