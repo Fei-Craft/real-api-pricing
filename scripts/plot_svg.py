@@ -110,7 +110,10 @@ def plan_name(plan, language):
                 .replace("Kimi 会员", "Kimi Membership")
                 .replace("闲时", "off-peak")
                 .replace("中间值", "midpoint")
-                .replace("忙时", "peak"))
+                .replace("忙时", "peak")
+                .replace("日间", "day")
+                .replace("夜间0.8×", "night 0.8x")
+                .replace("夜间", "night"))
     return plan.replace(" (9/14+)", " · 9/14+").replace(" (老客 ¥149)", " · 老客 ¥149").replace(" (促销至 10/31)", " · 促销至 10/31").replace(" (导入价至 11/30)", " · 导入价至 11/30")
 
 

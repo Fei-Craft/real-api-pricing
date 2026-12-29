@@ -1087,6 +1087,7 @@ export function displayPlan(plan: string, lang: string): string {
     忙时: "Peak",
     " 日间": " (Day)",
     " 夜间0.8×": " (Night 0.8x)",
+    " 夜间": " (Night)",
     "促销至 ": "promo until ",
     "导入价至 ": "intro until ",
   };
