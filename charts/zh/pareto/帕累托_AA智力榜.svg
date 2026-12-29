@@ -118,6 +118,24 @@
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.030612245" data-score="43.1575" data-x="634.207" data-y="467.451" transform="translate(634.207 467.451)"><title>Kimi K3.1 Pro (v1) · Kimi 会员 199 · ¥199 / 国际 $39 · $0.03061/MTok · 43.1575 · highKimi K3.1 Pro (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#0EA5E9" opacity=".68"/>
 </g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.074509804" data-score="43.1575" data-x="511.187" data-y="467.451" transform="translate(511.187 467.451)"><title>Kimi K3.1 Pro (v1) · Kimi 会员 99 · ¥99 / 国际 $19 · $0.07451/MTok · 43.1575 · mediumKimi K3.1 Pro (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#0EA5E9" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.025902669" data-score="43.1575" data-x="657.311" data-y="467.451" transform="translate(657.311 467.451)"><title>Kimi K3.1 Pro (v1) · Kimi 会员 699 · ¥699 / 国际 $99 · $0.0259/MTok · 43.1575 · mediumKimi K3.1 Pro (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#0EA5E9" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.1496063" data-score="43.1575" data-x="414.782" data-y="467.451" transform="translate(414.782 467.451)"><title>Kimi K3.1 Pro (v2) · Kimi Plus 99 · ¥99 / 国际 $19 · $0.14961/MTok · 43.1575 · mediumKimi K3.1 Pro (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#0EA5E9" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.06122449" data-score="43.1575" data-x="538.346" data-y="467.451" transform="translate(538.346 467.451)"><title>Kimi K3.1 Pro (v2) · Kimi Pro 199 · ¥199 / 国际 $39 · $0.06122/MTok · 43.1575 · mediumKimi K3.1 Pro (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#0EA5E9" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.051805338" data-score="43.1575" data-x="561.450" data-y="467.451" transform="translate(561.450 467.451)"><title>Kimi K3.1 Pro (v2) · Kimi Max 699 · ¥699 / 国际 $99 · $0.05181/MTok · 43.1575 · mediumKimi K3.1 Pro (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#0EA5E9" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.052066981" data-score="43.1575" data-x="560.753" data-y="467.451" transform="translate(560.753 467.451)"><title>Kimi K3.1 Pro (v2) · Kimi Ultra 1399 · ¥1399 / 国际 $199 · $0.05207/MTok · 43.1575 · mediumKimi K3.1 Pro (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#0EA5E9" opacity=".68"/>
+</g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.027896583" data-score="25.8964" data-x="647.055" data-y="637.185" transform="translate(647.055 637.185)"><title>GLM 5.3 Flash (v3) · GLM Lite (v3 ¥118) 忙时 · $0.0279/MTok · 25.8964 · highGLM-5.3-Flash (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#1E1E1E" opacity=".68"/>
 </g>
@@ -561,7 +579,7 @@
 <path d="M391.32 849l5 5-5 5-5-5Z" fill="none" stroke="#8B958D" stroke-width="1.2"/>
 <text x="405.320" y="858.000" font-size="12" fill="#687168" text-anchor="start" font-weight="400" >按量 API</text>
 <text x="56.000" y="898.000" font-size="12" fill="#727B72" text-anchor="start" font-weight="400" >默认月=4周；Kimi月池=周池×5，Droid月=周×2 · 美元/credits换算：缓存97% / 输入2.5% / 输出0.5% · 直接total实测不重算</text>
-<text x="1384.000" y="898.000" font-size="12" fill="#727B72" text-anchor="end" font-weight="400" >128 个订阅位置 / 13 个 API 位置 / 6 个前沿位置</text>
+<text x="1384.000" y="898.000" font-size="12" fill="#727B72" text-anchor="end" font-weight="400" >134 个订阅位置 / 13 个 API 位置 / 6 个前沿位置</text>
 <text x="56.000" y="922.000" font-size="11" fill="#929A90" text-anchor="start" font-weight="400" >Claude Max：9/14 起永久额度估算；Pro：Opus 5 周池面板反推。Y 取同模型存档最高分变体。</text>
 <text x="56.000" y="943.000" font-size="11" fill="#929A90" text-anchor="start" font-weight="400" >订阅与按量API共同参与前沿；连线中间不代表可购套餐。完整出处与假设见项目核对报告。</text>
 <text x="1384.000" y="943.000" font-size="11" fill="#929A90" text-anchor="end" font-weight="400" >artificialanalysis.ai/leaderboards/models</text>
