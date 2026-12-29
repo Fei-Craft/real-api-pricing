@@ -172,6 +172,24 @@
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.030612245" data-score="48.638" data-x="635.909" data-y="398.970" transform="translate(635.909 398.970)"><title>Kimi K3.1 Pro (v1) · Kimi Allegretto · $39 / CN ¥199 · $0.03061/MTok · 48.638 · highKimi Code CLI - Kimi K3.1 Pro (Max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#0EA5E9" opacity=".68"/>
 </g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.074509804" data-score="48.638" data-x="513.186" data-y="398.970" transform="translate(513.186 398.970)"><title>Kimi K3.1 Pro (v1) · Kimi Moderato · $19 / CN ¥99 · $0.07451/MTok · 48.638 · mediumKimi Code CLI - Kimi K3.1 Pro (Max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#0EA5E9" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.025902669" data-score="48.638" data-x="658.956" data-y="398.970" transform="translate(658.956 398.970)"><title>Kimi K3.1 Pro (v1) · Kimi Allegro · $99 / CN ¥699 · $0.0259/MTok · 48.638 · mediumKimi Code CLI - Kimi K3.1 Pro (Max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#0EA5E9" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.1496063" data-score="48.638" data-x="417.014" data-y="398.970" transform="translate(417.014 398.970)"><title>Kimi K3.1 Pro (v2) · Kimi Plus · $19 / CN ¥99 · $0.14961/MTok · 48.638 · mediumKimi Code CLI - Kimi K3.1 Pro (Max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#0EA5E9" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.06122449" data-score="48.638" data-x="540.280" data-y="398.970" transform="translate(540.280 398.970)"><title>Kimi K3.1 Pro (v2) · Kimi Pro · $39 / CN ¥199 · $0.06122/MTok · 48.638 · mediumKimi Code CLI - Kimi K3.1 Pro (Max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#0EA5E9" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.051805338" data-score="48.638" data-x="563.327" data-y="398.970" transform="translate(563.327 398.970)"><title>Kimi K3.1 Pro (v2) · Kimi Max · $99 / CN ¥699 · $0.05181/MTok · 48.638 · mediumKimi Code CLI - Kimi K3.1 Pro (Max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#0EA5E9" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.052066981" data-score="48.638" data-x="562.632" data-y="398.970" transform="translate(562.632 398.970)"><title>Kimi K3.1 Pro (v2) · Kimi Ultra · $199 / CN ¥1399 · $0.05207/MTok · 48.638 · mediumKimi Code CLI - Kimi K3.1 Pro (Max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#0EA5E9" opacity=".68"/>
+</g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.084502269" data-score="40.1176" data-x="495.823" data-y="504.802" transform="translate(495.823 504.802)"><title>GLM 5.3 (v3) · GLM Lite (v3 ¥118) peak · $0.0845/MTok · 40.1176 · highOpenCode - GLM-5.3 (Max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#1E1E1E" opacity=".68"/>
 </g>
@@ -640,7 +658,7 @@
 <path d="M435.71999999999997 849l5 5-5 5-5-5Z" fill="none" stroke="#8B958D" stroke-width="1.2"/>
 <text x="449.720" y="858.000" font-size="12" fill="#687168" text-anchor="start" font-weight="400" >Metered API</text>
 <text x="56.000" y="898.000" font-size="12" fill="#727B72" text-anchor="start" font-weight="400" >Default month = 4 weeks; Kimi pool = 5×, Droid = 2× weekly · Dollar/credit: 97% cache / 2.5% input / 0.5% output · Direct totals unchanged</text>
-<text x="1384.000" y="898.000" font-size="12" fill="#727B72" text-anchor="end" font-weight="400" >155 subscription positions / 16 API positions / 5 frontier positions</text>
+<text x="1384.000" y="898.000" font-size="12" fill="#727B72" text-anchor="end" font-weight="400" >161 subscription positions / 16 API positions / 5 frontier positions</text>
 <text x="56.000" y="922.000" font-size="11" fill="#929A90" text-anchor="start" font-weight="400" >Highest archived configuration reference; harness and effort shown. Product/quota alignment unverified, not channel measurements.</text>
 <text x="56.000" y="943.000" font-size="11" fill="#929A90" text-anchor="start" font-weight="400" >Subscriptions and metered APIs share one frontier; line segments are visual guides, not purchasable plans.</text>
 <text x="1384.000" y="943.000" font-size="11" fill="#929A90" text-anchor="end" font-weight="400" >artificialanalysis.ai/agents/coding-agents</text>
