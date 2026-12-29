@@ -395,52 +395,106 @@
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.0029458552" data-score="25.8964" data-x="957.964" data-y="637.185" transform="translate(957.964 637.185)"><title>GLM 5.3 Flash · OpenDesign Go · $0.00295/MTok · 25.8964 · mediumGLM-5.3-Flash (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#087599" opacity=".68"/>
 </g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0059552848" data-score="39.565" data-x="860.619" data-y="502.778" transform="translate(860.619 502.778)"><title>DeepSeek V4.1 Flash · MiniMax M Plan Go (CN) off-peak · $0.00596/MTok · 39.565 · lowDeepSeek V4.1 Flash 1214 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0056494917" data-score="39.565" data-x="867.909" data-y="502.778" transform="translate(867.909 502.778)"><title>DeepSeek V4.1 Flash · MiniMax M Plan Go (CN) off-peak · $0.00565/MTok · 39.565 · lowDeepSeek V4.1 Flash 1214 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#E2167E" opacity=".68"/>
 </g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.01191057" data-score="39.565" data-x="764.758" data-y="502.778" transform="translate(764.758 502.778)"><title>DeepSeek V4.1 Flash · MiniMax M Plan Go (CN) peak · $0.01191/MTok · 39.565 · lowDeepSeek V4.1 Flash 1214 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0112981" data-score="39.565" data-x="772.059" data-y="502.778" transform="translate(772.059 502.778)"><title>DeepSeek V4.1 Flash · MiniMax M Plan Go (CN) peak · $0.0113/MTok · 39.565 · lowDeepSeek V4.1 Flash 1214 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#E2167E" opacity=".68"/>
 </g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0049627373" data-score="39.565" data-x="885.833" data-y="502.778" transform="translate(885.833 502.778)"><title>DeepSeek V4.1 Flash · MiniMax M Plan Go (CN Annual) off-peak · $0.00496/MTok · 39.565 · lowDeepSeek V4.1 Flash 1214 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0047079098" data-score="39.565" data-x="893.124" data-y="502.778" transform="translate(893.124 502.778)"><title>DeepSeek V4.1 Flash · MiniMax M Plan Go (CN Annual) off-peak · $0.00471/MTok · 39.565 · lowDeepSeek V4.1 Flash 1214 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#E2167E" opacity=".68"/>
 </g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0099254746" data-score="39.565" data-x="789.972" data-y="502.778" transform="translate(789.972 502.778)"><title>DeepSeek V4.1 Flash · MiniMax M Plan Go (CN Annual) peak · $0.00993/MTok · 39.565 · lowDeepSeek V4.1 Flash 1214 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0094150837" data-score="39.565" data-x="797.273" data-y="502.778" transform="translate(797.273 502.778)"><title>DeepSeek V4.1 Flash · MiniMax M Plan Go (CN Annual) peak · $0.00942/MTok · 39.565 · lowDeepSeek V4.1 Flash 1214 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#E2167E" opacity=".68"/>
 </g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0048210772" data-score="39.565" data-x="889.839" data-y="502.778" transform="translate(889.839 502.778)"><title>DeepSeek V4.1 Flash · MiniMax M Plan Explore (CN) off-peak · $0.00482/MTok · 39.565 · lowDeepSeek V4.1 Flash 1214 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0045733981" data-score="39.565" data-x="897.133" data-y="502.778" transform="translate(897.133 502.778)"><title>DeepSeek V4.1 Flash · MiniMax M Plan Explore (CN) off-peak · $0.00457/MTok · 39.565 · lowDeepSeek V4.1 Flash 1214 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#E2167E" opacity=".68"/>
 </g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0096418896" data-score="39.565" data-x="793.981" data-y="502.778" transform="translate(793.981 502.778)"><title>DeepSeek V4.1 Flash · MiniMax M Plan Explore (CN) peak · $0.00964/MTok · 39.565 · lowDeepSeek V4.1 Flash 1214 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0091465578" data-score="39.565" data-x="801.275" data-y="502.778" transform="translate(801.275 502.778)"><title>DeepSeek V4.1 Flash · MiniMax M Plan Explore (CN) peak · $0.00915/MTok · 39.565 · lowDeepSeek V4.1 Flash 1214 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#E2167E" opacity=".68"/>
 </g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0040175643" data-score="39.565" data-x="915.053" data-y="502.778" transform="translate(915.053 502.778)"><title>DeepSeek V4.1 Flash · MiniMax M Plan Explore (CN Annual) off-peak · $0.00402/MTok · 39.565 · lowDeepSeek V4.1 Flash 1214 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.003811165" data-score="39.565" data-x="922.347" data-y="502.778" transform="translate(922.347 502.778)"><title>DeepSeek V4.1 Flash · MiniMax M Plan Explore (CN Annual) off-peak · $0.00381/MTok · 39.565 · lowDeepSeek V4.1 Flash 1214 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#E2167E" opacity=".68"/>
 </g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.008034908" data-score="39.565" data-x="819.196" data-y="502.778" transform="translate(819.196 502.778)"><title>DeepSeek V4.1 Flash · MiniMax M Plan Explore (CN Annual) peak · $0.00803/MTok · 39.565 · lowDeepSeek V4.1 Flash 1214 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0076221315" data-score="39.565" data-x="826.490" data-y="502.778" transform="translate(826.490 502.778)"><title>DeepSeek V4.1 Flash · MiniMax M Plan Explore (CN Annual) peak · $0.00762/MTok · 39.565 · lowDeepSeek V4.1 Flash 1214 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#E2167E" opacity=".68"/>
 </g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.004750179" data-score="39.565" data-x="891.887" data-y="502.778" transform="translate(891.887 502.778)"><title>DeepSeek V4.1 Flash · MiniMax M Plan Build (CN) off-peak · $0.00475/MTok · 39.565 · mediumDeepSeek V4.1 Flash 1214 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0045061422" data-score="39.565" data-x="899.181" data-y="502.778" transform="translate(899.181 502.778)"><title>DeepSeek V4.1 Flash · MiniMax M Plan Build (CN) off-peak · $0.00451/MTok · 39.565 · mediumDeepSeek V4.1 Flash 1214 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#E2167E" opacity=".68"/>
 </g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.009500358" data-score="39.565" data-x="796.026" data-y="502.778" transform="translate(796.026 502.778)"><title>DeepSeek V4.1 Flash · MiniMax M Plan Build (CN) peak · $0.0095/MTok · 39.565 · mediumDeepSeek V4.1 Flash 1214 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0090122844" data-score="39.565" data-x="803.320" data-y="502.778" transform="translate(803.320 502.778)"><title>DeepSeek V4.1 Flash · MiniMax M Plan Build (CN) peak · $0.00901/MTok · 39.565 · mediumDeepSeek V4.1 Flash 1214 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#E2167E" opacity=".68"/>
 </g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0039584825" data-score="39.565" data-x="917.102" data-y="502.778" transform="translate(917.102 502.778)"><title>DeepSeek V4.1 Flash · MiniMax M Plan Build (CN Annual) off-peak · $0.00396/MTok · 39.565 · lowDeepSeek V4.1 Flash 1214 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0037551185" data-score="39.565" data-x="924.396" data-y="502.778" transform="translate(924.396 502.778)"><title>DeepSeek V4.1 Flash · MiniMax M Plan Build (CN Annual) off-peak · $0.00376/MTok · 39.565 · highDeepSeek V4.1 Flash 1214 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#E2167E" opacity=".68"/>
 </g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.007916965" data-score="39.565" data-x="821.241" data-y="502.778" transform="translate(821.241 502.778)"><title>DeepSeek V4.1 Flash · MiniMax M Plan Build (CN Annual) peak · $0.00792/MTok · 39.565 · lowDeepSeek V4.1 Flash 1214 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.007510237" data-score="39.565" data-x="828.535" data-y="502.778" transform="translate(828.535 502.778)"><title>DeepSeek V4.1 Flash · MiniMax M Plan Build (CN Annual) peak · $0.00751/MTok · 39.565 · highDeepSeek V4.1 Flash 1214 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#E2167E" opacity=".68"/>
 </g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.004784247" data-score="39.565" data-x="890.899" data-y="502.778" transform="translate(890.899 502.778)"><title>DeepSeek V4.1 Flash · MiniMax M Plan Scale (CN) off-peak · $0.00478/MTok · 39.565 · lowDeepSeek V4.1 Flash 1214 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0045384492" data-score="39.565" data-x="898.193" data-y="502.778" transform="translate(898.193 502.778)"><title>DeepSeek V4.1 Flash · MiniMax M Plan Scale (CN) off-peak · $0.00454/MTok · 39.565 · lowDeepSeek V4.1 Flash 1214 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#E2167E" opacity=".68"/>
 </g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0095684701" data-score="39.565" data-x="795.038" data-y="502.778" transform="translate(795.038 502.778)"><title>DeepSeek V4.1 Flash · MiniMax M Plan Scale (CN) peak · $0.00957/MTok · 39.565 · lowDeepSeek V4.1 Flash 1214 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0090768984" data-score="39.565" data-x="802.332" data-y="502.778" transform="translate(802.332 502.778)"><title>DeepSeek V4.1 Flash · MiniMax M Plan Scale (CN) peak · $0.00908/MTok · 39.565 · lowDeepSeek V4.1 Flash 1214 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#E2167E" opacity=".68"/>
 </g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0039868725" data-score="39.565" data-x="916.114" data-y="502.778" transform="translate(916.114 502.778)"><title>DeepSeek V4.1 Flash · MiniMax M Plan Scale (CN Annual) off-peak · $0.00399/MTok · 39.565 · lowDeepSeek V4.1 Flash 1214 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.003782041" data-score="39.565" data-x="923.408" data-y="502.778" transform="translate(923.408 502.778)"><title>DeepSeek V4.1 Flash · MiniMax M Plan Scale (CN Annual) off-peak · $0.00378/MTok · 39.565 · lowDeepSeek V4.1 Flash 1214 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#E2167E" opacity=".68"/>
 </g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.007973725" data-score="39.565" data-x="820.253" data-y="502.778" transform="translate(820.253 502.778)"><title>DeepSeek V4.1 Flash · MiniMax M Plan Scale (CN Annual) peak · $0.00797/MTok · 39.565 · lowDeepSeek V4.1 Flash 1214 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.007564082" data-score="39.565" data-x="827.547" data-y="502.778" transform="translate(827.547 502.778)"><title>DeepSeek V4.1 Flash · MiniMax M Plan Scale (CN Annual) peak · $0.00756/MTok · 39.565 · lowDeepSeek V4.1 Flash 1214 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#E2167E" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0046107738" data-score="39.565" data-x="896.007" data-y="502.778" transform="translate(896.007 502.778)"><title>DeepSeek V4.1 Flash · MiniMax M Plan Build (Global) off-peak · $0.00461/MTok · 39.565 · highDeepSeek V4.1 Flash 1214 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#E2167E" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0092215477" data-score="39.565" data-x="800.146" data-y="502.778" transform="translate(800.146 502.778)"><title>DeepSeek V4.1 Flash · MiniMax M Plan Build (Global) peak · $0.00922/MTok · 39.565 · highDeepSeek V4.1 Flash 1214 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#E2167E" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.044428547" data-score="43.3938" data-x="582.694" data-y="465.128" transform="translate(582.694 465.128)"><title>MiniMax M4 · MiniMax M Plan Go (CN) day · $0.04443/MTok · 43.3938 · lowMiniMax-M4 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#E2167E" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.022214274" data-score="43.3938" data-x="678.555" data-y="465.128" transform="translate(678.555 465.128)"><title>MiniMax M4 · MiniMax M Plan Go (CN) night · $0.02221/MTok · 43.3938 · lowMiniMax-M4 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#E2167E" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.037023789" data-score="43.3938" data-x="607.909" data-y="465.128" transform="translate(607.909 465.128)"><title>MiniMax M4 · MiniMax M Plan Go (CN Annual) day · $0.03702/MTok · 43.3938 · lowMiniMax-M4 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#E2167E" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.018511895" data-score="43.3938" data-x="703.770" data-y="465.128" transform="translate(703.770 465.128)"><title>MiniMax M4 · MiniMax M Plan Go (CN Annual) night · $0.01851/MTok · 43.3938 · lowMiniMax-M4 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#E2167E" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.035965967" data-score="43.3938" data-x="611.917" data-y="465.128" transform="translate(611.917 465.128)"><title>MiniMax M4 · MiniMax M Plan Explore (CN) day · $0.03597/MTok · 43.3938 · lowMiniMax-M4 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#E2167E" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.017984826" data-score="43.3938" data-x="707.764" data-y="465.128" transform="translate(707.764 465.128)"><title>MiniMax M4 · MiniMax M Plan Explore (CN) night · $0.01798/MTok · 43.3938 · lowMiniMax-M4 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#E2167E" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.029971639" data-score="43.3938" data-x="637.132" data-y="465.128" transform="translate(637.132 465.128)"><title>MiniMax M4 · MiniMax M Plan Explore (CN Annual) day · $0.02997/MTok · 43.3938 · lowMiniMax-M4 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#E2167E" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.014987355" data-score="43.3938" data-x="732.979" data-y="465.128" transform="translate(732.979 465.128)"><title>MiniMax M4 · MiniMax M Plan Explore (CN Annual) night · $0.01499/MTok · 43.3938 · lowMiniMax-M4 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#E2167E" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.035440686" data-score="43.3938" data-x="613.952" data-y="465.128" transform="translate(613.952 465.128)"><title>MiniMax M4 · MiniMax M Plan Build (CN) day · $0.03544/MTok · 43.3938 · mediumMiniMax-M4 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#E2167E" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.017719889" data-score="43.3938" data-x="709.817" data-y="465.128" transform="translate(709.817 465.128)"><title>MiniMax M4 · MiniMax M Plan Build (CN) night · $0.01772/MTok · 43.3938 · mediumMiniMax-M4 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#E2167E" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.029533905" data-score="43.3938" data-x="639.167" data-y="465.128" transform="translate(639.167 465.128)"><title>MiniMax M4 · MiniMax M Plan Build (CN Annual) day · $0.02953/MTok · 43.3938 · highMiniMax-M4 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#E2167E" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.014766574" data-score="43.3938" data-x="735.032" data-y="465.128" transform="translate(735.032 465.128)"><title>MiniMax M4 · MiniMax M Plan Build (CN Annual) night · $0.01477/MTok · 43.3938 · highMiniMax-M4 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#E2167E" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.035693867" data-score="43.3938" data-x="612.968" data-y="465.128" transform="translate(612.968 465.128)"><title>MiniMax M4 · MiniMax M Plan Scale (CN) day · $0.03569/MTok · 43.3938 · lowMiniMax-M4 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#E2167E" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.017846933" data-score="43.3938" data-x="708.829" data-y="465.128" transform="translate(708.829 465.128)"><title>MiniMax M4 · MiniMax M Plan Scale (CN) night · $0.01785/MTok · 43.3938 · lowMiniMax-M4 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#E2167E" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.029744889" data-score="43.3938" data-x="638.183" data-y="465.128" transform="translate(638.183 465.128)"><title>MiniMax M4 · MiniMax M Plan Scale (CN Annual) day · $0.02974/MTok · 43.3938 · lowMiniMax-M4 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#E2167E" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.014872445" data-score="43.3938" data-x="734.044" data-y="465.128" transform="translate(734.044 465.128)"><title>MiniMax M4 · MiniMax M Plan Scale (CN Annual) night · $0.01487/MTok · 43.3938 · lowMiniMax-M4 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#E2167E" opacity=".68"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.00033533247" data-score="34.1524" data-x="1258.491" data-y="556.001" transform="translate(1258.491 556.001)"><title>Claude Haiku 5.5 · Pro · $0.00034/MTok · 34.1524 · lowClaude Haiku 5.5 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
@@ -579,7 +633,7 @@
 <path d="M435.71999999999997 849l5 5-5 5-5-5Z" fill="none" stroke="#8B958D" stroke-width="1.2"/>
 <text x="449.720" y="858.000" font-size="12" fill="#687168" text-anchor="start" font-weight="400" >Metered API</text>
 <text x="56.000" y="898.000" font-size="12" fill="#727B72" text-anchor="start" font-weight="400" >Default month = 4 weeks; Kimi pool = 5×, Droid = 2× weekly · Dollar/credit: 97% cache / 2.5% input / 0.5% output · Direct totals unchanged</text>
-<text x="1384.000" y="898.000" font-size="12" fill="#727B72" text-anchor="end" font-weight="400" >134 subscription positions / 13 API positions / 6 frontier positions</text>
+<text x="1384.000" y="898.000" font-size="12" fill="#727B72" text-anchor="end" font-weight="400" >152 subscription positions / 13 API positions / 6 frontier positions</text>
 <text x="56.000" y="922.000" font-size="11" fill="#929A90" text-anchor="start" font-weight="400" >Claude Max: permanent allowance estimate from Sep 14; Pro: historical Opus 4.8 measurement. Y uses the top archived variant per model.</text>
 <text x="56.000" y="943.000" font-size="11" fill="#929A90" text-anchor="start" font-weight="400" >Subscriptions and metered APIs share one frontier; line segments are visual guides, not purchasable plans.</text>
 <text x="1384.000" y="943.000" font-size="11" fill="#929A90" text-anchor="end" font-weight="400" >artificialanalysis.ai/leaderboards/models</text>
