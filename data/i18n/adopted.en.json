@@ -535,6 +535,46 @@
       "en": "Added 1.565B/mo (2026-12-02, standard workload, high): list-rate 5h-window coefficients for kimi-for-coding (K2.8 Preview) are input 0.20 / cache read 0.001 / output 2.0, blended 0.01597/MTok x 25 windows/mo = 1.565B (range 1.545B–1.568B). All 8 probe dates (7 at 0.5x promo + 1 post-promo at list rate) agree; legacy kimi-k2.7-code row kept for reference; currently unscored on main leaderboards. Same-name CN/international tier merged into one point: monthly fee and unit price use the international Kimi Allegretto $39 list price (formerly CN ¥199 / 6.7787 ≈ $29.36), while price/currency still record the domestic fee; allowance uses the domestic tier basis, international absolute tokens are unmeasured, and the merge is for price-tier display only."
     },
     {
+      "zh": "199档 k3.1-pro 探针锚 12.74 亿 × 官方 4/20；kimi-allegretto-k31-pro-coefficients-round1-2026-11-29.json",
+      "en": "CNY-199 k3.1-pro probe anchor 1.274B × official 4/20; kimi-allegretto-k31-pro-coefficients-round1-2026-11-29.json"
+    },
+    {
+      "zh": "新增2.55亿（2026-12-29，标准档，medium）：199 档实测锚 12.74 亿 × 官方 Code credits 倍率 4/20，非独立实测；Andante ¥49 按官方限制继续不挂 K3+；同名档国内外并为一点：月费与单价统一按国际版 Kimi Moderato $19 标价（旧按国内 ¥99÷6.7787≈$14.60），price/currency 仍记国内实付价；额度仍国内档口径，海外同名档绝对 token 未实测，并点仅作价位展示",
+      "en": "Added 255M/mo (2026-12-29, standard workload, medium): CNY-199 measured anchor 1.274B × official Code credits multiplier 4/20; not independently measured; Andante ¥49 remains excluded for K3+ per official limits. Same-name CN/international tier merged into one point: monthly fee and unit price use the international Kimi Moderato $19 list price (formerly CN ¥99 / 6.7787 ≈ $14.60), while price/currency still record the domestic fee; allowance uses the domestic tier basis, international absolute tokens are unmeasured, and the merge is for price-tier display only."
+    },
+    {
+      "zh": "199档 k3.1-pro 探针锚 12.74 亿 × 官方 60/20；经 K01 Allegro 5 段纯模型实测交叉验证（2.98×–3.00×）；kimi-allegretto-k31-pro-coefficients-round1-2026-11-29.json；magpie-single-model-weekly-round5-2026-12-22.json",
+      "en": "CNY-199 k3.1-pro probe anchor 1.274B × official 60/20; cross-checked by 5 pure-model runs on K01 Allegro (2.98x–3.00x); kimi-allegretto-k31-pro-coefficients-round1-2026-11-29.json; magpie-single-model-weekly-round5-2026-12-22.json"
+    },
+    {
+      "zh": "新增38.22亿（2026-12-29，标准档，medium）：199 档实测锚 12.74 亿 × 官方 60/20；交叉验算 PR #338 K01 Allegro 5 段纯 k3.1-pro 实测（C1–C5 对照 Allegretto LP 系数比值 2.9771–2.9981×）吻合 3.00×，亦与 #182 kimi-k3 直测 37.95 亿（差 0.7%）一致；同名档国内外并为一点：月费与单价统一按国际版 Kimi Allegro $99 标价（旧按国内 ¥699÷6.7787≈$103.12），price/currency 仍记国内实付价；额度仍国内档口径，海外同名档绝对 token 未实测，并点仅作价位展示",
+      "en": "Added 3.822B/mo (2026-12-29, standard workload, medium): CNY-199 measured anchor 1.274B × official 60/20; cross-checked against PR #338 K01 Allegro 5 pure k3.1-pro segments (C1–C5 ratios vs Allegretto LP coefficients: 2.9771–2.9981x), matching 3.00x and agreeing within 0.7% with #182 kimi-k3 direct measurement 3.795B. Same-name CN/international tier merged into one point: monthly fee and unit price use the international Kimi Allegro $99 list price (formerly CN ¥699 / 6.7787 ≈ $103.12), while price/currency still record the domestic fee; allowance uses the domestic tier basis, international absolute tokens are unmeasured, and the merge is for price-tier display only."
+    },
+    {
+      "zh": "付费 Allegretto(v1) 2 日 26 次受控探针 + /coding/v1/usages 4 位小数拟合（2026-12-22~12-23）；kimi-allegretto-k32-flash-round1-2026-12-23.json",
+      "en": "Paid Allegretto (v1) 2-day 26 controlled probes + 4-decimal /coding/v1/usages fit (2026-12-22~12-23); kimi-allegretto-k32-flash-round1-2026-12-23.json"
+    },
+    {
+      "zh": "新增48.52亿（2026-12-29，标准档，high）：2026-12-22 窗口调整后 5h 窗占月池 8%（月池＝12.5 窗、7 天限额取消），26 次受控探针得 5h 窗系数（缓存读 0.0008 / 输入 0.04 / 输出 0.16，严格匹配官方标价 $0.006/$0.30/$1.20），标准负载下 48.52 亿/月（等效 $93.75/月＝¥625/月）；≤256K 上下文实测；同名档国内外并为一点：月费与单价统一按国际版 Kimi Allegretto $39 标价（旧按国内 ¥199÷6.7787≈$29.36），price/currency 仍记国内实付价；额度仍国内档口径，海外同名档绝对 token 未实测，并点仅作价位展示",
+      "en": "Added 4.852B/mo (2026-12-29, standard workload, high): after the 2026-12-22 window change, each 5h window is 8% of the monthly pool (12.5 windows/mo, 7-day cap removed); 26 controlled probes yield 5h-window coefficients (cache read 0.0008 / input 0.04 / output 0.16, strictly matching list prices $0.006/$0.30/$1.20), giving 4.852B/mo under standard workload ($93.75/mo = ¥625/mo equivalent); measured <=256K context. Same-name CN/international tier merged into one point: monthly fee and unit price use the international Kimi Allegretto $39 list price (formerly CN ¥199 / 6.7787 ≈ $29.36), while price/currency still record the domestic fee; allowance uses the domestic tier basis, international absolute tokens are unmeasured, and the merge is for price-tier display only."
+    },
+    {
+      "zh": "199档 k3.2-flash 探针锚 48.52 亿 × 官方 4/20；kimi-allegretto-k32-flash-round1-2026-12-23.json",
+      "en": "CNY-199 k3.2-flash probe anchor 4.852B × official 4/20; kimi-allegretto-k32-flash-round1-2026-12-23.json"
+    },
+    {
+      "zh": "新增9.70亿（2026-12-29，标准档，medium）：199 档实测锚 48.52 亿 × 官方 4/20 派生，非独立实测；同名档国内外并为一点：月费与单价统一按国际版 Kimi Moderato $19 标价（旧按国内 ¥99÷6.7787≈$14.60），price/currency 仍记国内实付价；额度仍国内档口径，海外同名档绝对 token 未实测，并点仅作价位展示",
+      "en": "Added 970M/mo (2026-12-29, standard workload, medium): derived from CNY-199 measured anchor 4.852B × official 4/20; not independently measured. Same-name CN/international tier merged into one point: monthly fee and unit price use the international Kimi Moderato $19 list price (formerly CN ¥99 / 6.7787 ≈ $14.60), while price/currency still record the domestic fee; allowance uses the domestic tier basis, international absolute tokens are unmeasured, and the merge is for price-tier display only."
+    },
+    {
+      "zh": "维护者付费 Allegro(v1) K01 账号 7 段干净月池遥测（105.41pp、34,808 次调用，2026-12-23~12-26）；kimi-allegro-k32-flash-round1-2026-12-27.json",
+      "en": "Maintainer paid Allegro (v1) K01 account 7 clean monthly-pool telemetry segments (105.41pp, 34,808 calls, 2026-12-23~12-26); kimi-allegro-k32-flash-round1-2026-12-27.json"
+    },
+    {
+      "zh": "新增116.46亿（2026-12-29，标准档，high）：7 段干净月池合计 105.41pp 得 $224.70/月（116.31 亿，wCV=0.88%），reset 后连续 84.22pp 得 $225.01/月（¥1,500.06/月，116.46 亿，wCV=0.55%），采整基准 $225/月（¥1,500/月）÷ 标准混合价 $0.01932/MTok＝116.46 亿/月；精确为 Allegretto 48.52 亿的 2.40×（并非 k3.1-pro 的 3.00×）；同名档国内外并为一点：月费与单价统一按国际版 Kimi Allegro $99 标价（旧按国内 ¥699÷6.7787≈$103.12），price/currency 仍记国内实付价；额度仍国内档口径，海外同名档绝对 token 未实测，并点仅作价位展示",
+      "en": "Added 11.646B/mo (2026-12-29, standard workload, high): 7 clean monthly-pool segments totaling 105.41pp yield $224.70/mo (11.631B, wCV=0.88%), and 84.22pp continuous post-reset yield $225.01/mo (¥1,500.06/mo, 11.646B, wCV=0.55%); adopted clean baseline $225/mo (¥1,500/mo) ÷ standard blend $0.01932/MTok = 11.646B/mo; exact 2.40x Allegretto 4.852B (not 3.00x as on k3.1-pro). Same-name CN/international tier merged into one point: monthly fee and unit price use the international Kimi Allegro $99 list price (formerly CN ¥699 / 6.7787 ≈ $103.12), while price/currency still record the domestic fee; allowance uses the domestic tier basis, international absolute tokens are unmeasured, and the merge is for price-tier display only."
+    },
+    {
       "zh": "V2EX纯K2.7面板 11913113/0.76%=15.68亿；kimi-k27-round7-2026-09-08.json；kimi-k27-adoption-round8-2026-09-08.json",
       "en": "V2EX pure-K2.7 panel 11,913,113/0.76% = 1.568B; kimi-k27-round7-2026-09-08.json; kimi-k27-adoption-round8-2026-09-08.json"
     },
@@ -613,6 +653,58 @@
     {
       "zh": "新增47.04亿（v2）：Ultra ¥1399 无 v1 同价对照，按官方 Agent 额度 28/14=2× Max 派生；数值恰同 v1 Allegro；非独立实测；同名档国内外并为一点：月费与单价统一按国际版 Kimi Ultra $199 标价（旧按国内 ¥1399÷6.7787≈$206.38），price/currency 仍记国内实付价；额度仍国内档口径，海外同名档绝对 token 未实测，并点仅作价位展示",
       "en": "New 4.704B (v2): Ultra CNY 1399 has no same-price v1 tier, derived as 2x Max from the official Agent-credit ratio 28/14; the value happens to equal v1 Allegro; not an independent measurement; same-name domestic and overseas tiers merged into one point: monthly fee and unit price use the international Kimi Ultra $199 list price (previously domestic ¥1399÷6.7787≈$206.38); price/currency still record the actual domestic price paid; the allowance stays on the domestic-tier basis — the overseas same-name tier's absolute tokens are unmeasured; the merge is for price-tier display only"
+    },
+    {
+      "zh": "官方新套餐页+维护者裁定v2=v1×1/2；kimi-v2-plans-round1-2026-10-26.json；kimi-allegretto-k31-pro-coefficients-round1-2026-11-29.json",
+      "en": "Official new plans page + maintainer ruling v2 = v1 × 1/2; kimi-v2-plans-round1-2026-10-26.json; kimi-allegretto-k31-pro-coefficients-round1-2026-11-29.json"
+    },
+    {
+      "zh": "新增1.27亿（2026-12-29，v2，标准档）：Plus ¥99 接 Moderato ¥99 价位＝v1 2.55亿×1/2；非独立实测；同名档国内外并为一点：月费与单价统一按国际版 Kimi Plus $19 标价（旧按国内 ¥99÷6.7787≈$14.60），price/currency 仍记国内实付价；额度仍国内档口径，海外同名档绝对 token 未实测，并点仅作价位展示",
+      "en": "Added 127M/mo (2026-12-29, v2, standard workload): Plus ¥99 matches Moderato ¥99 price tier = v1 255M × 1/2; not independently measured. Same-name CN/international tier merged into one point: monthly fee and unit price use the international Kimi Plus $19 list price (formerly CN ¥99 / 6.7787 ≈ $14.60), while price/currency still record the domestic fee; allowance uses the domestic tier basis, international absolute tokens are unmeasured, and the merge is for price-tier display only."
+    },
+    {
+      "zh": "新增6.37亿（2026-12-29，v2，标准档）：Pro ¥199 接 Allegretto ¥199 价位＝v1 12.74亿×1/2；非独立实测；同名档国内外并为一点：月费与单价统一按国际版 Kimi Pro $39 标价（旧按国内 ¥199÷6.7787≈$29.36），price/currency 仍记国内实付价；额度仍国内档口径，海外同名档绝对 token 未实测，并点仅作价位展示",
+      "en": "Added 637M/mo (2026-12-29, v2, standard workload): Pro ¥199 matches Allegretto ¥199 price tier = v1 1.274B × 1/2; not independently measured. Same-name CN/international tier merged into one point: monthly fee and unit price use the international Kimi Pro $39 list price (formerly CN ¥199 / 6.7787 ≈ $29.36), while price/currency still record the domestic fee; allowance uses the domestic tier basis, international absolute tokens are unmeasured, and the merge is for price-tier display only."
+    },
+    {
+      "zh": "新增19.11亿（2026-12-29，v2，标准档）：Max ¥699 接 Allegro ¥699 价位＝v1 38.22亿×1/2；非独立实测；同名档国内外并为一点：月费与单价统一按国际版 Kimi Max $99 标价（旧按国内 ¥699÷6.7787≈$103.12），price/currency 仍记国内实付价；额度仍国内档口径，海外同名档绝对 token 未实测，并点仅作价位展示",
+      "en": "Added 1.911B/mo (2026-12-29, v2, standard workload): Max ¥699 matches Allegro ¥699 price tier = v1 3.822B × 1/2; not independently measured. Same-name CN/international tier merged into one point: monthly fee and unit price use the international Kimi Max $99 list price (formerly CN ¥699 / 6.7787 ≈ $103.12), while price/currency still record the domestic fee; allowance uses the domestic tier basis, international absolute tokens are unmeasured, and the merge is for price-tier display only."
+    },
+    {
+      "zh": "官方新套餐页「Ultra为Max的2倍」+维护者裁定v2=v1×1/2；kimi-v2-plans-round1-2026-10-26.json；kimi-allegretto-k31-pro-coefficients-round1-2026-11-29.json",
+      "en": "Official new plans page ('Ultra is 2x Max') + maintainer ruling v2 = v1 × 1/2; kimi-v2-plans-round1-2026-10-26.json; kimi-allegretto-k31-pro-coefficients-round1-2026-11-29.json"
+    },
+    {
+      "zh": "新增38.22亿（2026-12-29，v2，标准档）：Ultra ¥1399 按官方 28/14=2× Max 派生，数值恰同 v1 Allegro；非独立实测；同名档国内外并为一点：月费与单价统一按国际版 Kimi Ultra $199 标价（旧按国内 ¥1399÷6.7787≈$206.38），price/currency 仍记国内实付价；额度仍国内档口径，海外同名档绝对 token 未实测，并点仅作价位展示",
+      "en": "Added 3.822B/mo (2026-12-29, v2, standard workload): Ultra ¥1399 derived as official 28/14 = 2x Max, numerically equal to v1 Allegro; not independently measured. Same-name CN/international tier merged into one point: monthly fee and unit price use the international Kimi Ultra $199 list price (formerly CN ¥1399 / 6.7787 ≈ $206.38), while price/currency still record the domestic fee; allowance uses the domestic tier basis, international absolute tokens are unmeasured, and the merge is for price-tier display only."
+    },
+    {
+      "zh": "官方新套餐页+维护者裁定v2=v1×1/2；kimi-v2-plans-round1-2026-10-26.json；kimi-allegretto-k32-flash-round1-2026-12-23.json",
+      "en": "Official new plans page + maintainer ruling v2 = v1 × 1/2; kimi-v2-plans-round1-2026-10-26.json; kimi-allegretto-k32-flash-round1-2026-12-23.json"
+    },
+    {
+      "zh": "新增4.85亿（2026-12-29，v2，标准档）：Plus ¥99 接 Moderato ¥99 价位＝v1 9.70亿×1/2；非独立实测；同名档国内外并为一点：月费与单价统一按国际版 Kimi Plus $19 标价（旧按国内 ¥99÷6.7787≈$14.60），price/currency 仍记国内实付价；额度仍国内档口径，海外同名档绝对 token 未实测，并点仅作价位展示",
+      "en": "Added 485M/mo (2026-12-29, v2, standard workload): Plus ¥99 matches Moderato ¥99 price tier = v1 970M × 1/2; not independently measured. Same-name CN/international tier merged into one point: monthly fee and unit price use the international Kimi Plus $19 list price (formerly CN ¥99 / 6.7787 ≈ $14.60), while price/currency still record the domestic fee; allowance uses the domestic tier basis, international absolute tokens are unmeasured, and the merge is for price-tier display only."
+    },
+    {
+      "zh": "新增24.26亿（2026-12-29，v2，标准档）：Pro ¥199 接 Allegretto ¥199 价位＝v1 48.52亿×1/2；非独立实测；同名档国内外并为一点：月费与单价统一按国际版 Kimi Pro $39 标价（旧按国内 ¥199÷6.7787≈$29.36），price/currency 仍记国内实付价；额度仍国内档口径，海外同名档绝对 token 未实测，并点仅作价位展示",
+      "en": "Added 2.426B/mo (2026-12-29, v2, standard workload): Pro ¥199 matches Allegretto ¥199 price tier = v1 4.852B × 1/2; not independently measured. Same-name CN/international tier merged into one point: monthly fee and unit price use the international Kimi Pro $39 list price (formerly CN ¥199 / 6.7787 ≈ $29.36), while price/currency still record the domestic fee; allowance uses the domestic tier basis, international absolute tokens are unmeasured, and the merge is for price-tier display only."
+    },
+    {
+      "zh": "官方新套餐页+维护者裁定v2=v1×1/2；kimi-v2-plans-round1-2026-10-26.json；kimi-allegro-k32-flash-round1-2026-12-27.json",
+      "en": "Official new plans page + maintainer ruling v2 = v1 × 1/2; kimi-v2-plans-round1-2026-10-26.json; kimi-allegro-k32-flash-round1-2026-12-27.json"
+    },
+    {
+      "zh": "新增58.23亿（2026-12-29，v2，标准档）：Max ¥699 接 Allegro ¥699 价位＝v1 实测 116.46亿×1/2；非独立实测；同名档国内外并为一点：月费与单价统一按国际版 Kimi Max $99 标价（旧按国内 ¥699÷6.7787≈$103.12），price/currency 仍记国内实付价；额度仍国内档口径，海外同名档绝对 token 未实测，并点仅作价位展示",
+      "en": "Added 5.823B/mo (2026-12-29, v2, standard workload): Max ¥699 matches Allegro ¥699 price tier = v1 measured 11.646B × 1/2; not independently measured. Same-name CN/international tier merged into one point: monthly fee and unit price use the international Kimi Max $99 list price (formerly CN ¥699 / 6.7787 ≈ $103.12), while price/currency still record the domestic fee; allowance uses the domestic tier basis, international absolute tokens are unmeasured, and the merge is for price-tier display only."
+    },
+    {
+      "zh": "官方新套餐页「Ultra为Max的2倍」+维护者裁定v2=v1×1/2；kimi-v2-plans-round1-2026-10-26.json；kimi-allegro-k32-flash-round1-2026-12-27.json",
+      "en": "Official new plans page ('Ultra is 2x Max') + maintainer ruling v2 = v1 × 1/2; kimi-v2-plans-round1-2026-10-26.json; kimi-allegro-k32-flash-round1-2026-12-27.json"
+    },
+    {
+      "zh": "新增116.46亿（2026-12-29，v2，标准档）：Ultra ¥1399 按官方 28/14=2× Max 派生，数值恰同 v1 Allegro 实测；非独立实测；同名档国内外并为一点：月费与单价统一按国际版 Kimi Ultra $199 标价（旧按国内 ¥1399÷6.7787≈$206.38），price/currency 仍记国内实付价；额度仍国内档口径，海外同名档绝对 token 未实测，并点仅作价位展示",
+      "en": "Added 11.646B/mo (2026-12-29, v2, standard workload): Ultra ¥1399 derived as official 28/14 = 2x Max, numerically equal to v1 Allegro measured; not independently measured. Same-name CN/international tier merged into one point: monthly fee and unit price use the international Kimi Ultra $199 list price (formerly CN ¥1399 / 6.7787 ≈ $206.38), while price/currency still record the domestic fee; allowance uses the domestic tier basis, international absolute tokens are unmeasured, and the merge is for price-tier display only."
     },
     {
       "zh": "docs.bigmodel.cn 官方周积分与三段积分系数；standard-token-mix-round1-2026-09-07.json",

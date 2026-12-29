@@ -3,6 +3,14 @@
 本地 `AGENTS.md`（不入库）只放 Agent 工作流程；口径与规则见 [`CONVENTIONS.md`](CONVENTIONS.md)；本文件记录每条采用值的取舍（旧值 → 新值 → 依据 → 未采来源）。
 最权威的表述仍在 `scripts/build_adopted.py` 的 `decision_note` 和 `data/research/` 证据文件里；本文件是按时间的索引摘要。改数只能改 `build_adopted.py`，改完在这里同步记一笔。
 
+## 2026-12-29 · 补齐 Kimi 各档位 `kimi-k3.1-pro` 与 `kimi-k3.2-flash` 订阅额度行
+
+- **补齐 `kimi-k3.1-pro` 缺失 6 档（v1 Moderato / Allegro + v2 Plus / Pro / Max / Ultra，`medium`，标准档）**：沿用已采 `kimi_allegretto_cn × kimi-k3.1-pro`（`12.74 亿/月`，`high`，`kimi-allegretto-k31-pro-coefficients-round1-2026-11-29.json`）为锚，按官方 v1 Code credits 倍率（`4/20`、`60/20`）与维护者裁定的 v2 规则（`v2 = v1 × 1/2`、`Ultra = 2× Max`，`kimi-v2-plans-round1-2026-10-26.json`）派生：`kimi_moderato_cn` `2.55 亿`、`kimi_allegro_cn` `38.22 亿`（经 `magpie-single-model-weekly-round5-2026-12-22.json` K01 Allegro 5 段纯模型实测交叉验证，每段对照 Allegretto LP 系数均落在 `2.98×–3.00×`）、`kimi_plus_cn` `1.27 亿`、`kimi_pro_cn` `6.37 亿`、`kimi_max_cn` `19.11 亿`、`kimi_ultra_cn` `38.22 亿`。`kimi_andante_cn`（¥49）按官方限制继续不挂 K3+。
+- **新增 `kimi-k3.2-flash` 7 档（v1 Allegretto / Allegro 实测 `high` + 其余 5 档派生 `medium`，标准档）**：
+  - `kimi_allegretto_cn`（`48.52 亿/月`，`high`）：依据 `kimi-allegretto-k32-flash-round1-2026-12-23.json`（PR #341），`2026-12-22` 窗口调整后 5h 窗占月池 `8%`（`月 = 12.5 × 5h`，7 天限额已取消），2 日 26 次受控探针得 5h 系数 `0.0008 / 0.04 / 0.16`（与官方标价 `1:1/50:4` 一致），标准负载下 `48.52 亿/月`（等效 `$93.75/月 = ¥625/月`）。数据日期 `2026-12-22~2026-12-23 sample`。
+  - `kimi_allegro_cn`（`116.46 亿/月`，`high`）：依据 `kimi-allegro-k32-flash-round1-2026-12-27.json`（PR #352），K01 Allegro 7 段干净月池合计 `105.41pp`（`34,808` 次调用）得 `$224.70/月`（`116.31 亿`，`wCV=0.88%`），reset 后连续 `84.22pp` 得 `$225.01/月`（`¥1,500.06/月`，`116.46 亿`，`wCV=0.55%`），取整基准 `$225/月`（`¥1,500/月`）÷ `$0.01932/MTok` = `116.46 亿/月`，精确为 Allegretto 的 **`2.40×`**（非 `k3.1-pro` 的 `3.00×`）。数据日期 `2026-12-23~2026-12-26 sample`。
+  - 其余 5 档按官方倍率与 v2 规则派生：`kimi_moderato_cn` `9.70 亿`、`kimi_plus_cn` `4.85 亿`、`kimi_pro_cn` `24.26 亿`、`kimi_max_cn` `58.23 亿`（继承 Allegro 实测 `116.46 × 1/2`）、`kimi_ultra_cn` `116.46 亿`（`2× Max`）。
+
 ## 2026-12-28 · 补齐 Kimi / MiniMax 4 个按量 API 基线行
 
 - **新增按量 API `kimi_k31_pro_api`（`Kimi K3.1 Pro API`，`high`）**：复用 `KIMI_K31_PRO_LIST` / OpenCode Go 已采三段标价 `$0.20/$2.00/$10.00` per MTok（cache write `$2/MTok` 不进标准负载）。证据：`data/research/opencode-go-kimi-k31-pro-round1-2026-10-24.json`、`data/research/opencode-go-kimi-k31-pro-limit-round2-2026-11-25.json`。数据日期 `2026-10-24 official`。

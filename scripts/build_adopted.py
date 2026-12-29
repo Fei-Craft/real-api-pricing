@@ -1132,6 +1132,29 @@ assert kimi_allegretto_probe_monthly_yi("kimi-k3.1-pro-highspeed") == 6.37
 assert kimi_allegretto_probe_monthly_yi("kimi-k2.8") == 15.65
 
 
+# Kimi K3.2 Flash（2026-12-22 发布；同期 Kimi 窗口调整：5h 窗翻倍至月池 8%、即月池 = 12.5 个 5h 窗，7 天限额取消）：
+#   - Allegretto (v1 ¥199)：2 日 26 次受控探针拟合 5h 窗系数 (0.0008, 0.04, 0.16)（严格匹配官方标价 1:1/50:4），
+#     等效 $93.75/月（¥625/月）；kimi-allegretto-k32-flash-round1-2026-12-23.json
+#   - Allegro (v1 ¥699)：K01 7 段干净月池 105.41pp 得 $224.70/月（wCV=0.88%），reset 后 84.22pp 得 $225.01/月（¥1,500.06/月，
+#     wCV=0.55%），取整 $225/月（¥1,500/月），精确 2.40× Allegretto（非 k3.1-pro 的 3.00×）；kimi-allegro-k32-flash-round1-2026-12-27.json
+KIMI_ALLEGRETTO_5H_PER_MONTH_DEC2026 = 12.5
+KIMI_ALLEGRETTO_K32_FLASH_COEF = (0.0008, 0.04, 0.16)  # (cache_read, input, output)
+KIMI_K32_FLASH_LIST = (0.006, 0.30, 1.20)              # USD/MTok: (cache_read, input, output)
+KIMI_ALLEGRO_K32_FLASH_MONTHLY_USD = 225.0
+
+
+def kimi_allegretto_k32_flash_monthly_yi() -> float:
+    return round(KIMI_ALLEGRETTO_5H_PER_MONTH_DEC2026 / blended(*KIMI_ALLEGRETTO_K32_FLASH_COEF) / 100, 2)
+
+
+def kimi_allegro_k32_flash_monthly_yi() -> float:
+    return round(KIMI_ALLEGRO_K32_FLASH_MONTHLY_USD / blended(*KIMI_K32_FLASH_LIST) / 100, 2)
+
+
+assert kimi_allegretto_k32_flash_monthly_yi() == 48.52
+assert kimi_allegro_k32_flash_monthly_yi() == 116.46
+
+
 def claude_pro_opus5_panel_monthly_yi() -> float:
     # 旧 @shownotover 面板口径（18.78），仅作对照
     return round(
@@ -2167,6 +2190,15 @@ SUBS = [
     ("kimi_allegretto_cn", "Kimi 会员 199", 199, "CNY", "kimi-k3.1-pro", kimi_allegretto_probe_monthly_yi("kimi-k3.1-pro"), "high", "社区付费 Allegretto(v1) 8 日受控三正交探针 + /coding/v1/usages 4 位小数 LP 拟合（2026-11-03~11-28）；Linux Do https://linux.do/t/topic/3071240；kimi-allegretto-k31-pro-coefficients-round1-2026-11-29.json", "新增12.74亿（2026-12-02，标准档，high）：受控探针拟合每百万 token 消耗 5h 窗系数（输入 0.281 / 缓存读 0.001407 / 输出 2.247，套餐内缓存读为输入 1/200），标准负载混合系数 0.019625/MTok，×25 窗/月（5 个 5h 窗/周 × 5 周/月）＝12.74 亿（可行区间 12.68–12.75 亿）。在维护者 10-27 面板样本 mix（98.2% 缓存）下预测 19.66 亿，与实测 raw 19.46 亿仅差 1.0%，同时使 Allegro/Allegretto 比值回归 37.95÷12.74=2.98×≈官方 3×；≤256K 上下文实测"),
     ("kimi_allegretto_cn", "Kimi 会员 199", 199, "CNY", "kimi-k3.1-pro-highspeed", kimi_allegretto_probe_monthly_yi("kimi-k3.1-pro-highspeed"), "medium", "社区付费 Allegretto(v1) 受控探针（2026-11-14）+ 本仓库两份本地 Highspeed 样本交叉验算；kimi-allegretto-k31-pro-coefficients-round1-2026-11-29.json", "新增6.37亿（2026-12-02，标准档，medium）：受控探针系数（输入 0.562 / 缓存读 0.002814 / 输出 4.494）精确为 k3.1-pro 的 2×，标准负载 ×25 窗/月＝6.37 亿（区间 6.36–6.40 亿）。交叉验算本仓库两份本地实测（10-24 预测 81.47%/16.29% vs 实测 81.64%/16.33%；11-02 预测 29.79% vs 面板 30%）误差 ≤0.3pp；单日探针 → medium"),
     ("kimi_allegretto_cn", "Kimi 会员 199", 199, "CNY", "kimi-k2.8", kimi_allegretto_probe_monthly_yi("kimi-k2.8"), "high", "社区付费 Allegretto(v1) 8 日受控探针（kimi-for-coding 现服 K2.8 Preview：7 日半价期精确 0.5× + 11-28 原价实测）；kimi-allegretto-k31-pro-coefficients-round1-2026-11-29.json", "新增15.65亿（2026-12-02，标准档，high）：kimi-for-coding（K2.8 Preview）原价 5h 窗系数（输入 0.20 / 缓存读 0.001 / 输出 2.0），标准负载混合系数 0.01597/MTok，×25 窗/月＝15.65 亿（区间 15.45–15.68 亿）。8 个日期（含 7 次半价活动 0.5× 与 1 次活动后原价）完全一致；保留原 kimi-k2.7-code 历史行作对照；当前暂缺主流榜单分数"),
+    # Kimi K3.1 Pro 其余 v1 档位（2026-12-29 补齐）—— 沿用 Allegretto 12.74 亿（high）按官方 4/20、60/20 倍率派生；
+    #   Allegro 38.22 亿经 PR #338（magpie-single-model-weekly-round5-2026-12-22.json）K01 5 段纯 k3.1-pro 实测交叉验证（2.98×–3.00× Allegretto）；
+    #   Andante ¥49 按官方限制仍不挂 K3+。
+    ("kimi_moderato_cn", "Kimi 会员 99", 99, "CNY", "kimi-k3.1-pro", round(kimi_allegretto_probe_monthly_yi("kimi-k3.1-pro") * 4 / 20, 2), "medium", "199档 k3.1-pro 探针锚 12.74 亿 × 官方 4/20；kimi-allegretto-k31-pro-coefficients-round1-2026-11-29.json", "新增2.55亿（2026-12-29，标准档，medium）：199 档实测锚 12.74 亿 × 官方 Code credits 倍率 4/20，非独立实测；Andante ¥49 按官方限制继续不挂 K3+"),
+    ("kimi_allegro_cn", "Kimi 会员 699", 699, "CNY", "kimi-k3.1-pro", round(kimi_allegretto_probe_monthly_yi("kimi-k3.1-pro") * 60 / 20, 2), "medium", "199档 k3.1-pro 探针锚 12.74 亿 × 官方 60/20；经 K01 Allegro 5 段纯模型实测交叉验证（2.98×–3.00×）；kimi-allegretto-k31-pro-coefficients-round1-2026-11-29.json；magpie-single-model-weekly-round5-2026-12-22.json", "新增38.22亿（2026-12-29，标准档，medium）：199 档实测锚 12.74 亿 × 官方 60/20；交叉验算 PR #338 K01 Allegro 5 段纯 k3.1-pro 实测（C1–C5 对照 Allegretto LP 系数比值 2.9771–2.9981×）吻合 3.00×，亦与 #182 kimi-k3 直测 37.95 亿（差 0.7%）一致"),
+    # Kimi K3.2 Flash（v1）—— Allegretto 与 Allegro 均有独立实测（PR #341 / PR #352）；注意 Allegro 实测为 Allegretto 的 2.40×（非 3.00×）
+    ("kimi_allegretto_cn", "Kimi 会员 199", 199, "CNY", "kimi-k3.2-flash", kimi_allegretto_k32_flash_monthly_yi(), "high", "付费 Allegretto(v1) 2 日 26 次受控探针 + /coding/v1/usages 4 位小数拟合（2026-12-22~12-23）；kimi-allegretto-k32-flash-round1-2026-12-23.json", "新增48.52亿（2026-12-29，标准档，high）：2026-12-22 窗口调整后 5h 窗占月池 8%（月池＝12.5 窗、7 天限额取消），26 次受控探针得 5h 窗系数（缓存读 0.0008 / 输入 0.04 / 输出 0.16，严格匹配官方标价 $0.006/$0.30/$1.20），标准负载下 48.52 亿/月（等效 $93.75/月＝¥625/月）；≤256K 上下文实测"),
+    ("kimi_moderato_cn", "Kimi 会员 99", 99, "CNY", "kimi-k3.2-flash", round(kimi_allegretto_k32_flash_monthly_yi() * 4 / 20, 2), "medium", "199档 k3.2-flash 探针锚 48.52 亿 × 官方 4/20；kimi-allegretto-k32-flash-round1-2026-12-23.json", "新增9.70亿（2026-12-29，标准档，medium）：199 档实测锚 48.52 亿 × 官方 4/20 派生，非独立实测"),
+    ("kimi_allegro_cn", "Kimi 会员 699", 699, "CNY", "kimi-k3.2-flash", kimi_allegro_k32_flash_monthly_yi(), "high", "维护者付费 Allegro(v1) K01 账号 7 段干净月池遥测（105.41pp、34,808 次调用，2026-12-23~12-26）；kimi-allegro-k32-flash-round1-2026-12-27.json", "新增116.46亿（2026-12-29，标准档，high）：7 段干净月池合计 105.41pp 得 $224.70/月（116.31 亿，wCV=0.88%），reset 后连续 84.22pp 得 $225.01/月（¥1,500.06/月，116.46 亿，wCV=0.55%），采整基准 $225/月（¥1,500/月）÷ 标准混合价 $0.01932/MTok＝116.46 亿/月；精确为 Allegretto 48.52 亿的 2.40×（并非 k3.1-pro 的 3.00×）"),
     # K2.7 Standard —— ¥199纯模型面板直接按月百分比反推；其余档按官方Code credits 1x/4x/20x/60x
     ("kimi_allegretto_cn", "Kimi 会员 199", 199, "CNY", "kimi-k2.7-code", kimi_k27_199_monthly_yi(), "medium", f"V2EX纯K2.7面板 {KIMI_K27_199_USED_TOKENS}/{KIMI_K27_199_MONTHLY_USED_FRACTION:.2%}=15.68亿；kimi-k27-round7-2026-09-08.json；kimi-k27-adoption-round8-2026-09-08.json", "新增K2.7 Standard独立点：采用直接月%反推15.68亿，不与较弱的699档混合样本取中点；可信范围约15.6~16.7亿。单一纯模型账号证据high，但跨账号/时期采用降为medium；未折算：只有 cache 读＋合计，缺 input/output 分项"),
     ("kimi_moderato_cn", "Kimi 会员 99", 99, "CNY", "kimi-k2.7-code", round(kimi_k27_199_monthly_yi() * 4 / 20, 2), "medium", "199档×官方4/20；kimi-k27-adoption-round8-2026-09-08.json", "新增3.14亿：继承199档15.68亿与官方Code credits倍率；非独立实测"),
@@ -2185,6 +2217,15 @@ SUBS = [
     ("kimi_pro_cn", "Kimi Pro 199", 199, "CNY", "kimi-k2.7-code", round(kimi_k27_199_monthly_yi() / 2, 2), "medium", "官方新套餐页+维护者裁定v2=v1×1/2；kimi-v2-plans-round1-2026-10-26.json", "新增7.84亿（v2）：Pro ¥199 接 Allegretto ¥199 价位＝v1 15.68亿×1/2；非独立实测"),
     ("kimi_max_cn", "Kimi Max 699", 699, "CNY", "kimi-k2.7-code", round(kimi_k27_199_monthly_yi() * 60 / 20 / 2, 2), "medium", "官方新套餐页+维护者裁定v2=v1×1/2；kimi-v2-plans-round1-2026-10-26.json", "新增23.52亿（v2）：Max ¥699 接 Allegro ¥699 价位＝v1 47.04亿×1/2；非独立实测"),
     ("kimi_ultra_cn", "Kimi Ultra 1399", 1399, "CNY", "kimi-k2.7-code", round(kimi_k27_199_monthly_yi() * 60 / 20 / 2 * 2, 2), "medium", "官方新套餐页「Ultra为Max的2倍」+维护者裁定v2=v1×1/2；kimi-v2-plans-round1-2026-10-26.json", "新增47.04亿（v2）：Ultra ¥1399 无 v1 同价对照，按官方 Agent 额度 28/14=2× Max 派生；数值恰同 v1 Allegro；非独立实测"),
+    # Kimi 新套餐（v2）× kimi-k3.1-pro / kimi-k3.2-flash（2026-12-29 补齐）—— 沿用维护者裁定 v2 = 同价 v1 × 1/2、Ultra = 2× Max
+    ("kimi_plus_cn", "Kimi Plus 99", 99, "CNY", "kimi-k3.1-pro", round(kimi_allegretto_probe_monthly_yi("kimi-k3.1-pro") * 4 / 20 / 2, 2), "medium", "官方新套餐页+维护者裁定v2=v1×1/2；kimi-v2-plans-round1-2026-10-26.json；kimi-allegretto-k31-pro-coefficients-round1-2026-11-29.json", "新增1.27亿（2026-12-29，v2，标准档）：Plus ¥99 接 Moderato ¥99 价位＝v1 2.55亿×1/2；非独立实测"),
+    ("kimi_pro_cn", "Kimi Pro 199", 199, "CNY", "kimi-k3.1-pro", round(kimi_allegretto_probe_monthly_yi("kimi-k3.1-pro") / 2, 2), "medium", "官方新套餐页+维护者裁定v2=v1×1/2；kimi-v2-plans-round1-2026-10-26.json；kimi-allegretto-k31-pro-coefficients-round1-2026-11-29.json", "新增6.37亿（2026-12-29，v2，标准档）：Pro ¥199 接 Allegretto ¥199 价位＝v1 12.74亿×1/2；非独立实测"),
+    ("kimi_max_cn", "Kimi Max 699", 699, "CNY", "kimi-k3.1-pro", round(kimi_allegretto_probe_monthly_yi("kimi-k3.1-pro") * 60 / 20 / 2, 2), "medium", "官方新套餐页+维护者裁定v2=v1×1/2；kimi-v2-plans-round1-2026-10-26.json；kimi-allegretto-k31-pro-coefficients-round1-2026-11-29.json", "新增19.11亿（2026-12-29，v2，标准档）：Max ¥699 接 Allegro ¥699 价位＝v1 38.22亿×1/2；非独立实测"),
+    ("kimi_ultra_cn", "Kimi Ultra 1399", 1399, "CNY", "kimi-k3.1-pro", round(kimi_allegretto_probe_monthly_yi("kimi-k3.1-pro") * 60 / 20, 2), "medium", "官方新套餐页「Ultra为Max的2倍」+维护者裁定v2=v1×1/2；kimi-v2-plans-round1-2026-10-26.json；kimi-allegretto-k31-pro-coefficients-round1-2026-11-29.json", "新增38.22亿（2026-12-29，v2，标准档）：Ultra ¥1399 按官方 28/14=2× Max 派生，数值恰同 v1 Allegro；非独立实测"),
+    ("kimi_plus_cn", "Kimi Plus 99", 99, "CNY", "kimi-k3.2-flash", round(kimi_allegretto_k32_flash_monthly_yi() * 4 / 20 / 2, 2), "medium", "官方新套餐页+维护者裁定v2=v1×1/2；kimi-v2-plans-round1-2026-10-26.json；kimi-allegretto-k32-flash-round1-2026-12-23.json", "新增4.85亿（2026-12-29，v2，标准档）：Plus ¥99 接 Moderato ¥99 价位＝v1 9.70亿×1/2；非独立实测"),
+    ("kimi_pro_cn", "Kimi Pro 199", 199, "CNY", "kimi-k3.2-flash", round(kimi_allegretto_k32_flash_monthly_yi() / 2, 2), "medium", "官方新套餐页+维护者裁定v2=v1×1/2；kimi-v2-plans-round1-2026-10-26.json；kimi-allegretto-k32-flash-round1-2026-12-23.json", "新增24.26亿（2026-12-29，v2，标准档）：Pro ¥199 接 Allegretto ¥199 价位＝v1 48.52亿×1/2；非独立实测"),
+    ("kimi_max_cn", "Kimi Max 699", 699, "CNY", "kimi-k3.2-flash", round(kimi_allegro_k32_flash_monthly_yi() / 2, 2), "medium", "官方新套餐页+维护者裁定v2=v1×1/2；kimi-v2-plans-round1-2026-10-26.json；kimi-allegro-k32-flash-round1-2026-12-27.json", "新增58.23亿（2026-12-29，v2，标准档）：Max ¥699 接 Allegro ¥699 价位＝v1 实测 116.46亿×1/2；非独立实测"),
+    ("kimi_ultra_cn", "Kimi Ultra 1399", 1399, "CNY", "kimi-k3.2-flash", round(kimi_allegro_k32_flash_monthly_yi(), 2), "medium", "官方新套餐页「Ultra为Max的2倍」+维护者裁定v2=v1×1/2；kimi-v2-plans-round1-2026-10-26.json；kimi-allegro-k32-flash-round1-2026-12-27.json", "新增116.46亿（2026-12-29，v2，标准档）：Ultra ¥1399 按官方 28/14=2× Max 派生，数值恰同 v1 Allegro 实测；非独立实测"),
     # Kimi 海外 —— 不单画：官方 Code credits 倍率 1×/5×/15×/30× 与国内 1/4/20/60× 体系不同，且无绝对 token 证据；
     #   同名档按 KIMI_INTL 并入国内点、按国际版美元标价展示，仅海外档（Vivace $199）仍不画
     # 智谱 —— 官方周积分与三段积分系数按项目统一标准负载换算；忙时与闲时分开按月展示。
@@ -2496,6 +2537,8 @@ DATA_DATES = {
     ("kimi_allegretto_cn", "kimi-k3.1-pro"): ("2026-11-03~2026-11-28", "sample"),
     ("kimi_allegretto_cn", "kimi-k3.1-pro-highspeed"): ("2026-11-14", "sample"),
     ("kimi_allegretto_cn", "kimi-k2.8"): ("2026-11-03~2026-11-28", "sample"),
+    ("kimi_allegretto_cn", "kimi-k3.2-flash"): ("2026-12-22~2026-12-23", "sample"),
+    ("kimi_allegro_cn", "kimi-k3.2-flash"): ("2026-12-23~2026-12-26", "sample"),
     ("kimi_allegretto_cn", "kimi-k2.7-code"): ("2026-08-20", "sample"),
     ("aliyun_coding_pro_cn", "qwen3.7-plus"): ("2026-07~2026-08", "sample"),
     ("minimax_token_plus_cn", "minimax-m3"): ("2026-06-01", "official"),
@@ -2593,6 +2636,17 @@ DATA_DATE_INHERIT = {
     ("kimi_pro_cn", "kimi-k2.7-code"): ("kimi_allegretto_cn", "kimi-k2.7-code"),
     ("kimi_max_cn", "kimi-k2.7-code"): ("kimi_allegro_cn", "kimi-k2.7-code"),
     ("kimi_ultra_cn", "kimi-k2.7-code"): ("kimi_allegro_cn", "kimi-k2.7-code"),
+    ("kimi_moderato_cn", "kimi-k3.1-pro"): ("kimi_allegretto_cn", "kimi-k3.1-pro"),
+    ("kimi_allegro_cn", "kimi-k3.1-pro"): ("kimi_allegretto_cn", "kimi-k3.1-pro"),
+    ("kimi_plus_cn", "kimi-k3.1-pro"): ("kimi_moderato_cn", "kimi-k3.1-pro"),
+    ("kimi_pro_cn", "kimi-k3.1-pro"): ("kimi_allegretto_cn", "kimi-k3.1-pro"),
+    ("kimi_max_cn", "kimi-k3.1-pro"): ("kimi_allegro_cn", "kimi-k3.1-pro"),
+    ("kimi_ultra_cn", "kimi-k3.1-pro"): ("kimi_allegro_cn", "kimi-k3.1-pro"),
+    ("kimi_moderato_cn", "kimi-k3.2-flash"): ("kimi_allegretto_cn", "kimi-k3.2-flash"),
+    ("kimi_plus_cn", "kimi-k3.2-flash"): ("kimi_moderato_cn", "kimi-k3.2-flash"),
+    ("kimi_pro_cn", "kimi-k3.2-flash"): ("kimi_allegretto_cn", "kimi-k3.2-flash"),
+    ("kimi_max_cn", "kimi-k3.2-flash"): ("kimi_allegro_cn", "kimi-k3.2-flash"),
+    ("kimi_ultra_cn", "kimi-k3.2-flash"): ("kimi_allegro_cn", "kimi-k3.2-flash"),
     ("aliyun_coding_pro_global", "qwen3.7-plus"): ("aliyun_coding_pro_cn", "qwen3.7-plus"),
     ("devin_max", "gpt-6-astra"): ("devin_max", "gemini-4-carbon"),
     ("devin_max", "claude-opus-5.5"): ("devin_max", "gemini-4-carbon"),
@@ -2685,7 +2739,7 @@ def workload_of(pid: str, billing: str, model: str = "") -> str:
         return "standard"
     if pid in ("kimi_allegro_cn", "kimi_max_cn", "kimi_ultra_cn") and model == "kimi-k3":
         return "standard"
-    if pid == "kimi_allegretto_cn" and model in ("kimi-k3.1-pro", "kimi-k3.1-pro-highspeed", "kimi-k2.8"):
+    if pid.startswith("kimi_") and model in ("kimi-k3.1-pro", "kimi-k3.1-pro-highspeed", "kimi-k3.2-flash", "kimi-k2.8"):
         return "standard"
     if pid.startswith(("opencode_", "command_code_", "ollama_", "glm_coding_", "mimo_token_", "aliyun_token_", "opendesign_")):
         return "standard"
