@@ -1935,6 +1935,22 @@
       "en": "New 59.642B: Pro Opus 5.5 measured anchor 3.054B × blended-price ratio 19.5292 (Opus 5.5 $0.419 vs Haiku 5.5 90/10 tiered blend $0.021455: ≤100K tier $0.015325 at 90%, >100K tier $0.076625 at 10%; ruled on 2026-10-08 to approximate tokens at 90% falling in the ≤100K tier — community reports ~90% of requests <100K, and folding request counts into tokens would underestimate the >100K share); not adopted: pure ≤100K tier 83.499B, 50/50 27.833B; X @1kartikkabadi1 derivation chart; claude-haiku55-round1-2026-10-08.json"
     },
     {
+      "zh": "由同套餐 claude-opus-5.5 30.46 亿 × 1.0",
+      "en": "From same-plan claude-opus-5.5 3.046B × 1.0"
+    },
+    {
+      "zh": "新增30.46亿（2026-12-29，Anthropic 档，low）：与 Opus 5.5 官方三段价与缓存写完全一致（$0.2/$4/$20，5m 写 $5 / 1h 写 $8），同号单日 5h 窗对照（Claude Code 2.1.358，2026-12-29）证实 Opus 5.6（$14.0–15.4/5h）与 Opus 5.5（$13.2–15.6/5h）同池 1:1 扣减，故按 Pro Opus 5.5 基准 30.46亿 1:1 派生。同账号 7d 12%→22% 绝对周池偏低（~$187/周、~$15/5h）且当日被封，存在第三方号风控限流嫌疑，绝对池值仅留观察不采信；Max 5x/20x 暂不跨档派生。证据：claude-pro-56-weight-parity-and-anomaly-2026-12-29.json；goat-sonnet56-savant15-ergo-cache-write-round1-2026-12-22.json。",
+      "en": "New 3.046B (2026-12-29, Anthropic tier, low): matches Opus 5.5 official three-part and cache-write list prices ($0.2/$4/$20, 5m write $5 / 1h write $8), and same-account same-day 5h window comparisons (Claude Code 2.1.358, 2026-12-29) confirm 1:1 shared-pool deduction between Opus 5.6 ($14.0–15.4/5h) and Opus 5.5 ($13.2–15.6/5h), so derived 1:1 from the Pro Opus 5.5 anchor (3.046B). The same account's 7d 12%→22% absolute pool was unusually low (~$187/week, ~$15/5h) and the account was suspended the same day (suspected third-party account risk throttling), so its absolute pool is archived only as an observation and not adopted; Max 5x/20x are not cross-tier derived yet. Evidence: claude-pro-56-weight-parity-and-anomaly-2026-12-29.json; goat-sonnet56-savant15-ergo-cache-write-round1-2026-12-22.json."
+    },
+    {
+      "zh": "由同套餐 claude-sonnet-5.5 38.26 亿 × 1.0",
+      "en": "From same-plan claude-sonnet-5.5 3.826B × 1.0"
+    },
+    {
+      "zh": "新增38.26亿（2026-12-29，Anthropic 档，low）：与 Sonnet 5.5 官方三段价与缓存写完全一致（$0.1/$2/$10，5m 写 $2.5 / 1h 写 $4），同号单日 5h 窗对照（Claude Code 2.1.358，2026-12-29）证实 Sonnet 5.6（$10.0/5h）与 Sonnet 5.5（$9.9–10.1/5h）同池 1:1 扣减，且 Sonnet 对 Opus 维持 ~1.5×/USD 权重（与 2026-12-08 A-B-A 实测闭合），故按 Pro Sonnet 5.5 基准 38.26亿 1:1 派生。同账号绝对池偏低且当日被封，绝对值仅作观察不采信；Max 5x/20x 暂不跨档派生。证据：claude-pro-56-weight-parity-and-anomaly-2026-12-29.json；goat-sonnet56-savant15-ergo-cache-write-round1-2026-12-22.json。",
+      "en": "New 3.826B (2026-12-29, Anthropic tier, low): matches Sonnet 5.5 official three-part and cache-write list prices ($0.1/$2/$10, 5m write $2.5 / 1h write $4), and same-account same-day 5h window comparisons (Claude Code 2.1.358, 2026-12-29) confirm 1:1 shared-pool deduction between Sonnet 5.6 ($10.0/5h) and Sonnet 5.5 ($9.9–10.1/5h) while maintaining the ~1.5×/USD Sonnet-to-Opus weight (consistent with the 2026-12-08 A-B-A control), so derived 1:1 from the Pro Sonnet 5.5 anchor (3.826B). The same account's absolute pool was unusually low and it was suspended the same day, so its absolute pool is kept only as an observation and not adopted; Max 5x/20x are not cross-tier derived yet. Evidence: claude-pro-56-weight-parity-and-anomaly-2026-12-29.json; goat-sonnet56-savant15-ergo-cache-write-round1-2026-12-22.json."
+    },
+    {
       "zh": "由同套餐 claude-opus-5.5 315.38 亿 × 2.0",
       "en": "From same-plan claude-opus-5.5 31.538B × 2.0"
     },
@@ -2325,6 +2341,14 @@
     {
       "zh": "标价 cached 0.1/in 2.0/out 10.0、缓存写(5m) $2.5 × Anthropic 统一负载 97.0%/2.50%/0.50%（普通输入份额按5分钟缓存写入价计）",
       "en": "List cached 0.1/in 2.0/out 10.0, cache write (5m) $2.5 × Anthropic unified workload 97.0%/2.50%/0.50% (the regular-input share priced at the 5-minute cache-write rate)"
+    },
+    {
+      "zh": "platform.claude.com/docs/en/about-claude/pricing；2026-12-22 发布，维持 Opus 5.5 标价（cached $0.20/in $4/out $20、写 $5/5m $8/1h）；goat-sonnet56-savant15-ergo-cache-write-round1-2026-12-22.json；claude-pro-56-weight-parity-and-anomaly-2026-12-29.json",
+      "en": "platform.claude.com/docs/en/about-claude/pricing; released 2026-12-22, retaining Opus 5.5 list prices (cached $0.20/in $4/out $20, write $5/5m $8/1h); goat-sonnet56-savant15-ergo-cache-write-round1-2026-12-22.json; claude-pro-56-weight-parity-and-anomaly-2026-12-29.json"
+    },
+    {
+      "zh": "platform.claude.com/docs/en/about-claude/pricing；2026-12-22 发布，维持 Sonnet 5.5 标价（cached $0.10/in $2/out $10、写 $2.5/5m $4/1h）；goat-sonnet56-savant15-ergo-cache-write-round1-2026-12-22.json；claude-pro-56-weight-parity-and-anomaly-2026-12-29.json",
+      "en": "platform.claude.com/docs/en/about-claude/pricing; released 2026-12-22, retaining Sonnet 5.5 list prices (cached $0.10/in $2/out $10, write $2.5/5m $4/1h); goat-sonnet56-savant15-ergo-cache-write-round1-2026-12-22.json; claude-pro-56-weight-parity-and-anomaly-2026-12-29.json"
     },
     {
       "zh": "platform.claude.com/docs/en/about-claude/pricing；2026-10-08 发布，迄今最便宜最快迷你模型，官方称平均比 Haiku 4.5 便宜 ~75%；≤100K 档 cached $0.01/in $0.10/out $0.50、写 $0.125/5m；>100K 档 5×（cached $0.05/in $0.50/out $2.50、写 $0.625/5m）；按 90/10 分段混合；claude-haiku55-round1-2026-10-08.json",

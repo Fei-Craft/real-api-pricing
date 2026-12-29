@@ -460,7 +460,8 @@ assert (ANTHROPIC_MIX["cache"], ANTHROPIC_MIX["cacheWrite"], ANTHROPIC_MIX["outp
 # Anthropic 5 分钟缓存写入价（platform.claude.com pricing；Fable 5.1 见 claude-fable51-round1-2026-09-13.json）
 ANTHROPIC_CACHE_WRITE_5M = {"claude-opus-5": 6.25, "claude-sonnet-5": 2.5, "claude-fable-5": 12.5,
                           "claude-fable-5.1": 12.5, "claude-fable-5.2": 10.0, "claude-opus-5.5": 5.0,
-                          "claude-sonnet-5.5": 2.5, "claude-haiku-5.5": 0.125}
+                          "claude-sonnet-5.5": 2.5, "claude-haiku-5.5": 0.125,
+                          "claude-opus-5.6": 5.0, "claude-sonnet-5.6": 2.5}
 
 
 def blended_anthropic(cached: float, write: float, out: float) -> float:
@@ -2451,6 +2452,10 @@ DERIVED = [
     #   × 标价混合价比派生，非实测（池权重=价格比假设，Haiku ~19.5× 外推敏感 → 全档 low）；
     #   Haiku 按 90/10 分段混合（2026-10-08 裁定），纯 ≤100K 与 50/50 留注；5x 锚同套餐 Opus 5.5 直测行（2026-10-08 裁定，不再借 20x÷2）
     ("claude_pro", "claude-opus-5.5", "claude-haiku-5.5", RATIO_HAIKU55, "low", f"新增{CLAUDE_PRO_OPUS55_PRICE_RATIO_ANCHOR_YI*RATIO_HAIKU55:.2f}亿：Pro Opus5.5 实测锚 {CLAUDE_PRO_OPUS55_PRICE_RATIO_ANCHOR_YI:g}亿 × 混合价比 {RATIO_HAIKU55:.4f}（Opus5.5 $0.419 vs Haiku5.5 90/10 分段混合 ${HAIKU55_BLEND:.6f}：≤100K 档 $0.015325 占 90%、>100K 档 $0.076625 占 10%，2026-10-08 裁定按 token 近似 90% 落 ≤100K；社区说法为约 90% 请求 <100K，按请求数折 token 会低估 >100K 份额）；不采：纯 ≤100K 档 {CLAUDE_PRO_OPUS55_PRICE_RATIO_ANCHOR_YI*RATIO_HAIKU55_LE100K:.2f}亿、50/50 {CLAUDE_PRO_OPUS55_PRICE_RATIO_ANCHOR_YI*RATIO_HAIKU55_5050:.2f}亿；X @1kartikkabadi1 推算图；claude-haiku55-round1-2026-10-08.json", True),
+    # Opus 5.6 / Sonnet 5.6 × Pro（2026-12-29）：同号单日 5h 窗对照实证 5.6 与 5.5 标价及扣减权重均 1:1 一致，
+    #   由已详尽实测的 Pro 5.5 锚点 1:1 派生（low）；该第三方账号绝对池异常偏低（~$15/5h、~$187/周）且当日被封，仅留作异常观察不采信。
+    ("claude_pro", "claude-opus-5.5", "claude-opus-5.6", 1.0, "low", f"新增{claude_pro_opus55_monthly_yi():g}亿（2026-12-29，Anthropic 档，low）：与 Opus 5.5 官方三段价与缓存写完全一致（$0.2/$4/$20，5m 写 $5 / 1h 写 $8），同号单日 5h 窗对照（Claude Code 2.1.358，2026-12-29）证实 Opus 5.6（$14.0–15.4/5h）与 Opus 5.5（$13.2–15.6/5h）同池 1:1 扣减，故按 Pro Opus 5.5 基准 {claude_pro_opus55_monthly_yi():g}亿 1:1 派生。同账号 7d 12%→22% 绝对周池偏低（~$187/周、~$15/5h）且当日被封，存在第三方号风控限流嫌疑，绝对池值仅留观察不采信；Max 5x/20x 暂不跨档派生。证据：claude-pro-56-weight-parity-and-anomaly-2026-12-29.json；goat-sonnet56-savant15-ergo-cache-write-round1-2026-12-22.json。", True),
+    ("claude_pro", "claude-sonnet-5.5", "claude-sonnet-5.6", 1.0, "low", f"新增{claude_pro_sonnet55_monthly_yi():g}亿（2026-12-29，Anthropic 档，low）：与 Sonnet 5.5 官方三段价与缓存写完全一致（$0.1/$2/$10，5m 写 $2.5 / 1h 写 $4），同号单日 5h 窗对照（Claude Code 2.1.358，2026-12-29）证实 Sonnet 5.6（$10.0/5h）与 Sonnet 5.5（$9.9–10.1/5h）同池 1:1 扣减，且 Sonnet 对 Opus 维持 ~1.5×/USD 权重（与 2026-12-08 A-B-A 实测闭合），故按 Pro Sonnet 5.5 基准 {claude_pro_sonnet55_monthly_yi():g}亿 1:1 派生。同账号绝对池偏低且当日被封，绝对值仅作观察不采信；Max 5x/20x 暂不跨档派生。证据：claude-pro-56-weight-parity-and-anomaly-2026-12-29.json；goat-sonnet56-savant15-ergo-cache-write-round1-2026-12-22.json。", True),
     ("claude_max_20x", "claude-opus-5.5", "claude-sonnet-5.5", RATIO_SONNET55, "low", f"新增{CLAUDE_OPUS55_MAX20X_MONTHLY_YI*RATIO_SONNET55:.2f}亿：20x Opus5.5 采用值 {CLAUDE_OPUS55_MAX20X_MONTHLY_YI:g}亿 × 混合价比 {RATIO_SONNET55:g}，同 Pro 口径派生非实测；claude-haiku55-round1-2026-10-08.json", True),
     ("claude_max_20x", "claude-opus-5.5", "claude-haiku-5.5", RATIO_HAIKU55, "low", f"新增{CLAUDE_OPUS55_MAX20X_MONTHLY_YI*RATIO_HAIKU55:.2f}亿：20x Opus5.5 采用值 {CLAUDE_OPUS55_MAX20X_MONTHLY_YI:g}亿 × 混合价比 {RATIO_HAIKU55:.4f}（Haiku5.5 90/10 分段混合），同 Pro 口径派生非实测；外推幅度大，若池权重偏离价格比须重推；不采：纯 ≤100K {CLAUDE_OPUS55_MAX20X_MONTHLY_YI*RATIO_HAIKU55_LE100K:.2f}亿、50/50 {CLAUDE_OPUS55_MAX20X_MONTHLY_YI*RATIO_HAIKU55_5050:.2f}亿；claude-haiku55-round1-2026-10-08.json", True),
     ("claude_max_5x", "claude-opus-5.5", "claude-sonnet-5.5", RATIO_SONNET55, "low", f"新增{claude_max5x_opus55_monthly_yi()*RATIO_SONNET55:.2f}亿：5x Opus5.5 直测锚 {claude_max5x_opus55_monthly_yi():g}亿 × 混合价比 {RATIO_SONNET55:g}，同 Pro 口径派生非实测；2026-10-08 裁定锚同套餐直测行，不用 20x÷2（得 {CLAUDE_OPUS55_MAX20X_MONTHLY_YI*RATIO_SONNET55/CLAUDE_WEEKLY_20X_TO_5X:.2f}亿，不采）；claude-haiku55-round1-2026-10-08.json", False),
@@ -2507,6 +2512,8 @@ METERED = [
     ("anthropic_fable52_api", "Claude Fable 5.2 API", "claude-fable-5.2", 0.2, 8.0, 40.0, "https://platform.claude.com/docs/en/about-claude/pricing；base input $8/out $40（较 Fable 5.1 降 20%），cache read $0.20=base input×0.025，写 $10/5m $16/1h；list-prices-nov2026-round1-2026-11-21.json"),
     ("anthropic_opus55_api", "Claude Opus 5.5 API", "claude-opus-5.5", 0.2, 4.0, 20.0, "platform.claude.com/docs/en/about-claude/pricing；cache read $0.20=base input×0.05（其他模型0.1×）、写 $5/5m $8/1h、Fast $8/$40；claude-opus55-round1-2026-09-23.json"),
     ("anthropic_sonnet55_api", "Claude Sonnet 5.5 API", "claude-sonnet-5.5", 0.1, 2.0, 10.0, "platform.claude.com/docs/en/about-claude/pricing；2026-09-28 发布价 cache read $0.20（同 Sonnet 5），Haiku 5.5 发布日降至 $0.10=base input×0.05（同 Opus 5.5 口径）；in/out 与写 $2.5/5m 不变；claude-haiku55-round1-2026-10-08.json"),
+    ("anthropic_opus56_api", "Claude Opus 5.6 API", "claude-opus-5.6", 0.2, 4.0, 20.0, "platform.claude.com/docs/en/about-claude/pricing；2026-12-22 发布，维持 Opus 5.5 标价（cached $0.20/in $4/out $20、写 $5/5m $8/1h）；goat-sonnet56-savant15-ergo-cache-write-round1-2026-12-22.json；claude-pro-56-weight-parity-and-anomaly-2026-12-29.json"),
+    ("anthropic_sonnet56_api", "Claude Sonnet 5.6 API", "claude-sonnet-5.6", 0.1, 2.0, 10.0, "platform.claude.com/docs/en/about-claude/pricing；2026-12-22 发布，维持 Sonnet 5.5 标价（cached $0.10/in $2/out $10、写 $2.5/5m $4/1h）；goat-sonnet56-savant15-ergo-cache-write-round1-2026-12-22.json；claude-pro-56-weight-parity-and-anomaly-2026-12-29.json"),
     ("anthropic_haiku55_api", "Claude Haiku 5.5 API", "claude-haiku-5.5", 0.01, 0.1, 0.5, "platform.claude.com/docs/en/about-claude/pricing；2026-10-08 发布，迄今最便宜最快迷你模型，官方称平均比 Haiku 4.5 便宜 ~75%；≤100K 档 cached $0.01/in $0.10/out $0.50、写 $0.125/5m；>100K 档 5×（cached $0.05/in $0.50/out $2.50、写 $0.625/5m）；按 90/10 分段混合；claude-haiku55-round1-2026-10-08.json"),
     ("openai_astra62_api", "GPT-6.2 Astra API", "gpt-6.2-astra", 0.4, 8.0, 40.0, "https://developers.openai.com/api/docs/models/gpt-6.2-astra.md；https://openai.com/index/introducing-gpt-6-2-astra-sol/；2026-11-17 发布，较 GPT-6 Astra 降价 20%，30m 缓存写 $10 不进标准负载；official-gpt-62-astra-sol-api-2026-11-19.json"),
     ("openai_astra63_api", "GPT-6.3 Astra API", "gpt-6.3-astra", 0.4, 8.0, 40.0, "https://developers.openai.com/api/docs/models/gpt-6.3-astra.md；https://openai.com/index/introducing-gpt-6-3-astra/；2026-12-11 发布，维持 GPT-6.2 Astra 短上下文（≤272K）标准标价 $0.40/$8/$40，30m 缓存写 $10 不进标准负载；list-prices-gpt63-astra-2026-12-27.json"),
@@ -2634,6 +2641,10 @@ DATA_DATES = {
     ("claude_max_5x", "claude-opus-5.5"): ("2026-09-29~2026-10-03", "sample"),
     ("claude_pro", "claude-opus-5.5"): ("2026-09-22~2026-11-07", "sample"),
     ("claude_pro", "claude-sonnet-5.5"): ("2026-12-06~2026-12-08", "sample"),
+    ("claude_pro", "claude-opus-5.6"): ("2026-09-22~2026-12-29", "derived",
+                                        "Claude Pro · claude-opus-5.5；5.6 与 5.5 同池 1:1 核验 2026-12-29"),
+    ("claude_pro", "claude-sonnet-5.6"): ("2026-12-06~2026-12-29", "derived",
+                                          "Claude Pro · claude-sonnet-5.5；5.6 与 5.5 同池 1:1 核验 2026-12-29"),
     ("claude_pro", "claude-haiku-5.5"): ("2026-09-22~2026-09-27", "derived", "Claude Pro · claude-opus-5.5"),
     ("claude_team", "claude-opus-5.5"): ("2026-09-30~2026-10-06", "sample"),
     ("supergrok", "grok-4.6"): ("2026-08-23~2026-09-20", "sample"),
@@ -2684,6 +2695,8 @@ DATA_DATES = {
     ("anthropic_fable52_api", "claude-fable-5.2"): ("2026-11-10", "official"),
     ("anthropic_opus55_api", "claude-opus-5.5"): ("2026-09-23", "official"),
     ("anthropic_sonnet55_api", "claude-sonnet-5.5"): ("2026-10-08", "official"),
+    ("anthropic_opus56_api", "claude-opus-5.6"): ("2026-12-22", "official"),
+    ("anthropic_sonnet56_api", "claude-sonnet-5.6"): ("2026-12-22", "official"),
     ("anthropic_haiku55_api", "claude-haiku-5.5"): ("2026-10-08", "official"),
     ("google_ai_carbon_api", "gemini-4-carbon"): ("2026-12-01", "official"),
     ("google_ai_neon_api", "gemini-4-neon"): ("2026-11-18", "official"),

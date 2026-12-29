@@ -177,6 +177,8 @@ FULL_TIER_LABEL_OFFSETS = {
     ("claude-haiku-5.5", "arena_code"): (-8, 20, "end"),
     ("claude-opus-5.5", "terminal_bench_4"): (40, 40, "end"),
     ("claude-sonnet-5.5", "terminal_bench_4"): (40, -40, "middle"),
+    ("claude-opus-5.6", "terminal_bench_4"): (-24, -42, "end"),
+    ("claude-sonnet-5.6", "terminal_bench_4"): (28, 36, "start"),
     ("deepseek-v4.1-flash", "terminal_bench_4"): (-32, -20, "end"),
     ("mimo-v2.6-flash", "open_design_arena"): (-8, -140, "end"),
 }

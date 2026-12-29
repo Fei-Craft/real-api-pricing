@@ -3,6 +3,11 @@
 本地 `AGENTS.md`（不入库）只放 Agent 工作流程；口径与规则见 [`CONVENTIONS.md`](CONVENTIONS.md)；本文件记录每条采用值的取舍（旧值 → 新值 → 依据 → 未采来源）。
 最权威的表述仍在 `scripts/build_adopted.py` 的 `decision_note` 和 `data/research/` 证据文件里；本文件是按时间的索引摘要。改数只能改 `build_adopted.py`，改完在这里同步记一笔。
 
+## 2026-12-29 · 新增 Claude Pro × `claude-opus-5.6` / `claude-sonnet-5.6`（由 5.5 基准 1:1 派生，`low`）及按量 API 基线
+
+- **新增 Claude Pro × `claude-opus-5.6`（30.46 亿/月，`low`，Anthropic 档）与 `claude-sonnet-5.6`（38.26 亿/月，`low`，Anthropic 档）**：依据 `data/research/claude-pro-56-weight-parity-and-anomaly-2026-12-29.json` 同号同日受控 5h 窗对照（Claude Code `v2.1.358`，2026-12-29）及 `goat-sonnet56-savant15-ergo-cache-write-round1-2026-12-22.json`，`5.6` 与 `5.5` 官方三段价与缓存写价完全一致（Opus `$0.2/$4/$20`、5m 写 `$5`；Sonnet `$0.1/$2/$10`、5m 写 `$2.5`），且同号 5h 订阅扣减权重精确 1:1（Opus 5.6 `$14.01–15.42/5h` vs Opus 5.5 `$13.18–15.58/5h`；Sonnet 5.6 `$10.03/5h` vs Sonnet 5.5 `$9.87–10.06/5h`；Sonnet 对 Opus 维持 `~1.5×/USD` 权重，与 2026-12-08 A-B-A 实测吻合），故沿已详尽实测的 Claude Pro `5.5` 基准 1:1 派生（`low`）。该样本第三方日区账号在 `7d` `12%→22%`（`+10pp` 四模型混烧）段呈现异常偏低绝对池（Opus 等效 `~$187/周`、`~$15/5h`）并于当日被封，存在风控限流嫌疑，绝对池值仅留研究观察档不采信，待正常账号复核；Max 5x/20x 暂不跨档派生。
+- **新增按量 API `anthropic_opus56_api`（`Claude Opus 5.6 API`，`$0.419/MTok`，`high`）与 `anthropic_sonnet56_api`（`Claude Sonnet 5.6 API`，`$0.2095/MTok`，`high`）**：`2026-12-22` 发布，维持 5.5 三段价与 5m 缓存写价。数据日期 `2026-12-22 official`。
+
 ## 2026-12-29 · 补齐 MiniMax M Plan 的 `minimax-m4`（日/夜）与 `minimax-m3.1-flash` 正式名，并按满周 100pp 实测更新 DeepSeek-Flash CN/Global 锚点
 
 - **新增 MiniMax M Plan CN × `minimax-m4`（4 档 × 月/年付 × 日间 1× / 夜间 0.5× = 16 行，标准档）**：依据已归档的 `data/research/minimax-m-plan-build-cn-global-round1-2026-12-27.json` 中 `MM01`（Build CN 年付，¥4,690/年，等价月费 ¥469）`2026-12-17~12-18` 完整 100pp 纯 `MiniMax-M4` 打空实测（2,996 次调用，19 个 5pp 分箱），第一方 M4 走日间 1×（09:00–23:00 CST）/ 夜间 0.5×（23:00–09:00 CST），无工作日 2× 忙时加价（套夜间 0.5× 后 wCV 从 `0.304` 降至 `0.0854`）。日间基准周池 `¥251.84/周`（月 `¥1,007.36`，月费 `0.537×/周`）÷ 国内 M4 标价混合价 `¥0.516/MTok`（`¥0.30/¥5.00/¥20.00`）得 Build 日间 `19.522 亿` / 夜间 `39.045 亿`（年付 `high` `sample`，月付 `medium`），按官方 Go 1×/Explore 3×/Build 12×/Scale 33× 派生 Go `1.627/3.254 亿`、Explore `4.881/9.761 亿`、Scale `53.687/107.374 亿`（`low`）。
