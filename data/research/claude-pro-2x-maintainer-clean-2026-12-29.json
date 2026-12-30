@@ -1,6 +1,6 @@
 {
   "collectedAt": "2026-12-29",
-  "adoptionStatus": "Adopted 2026-12-29 into scripts/build_adopted.py: all claude_pro rows are updated to the clean maintainer account's current Claude Pro 2x panel pool. claude_pro x claude-opus-5.6 is directly measured at 53.97 亿/月 (medium, sample 2026-12-29); other Claude Pro rows are scaled by the shared-pool factor 1.771938 from their prior 1x adopted values (Opus 5.5/5 53.97/45.88, Sonnet 5.5/5 67.79/114.7, Sonnet 5.6 67.79, Opus 4.8 45.88, Haiku 5.5 1053.993). Claude Max 5x/20x and Claude Team rows are unchanged. Because the panel labels both 5-hour limit and Weekly all models as 2x with no official end-date announcement, this is recorded as a time-limited 2x panel basis to recheck on expiry (per maintainer ruling).",
+  "adoptionStatus": "Adopted 2026-12-29 into scripts/build_adopted.py ONLY for claude_pro x claude-opus-5.6: directly measured at 53.97 亿/月 (medium, sample 2026-12-29) from the clean maintainer account's current Claude Pro 2x panel pool (5h $75.382629 / weekly $565.369715). Per the maintainer's explicit ruling, all other Claude Pro rows (Opus 5.5/5, Sonnet 5.5/5/5.6, Opus 4.8, Haiku 5.5), Claude Max 5x/20x, and Claude Team rows are NOT changed; they keep their prior adopted values. Because the panel labels both 5-hour limit and Weekly all models as 2x with no official end-date announcement, this row is recorded as a time-limited 2x panel basis to recheck on expiry.",
   "scopeNote": "Single clean maintainer personal Claude Pro ($20/month) account observed via Claude Desktop plan usage panel screenshots on 2026-12-28 21:32 PT and 2026-12-29 07:23 PT, with local Claude Code JSONL logs (~/.claude/projects/**/*.jsonl) between those timestamps. Log extraction filters assistant messages, deduplicates by message.id, requires service_tier=standard and speed=standard, and prices actual cache TTL: every cache write in this window is ephemeral_1h (zero 5m writes), so 1h write prices are used ($8/MTok for Opus 5.6, $4/MTok for Sonnet 5.6). The maintainer's clean account shows a normal pool (~$565/week under 2x), confirming the earlier suspended third-party account's ~$187/week absolute pool was account-level (risk throttling/degradation), not a global quota cut.",
   "evidence": {
     "baselinePanelScreenshot": "data/research/evidence/claude-pro-2x-baseline-2026-12-28.png",
@@ -207,54 +207,18 @@
       "dataDate": "2026-12-29 sample",
       "method": "direct clean maintainer 2x 5h-session measurement"
     },
-    "claude_pro x claude-opus-5.5": {
-      "oldYi": 30.46,
-      "newYi": 53.97,
-      "confidence": "high",
-      "dataDate": "2026-09-22~2026-12-29 sample",
-      "method": "prior 1x three-source adopted value x 1.771938 shared-pool scale"
-    },
-    "claude_pro x claude-opus-5": {
-      "oldYi": 25.89,
-      "newYi": 45.88,
-      "confidence": "high",
-      "dataDate": "2026-09-14~2026-12-29 sample",
-      "method": "prior 1x adopted value x 1.771938 shared-pool scale"
-    },
-    "claude_pro x claude-sonnet-5.5": {
-      "oldYi": 38.26,
-      "newYi": 67.79,
-      "confidence": "medium",
-      "dataDate": "2026-12-06~2026-12-29 sample",
-      "method": "prior 1x maintainer sample value x 1.771938 shared-pool scale"
-    },
-    "claude_pro x claude-sonnet-5.6": {
-      "oldYi": 38.26,
-      "newYi": 67.79,
-      "confidence": "low",
-      "dataDate": "2026-12-06~2026-12-29 derived from claude-sonnet-5.5",
-      "method": "1:1 same-pool parity with Sonnet 5.5; follows scaled Sonnet 5.5"
-    },
-    "claude_pro x claude-sonnet-5": {
-      "oldYi": 64.725,
-      "newYi": 114.7,
-      "confidence": "medium",
-      "dataDate": "derived from claude-opus-5",
-      "method": "Opus 5 scaled base 45.88 x 2.5 price ratio"
-    },
-    "claude_pro x claude-opus-4.8": {
-      "oldYi": 25.89,
-      "newYi": 45.88,
-      "confidence": "low",
-      "dataDate": "derived from claude-opus-5",
-      "method": "same price and pool as Opus 5, x1.0"
-    },
-    "claude_pro x claude-haiku-5.5": {
-      "oldYi": 596.423,
-      "newYi": 1053.993,
-      "confidence": "low",
-      "dataDate": "derived from claude-opus-5.5",
-      "method": "new Opus 5.5 anchor 53.97 x 19.529247 blended-price ratio (old anchor 30.54 kept as history)"
+    "otherClaudeProRows": {
+      "updated": false,
+      "reason": "Maintainer explicitly instructed: do not update other models; only update claude-opus-5.6.",
+      "unchangedRows": [
+        "claude_pro x claude-opus-5.5 = 30.46 亿/月 high",
+        "claude_pro x claude-opus-5 = 25.89 亿/月 high",
+        "claude_pro x claude-sonnet-5.5 = 38.26 亿/月 medium",
+        "claude_pro x claude-sonnet-5.6 = 38.26 亿/月 low",
+        "claude_pro x claude-sonnet-5 = 64.725 亿/月 medium",
+        "claude_pro x claude-opus-4.8 = 25.89 亿/月 low",
+        "claude_pro x claude-haiku-5.5 = 596.423 亿/月 low"
+      ]
     }
   },
   "panel2xCaveat": {
@@ -262,6 +226,6 @@
     "officialEndDateFound": false,
     "officialAnnouncementFoundOn": "2026-12-29 checks of https://claude.com/pricing, https://platform.claude.com/docs/en/about-claude/pricing, and https://www.anthropic.com/news found no 2x Pro usage-limits announcement or end date; official pricing docs still list standard API prices.",
     "policyNote": "CONVENTIONS promotion rule requires an end date and recheck on expiry. Maintainer explicitly acknowledged the possible limited-time nature and instructed to record data and update adopted values anyway; conventions.json promotions.claude_pro_2x records endDate=null and this note. If 2x ends, re-run the 1x baseline/rollback and recheck all Claude Pro rows.",
-    "notPropagatedTo": "Claude Max 5x/20x and Claude Team rows are not changed or derived from this Pro 2x sample."
+    "notPropagatedTo": "Only claude_pro x claude-opus-5.6 is updated. Other Claude Pro rows, Claude Max 5x/20x, and Claude Team rows are not changed or derived from this Pro 2x sample."
   }
 }
