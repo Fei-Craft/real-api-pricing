@@ -533,6 +533,20 @@ def chatgpt_astra63_raw_monthly_yi() -> float:
     )
 
 
+GPT63_TO_GPT62_ASTRA_USAGE_RATIO = 3
+
+
+def chatgpt_astra62_monthly_yi(plan_multiplier: float = 1) -> float:
+    # 官方宣布 GPT-6.3 Astra 在 ChatGPT Plus/Pro 标速额度为 GPT-6.2 Astra 的 3×，
+    # 且短上下文 API 标价持平（$0.40/$8/$40，标准档混合价 $0.788/MTok）；
+    # 由 2026-12-27 维护者 Plus 6.3 Astra 整窗未舍入月池（$497.50 ÷ $0.788 = 6.3134 亿/月）÷3 再乘官方档位倍率反向派生。
+    return round(
+        worth_usd(CHATGPT_PLUS_ASTRA63_SEGMENT, GPT63_ASTRA_LIST) / CHATGPT_PLUS_ASTRA63_USED_FRACTION
+        * MONTH_WEEKS / blended(*GPT63_ASTRA_LIST) * 1e6 / GPT63_TO_GPT62_ASTRA_USAGE_RATIO * plan_multiplier / YI,
+        2,
+    )
+
+
 def chatgpt_sol6_monthly_yi() -> float:
     # 段 worth $4.8502 ÷6% ×4周 = 月 $323.34 ÷ 标准档 $0.294/MTok（2026-09-30 统一折算）
     return round(
@@ -2170,6 +2184,16 @@ SUBS = [
     ("chatgpt_pro_20x", "ChatGPT Pro 20x", 200, "USD", "gpt-6.3-astra", chatgpt_astra63_monthly_yi(20), "medium",
      "Plus GPT-6.3 Astra 实测 × 严格官方 20×；chatgpt-gpt63astra-plus-maintainer-2026-12-27.json",
      f"新增{chatgpt_astra63_monthly_yi(20):g}亿（2026-12-27，标准档，medium）：由维护者 Plus 整窗实测未舍入月池（$497.50 ÷ $0.788/MTok = 6.3134亿/月）按 OpenAI 订阅严格 20× 倍率派生；非 Pro 20x 账号独立实测，故标 medium。"),
+    # GPT-6.2 Astra —— 由 2026-12-27 Plus GPT-6.3 Astra 整窗实测 ÷ 官方宣布的 3× 额度倍率反向派生（Plus medium；Pro 10x / 20x 两级派生 low）
+    ("chatgpt_plus", "ChatGPT Plus", 20, "USD", "gpt-6.2-astra", chatgpt_astra62_monthly_yi(), "medium",
+     "Plus GPT-6.3 Astra 实测 ÷ 官方 3×；chatgpt-gpt63astra-plus-maintainer-2026-12-27.json；https://openai.com/index/introducing-gpt-6-3-astra/；https://developers.openai.com/api/docs/models/gpt-6.2-astra.md",
+     f"新增{chatgpt_astra62_monthly_yi():.2f}亿（2026-12-30，标准档，medium）：OpenAI 官方宣布 ChatGPT Plus/Pro/Business 标速下 GPT-6.3 Astra 包含额度为 GPT-6.2 Astra 的 3×，且短上下文 API 标价持平（$0.40/$8/$40，标准档混合价 $0.788/MTok）；由 2026-12-27 维护者 Plus GPT-6.3 Astra 整窗实测未舍入月池（$497.50 ÷ $0.788/MTok = 6.3134亿/月）÷3 反向派生得 {chatgpt_astra62_monthly_yi():.2f}亿/月（周约 $41.46）。与 2026-11-09 实测 Plus 6.1 Sol $67.94/周 ÷ Astra 1.64× 计权交叉印证；非 6.2 Astra 独立实测，按官方倍率 × high 锚点标 medium。"),
+    ("chatgpt_pro_10x", "ChatGPT Pro 10x", 100, "USD", "gpt-6.2-astra", chatgpt_astra62_monthly_yi(10), "low",
+     "Plus GPT-6.3 Astra 实测 ÷ 官方 3× × 严格官方 10×；chatgpt-gpt63astra-plus-maintainer-2026-12-27.json；chatgpt-pro-10x-round1-2026-10-30.json",
+     f"新增{chatgpt_astra62_monthly_yi(10):.2f}亿（2026-12-30，标准档，low）：由维护者 Plus GPT-6.3 Astra 整窗实测未舍入月池（$497.50 ÷ $0.788/MTok = 6.3134亿/月）÷ 官方 3×（6.3 相对 6.2）× OpenAI 订阅严格 10× 派生；经两级官方倍率派生且非 Pro 10x 账号独立实测，故标 low。"),
+    ("chatgpt_pro_20x", "ChatGPT Pro 20x", 200, "USD", "gpt-6.2-astra", chatgpt_astra62_monthly_yi(20), "low",
+     "Plus GPT-6.3 Astra 实测 ÷ 官方 3× × 严格官方 20×；chatgpt-gpt63astra-plus-maintainer-2026-12-27.json",
+     f"新增{chatgpt_astra62_monthly_yi(20):.2f}亿（2026-12-30，标准档，low）：由维护者 Plus GPT-6.3 Astra 整窗实测未舍入月池（$497.50 ÷ $0.788/MTok = 6.3134亿/月）÷ 官方 3×（6.3 相对 6.2）× OpenAI 订阅严格 20× 派生；经两级官方倍率派生且非 Pro 20x 账号独立实测，故标 low。"),
     # Devin Max ($200/月) —— 2026-11-24 维护者确认周池统一按 $200/周（月 $800）重算；锚点为 2026-11-21 Gemini 4 Carbon（#251）。
     #   其余 6 款主力模型按 $800/月 ÷ 各模型所属负载档混合价派生（low），历史 2026-09 Astra/Opus 5.5 样本留注归档。
     ("devin_max", "Devin Max", 200, "USD", "gpt-6-astra", devin_max_pool_monthly_yi(blended(*GPT6_ASTRA_LIST)), "low",
@@ -2612,6 +2636,12 @@ DATA_DATES = {
     ("chatgpt_plus", "gpt-6-luna"): ("2026-09-27~2026-09-28", "sample"),
     ("chatgpt_plus", "gpt-6.1-sol"): ("2026-11-09", "sample"),
     ("chatgpt_plus", "gpt-6.3-astra"): ("2026-12-27", "sample"),
+    ("chatgpt_plus", "gpt-6.2-astra"): ("2026-12-27", "derived",
+                                        "ChatGPT Plus · gpt-6.3-astra；官方宣布 6.3 Astra 额度为 6.2 Astra 的 3×（2026-12-11）"),
+    ("chatgpt_pro_10x", "gpt-6.2-astra"): ("2026-12-27", "derived",
+                                           "ChatGPT Plus · gpt-6.3-astra；官方 6.3/6.2 3× 与 Pro 10x 严格 10×"),
+    ("chatgpt_pro_20x", "gpt-6.2-astra"): ("2026-12-27", "derived",
+                                           "ChatGPT Plus · gpt-6.3-astra；官方 6.3/6.2 3× 与 Pro 20x 严格 20×"),
     ("chatgpt_pro_20x", "gpt-6-astra"): ("2026-09-07~2026-09-21", "sample"),
     ("devin_max", "gemini-4-carbon"): ("2026-11-20~2026-11-21", "sample"),
     ("devin_pro", "claude-sonnet-5.5"): ("2026-10-31", "sample"),
@@ -2880,8 +2910,8 @@ def workload_of(pid: str, billing: str, model: str = "") -> str:
         return "standard"
     if (pid, model) in (("devin_max", "gpt-6-astra"), ("devin_max", "gpt-6.1-sol")):
         return "standard"
-    if (pid == "chatgpt_plus" and model in ("gpt-6-sol", "gpt-6-luna", "gpt-6.1-sol", "gpt-5.6-luna", "gpt-6.3-astra")) \
-            or (pid in ("chatgpt_pro_10x", "chatgpt_pro_20x") and model in ("gpt-5.6-luna", "gpt-6.3-astra")):
+    if (pid == "chatgpt_plus" and model in ("gpt-6-sol", "gpt-6-luna", "gpt-6.1-sol", "gpt-5.6-luna", "gpt-6.2-astra", "gpt-6.3-astra")) \
+            or (pid in ("chatgpt_pro_10x", "chatgpt_pro_20x") and model in ("gpt-5.6-luna", "gpt-6.2-astra", "gpt-6.3-astra")):
         return "standard"
     if pid in ("kimi_allegro_cn", "kimi_max_cn", "kimi_ultra_cn") and model == "kimi-k3":
         return "standard"

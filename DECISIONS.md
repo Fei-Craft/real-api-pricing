@@ -3,6 +3,11 @@
 本地 `AGENTS.md`（不入库）只放 Agent 工作流程；口径与规则见 [`CONVENTIONS.md`](CONVENTIONS.md)；本文件记录每条采用值的取舍（旧值 → 新值 → 依据 → 未采来源）。
 最权威的表述仍在 `scripts/build_adopted.py` 的 `decision_note` 和 `data/research/` 证据文件里；本文件是按时间的索引摘要。改数只能改 `build_adopted.py`，改完在这里同步记一笔。
 
+## 2026-12-30 · 新增 ChatGPT Plus / Pro 10x / Pro 20x × `gpt-6.2-astra`（由 6.3 Astra 整窗实测 ÷ 官方 3× 反向派生）
+
+- **新增 ChatGPT Plus × `gpt-6.2-astra`（2.10 亿/月，`medium`，标准档 `$0.788/MTok`）**：依据 `data/research/chatgpt-gpt63astra-plus-maintainer-2026-12-27.json` 与 OpenAI 官方公告（`https://openai.com/index/introducing-gpt-6-3-astra/`），ChatGPT Plus/Pro/Business 标速下 `gpt-6.3-astra` 包含额度为 `gpt-6.2-astra` 的 **3×**，且短上下文 API 标价持平（`$0.40/$8/$40`）。由 2026-12-27 维护者 Plus `gpt-6.3-astra` 整窗实测未舍入月池（`$497.50 ÷ $0.788/MTok = 6.3134 亿/月`）除以 `3` 反向派生得 `2.10 亿/月`（周约 `$41.46`，真实单价 `$0.09524/MTok`），与 2026-11-09 实测 Plus `gpt-6.1-sol` `$67.94/周 ÷ Astra 1.64×` 计权精准交叉印证；按官方倍率 × `high` 锚点标 `medium`。
+- **新增 ChatGPT Pro 10x / Pro 20x × `gpt-6.2-astra`（21.04 / 42.09 亿/月，`low`，标准档）**：由同一未舍入 Plus 月池 `÷ 3` 后分别按 OpenAI 订阅严格 `10×` / `20×` 倍率派生，真实单价约 `$0.04753/MTok`、`0.04752/MTok`；因经两级官方倍率派生且非 Pro 独立实测，保守标 `low`。数据日期沿用 `2026-12-27 derived`。
+
 ## 2026-12-29 · 新增 Claude Pro × `claude-opus-5.6` / `claude-sonnet-5.6`（由 5.5 基准 1:1 派生，`low`）及按量 API 基线
 
 - **新增 Claude Pro × `claude-opus-5.6`（30.46 亿/月，`low`，Anthropic 档）与 `claude-sonnet-5.6`（38.26 亿/月，`low`，Anthropic 档）**：依据 `data/research/claude-pro-56-weight-parity-and-anomaly-2026-12-29.json` 同号同日受控 5h 窗对照（Claude Code `v2.1.358`，2026-12-29）及 `goat-sonnet56-savant15-ergo-cache-write-round1-2026-12-22.json`，`5.6` 与 `5.5` 官方三段价与缓存写价完全一致（Opus `$0.2/$4/$20`、5m 写 `$5`；Sonnet `$0.1/$2/$10`、5m 写 `$2.5`），且同号 5h 订阅扣减权重精确 1:1（Opus 5.6 `$14.01–15.42/5h` vs Opus 5.5 `$13.18–15.58/5h`；Sonnet 5.6 `$10.03/5h` vs Sonnet 5.5 `$9.87–10.06/5h`；Sonnet 对 Opus 维持 `~1.5×/USD` 权重，与 2026-12-08 A-B-A 实测吻合），故沿已详尽实测的 Claude Pro `5.5` 基准 1:1 派生（`low`）。该样本第三方日区账号在 `7d` `12%→22%`（`+10pp` 四模型混烧）段呈现异常偏低绝对池（Opus 等效 `~$187/周`、`~$15/5h`）并于当日被封，存在风控限流嫌疑，绝对池值仅留研究观察档不采信，待正常账号复核；Max 5x/20x 暂不跨档派生。
