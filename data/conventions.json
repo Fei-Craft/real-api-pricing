@@ -32,7 +32,7 @@
       "endDate": null,
       "labelZh": "Claude Pro 面板 2x（5h 与周额度）限时倍率，无官方截止日公告",
       "labelEn": "Claude Pro dashboard 2x multiplier (5-hour and weekly), no official end date announced",
-      "endDateBasis": "2026-12-28~12-29 维护者干净账号面板在 5-hour limit 与 Weekly all models 均标 2x；官方 pricing 页未列倍率、2026-12-29 检索 Anthropic news/pricing 未见 2x 活动公告或截止日；维护者明确裁定仅按当前 2x 口径更新 claude_pro × claude-opus-5.6 本行，其余 Claude Pro 行不动；属限时活动例外，到期或恢复 1x 时须复核/回退",
+      "endDateBasis": "2026-12-28~12-29 维护者干净账号面板在 5-hour limit 与 Weekly all models 均标 2x；官方 pricing 页未列倍率、2026-12-29 检索 Anthropic news/pricing 未见 2x 活动公告或截止日；维护者明确裁定仅更新 claude_pro × claude-opus-5.6 本行且按日常 1× 额度计（2× 面板实测池 ÷2），其余 Claude Pro 行不动；到期或恢复 1x 时须复核",
       "evidence": "data/research/claude-pro-2x-maintainer-clean-2026-12-29.json"
     }
   },
