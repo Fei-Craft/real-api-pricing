@@ -1,0 +1,245 @@
+{
+  "collectedAt": "2026-12-29",
+  "adoptionStatus": "Adopted 2026-12-29 into scripts/build_adopted.py ONLY for claude_pro x claude-opus-5.6: directly measured from the clean maintainer account's current Claude Pro 2x panel pool (2x panel: 5h $75.382629 / weekly $565.369715 / 53.97 亿/月), then divided by 2 to the normal 1x quota per the maintainer's instruction ('算日常额度，别算两倍') → 5h $37.691314 / weekly $282.684858 / monthly worth $1130.73943 = 26.99 亿/月 (medium, sample 2026-12-29). Per the maintainer's explicit ruling, all other Claude Pro rows (Opus 5.5/5, Sonnet 5.5/5/5.6, Opus 4.8, Haiku 5.5), Claude Max 5x/20x, and Claude Team rows are NOT changed; they keep their prior adopted values. The panel labels both 5-hour limit and Weekly all models as 2x with no official end-date announcement, so this row records the normal 1x-equivalent quota and must be rechecked on expiry.",
+  "scopeNote": "Single clean maintainer personal Claude Pro ($20/month) account observed via Claude Desktop plan usage panel screenshots on 2026-12-28 21:32 PT and 2026-12-29 07:23 PT, with local Claude Code JSONL logs (~/.claude/projects/**/*.jsonl) between those timestamps. Log extraction filters assistant messages, deduplicates by message.id, requires service_tier=standard and speed=standard, and prices actual cache TTL: every cache write in this window is ephemeral_1h (zero 5m writes), so 1h write prices are used ($8/MTok for Opus 5.6, $4/MTok for Sonnet 5.6). The maintainer's clean account shows a normal pool (~$565/week under 2x), confirming the earlier suspended third-party account's ~$187/week absolute pool was account-level (risk throttling/degradation), not a global quota cut.",
+  "evidence": {
+    "baselinePanelScreenshot": "data/research/evidence/claude-pro-2x-baseline-2026-12-28.png",
+    "currentPanelScreenshot": "data/research/evidence/claude-pro-2x-current-2026-12-29.png",
+    "screenshotSource": "Maintainer-provided local screenshots; originals archived as redacted evidence copies.",
+    "planUsageHistory": "~/Agent/Claude/app-support/plan-usage-history.json (local only, not committed)",
+    "logs": "~/.claude/projects/**/*.jsonl (local only, not committed)"
+  },
+  "panelReadings": {
+    "baseline": {
+      "atPt": "2026-12-28 21:32:41 PT (UTC-8)",
+      "atUtc": "2026-12-29T05:32:41Z",
+      "labels": {
+        "fiveHour": "2x",
+        "weeklyAllModels": "2x"
+      },
+      "fiveHourUsedPct": 0,
+      "fiveHourNote": "Starts with your first message",
+      "weeklyUsedPct": 20,
+      "weeklyNote": "Resets Sun 6:00 AM"
+    },
+    "current": {
+      "atPt": "2026-12-29 07:23:33 PT (UTC-8)",
+      "atUtc": "2026-12-29T15:23:33Z",
+      "labels": {
+        "fiveHour": "2x",
+        "weeklyAllModels": "2x"
+      },
+      "fiveHourUsedPct": 30,
+      "fiveHourResetLocal": "11:00 AM",
+      "fiveHourElapsed": "1 hr 23 min of 5 hr",
+      "weeklyUsedPct": 25,
+      "weeklyResetLocal": "Sunday 6:00 AM",
+      "weeklyElapsed": "day 3 of 7"
+    },
+    "localUsageHistoryCheckpoints": [
+      {
+        "atUtc": "2026-12-29T05:23:59Z",
+        "atPt": "2026-12-28 21:23:59 PT",
+        "fiveHourUsedPct": 0,
+        "weeklyUsedPct": 20,
+        "role": "9 minutes before baseline screenshot; confirms baseline weekly 20% start"
+      },
+      {
+        "atUtc": "2026-12-29T14:04:21Z",
+        "atPt": "2026-12-29 06:04:21 PT",
+        "fiveHourUsedPct": 0,
+        "weeklyUsedPct": 21,
+        "role": "1 minute 2 seconds before first call of the current 5h session; isolates the 21:39–21:47 PT benchmark segment to weekly +1pp, then current session to weekly 21%->25% (+4pp)"
+      }
+    ]
+  },
+  "listPricesVerified": {
+    "source": [
+      "https://platform.claude.com/docs/en/about-claude/pricing (checked 2026-12-29)",
+      "data/research/claude-pro-56-weight-parity-and-anomaly-2026-12-29.json"
+    ],
+    "claude-opus-5.6": {
+      "inputPerMTok": 4.0,
+      "outputPerMTok": 20.0,
+      "cacheReadPerMTok": 0.2,
+      "cacheWrite5mPerMTok": 5.0,
+      "cacheWrite1hPerMTok": 8.0,
+      "anthropicBlendPerMTok": 0.419,
+      "matchesOpus55": true
+    },
+    "claude-sonnet-5.6": {
+      "inputPerMTok": 2.0,
+      "outputPerMTok": 10.0,
+      "cacheReadPerMTok": 0.1,
+      "cacheWrite5mPerMTok": 2.5,
+      "cacheWrite1hPerMTok": 4.0,
+      "anthropicBlendPerMTok": 0.2095,
+      "matchesSonnet55": true
+    }
+  },
+  "logSamples": {
+    "windowUtc": "2026-12-29T05:32:41Z..2026-12-29T15:23:33Z",
+    "dedupMethod": "assistant messages, unique message.id, service_tier=standard, speed=standard; all writes ephemeral_1h",
+    "allCallsBaselineToNow": {
+      "calls": 173,
+      "timeRangeUtc": "2026-12-29T05:39:30Z..2026-12-29T15:18:48Z",
+      "timeRangePt": "2026-12-28 21:39–2026-12-29 07:18 PT",
+      "rawTokens": 41562651,
+      "listWorthUsd": 26.828578,
+      "byModel": {
+        "claude-opus-5.6": {
+          "calls": 155,
+          "input": 334,
+          "cacheWrite1h": 1623445,
+          "cacheWrite5m": 0,
+          "cacheRead": 36806966,
+          "output": 246967,
+          "total": 38677712,
+          "listWorthUsd": 25.289629
+        },
+        "claude-sonnet-5.6": {
+          "calls": 18,
+          "input": 36,
+          "cacheWrite1h": 182253,
+          "cacheWrite5m": 0,
+          "cacheRead": 2648145,
+          "output": 54505,
+          "total": 2884939,
+          "listWorthUsd": 1.538949
+        }
+      }
+    },
+    "benchmarkSegment": {
+      "label": "21:39–21:47 PT benchmark segment (after baseline screenshot, before current 5h session)",
+      "calls": 30,
+      "timeRangeUtc": "2026-12-29T05:39:30Z..2026-12-29T05:47:11Z",
+      "rawTokens": 4732335,
+      "listWorthUsd": 4.213789,
+      "weeklyDeltaPp": 1,
+      "weeklyReadings": "20% (05:23Z local history / baseline screenshot) -> 21% (14:04Z local history)",
+      "byModel": {
+        "claude-opus-5.6": {
+          "calls": 12,
+          "input": 24,
+          "cacheWrite1h": 181667,
+          "cacheWrite5m": 0,
+          "cacheRead": 1620843,
+          "output": 44862,
+          "total": 1847396,
+          "listWorthUsd": 2.674841
+        },
+        "claude-sonnet-5.6": {
+          "calls": 18,
+          "input": 36,
+          "cacheWrite1h": 182253,
+          "cacheWrite5m": 0,
+          "cacheRead": 2648145,
+          "output": 54505,
+          "total": 2884939,
+          "listWorthUsd": 1.538949
+        }
+      }
+    },
+    "current5hSession": {
+      "label": "06:05–07:18 PT current 5h session segment",
+      "calls": 143,
+      "model": "claude-opus-5.6 (100% of calls)",
+      "timeRangeUtc": "2026-12-29T14:05:23Z..2026-12-29T15:18:48Z",
+      "timeRangePt": "2026-12-29 06:05:23–07:18:48 PT",
+      "input": 310,
+      "cacheWrite1h": 1441778,
+      "cacheWrite5m": 0,
+      "cacheRead": 35186123,
+      "output": 202105,
+      "total": 36830316,
+      "listWorthUsd": 22.614789,
+      "fiveHourDeltaPp": 30,
+      "weeklyDeltaPp": 4,
+      "weeklyClosure": "30% of 5h window * 13.333% weekly share = 4.00pp; matches weekly 21%->25% (+4pp)"
+    }
+  },
+  "derivations": {
+    "currentSessionWorthUsd": 22.614789,
+    "panel2xFiveHourPoolUsd": 75.382629,
+    "panel2xWeeklyPoolUsd": 565.369715,
+    "panel2xMonthlyListWorthUsd": 2261.47886,
+    "panel2xMonthlyTokensYi": 53.973242,
+    "panelMultiplier": 2.0,
+    "normalFiveHourPoolUsd": 37.691314,
+    "normalWeeklyPoolUsd": 282.684858,
+    "normalMonthlyListWorthUsd": 1130.73943,
+    "windowsPerWeek": 7.5,
+    "anthropicBlendUsdPerMTok": 0.419,
+    "normalMonthlyTokensYiUnrounded": 26.986621,
+    "normalMonthlyTokensYiAdopted": 26.99,
+    "normalFiveHourPoolTokensYi": 0.8995,
+    "panel2xVsOldOpus55Anchor": 1.771938,
+    "normal1xVsOldOpus55Anchor": 0.885969,
+    "oldOpus55AdoptedYi": 30.46,
+    "foldBackTo1xEquivalentYi": 26.986621,
+    "foldBackVsOldAdoptedRatio": 0.885969
+  },
+  "crossChecks": {
+    "roughAllCallsWeeklyMerge": {
+      "basis": "all 173 calls baseline->now $26.828578 over total weekly +5pp (1pp benchmark + 4pp current session)",
+      "implied2xWeeklyPoolUsd": 536.571554,
+      "implied2xMonthlyTokensYi": 51.224015,
+      "impliedNormal1xMonthlyTokensYi": 25.612007,
+      "differenceVs5hMethodPct": 5.093687,
+      "note": "Coarser because the 30-call benchmark segment's weekly +1pp is quantized to an integer percent; the 143-call current session (30pp of 5h, +4pp weekly) is the primary anchor. Normal 1x is the measured 2x weekly pool divided by 2 per maintainer ruling."
+    },
+    "benchmarkSegmentDensity": {
+      "calls": 30,
+      "worthUsd": 4.213789,
+      "weeklyDeltaPp": 1,
+      "impliedWeeklyPoolUsd": 421.37896,
+      "impliedMonthlyTokensYi": 40.227108,
+      "note": "Only a cross-check; +1pp integer quantization makes this too coarse to adopt.",
+      "implied2xWeeklyPoolUsd": 421.37896,
+      "implied2xMonthlyTokensYi": 40.227108,
+      "impliedNormal1xMonthlyTokensYi": 20.113554
+    },
+    "comparisonWithSuspendedThirdPartyAccount": {
+      "thirdPartyWeeklyPoolUsd": 186.94,
+      "clean2xWeeklyPoolUsd": 565.369715,
+      "ratioCleanVsThirdParty": 3.024338,
+      "old1xAdoptedWeeklyWorthUsd": 319.119068,
+      "ratioClean2xVsOld1x": 1.771658,
+      "conclusion": "Clean personal account's 2x panel pool is ~3.02x the suspended third-party account's supplied weekly pool and ~1.77x the prior 1x adopted Opus 5.5 weekly worth; its normal 1x-equivalent weekly pool ($282.684858) is ~0.89x the old 1x adopted pool ($319.119068), matching the ~11% lower historical baseline. The third-party low absolute pool was account-level, not a global quota cut. Per maintainer ruling the adopted Opus 5.6 value is the normal 1x-equivalent quota (2x measurement divided by 2), not the doubled 2x figure; other Claude Pro rows are unchanged.",
+      "normal1xWeeklyPoolUsd": 282.684858,
+      "ratioNormal1xVsOld1x": 0.885812
+    }
+  },
+  "adoptedRowUpdates": {
+    "claude_pro x claude-opus-5.6": {
+      "oldYi": 30.46,
+      "oldSource": "derived 1:1 from claude-opus-5.5 (low)",
+      "newYi": 26.99,
+      "newConfidence": "medium",
+      "dataDate": "2026-12-29 sample",
+      "method": "direct clean maintainer 2x panel measurement divided by 2 to normal 1x quota (per maintainer: calculate daily quota, not doubled)",
+      "panel2xYi": 53.97
+    },
+    "otherClaudeProRows": {
+      "updated": false,
+      "reason": "Maintainer explicitly instructed: do not update other models; only update claude-opus-5.6, and use normal 1x quota rather than the 2x doubled figure.",
+      "unchangedRows": [
+        "claude_pro x claude-opus-5.5 = 30.46 亿/月 high",
+        "claude_pro x claude-opus-5 = 25.89 亿/月 high",
+        "claude_pro x claude-sonnet-5.5 = 38.26 亿/月 medium",
+        "claude_pro x claude-sonnet-5.6 = 38.26 亿/月 low",
+        "claude_pro x claude-sonnet-5 = 64.725 亿/月 medium",
+        "claude_pro x claude-opus-4.8 = 25.89 亿/月 low",
+        "claude_pro x claude-haiku-5.5 = 596.423 亿/月 low"
+      ]
+    }
+  },
+  "panel2xCaveat": {
+    "panelLabels": "Both 5-hour limit and Weekly all models display a blue 2x badge in baseline and current screenshots.",
+    "officialEndDateFound": false,
+    "officialAnnouncementFoundOn": "2026-12-29 checks of https://claude.com/pricing, https://platform.claude.com/docs/en/about-claude/pricing, and https://www.anthropic.com/news found no 2x Pro usage-limits announcement or end date; official pricing docs still list standard API prices.",
+    "policyNote": "CONVENTIONS promotion rule requires an end date and recheck on expiry. Maintainer explicitly instructed to record the data and update only claude-opus-5.6 using normal 1x quota (2x panel measurement divided by 2), not the doubled 2x value. conventions.json promotions.claude_pro_2x records endDate=null and this note. If 2x ends, recheck/re-run 1x baseline.",
+    "notPropagatedTo": "Only claude_pro x claude-opus-5.6 is updated. Other Claude Pro rows, Claude Max 5x/20x, and Claude Team rows are not changed or derived from this Pro 2x sample.",
+    "adoptedValueBasis": "Normal 1x quota: 2x panel measured values divided by 2 (5h $37.691314 / weekly $282.684858 / monthly worth $1130.73943 = 26.99 亿/月)."
+  }
+}

@@ -47,6 +47,7 @@
 
 具体采用值与历史演变见 `DECISIONS.md`，这里只记口径层面的约定。
 
+- **Claude Pro × Opus 5.6（2026-12-29 2x 面板实测、日常 1× 口径）**：仅更新 `claude_pro × claude-opus-5.6` 本行；维护者干净账号面板的 `5-hour limit` 与 `Weekly · all models` 均标 `2x`，2026-12-29 干净本机日志以 Opus 5.6 段 worth $22.614789 ÷ 30pp 反推 2× 面板 5h 池 $75.382629 / 周池 $565.369715（×7.5）= 53.97 亿/月；按维护者要求算日常额度、不计两倍，÷2 → 5h 池 $37.691314 / 周池 $282.684858 = Anthropic 档 26.99 亿/月。按维护者裁定，其余 Claude Pro 模型行（含 Opus 5.5/5、Sonnet 5.5/5/5.6、Opus 4.8、Haiku 5.5）及 Max 5x/20x、Team 维持原采用值不联动；官方 pricing 未列 2x、未见截止日公告（`conventions.json` `promotions.claude_pro_2x`，endDate=null），到期或恢复 1x 时须复核。证据：`claude-pro-2x-maintainer-clean-2026-12-29.json`。
 - **Claude Max**：按 2026-09-14 起的永久口径估算。5x 由 20x 按裁定的周池比 2 推出，不用 5h 窗口倍数，也不用旧的 2.25 比。
 - **Cursor**：与 SuperGrok 是不同渠道。现行决策见 `cursor-adoption-round8-2026-09-06.json`；round6/7 为历史证据，不覆盖。
 - **Kimi**：月池 = 周池 × 5，不套通用的 4 周。¥49 档无 K3 调用权限，只排除该档的 K3 点；K2.7 Standard 所有会员可用。
