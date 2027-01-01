@@ -91,6 +91,24 @@ CHATGPT_PLUS_ASTRA63_SEGMENT = {"input": 386_388, "output": 80_842, "cache_read"
 CHATGPT_PLUS_ASTRA63_USED_TOKENS = 34_405_158
 CHATGPT_PLUS_ASTRA63_USED_FRACTION = 0.16
 assert sum(CHATGPT_PLUS_ASTRA63_SEGMENT.values()) == CHATGPT_PLUS_ASTRA63_USED_TOKENS
+# GPT-6.2 Sol（2026-11-17 发布，沿用 6.1 Sol API 三段价 $0.10/$2/$10）Plus ——
+#   2027-01-01 维护者本机 Codex CLI 0.179.0（独立隔离 CODEX_HOME）零起点实测（7d 0%→13% / 5h 0%→85%）：
+#   13 轮纯 gpt-6.2-sol（312 次调用，含 batch 2 超时 run-06 从原生 session-rollout.jsonl 恢复的 3,010,211 tok，0 次超 272K）：
+#   uncached 943,838 / cached 18,279,730（命中 95.09%）/ output 227,935（含 reasoning 123,132）= 19,451,503 tok，
+#   折 list-worth $5.9950；÷13% ×4周 = $184.46 ÷ 标准档 $0.197 = 9.36 亿/月（medium）；Pro 10x / 20x 按严格 10×/20× 派生（low）。
+CHATGPT_PLUS_SOL62_SEGMENT = {"input": 943_838, "output": 227_935, "cache_read": 18_279_730}
+CHATGPT_PLUS_SOL62_USED_TOKENS = 19_451_503
+CHATGPT_PLUS_SOL62_USED_FRACTION = 0.13
+assert sum(CHATGPT_PLUS_SOL62_SEGMENT.values()) == CHATGPT_PLUS_SOL62_USED_TOKENS
+# GPT-6 Astra Plus（2027-01-01 补齐完整分项实测）—— 同一 Plus 账号紧接 Sol 后单路串行（7d 13%→26% Δ13pp / 5h 0%→80%）：
+#   3 轮纯 gpt-6-astra（74 次调用，含首轮环境失败但真实扣减 13%→14% 的 168,877 tok，0 次超 272K）：
+#   uncached 170,353 / cached 4,013,055（命中 95.93%）/ output 44,860（含 reasoning 16,999）= 4,228,268 tok，
+#   按 GPT6_ASTRA_LIST ($1/$10/$50) 折 list-worth $7.9596；÷13% ×4周 = $244.91 ÷ 标准档 $1.47 = 1.67 亿/月（standard）。
+CHATGPT_PLUS_ASTRA6_2027_SEGMENT = {"input": 170_353, "output": 44_860, "cache_read": 4_013_055}
+CHATGPT_PLUS_ASTRA6_2027_USED_TOKENS = 4_228_268
+CHATGPT_PLUS_ASTRA6_2027_USED_FRACTION = 0.13
+assert sum(CHATGPT_PLUS_ASTRA6_2027_SEGMENT.values()) == CHATGPT_PLUS_ASTRA6_2027_USED_TOKENS
+GPT62_SOL_LIST = GPT61_SOL_LIST if "GPT61_SOL_LIST" in globals() else (0.1, 2.0, 10.0)
 # 实测样本统一折算价目（cached, input, output，USD/MTok）——2026-09-30 裁定：
 #   带 token 分项的实测样本按该模型标价折 list-worth 再按负载档混合价换算
 GPT6_SOL_LIST = (0.2, 2.0, 10.0)       # $2/$10 为 AA 页标价；cached 按 0.1× 推定
@@ -510,6 +528,42 @@ def chatgpt_luna_raw_monthly_yi() -> float:
 def chatgpt_astra_monthly_yi() -> float:
     return round(
         CHATGPT_PLUS_ASTRA_USED_TOKENS / CHATGPT_PLUS_ASTRA_USED_FRACTION
+        * MONTH_WEEKS / YI,
+        2,
+    )
+
+
+def chatgpt_astra6_2027_monthly_yi() -> float:
+    # 2027-01-01 带完整分项实测：段 worth $7.9596 ÷13% ×4周 = 月 $244.91 ÷ 标准档混合价 $1.47/MTok
+    return round(
+        worth_usd(CHATGPT_PLUS_ASTRA6_2027_SEGMENT, GPT6_ASTRA_LIST) / CHATGPT_PLUS_ASTRA6_2027_USED_FRACTION
+        * MONTH_WEEKS / blended(*GPT6_ASTRA_LIST) * 1e6 / YI,
+        2,
+    )
+
+
+def chatgpt_astra6_2027_raw_monthly_yi() -> float:
+    # raw total 口径 1.30 亿，留作对照
+    return round(
+        CHATGPT_PLUS_ASTRA6_2027_USED_TOKENS / CHATGPT_PLUS_ASTRA6_2027_USED_FRACTION
+        * MONTH_WEEKS / YI,
+        2,
+    )
+
+
+def chatgpt_sol62_monthly_yi(plan_multiplier: float = 1) -> float:
+    # 2027-01-01 13 轮实测：段 worth $5.9950 ÷13% ×4周 = 月 $184.46 ÷ 标准档混合价 $0.197/MTok
+    return round(
+        worth_usd(CHATGPT_PLUS_SOL62_SEGMENT, GPT61_SOL_LIST) / CHATGPT_PLUS_SOL62_USED_FRACTION
+        * MONTH_WEEKS / blended(*GPT61_SOL_LIST) * 1e6 * plan_multiplier / YI,
+        2,
+    )
+
+
+def chatgpt_sol62_raw_monthly_yi() -> float:
+    # raw total 口径 5.99 亿，留作对照
+    return round(
+        CHATGPT_PLUS_SOL62_USED_TOKENS / CHATGPT_PLUS_SOL62_USED_FRACTION
         * MONTH_WEEKS / YI,
         2,
     )
@@ -2163,8 +2217,10 @@ SUBS = [
     ("chatgpt_plus", "ChatGPT Plus", 20, "USD", "gpt-5.6-luna", chatgpt_luna_monthly_yi(), "high", "维护者Plus面板：112,666,769 total tokens = 周额度约6%；chatgpt-luna-adoption-round6-2026-09-08.json；workload-conversion-round1-2026-09-30.json", f"75.11→{chatgpt_luna_monthly_yi():g}亿（2026-09-30 裁定带分项实测统一折算）：段 worth ${worth_usd(CHATGPT_PLUS_LUNA_SEGMENT, GPT56_LUNA_LIST):.4f}（cache 109.36M×$0.02＋入2.94M×$0.2＋出0.37M×$1.2）÷6%×4周＝${worth_usd(CHATGPT_PLUS_LUNA_SEGMENT, GPT56_LUNA_LIST)/0.06*4:.2f} ÷标准档混合价${blended(*GPT56_LUNA_LIST):.4f}/MTok；raw 口径 {chatgpt_luna_raw_monthly_yi():g} 留作对照。以下为原采用决策——旧120.12亿（Sol基准×统一credits价比19.5）→75.11亿：112,666,769÷6%×4周（原 raw 口径）；6%若为整数四舍五入，折算口径范围约65.2~77.0亿/月（raw 口径 69.33~81.94）；实测token构成为cache read 97.06%、普通输入2.61%、输出0.33%"),
     ("chatgpt_pro_10x", "ChatGPT Pro 10x", 100, "USD", "gpt-5.6-luna", chatgpt_luna_monthly_yi(10), "medium", "Plus Luna实测×官方10x；chatgpt-luna-adoption-round6-2026-09-08.json；chatgpt-pro-10x-round1-2026-10-30.json", "352.91→705.81亿：官方 $100 档倍率 5x→10x（2026-10-30），Plus Luna实测×10（2026-09-30 折算口径 70.58 随动）；非Pro 10x账号独立实测；更早旧链 600.6→375.56→352.91 为 5x 时期值"),
     ("chatgpt_pro_20x", "ChatGPT Pro 20x", 200, "USD", "gpt-5.6-luna", chatgpt_luna_monthly_yi(20), "medium", "Plus Luna实测×官方20x；GitHub #8社区美元等效旁证；chatgpt-luna-adoption-round6-2026-09-08.json", "旧2402.4亿→1502.22亿→1411.63亿：Plus Luna实测×官方20x（2026-09-30 折算口径 75.11→70.58 随动）；按截图实际token组成折公开API价，约$1073/周，与社区‘Luna x20不到$1200、Sol x20约$2000’同量级。美元等效仅作池比旁证，不直接换token"),
-    # Astra —— 维护者Plus账号2026-09-11晚周窗26pt打满直测；Pro20x按round13同框簇挂点（8亿簇5条独立来源），$100档按Sol档间比例派生（2026-10-30 起为 10x）
-    ("chatgpt_plus", "ChatGPT Plus", 20, "USD", "gpt-6-astra", chatgpt_astra_monthly_yi(), "high", "维护者Plus面板：10,336,745 tokens(input+cache_read) = 周窗剩余26pt；chatgpt-astra-adoption-round7-2026-09-11.json", "新增1.59亿：10,336,745÷26%×4周；本次抽取未含output（Luna同法占0.33%，影响<1%）；26pt为取整读数差，范围约1.53~1.65亿；Plus定价页写明Astra为limited档（可加credits），直测的是实际消耗速率不受影响；round8发现Observatory现测Astra≈4.1×Sol，round7旧权重2×互证口径存疑，本值不依赖权重模型；round13新增Plus同框32~75M/周散布于1.28~3.0亿/月，与1.59亿同量级不改值；Pro20x已按round13挂点；未折算：抽取只含 input＋cache_read，缺 output 分项"),
+    # Astra —— 2027-01-01 维护者本机 Codex CLI 补齐带完整 input/cache/output 分项的 Plus 实测（7d 13%→26%，standard 负载 1.67 亿，与 2026-09-11 raw 1.59 亿高度吻合）；Pro20x/Pro10x 沿用 round13/14 既有锚点
+    ("chatgpt_plus", "ChatGPT Plus", 20, "USD", "gpt-6-astra", chatgpt_astra6_2027_monthly_yi(), "medium",
+     "维护者本机 Codex CLI 0.179.0 单路串行实测（3 轮 74 次调用，含首轮环境失败耗额）：total 4,228,268 tokens（input 170,353 / cache_read 4,013,055 命中 95.93% / output 44,860 含 reasoning 16,999）= 7d 13%→26%（Δ13pp）/ 5h 0%→80%；chatgpt-gpt6astra-plus-maintainer-2027-01-01.json；历史对照 chatgpt-astra-adoption-round7-2026-09-11.json",
+     f"1.59→{chatgpt_astra6_2027_monthly_yi():.2f}亿（2027-01-01 补齐带分项实测并升级标准档，medium）：段 worth ${worth_usd(CHATGPT_PLUS_ASTRA6_2027_SEGMENT, GPT6_ASTRA_LIST):.4f}（cache 4.01M×$1＋入0.17M×$10＋出0.04M×$50，最大单次输入 93,808 未超 272K）÷13%＝周 ${worth_usd(CHATGPT_PLUS_ASTRA6_2027_SEGMENT, GPT6_ASTRA_LIST)/CHATGPT_PLUS_ASTRA6_2027_USED_FRACTION:.2f} ×{MONTH_WEEKS:g}周＝月 ${worth_usd(CHATGPT_PLUS_ASTRA6_2027_SEGMENT, GPT6_ASTRA_LIST)/CHATGPT_PLUS_ASTRA6_2027_USED_FRACTION*MONTH_WEEKS:.2f} ÷标准档混合价 ${blended(*GPT6_ASTRA_LIST):.2f}/MTok＝{chatgpt_astra6_2027_monthly_yi():.2f}亿/月；周读数 13pp 四舍五入区间 12.5~13.5pp 对应 1.60~1.73亿（整点 12~14pp 对应 1.55~1.80亿），raw 口径 {chatgpt_astra6_2027_raw_monthly_yi():.2f}亿留作对照。与 2026-09-11 维护者 26pp 实测 raw {chatgpt_astra_monthly_yi():.2f}亿（缺 output 未折算，chatgpt-astra-adoption-round7-2026-09-11.json）仅差 +5.0% 且落入整点区间内相互印证；因本次为 13pp 部分周窗实测，保守标 medium。Pro 10x / Pro 20x 维持既有 round13/14 锚点不变。"),
     # GPT-6 Sol（9/22 新发）—— 维护者Plus账号2026-09-24本机Codex当日增量直测；只挂Plus，Pro 5x/20x不派生（裁定）
     ("chatgpt_plus", "ChatGPT Plus", 20, "USD", "gpt-6-sol", chatgpt_sol6_monthly_yi(), "high", "维护者本机Codex实测：当日增量gpt-6-sol total 15,716,975 tokens（input 693,878/output 46,713含reasoning 14,925/cache_read 14,976,384，hit 95.57%）= 周额度约6%；chatgpt-gpt6sol-plus-round1-2026-09-24.json；workload-conversion-round1-2026-09-30.json", f"10.48→{chatgpt_sol6_monthly_yi():g}亿（2026-09-30 裁定带分项实测统一折算）：段 worth ${worth_usd(CHATGPT_PLUS_SOL6_SEGMENT, GPT6_SOL_LIST):.4f}（cache 14.98M×$0.2＋入0.69M×$2＋出0.05M×$10）÷6%×4周＝${worth_usd(CHATGPT_PLUS_SOL6_SEGMENT, GPT6_SOL_LIST)/0.06*4:.2f} ÷标准档混合价${blended(*GPT6_SOL_LIST):.3f}/MTok；raw 口径 {chatgpt_sol6_raw_monthly_yi():g} 留作对照。以下为原采用决策——新增{chatgpt_sol6_raw_monthly_yi():g}亿：15,716,975÷6%×4周（原 raw 口径）；6%为口述取整，5.5~6.5%折算口径对应10.15~12.00亿（raw 口径9.67~11.43）；$2/$10与AA页标价一致，cached 0.1×推定未见官方页；昨日77.8M无周%检查点不参与；Pro 5x/20x不派生（裁定只挂Plus）；榜分见scores-gpt6sol-round1-2026-09-24.json"),
     # GPT-6 Luna（9/22 新发）—— 维护者Plus账号本机Codex新一周周窗直测；round2（97%→91%，effort=max）取代 round1；只挂Plus，Pro 5x/20x不派生（沿Sol裁定）
@@ -2194,6 +2250,17 @@ SUBS = [
     ("chatgpt_pro_20x", "ChatGPT Pro 20x", 200, "USD", "gpt-6.2-astra", chatgpt_astra62_monthly_yi(20), "low",
      "Plus GPT-6.3 Astra 实测 ÷ 官方 3× × 严格官方 20×；chatgpt-gpt63astra-plus-maintainer-2026-12-27.json",
      f"新增{chatgpt_astra62_monthly_yi(20):.2f}亿（2026-12-30，标准档，low）：由维护者 Plus GPT-6.3 Astra 整窗实测未舍入月池（$497.50 ÷ $0.788/MTok = 6.3134亿/月）÷ 官方 3×（6.3 相对 6.2）× OpenAI 订阅严格 20× 派生；经两级官方倍率派生且非 Pro 20x 账号独立实测，故标 low。"),
+    # GPT-6.2 Sol（2026-11-17 发布，沿用 6.1 Sol API 三段价 $0.10/$2/$10）——
+    #   2027-01-01 维护者本机 Plus 零起点 13 轮实测（7d 0%→13% / 5h 0%→85%，medium）；Pro 10x / 20x 按严格官方 10× / 20× 派生（low）
+    ("chatgpt_plus", "ChatGPT Plus", 20, "USD", "gpt-6.2-sol", chatgpt_sol62_monthly_yi(), "medium",
+     "维护者本机 Codex CLI 0.179.0 零起点 13 轮实测（312 次调用，含超时 run-06 从原生 rollout 恢复）：total 19,451,503 tokens（input 943,838 / cache_read 18,279,730 命中 95.09% / output 227,935 含 reasoning 123,132）= 7d 0%→13%（Δ13pp）/ 5h 0%→85%；chatgpt-gpt62sol-plus-maintainer-2027-01-01.json；official-gpt-62-astra-sol-api-2026-11-19.json",
+     f"新增{chatgpt_sol62_monthly_yi():.2f}亿（2027-01-01 维护者 13 轮实测，标准档，medium）：段 worth ${worth_usd(CHATGPT_PLUS_SOL62_SEGMENT, GPT61_SOL_LIST):.4f}（cache 18.28M×$0.10＋入0.94M×$2＋出0.23M×$10，最大单次输入 119,951 未触发 >272K 长上下文）÷13%＝周 ${worth_usd(CHATGPT_PLUS_SOL62_SEGMENT, GPT61_SOL_LIST)/CHATGPT_PLUS_SOL62_USED_FRACTION:.2f} ×{MONTH_WEEKS:g}周＝月 ${worth_usd(CHATGPT_PLUS_SOL62_SEGMENT, GPT61_SOL_LIST)/CHATGPT_PLUS_SOL62_USED_FRACTION*MONTH_WEEKS:.2f} ÷标准档混合价 ${blended(*GPT61_SOL_LIST):.3f}/MTok＝{chatgpt_sol62_monthly_yi():.2f}亿/月；周读数 13pp 四舍五入区间 12.5~13.5pp 对应 9.02~9.74亿（整点 12~14pp 对应 8.69~10.14亿），raw 口径 {chatgpt_sol62_raw_monthly_yi():.2f}亿留作对照。4.5 小时后同号启动 Astra 前周读数仍精确停在 13% 印证无结算泄漏；周池约 $46.12/周，低于 2026-11-09 Plus 6.1 Sol 中点 $67.94/周，接近 6.2 Astra 反推周池 $41.46/周；因本次为 13pp 部分周窗实测，标 medium。"),
+    ("chatgpt_pro_10x", "ChatGPT Pro 10x", 100, "USD", "gpt-6.2-sol", chatgpt_sol62_monthly_yi(10), "low",
+     "Plus GPT-6.2 Sol 实测 × 严格官方 10×；chatgpt-gpt62sol-plus-maintainer-2027-01-01.json；chatgpt-pro-10x-round1-2026-10-30.json",
+     f"新增{chatgpt_sol62_monthly_yi(10):.2f}亿（2027-01-01，标准档，low）：由维护者 Plus GPT-6.2 Sol 13 轮实测未舍入月池（$184.46 ÷ $0.197/MTok = 9.3635亿/月）按 OpenAI 订阅严格 10× 倍率派生；锚点为 13pp 部分窗 medium 实测且非 Pro 10x 独立实测，故标 low。"),
+    ("chatgpt_pro_20x", "ChatGPT Pro 20x", 200, "USD", "gpt-6.2-sol", chatgpt_sol62_monthly_yi(20), "low",
+     "Plus GPT-6.2 Sol 实测 × 严格官方 20×；chatgpt-gpt62sol-plus-maintainer-2027-01-01.json",
+     f"新增{chatgpt_sol62_monthly_yi(20):.2f}亿（2027-01-01，标准档，low）：由维护者 Plus GPT-6.2 Sol 13 轮实测未舍入月池（$184.46 ÷ $0.197/MTok = 9.3635亿/月）按 OpenAI 订阅严格 20× 倍率派生；锚点为 13pp 部分窗 medium 实测且非 Pro 20x 独立实测，故标 low。"),
     # Devin Max ($200/月) —— 2026-11-24 维护者确认周池统一按 $200/周（月 $800）重算；锚点为 2026-11-21 Gemini 4 Carbon（#251）。
     #   其余 6 款主力模型按 $800/月 ÷ 各模型所属负载档混合价派生（low），历史 2026-09 Astra/Opus 5.5 样本留注归档。
     ("devin_max", "Devin Max", 200, "USD", "gpt-6-astra", devin_max_pool_monthly_yi(blended(*GPT6_ASTRA_LIST)), "low",
@@ -2631,10 +2698,15 @@ DATA_DATES = {
     ("chatgpt_plus", "gpt-5.6-sol"): ("2026-07-30", "sample"),
     ("chatgpt_pro_20x", "gpt-5.6-sol"): ("2026-06-10~2026-09-06", "sample"),
     ("chatgpt_plus", "gpt-5.6-luna"): ("2026-09-08", "sample"),
-    ("chatgpt_plus", "gpt-6-astra"): ("2026-09-11", "sample"),
+    ("chatgpt_plus", "gpt-6-astra"): ("2027-01-01", "sample"),
     ("chatgpt_plus", "gpt-6-sol"): ("2026-09-24", "sample"),
     ("chatgpt_plus", "gpt-6-luna"): ("2026-09-27~2026-09-28", "sample"),
     ("chatgpt_plus", "gpt-6.1-sol"): ("2026-11-09", "sample"),
+    ("chatgpt_plus", "gpt-6.2-sol"): ("2027-01-01", "sample"),
+    ("chatgpt_pro_10x", "gpt-6.2-sol"): ("2027-01-01", "derived",
+                                         "ChatGPT Plus · gpt-6.2-sol；OpenAI 订阅严格 10×"),
+    ("chatgpt_pro_20x", "gpt-6.2-sol"): ("2027-01-01", "derived",
+                                         "ChatGPT Plus · gpt-6.2-sol；OpenAI 订阅严格 20×"),
     ("chatgpt_plus", "gpt-6.3-astra"): ("2026-12-27", "sample"),
     ("chatgpt_plus", "gpt-6.2-astra"): ("2026-12-27", "derived",
                                         "ChatGPT Plus · gpt-6.3-astra；官方宣布 6.3 Astra 额度为 6.2 Astra 的 3×（2026-12-11）"),
@@ -2910,8 +2982,8 @@ def workload_of(pid: str, billing: str, model: str = "") -> str:
         return "standard"
     if (pid, model) in (("devin_max", "gpt-6-astra"), ("devin_max", "gpt-6.1-sol")):
         return "standard"
-    if (pid == "chatgpt_plus" and model in ("gpt-6-sol", "gpt-6-luna", "gpt-6.1-sol", "gpt-5.6-luna", "gpt-6.2-astra", "gpt-6.3-astra")) \
-            or (pid in ("chatgpt_pro_10x", "chatgpt_pro_20x") and model in ("gpt-5.6-luna", "gpt-6.2-astra", "gpt-6.3-astra")):
+    if (pid == "chatgpt_plus" and model in ("gpt-6-astra", "gpt-6-sol", "gpt-6-luna", "gpt-6.1-sol", "gpt-6.2-sol", "gpt-5.6-luna", "gpt-6.2-astra", "gpt-6.3-astra")) \
+            or (pid in ("chatgpt_pro_10x", "chatgpt_pro_20x") and model in ("gpt-5.6-luna", "gpt-6.2-sol", "gpt-6.2-astra", "gpt-6.3-astra")):
         return "standard"
     if pid in ("kimi_allegro_cn", "kimi_max_cn", "kimi_ultra_cn") and model == "kimi-k3":
         return "standard"

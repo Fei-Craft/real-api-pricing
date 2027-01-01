@@ -1,0 +1,265 @@
+{
+  "collectedAt": "2027-01-01",
+  "adoptionStatus": "Adopted 2027-01-01 into scripts/build_adopted.py: chatgpt_plus x gpt-6.2-sol (9.36 亿/月, medium, standard-load normalized from 13-run 13pp weekly / 85pp 5h measurement), chatgpt_pro_10x x gpt-6.2-sol (93.64 亿/月, low, strict official 10x), chatgpt_pro_20x x gpt-6.2-sol (187.27 亿/月, low, strict official 20x).",
+  "scopeNote": "维护者本机官方 ChatGPT Plus 账号 Codex CLI 0.179.0（独立隔离 CODEX_HOME，service_tier=default）2027-01-01 零起点实测（7d 0%→13% / 5h 0%→85%），共 13 轮纯 gpt-6.2-sol（batch 1: 4 轮 high，7d 0%→4%；batch 2: 9 轮多档位 low/medium/xhigh/max，7d 4%→13%）。全部 13 轮均从原生 session-rollout.jsonl 的最终 total_token_usage 核对汇总，特别补回 batch 2 中超时退出（exit_code 124）但真实耗额的 run-06（raw_usage 记 0，rollout_last_total 为 input_tokens 2,981,428 / cached 2,907,674 / output 28,783）。4.5 小时后同一账号衔接启动 gpt-6-astra 前 7d 仍精确停在 13%（相同 weekly reset），确认 13pp 结算无延迟泄漏。",
+  "method": "CONVENTIONS.md §2.4：按 GPT-6.2 Sol 官方短上下文标价（cached $0.10 / uncached input $2.00 / output $10.00 per MTok，与 GPT-6.1 Sol 相同，见 official-gpt-62-astra-sol-api-2026-11-19.json；全部 312 次调用最大单次输入 119,951 tokens，0 次超 272K）折算段内 list-worth，÷ 周消耗 13pp → 周 worth × 4 周，再 ÷ 项目标准负载混合价 $0.197/MTok（97%×$0.10 + 2.5%×$2 + 0.5%×$10）得月额度。",
+  "officialContext": {
+    "sources": [
+      "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
+      "data/research/official-gpt-62-astra-sol-api-2026-11-19.json"
+    ],
+    "note": "官方 2026-11-17 公告仅确认 GPT-6.2 Sol 沿用 GPT-6.1 Sol 的 API 三段标价（$0.10/$2/$10），未公布订阅绝对 token 配额；本次实测首次补齐 ChatGPT Plus 直接样本，Pro 10x / Pro 20x 沿用 2026-12-27/30 维护者确认的 OpenAI 订阅严格 10× / 20× 倍率派生（因 Plus 锚点为 13pp 部分窗 medium，派生档保守标 low）。"
+  },
+  "sample": {
+    "id": "chatgpt-plus-gpt62sol-13runs-2027-01-01",
+    "planId": "chatgpt_plus",
+    "plan": "ChatGPT Plus",
+    "priceUsd": 20,
+    "model": "gpt-6.2-sol",
+    "serviceTier": "default",
+    "client": "Codex CLI 0.179.0",
+    "window": {
+      "startUtc": "2027-01-01T07:30:34Z",
+      "endUtc": "2027-01-01T08:47:43Z",
+      "weeklyResetUnix": 1799393444,
+      "fiveHourResetUnix": 1798806644,
+      "fiveHourUsedStartPct": 0,
+      "fiveHourUsedEndPct": 85,
+      "fiveHourDeltaPp": 85,
+      "weeklyUsedStartPct": 0,
+      "weeklyUsedEndPct": 13,
+      "weeklyDeltaPp": 13,
+      "weeklyDeltaPpRoundingHalf": [12.5, 13.5],
+      "weeklyDeltaPpInteger": [12, 14],
+      "observed5hTo7dRatio": 6.5385,
+      "postSettlementVerification": "4.5h later (2027-01-01T13:24Z) before the subsequent gpt-6-astra batch on the same Plus account, weekly used remained exactly 13% with the same weeklyResetUnix (1799393444) while 5h had reset to 0%."
+    },
+    "runs": [
+      {
+        "batch": 1,
+        "run": 1,
+        "effort": "high",
+        "exitCode": 0,
+        "inputTotal": 695987,
+        "uncachedInput": 70740,
+        "cachedInput": 625247,
+        "output": 14538,
+        "reasoningOutputSubset": 7480,
+        "totalTokens": 710525
+      },
+      {
+        "batch": 1,
+        "run": 2,
+        "effort": "high",
+        "exitCode": 0,
+        "inputTotal": 1110800,
+        "uncachedInput": 67077,
+        "cachedInput": 1043723,
+        "output": 14866,
+        "reasoningOutputSubset": 7655,
+        "totalTokens": 1125666
+      },
+      {
+        "batch": 1,
+        "run": 3,
+        "effort": "high",
+        "exitCode": 0,
+        "inputTotal": 2186777,
+        "uncachedInput": 88430,
+        "cachedInput": 2098347,
+        "output": 20962,
+        "reasoningOutputSubset": 11252,
+        "totalTokens": 2207739
+      },
+      {
+        "batch": 1,
+        "run": 4,
+        "effort": "high",
+        "exitCode": 0,
+        "inputTotal": 1544493,
+        "uncachedInput": 74982,
+        "cachedInput": 1469511,
+        "output": 15438,
+        "reasoningOutputSubset": 6770,
+        "totalTokens": 1559931
+      },
+      {
+        "batch": 2,
+        "run": 1,
+        "effort": "low",
+        "exitCode": 0,
+        "inputTotal": 133501,
+        "uncachedInput": 26434,
+        "cachedInput": 107067,
+        "output": 4383,
+        "reasoningOutputSubset": 674,
+        "totalTokens": 137884
+      },
+      {
+        "batch": 2,
+        "run": 2,
+        "effort": "medium",
+        "exitCode": 0,
+        "inputTotal": 1779917,
+        "uncachedInput": 61184,
+        "cachedInput": 1718733,
+        "output": 18007,
+        "reasoningOutputSubset": 8101,
+        "totalTokens": 1797924
+      },
+      {
+        "batch": 2,
+        "run": 3,
+        "effort": "xhigh",
+        "exitCode": 0,
+        "inputTotal": 1567031,
+        "uncachedInput": 97513,
+        "cachedInput": 1469518,
+        "output": 23242,
+        "reasoningOutputSubset": 15009,
+        "totalTokens": 1590273
+      },
+      {
+        "batch": 2,
+        "run": 4,
+        "effort": "max",
+        "exitCode": 0,
+        "inputTotal": 3272429,
+        "uncachedInput": 113226,
+        "cachedInput": 3159203,
+        "output": 27588,
+        "reasoningOutputSubset": 17888,
+        "totalTokens": 3300017
+      },
+      {
+        "batch": 2,
+        "run": 5,
+        "effort": "low",
+        "exitCode": 0,
+        "inputTotal": 238322,
+        "uncachedInput": 27595,
+        "cachedInput": 210727,
+        "output": 5049,
+        "reasoningOutputSubset": 1277,
+        "totalTokens": 243371
+      },
+      {
+        "batch": 2,
+        "run": 6,
+        "effort": "medium",
+        "exitCode": 124,
+        "timedOut": true,
+        "inputTotal": 2981428,
+        "uncachedInput": 73754,
+        "cachedInput": 2907674,
+        "output": 28783,
+        "reasoningOutputSubset": 13259,
+        "totalTokens": 3010211,
+        "note": "Timed out (exit 124); harness raw_usage emitted 0, full billed consumption recovered from native session-rollout.jsonl total_token_usage."
+      },
+      {
+        "batch": 2,
+        "run": 7,
+        "effort": "xhigh",
+        "exitCode": 0,
+        "inputTotal": 1166571,
+        "uncachedInput": 94980,
+        "cachedInput": 1071591,
+        "output": 18158,
+        "reasoningOutputSubset": 10549,
+        "totalTokens": 1184729
+      },
+      {
+        "batch": 2,
+        "run": 8,
+        "effort": "max",
+        "exitCode": 0,
+        "inputTotal": 2356682,
+        "uncachedInput": 120085,
+        "cachedInput": 2236597,
+        "output": 31355,
+        "reasoningOutputSubset": 22262,
+        "totalTokens": 2388037
+      },
+      {
+        "batch": 2,
+        "run": 9,
+        "effort": "low",
+        "exitCode": 0,
+        "inputTotal": 189630,
+        "uncachedInput": 27838,
+        "cachedInput": 161792,
+        "output": 5566,
+        "reasoningOutputSubset": 956,
+        "totalTokens": 195196
+      }
+    ],
+    "tokens": {
+      "runs": 13,
+      "calls": 312,
+      "maxSingleCallInputTokens": 119951,
+      "callsExceeding272k": 0,
+      "inputTotal": 19223568,
+      "uncachedInput": 943838,
+      "cachedInput": 18279730,
+      "cacheWriteInput": 0,
+      "output": 227935,
+      "reasoningOutputSubsetOfOutput": 123132,
+      "total": 19451503,
+      "cacheHitRateOfInput": 0.950902,
+      "uncachedShareOfTotal": 0.048523,
+      "cachedShareOfTotal": 0.939759,
+      "outputShareOfTotal": 0.011718
+    },
+    "pricesPerMtok": {
+      "cachedInput": 0.1,
+      "input": 2.0,
+      "output": 10.0,
+      "standardBlend": 0.197
+    },
+    "listWorthUsd": 5.994999,
+    "listWorthBreakdownUsd": {
+      "uncachedInput": 1.887676,
+      "cachedInput": 1.827973,
+      "output": 2.27935
+    },
+    "pools": {
+      "fiveHourWorthUsd": 7.05294,
+      "weeklyWorthUsd": 46.115377,
+      "weeklyWorthUsdRoundingHalf": [44.4074, 47.959992],
+      "weeklyWorthUsdInteger": [42.821421, 49.958325],
+      "monthlyWorthUsd4w": 184.461508
+    },
+    "standardLoad": {
+      "weeklyTokens": 234088208,
+      "weeklyYi": 2.3409,
+      "monthlyTokensExact": 936352831,
+      "monthlyYi": 9.36,
+      "monthlyYiRoundingHalf": [9.02, 9.74],
+      "monthlyYiInteger": [8.69, 10.14],
+      "realUsdPerMtok": 0.021367521,
+      "rawMonthlyYiForReference": 5.99
+    },
+    "crossChecks": {
+      "vsNov2026PlusSol61WeeklyUsd": 67.94,
+      "vsNov2026PlusSol61MonthlyYi": 15.16,
+      "note": "Measured Plus gpt-6.2-sol weekly worth ($46.12/wk) is ~32% below the 2026-11-09 Plus gpt-6.1-sol midpoint ($67.94/wk) and close to the 2026-12-30 reverse-derived Plus gpt-6.2-astra weekly pool ($41.46/wk) as well as the earlier 2026-09-30 31pp Plus gpt-6.1-sol weekly worth ($42.85/wk)."
+    },
+    "derivedTiers": {
+      "chatgpt_pro_10x": {
+        "multiplier": 10,
+        "priceUsd": 100,
+        "monthlyYi": 93.64,
+        "confidence": "low",
+        "basis": "Derived from unrounded Plus gpt-6.2-sol monthly pool (9.3635 亿/月, medium) × OpenAI subscription strict 10x multiplier; graded low as derived from a partial-window medium anchor."
+      },
+      "chatgpt_pro_20x": {
+        "multiplier": 20,
+        "priceUsd": 200,
+        "monthlyYi": 187.27,
+        "confidence": "low",
+        "basis": "Derived from unrounded Plus gpt-6.2-sol monthly pool (9.3635 亿/月, medium) × OpenAI subscription strict 20x multiplier; graded low as derived from a partial-window medium anchor."
+      }
+    }
+  }
+}
