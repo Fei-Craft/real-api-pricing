@@ -3,6 +3,11 @@
 本地 `AGENTS.md`（不入库）只放 Agent 工作流程；口径与规则见 [`CONVENTIONS.md`](CONVENTIONS.md)；本文件记录每条采用值的取舍（旧值 → 新值 → 依据 → 未采来源）。
 最权威的表述仍在 `scripts/build_adopted.py` 的 `decision_note` 和 `data/research/` 证据文件里；本文件是按时间的索引摘要。改数只能改 `build_adopted.py`，改完在这里同步记一笔。
 
+## 2026-12-30 · 新增 ChatGPT Plus / Pro 10x / Pro 20x × `gpt-6.2-astra`（由 6.3 Astra 整窗实测 ÷ 官方 3× 反向派生）
+
+- **新增 ChatGPT Plus × `gpt-6.2-astra`（2.10 亿/月，`medium`，标准档 `$0.788/MTok`）**：依据 `data/research/chatgpt-gpt63astra-plus-maintainer-2026-12-27.json` 与 OpenAI 官方公告（`https://openai.com/index/introducing-gpt-6-3-astra/`），ChatGPT Plus/Pro/Business 标速下 `gpt-6.3-astra` 包含额度为 `gpt-6.2-astra` 的 **3×**，且短上下文 API 标价持平（`$0.40/$8/$40`）。由 2026-12-27 维护者 Plus `gpt-6.3-astra` 整窗实测未舍入月池（`$497.50 ÷ $0.788/MTok = 6.3134 亿/月`）除以 `3` 反向派生得 `2.10 亿/月`（周约 `$41.46`，真实单价 `$0.09524/MTok`），与 2026-11-09 实测 Plus `gpt-6.1-sol` `$67.94/周 ÷ Astra 1.64×` 计权精准交叉印证；按官方倍率 × `high` 锚点标 `medium`。
+- **新增 ChatGPT Pro 10x / Pro 20x × `gpt-6.2-astra`（21.04 / 42.09 亿/月，`low`，标准档）**：由同一未舍入 Plus 月池 `÷ 3` 后分别按 OpenAI 订阅严格 `10×` / `20×` 倍率派生，真实单价约 `$0.04753/MTok`、`0.04752/MTok`；因经两级官方倍率派生且非 Pro 独立实测，保守标 `low`。数据日期沿用 `2026-12-27 derived`。
+
 ## 2026-12-30 · 补录早期 GPT-6 系列（`gpt-6-astra` / `gpt-6.1-sol` / `gpt-6-sol` / `gpt-6-luna`）标价目录
 
 - **新增 `data/research/list-prices-gpt6-legacy-2026-12-30.json` 并接入 `scripts/compute.py` 的 `LIST_PRICE_FILES`**：补录已在 `scripts/build_adopted.py` 中采用的 4 款早期 GPT-6 模型三段标价（`gpt-6-astra` `$1/$10/$50`、`gpt-6.1-sol` `$0.10/$2/$10`、`gpt-6-sol` `$0.20/$2/$10`、`gpt-6-luna` `$0.01/$0.10/$0.50`），仿照 `list-prices-dec2026-helium-2026-12-19.json` 仅为既有订阅行挂载 `list_price` 与 `list_blended_usd_per_mtok`（供网页缓存命中率重算、CLI 详情展示与下游消费），不改动 `adopted.csv`，也不新增按量 API 行。

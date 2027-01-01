@@ -115,6 +115,30 @@
       "en": "Added 12.627B/mo (2026-12-27, standard workload, medium): derived from the unrounded maintainer Plus full-window monthly pool ($497.50 ÷ $0.788/MTok = 0.63134B/mo) using OpenAI's strict 20x subscription multiplier; not independently measured on a Pro 20x account, hence medium."
     },
     {
+      "zh": "Plus GPT-6.3 Astra 实测 ÷ 官方 3×；chatgpt-gpt63astra-plus-maintainer-2026-12-27.json；https://openai.com/index/introducing-gpt-6-3-astra/；https://developers.openai.com/api/docs/models/gpt-6.2-astra.md",
+      "en": "Plus GPT-6.3 Astra measurement / official 3x; chatgpt-gpt63astra-plus-maintainer-2026-12-27.json; https://openai.com/index/introducing-gpt-6-3-astra/; https://developers.openai.com/api/docs/models/gpt-6.2-astra.md"
+    },
+    {
+      "zh": "新增2.10亿（2026-12-30，标准档，medium）：OpenAI 官方宣布 ChatGPT Plus/Pro/Business 标速下 GPT-6.3 Astra 包含额度为 GPT-6.2 Astra 的 3×，且短上下文 API 标价持平（$0.40/$8/$40，标准档混合价 $0.788/MTok）；由 2026-12-27 维护者 Plus GPT-6.3 Astra 整窗实测未舍入月池（$497.50 ÷ $0.788/MTok = 6.3134亿/月）÷3 反向派生得 2.10亿/月（周约 $41.46）。与 2026-11-09 实测 Plus 6.1 Sol $67.94/周 ÷ Astra 1.64× 计权交叉印证；非 6.2 Astra 独立实测，按官方倍率 × high 锚点标 medium。",
+      "en": "Added 210M (2026-12-30, standard workload, medium): OpenAI officially announced that included standard-speed allowance for GPT-6.3 Astra on ChatGPT Plus/Pro/Business is 3x GPT-6.2 Astra at identical short-context API list prices ($0.40/$8/$40; standard blended price $0.788/MTok); reverse-derived from the 2026-12-27 maintainer Plus GPT-6.3 Astra full-window unrounded monthly pool ($497.50 / $0.788/MTok = 631.34M/month) / 3 = 210M/month (~$41.46/week). Cross-checked against the 2026-11-09 Plus 6.1 Sol measurement of $67.94/week / 1.64x Astra weighting; not an independent 6.2 Astra measurement, graded medium as an official multiplier from a high anchor."
+    },
+    {
+      "zh": "Plus GPT-6.3 Astra 实测 ÷ 官方 3× × 严格官方 10×；chatgpt-gpt63astra-plus-maintainer-2026-12-27.json；chatgpt-pro-10x-round1-2026-10-30.json",
+      "en": "Plus GPT-6.3 Astra measurement / official 3x * strict official 10x; chatgpt-gpt63astra-plus-maintainer-2026-12-27.json; chatgpt-pro-10x-round1-2026-10-30.json"
+    },
+    {
+      "zh": "新增21.04亿（2026-12-30，标准档，low）：由维护者 Plus GPT-6.3 Astra 整窗实测未舍入月池（$497.50 ÷ $0.788/MTok = 6.3134亿/月）÷ 官方 3×（6.3 相对 6.2）× OpenAI 订阅严格 10× 派生；经两级官方倍率派生且非 Pro 10x 账号独立实测，故标 low。",
+      "en": "Added 2.104B (2026-12-30, standard workload, low): derived from the maintainer Plus GPT-6.3 Astra full-window unrounded monthly pool ($497.50 / $0.788/MTok = 631.34M/month) / official 3x (6.3 vs 6.2) * OpenAI subscription strict 10x; derived through two official multipliers and not independently measured on a Pro 10x account, hence graded low."
+    },
+    {
+      "zh": "Plus GPT-6.3 Astra 实测 ÷ 官方 3× × 严格官方 20×；chatgpt-gpt63astra-plus-maintainer-2026-12-27.json",
+      "en": "Plus GPT-6.3 Astra measurement / official 3x * strict official 20x; chatgpt-gpt63astra-plus-maintainer-2026-12-27.json"
+    },
+    {
+      "zh": "新增42.09亿（2026-12-30，标准档，low）：由维护者 Plus GPT-6.3 Astra 整窗实测未舍入月池（$497.50 ÷ $0.788/MTok = 6.3134亿/月）÷ 官方 3×（6.3 相对 6.2）× OpenAI 订阅严格 20× 派生；经两级官方倍率派生且非 Pro 20x 账号独立实测，故标 low。",
+      "en": "Added 4.209B (2026-12-30, standard workload, low): derived from the maintainer Plus GPT-6.3 Astra full-window unrounded monthly pool ($497.50 / $0.788/MTok = 631.34M/month) / official 3x (6.3 vs 6.2) * OpenAI subscription strict 20x; derived through two official multipliers and not independently measured on a Pro 20x account, hence graded low."
+    },
+    {
       "zh": "由 Devin Max 共享周池 $200/周（月 $800，2026-11-21/24 维护者确认，锚点 gemini-4-carbon #251）按 GPT-6 Astra 标价 $1/$10/$50 折标准档；历史 2026-09-14 样本见 devin-usage-round4-2026-09-14.json；local-samples-round3-2026-11-21.json；https://docs.devin.ai/desktop/models；https://devin.ai/pricing",
       "en": "Derived from the Devin Max shared weekly pool $200/week ($800/month, maintainer-confirmed 2026-11-21/24, anchored on gemini-4-carbon #251) at GPT-6 Astra list prices $1/$10/$50 under standard workload; historical 2026-09-14 sample in devin-usage-round4-2026-09-14.json; local-samples-round3-2026-11-21.json; https://docs.devin.ai/desktop/models; https://devin.ai/pricing"
     },
