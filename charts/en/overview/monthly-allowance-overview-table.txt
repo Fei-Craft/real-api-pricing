@@ -161,306 +161,309 @@ No.  Plan                                         Monthly fee             Served
 152  Kimi Ultra †                                 $199 · CN ¥1399         Kimi K2.7 Code                 4.704               0.0423    medium
 153  GLM Coding Max (v3 ¥1078) Midpoint           CNY 1078                GLM 5.3                        4.327               0.03675   high
 154  GLM Coding Max (v2 ¥469) Midpoint            CNY 469                 GLM 5.3                        4.327               0.01599   high
-155  Step Plan Pro (¥199) Peak                    CNY 199                 Step 5                         4.1929              0.007     medium
-156  Ollama Max                                   USD 100                 MiniMax M2.7                   4.1841              0.0239    medium
-157  Devin Max                                    USD 200                 GPT-6.1 Sol                    4.061               0.04925   low
-158  Command Code GOAT                            USD 10                  MiMo V2.5                      3.9391              0.00254   medium
-159  MiniMax M Plan Build (CN) Night              CNY 469                 MiniMax M4                     3.9045              0.01772   medium
-160  MiniMax M Plan Build (CN Annual) Night       CNY 390.8333333333333   MiniMax M4                     3.9045              0.01477   high
-161  Ollama Pro                                   USD 20                  DeepSeek V4 Flash              3.8486              0.0052    medium
-162  MiniMax M Plan Explore (CN) Off-peak         CNY 119                 DeepSeek V4.1 Flash            3.8385              0.00457   low
-163  MiniMax M Plan Explore (CN Annual) Off-peak  CNY 99.16666666666667   DeepSeek V4.1 Flash            3.8385              0.00381   low
-164  Claude Pro                                   USD 20                  Claude Sonnet 5.5              3.826               0.00523   medium
-165  Claude Pro                                   USD 20                  Claude Sonnet 5.6              3.826               0.00523   low
-166  Kimi Allegro †                               $99 · CN ¥699           Kimi K3.1 Pro                  3.822               0.0259    medium
-167  Kimi Ultra †                                 $199 · CN ¥1399         Kimi K3.1 Pro                  3.822               0.05207   medium
-168  Devin Max                                    USD 200                 Claude Sonnet 5.5              3.819               0.05237   low
-169  ChatGPT Pro 20x                              USD 200                 GPT-6 Astra                    3.812               0.05247   medium
-170  Kimi Allegro †                               $99 · CN ¥699           Kimi K3                        3.795               0.02609   medium
-171  Kimi Ultra †                                 $199 · CN ¥1399         Kimi K3                        3.795               0.05244   medium
-172  Google AI Pro                                USD 19.99               Gemini 3.8 Flash               3.783               0.00528   high
-173  GLM Coding Pro (v3 ¥538) Peak                CNY 538                 GLM 5.3 Flash                  3.746               0.02119   high
-174  GLM Coding Pro (v2 ¥149) Peak                CNY 149                 GLM 5.3 Flash                  3.746               0.00587   high
-175  Command Code GOAT                            USD 10                  Muse Spark 1.3 Contributor     3.6765              0.00272   medium
-176  Command Code GOAT                            USD 10                  Muse Spark 1.2 Contributor     3.6765              0.00272   medium
-177  MiMo Token Plan Pro (Night 0.8x)             $50 · CN ¥329           MiMo V2.6 Pro                  3.675               0.01361   medium
-178  MiMo Token Plan Pro (Night 0.8x)             $50 · CN ¥329           MiMo V2.5 Pro                  3.675               0.01361   medium
-179  Alibaba Cloud CN Token Plan Essential (¥79)  CNY 79                  DeepSeek V4.1 Flash            3.4938              0.00334   medium
-180  Alibaba Cloud CN Token Plan Essential (¥79)  CNY 79                  Qwen3.8 Flash                  3.4483              0.00338   medium
-181  Step Plan Plus (¥99)                         CNY 99                  Step 3.7 Flash                 3.4353              0.00425   medium
-182  OpenDesign Go                                USD 10                  GLM 5.3 Flash                  3.3946              0.00295   medium
-183  Droid Max                                    USD 200                 Kimi K3                        3.368               0.05938   medium
-184  Devin Max                                    USD 200                 Gemini 4 Carbon                3.15                0.06349   medium
-185  OpenCode Go                                  USD 10                  LongCat 2.5                    3.1056              0.00322   medium
-186  Cursor Ultra (Fast)                          USD 200                 Grok 4.6                       3.074               0.06506   high
-187  Claude Pro                                   USD 20                  Claude Opus 5.5                3.046               0.00657   high
-188  Claude Pro                                   USD 20                  Claude Opus 5.6                3.046               0.00657   low
-189  MiMo Token Plan Pro (Day)                    $50 · CN ¥329           MiMo V2.6 Pro                  2.94                0.01701   medium
-190  MiMo Token Plan Pro (Day)                    $50 · CN ¥329           MiMo V2.5 Pro                  2.94                0.01701   medium
-191  GLM Coding Max (v3 ¥1078) Peak               CNY 1078                GLM 5.3                        2.884               0.05514   high
-192  GLM Coding Max (v2 ¥469) Peak                CNY 469                 GLM 5.3                        2.884               0.02399   high
-193  OpenDesign Go                                USD 10                  MiniMax M3.1 Flash             2.8169              0.00355   medium
-194  Command Code GOAT                            USD 10                  Qwen3.7 Flash                  2.7701              0.00361   medium
-195  Command Code GOAT                            USD 10                  DeepSeek V4.1 Flash Fast       2.6762              0.00374   medium
-196  Command Code GOAT                            USD 10                  MiMo V2.6 Flash                2.6261              0.00381   medium
-197  Claude Pro                                   USD 20                  Claude Opus 5                  2.589               0.00772   high
-198  Claude Pro                                   USD 20                  Claude Opus 4.8                2.589               0.00772   low
-199  Command Code GOAT                            USD 10                  LongCat 2.0                    2.588               0.00386   medium
-200  MiMo Token Plan Standard (Night 0.8x)        $16 · CN ¥99            MiMo V2.6 Flash                2.528               0.00633   medium
-201  MiMo Token Plan Standard (Night 0.8x)        $16 · CN ¥99            MiMo V2.5                      2.528               0.00633   medium
-202  Droid Max                                    USD 200                 Claude Opus 5.5                2.526               0.07918   medium
-203  Droid Max                                    USD 200                 GPT 5.6 Sol                    2.526               0.07918   medium
-204  Google AI Pro                                USD 19.99               Gemini 3.6 Flash               2.489               0.00803   medium
-205  Step Plan Plus (¥99) Off-peak                CNY 99                  DeepSeek V4.1 Flash            2.4845              0.00588   medium
-206  Command Code GOAT                            USD 10                  Hy4 Flash                      2.4732              0.00404   medium
-207  GLM Coding Pro (v3 ¥538) Off-peak            CNY 538                 GLM 5.3                        2.472               0.03211   high
-208  GLM Coding Pro (v2 ¥149) Off-peak            CNY 149                 GLM 5.3                        2.472               0.00889   high
-209  Kimi Pro †                                   $39 · CN ¥199           Kimi K3.2 Flash                2.426               0.01608   medium
-210  Kimi Max †                                   $99 · CN ¥699           Kimi K2.7 Code                 2.352               0.04209   medium
-211  SuperGrok Plus                               USD 100                 Grok 4.7                       2.29                0.04367   medium
-212  Alibaba Cloud CN Token Plan Pro (¥312)       CNY 312                 Qwen4 Max                      2.2599              0.02037   medium
-213  Command Code GOAT                            USD 10                  Muse Ember                     2.2523              0.00444   medium
-214  Devin Max                                    USD 200                 Gemini 4 Neon                  2.1                 0.09524   low
-215  Ollama Max                                   USD 100                 MiniMax M3                     2.0921              0.0478    medium
-216  Command Code GOAT                            USD 10                  DeepSeek V4 Flash Vision Exp   2.0704              0.00483   medium
-217  Cursor Pro+                                  USD 60                  Grok 4.6                       2.0632              0.02908   medium
-218  SuperGrok Plus                               USD 100                 Grok 4.6                       2.06                0.04854   medium
-219  MiMo Token Plan Standard (Day)               $16 · CN ¥99            MiMo V2.6 Flash                2.022               0.00791   medium
-220  MiMo Token Plan Standard (Day)               $16 · CN ¥99            MiMo V2.5                      2.022               0.00791   medium
-221  Droid Max                                    USD 200                 Claude Opus 5                  2.0208              0.09897   medium
-222  Droid Max                                    USD 200                 Claude Opus 4.8                2.0208              0.09897   medium
-223  Command Code GOAT                            USD 10                  GLM 5.3 Flash                  1.9802              0.00505   medium
-224  OpenDesign Go                                USD 10                  MiMo V2.6 Flash                1.9695              0.00508   medium
-225  MiniMax M Plan Build (CN) Day                CNY 469                 MiniMax M4                     1.9522              0.03544   medium
-226  MiniMax M Plan Build (CN Annual) Day         CNY 390.8333333333333   MiniMax M4                     1.9522              0.02953   high
-227  Kimi Allegretto †                            $39 · CN ¥199           Kimi K3                        1.946               0.02004   medium
-228  OpenDesign Go                                USD 10                  DeepSeek V4 Flash              1.9243              0.0052    medium
-229  OpenDesign Go                                USD 10                  DeepSeek V4 Flash Vision Exp   1.9243              0.0052    medium
-230  MiniMax M Plan Explore (CN) Peak             CNY 119                 DeepSeek V4.1 Flash            1.9193              0.00915   low
-231  MiniMax M Plan Explore (CN Annual) Peak      CNY 99.16666666666667   DeepSeek V4.1 Flash            1.9193              0.00762   low
-232  Kimi Max †                                   $99 · CN ¥699           Kimi K3.1 Pro                  1.911               0.05181   medium
-233  Devin Max                                    USD 200                 Claude Opus 5.5                1.909               0.10477   low
-234  Kimi Max †                                   $99 · CN ¥699           Kimi K3                        1.898               0.05216   medium
-235  GLM Coding Pro (v3 ¥538) Midpoint            CNY 538                 GLM 5.3                        1.854               0.04281   high
-236  GLM Coding Pro (v2 ¥149) Midpoint            CNY 149                 GLM 5.3                        1.854               0.01186   high
-237  Cursor Pro+ (Composer Fast)                  USD 60                  Composer 2.5                   1.8358              0.03268   low
-238  ChatGPT Pro 10x                              USD 100                 GPT-6 Astra                    1.82                0.05495   low
-239  MiniMax Token Plan Max                       CNY 119                 MiniMax M3                     1.8                 0.00975   high
-240  MiniMax M Plan Explore (CN)                  CNY 119                 MiniMax M3.1 Flash             1.7735              0.0099    low
-241  MiniMax M Plan Explore (CN Annual)           CNY 99.16666666666667   MiniMax M3.1 Flash             1.7735              0.00825   low
-242  Command Code GOAT                            USD 10                  Hy3                            1.7348              0.00576   medium
-243  Step Plan Mini (Existing ¥49)                CNY 49                  Step 3.5 Flash                 1.7316              0.00417   medium
-244  Claude Max 20x (9/14+)                       USD 200                 Claude Fable 5.1               1.728               0.11574   medium
-245  MiniMax Token Plan Plus (Global)             USD 22                  MiniMax M3                     1.7                 0.01294   high
-246  MiniMax Token Plan Plus (Global)             USD 22                  MiniMax M2.7                   1.7                 0.01294   medium
-247  OpenCode Go                                  USD 10                  GLM 5.3 Flash                  1.6973              0.00589   medium
-248  Ollama Pro                                   USD 20                  GLM 5.3 Flash                  1.6973              0.01178   medium
-249  Step Plan Plus (¥99) Off-peak                CNY 99                  Step 5                         1.6771              0.00871   high
-250  MiniMax M Plan Go (CN)                       CNY 49.0                MiniMax M3.1 Flash Preview     1.598               0.00452   medium
-251  MiniMax M Plan Go (CN Annual)                CNY 40.833333333333336  MiniMax M3.1 Flash Preview     1.598               0.00377   low
-252  Kimi Allegretto †                            $39 · CN ¥199           Kimi K2.7 Code                 1.568               0.02487   medium
-253  Kimi Allegretto †                            $39 · CN ¥199           Kimi K2.8 Preview              1.565               0.02492   high
-254  Alibaba Cloud CN Token Plan Lite (¥39)       CNY 39                  DeepSeek V4.1 Flash            1.5528              0.00371   high
-255  Alibaba Cloud CN Token Plan Lite (¥39)       CNY 39                  Qwen3.8 Flash                  1.5326              0.00375   medium
-256  ChatGPT Plus                                 USD 20                  GPT-6.1 Sol                    1.516               0.01319   high
-257  Google AI Pro                                USD 19.99               Gemini 4 Helium                1.42                0.01408   low
-258  OpenCode Go                                  USD 10                  Qwen3.8 Flash                  1.3876              0.00721   medium
-259  Command Code GOAT                            USD 10                  GPT-6 Luna                     1.3605              0.00735   medium
-260  Command Code GOAT                            USD 10                  Claude Haiku 5.5               1.3605              0.00735   medium
-261  Ollama Max                                   USD 100                 Kimi K2.7 Code                 1.3155              0.07602   medium
-262  MiniMax M Plan Go (CN) Off-peak              CNY 49                  DeepSeek V4.1 Flash            1.2795              0.00565   low
-263  MiniMax M Plan Go (CN Annual) Off-peak       CNY 40.833333333333336  DeepSeek V4.1 Flash            1.2795              0.00471   low
-264  Ollama Max                                   USD 100                 GLM 5.1                        1.2766              0.07833   medium
-265  Kimi Allegretto †                            $39 · CN ¥199           Kimi K3.1 Pro                  1.274               0.03061   high
-266  Ollama Pro                                   USD 20                  DeepSeek V4 Pro                1.2568              0.01591   medium
-267  GLM Coding Lite (v3 ¥118) Off-peak           CNY 118                 GLM 5.3 Flash                  1.249               0.01394   high
-268  GLM Coding Lite (v2 ¥49) Off-peak            CNY 49                  GLM 5.3 Flash                  1.249               0.00579   high
-269  Step Plan Plus (¥99) Peak                    CNY 99                  DeepSeek V4.1 Flash            1.2422              0.01176   medium
-270  Devin Max                                    USD 200                 Claude Fable 5.2               1.242               0.16103   low
-271  GLM Coding Pro (v3 ¥538) Peak                CNY 538                 GLM 5.3                        1.236               0.06421   high
-272  GLM Coding Pro (v2 ¥149) Peak                CNY 149                 GLM 5.3                        1.236               0.01778   high
-273  Cursor Pro (Standard)                        USD 20                  Composer 2.5                   1.2126              0.01649   medium
-274  Claude Max 20x (9/14+)                       USD 200                 Claude Fable 5                 1.2077              0.1656    low
-275  ChatGPT Plus                                 USD 20                  GPT 5.6 Terra                  1.1915              0.01679   medium
-276  ChatGPT Plus                                 USD 20                  GPT-6 Sol                      1.1                 0.01818   high
-277  Command Code GOAT                            USD 10                  Qwen3.8 27B                    1.0972              0.00911   medium
-278  Command Code GOAT                            USD 10                  MiMo V2.5 Pro                  1.0685              0.00936   medium
-279  Command Code GOAT                            USD 10                  MiMo V2.6 Pro                  1.0685              0.00936   medium
-280  MiMo Token Plan Standard (Night 0.8x)        $16 · CN ¥99            MiMo V2.6 Pro                  1.064               0.01504   medium
-281  MiMo Token Plan Standard (Night 0.8x)        $16 · CN ¥99            MiMo V2.5 Pro                  1.064               0.01504   medium
-282  OpenCode Go                                  USD 10                  Qwen3.7 Plus                   1.0563              0.00947   medium
-283  Alibaba Cloud CN Token Plan Pro (¥312)       CNY 312                 Qwen3.8 Max                    1.0336              0.04453   medium
-284  OpenCode Go                                  USD 10                  Claude Haiku 5.5               1.0204              0.0098    medium
-285  OpenCode Go                                  USD 10                  GPT-6 Luna                     1.0204              0.0098    medium
-286  Droid Max                                    USD 200                 Claude Fable 5.1               1.0104              0.19794   medium
-287  Droid Max                                    USD 200                 Claude Fable 5                 1.0104              0.19794   medium
-288  Droid Max                                    USD 200                 GPT-6 Astra                    1.0104              0.19794   medium
-289  Command Code GOAT                            USD 10                  Ling 3.1 Flash                 0.9972              0.01003   medium
-290  Command Code GOAT                            USD 10                  Ling 3.1 Flash 1019            0.9972              0.01003   medium
-291  MiniMax M Plan Explore (CN) Night            CNY 119                 MiniMax M4                     0.9761              0.01798   low
-292  MiniMax M Plan Explore (CN Annual) Night     CNY 99.16666666666667   MiniMax M4                     0.9761              0.01499   low
-293  Kimi Pro †                                   $39 · CN ¥199           Kimi K3                        0.973               0.04008   medium
-294  Ollama Max                                   USD 100                 GLM 5.3                        0.9702              0.10307   medium
-295  Ollama Max                                   USD 100                 GLM 5.2                        0.9702              0.10307   medium
-296  Kimi Moderato †                              $19 · CN ¥99            Kimi K3.2 Flash                0.97                0.01959   medium
-297  MiMo Token Plan Lite (Night 0.8x)            $6 · CN ¥39             MiMo V2.6 Flash                0.942               0.00637   medium
-298  MiMo Token Plan Lite (Night 0.8x)            $6 · CN ¥39             MiMo V2.5                      0.942               0.00637   medium
-299  OpenCode Go                                  USD 10                  MiniMax M3.1 Flash             0.939               0.01065   medium
-300  GLM Coding Lite (v3 ¥118) Midpoint           CNY 118                 GLM 5.3 Flash                  0.936               0.0186    high
-301  GLM Coding Lite (v2 ¥49) Midpoint            CNY 49                  GLM 5.3 Flash                  0.936               0.00772   high
-302  Command Code GOAT                            USD 10                  Qwen3.8 Omni Flash             0.9251              0.01081   medium
-303  Claude Max 5x (9/14+)                        USD 100                 Claude Fable 5                 0.9235              0.10828   low
-304  Google AI Pro                                USD 19.99               Gemini 4 Neon                  0.923               0.02166   medium
-305  Command Code GOAT                            USD 10                  Qwen3.8 Flash                  0.9145              0.01093   medium
-306  Alibaba Cloud CN Token Plan Standard (¥139)  CNY 139                 Qwen4 Max                      0.904               0.02268   medium
-307  Cursor Ultra (Other Models)                  USD 200                 Claude Opus 5.5                0.896               0.22321   medium
-308  Alibaba Cloud CN Token Plan Pro (¥312)       CNY 312                 GLM 5.3                        0.8772              0.05247   medium
-309  Command Code GOAT                            USD 10                  Step 3.5 Flash                 0.8639              0.01158   medium
-310  Claude Max 5x (9/14+)                        USD 100                 Claude Fable 5.1               0.8639              0.11575   low
-311  Step Plan Mini (Existing ¥49)                CNY 49                  Step 3.7 Flash                 0.8588              0.00842   medium
-312  MiMo Token Plan Standard (Day)               $16 · CN ¥99            MiMo V2.6 Pro                  0.851               0.0188    medium
-313  MiMo Token Plan Standard (Day)               $16 · CN ¥99            MiMo V2.5 Pro                  0.851               0.0188    medium
-314  Step Plan Plus (¥99) Peak                    CNY 99                  Step 5                         0.8386              0.01742   high
-315  OpenCode Go                                  USD 10                  MiniMax M3                     0.8368              0.01195   medium
-316  Ollama Pro                                   USD 20                  MiniMax M2.7                   0.8368              0.0239    medium
-317  OpenCode Go                                  USD 10                  Hy4                            0.8098              0.01235   medium
-318  OpenDesign Go                                USD 10                  Hy4 Preview                    0.8098              0.01235   medium
-319  OpenDesign Go                                USD 10                  MiMo V2.6 Pro                  0.8014              0.01248   medium
-320  OpenCode Go                                  USD 10                  MiMo V2.5 Pro                  0.8004              0.01249   medium
-321  OpenCode Go                                  USD 10                  MiMo V2.6 Pro                  0.8004              0.01249   medium
-322  Kimi Pro †                                   $39 · CN ¥199           Kimi K2.7 Code                 0.784               0.04974   medium
-323  MiMo Token Plan Lite (Day)                   $6 · CN ¥39             MiMo V2.6 Flash                0.754               0.00796   medium
-324  MiMo Token Plan Lite (Day)                   $6 · CN ¥39             MiMo V2.5                      0.754               0.00796   medium
-325  Ollama Max                                   USD 100                 Kimi K3                        0.6803              0.14699   medium
-326  Command Code GOAT                            USD 10                  GPT 5.6 Luna                   0.6579              0.0152    medium
-327  Command Code GOAT                            USD 10                  MiniMax M3                     0.6555              0.01526   medium
-328  OpenCode Go                                  USD 10                  GLM 5.3                        0.6468              0.01546   medium
-329  Devin Pro                                    USD 20                  Claude Sonnet 5.5              0.644               0.03106   medium
-330  MiniMax M Plan Go (CN) Peak                  CNY 49                  DeepSeek V4.1 Flash            0.6398              0.0113    low
-331  MiniMax M Plan Go (CN Annual) Peak           CNY 40.833333333333336  DeepSeek V4.1 Flash            0.6398              0.00942   low
-332  Kimi Allegretto †                            $39 · CN ¥199           Kimi K3.1 Pro HighSpeed        0.637               0.06122   medium
-333  Kimi Pro †                                   $39 · CN ¥199           Kimi K3.1 Pro                  0.637               0.06122   medium
-334  ChatGPT Plus                                 USD 20                  GPT-6.3 Astra                  0.631               0.0317    high
-335  OpenDesign Go                                USD 10                  DeepSeek V4 Pro                0.6284              0.01591   medium
-336  GLM Coding Lite (v3 ¥118) Peak               CNY 118                 GLM 5.3 Flash                  0.624               0.0279    high
-337  GLM Coding Lite (v2 ¥49) Peak                CNY 49                  GLM 5.3 Flash                  0.624               0.01158   high
-338  Step Plan Mini (Existing ¥49) Off-peak       CNY 49                  DeepSeek V4.1 Flash            0.6211              0.01164   medium
-339  ChatGPT Plus                                 USD 20                  GPT 5.6 Sol                    0.616               0.03247   medium
-340  MiniMax Token Plan Plus                      CNY 49                  MiniMax M3                     0.6                 0.01205   high
-341  MiniMax Token Plan Plus                      CNY 49                  MiniMax M2.7                   0.6                 0.01205   medium
-342  MiniMax M Plan Go (CN)                       CNY 49                  MiniMax M3.1 Flash             0.5912              0.01223   low
-343  MiniMax M Plan Go (CN Annual)                CNY 40.833333333333336  MiniMax M3.1 Flash             0.5912              0.01019   low
-344  SuperGrok                                    USD 30                  Grok 4.7                       0.572               0.05245   medium
-345  Devin Max                                    USD 200                 GPT-6 Astra                    0.544               0.36765   low
-346  SuperGrok                                    USD 30                  Grok 4.6                       0.516               0.05814   high
-347  SuperGrok                                    USD 30                  Grok 4.5                       0.516               0.05814   medium
-348  Alibaba Cloud CN Token Plan Essential (¥79)  CNY 79                  Qwen4 Max                      0.5085              0.02292   medium
-349  OpenCode Go                                  USD 10                  GPT 5.6 Luna                   0.4934              0.02027   medium
-350  MiniMax M Plan Explore (CN) Day              CNY 119                 MiniMax M4                     0.4881              0.03597   low
-351  MiniMax M Plan Explore (CN Annual) Day       CNY 99.16666666666667   MiniMax M4                     0.4881              0.02997   low
-352  Kimi Plus †                                  $19 · CN ¥99            Kimi K3.2 Flash                0.485               0.03918   medium
-353  Command Code GOAT                            USD 10                  Inkling 2 Small                0.4808              0.0208    medium
-354  ChatGPT Plus                                 USD 20                  GPT 5.5                        0.4766              0.04196   medium
-355  Cursor Pro                                   USD 20                  Grok 4.6                       0.47                0.04255   medium
-356  Command Code GOAT                            USD 10                  MiniMax M2.5                   0.4695              0.0213    medium
-357  Step Plan Mini (Existing ¥49) Off-peak       CNY 49                  Step 5                         0.4193              0.01724   medium
-358  Command Code GOAT                            USD 10                  DeepSeek V4 Pro                0.4189              0.02387   medium
-359  Ollama Pro                                   USD 20                  MiniMax M3                     0.4184              0.0478    medium
-360  Cursor Pro (Composer Fast)                   USD 20                  Composer 2.5                   0.4182              0.04782   medium
-361  Alibaba Cloud CN Token Plan Standard (¥139)  CNY 139                 Qwen3.8 Max                    0.4134              0.0496    medium
-362  GLM Coding Lite (v3 ¥118) Off-peak           CNY 118                 GLM 5.3                        0.412               0.04225   high
-363  GLM Coding Lite (v2 ¥49) Off-peak            CNY 49                  GLM 5.3                        0.412               0.01754   high
-364  Command Code GOAT                            USD 10                  Step 3.7 Flash                 0.4036              0.02478   medium
-365  MiMo Token Plan Lite (Night 0.8x)            $6 · CN ¥39             MiMo V2.6 Pro                  0.397               0.01511   medium
-366  MiMo Token Plan Lite (Night 0.8x)            $6 · CN ¥39             MiMo V2.5 Pro                  0.397               0.01511   medium
-367  Kimi Moderato †                              $19 · CN ¥99            Kimi K3                        0.389               0.04884   medium
-368  Alibaba Cloud CN Token Plan Standard (¥139)  CNY 139                 GLM 5.3                        0.3509              0.05844   medium
-369  Command Code GOAT                            USD 10                  Qwen3.7 Plus                   0.3452              0.02897   medium
-370  MiniMax M Plan Go (CN) Night                 CNY 49                  MiniMax M4                     0.3254              0.02221   low
-371  MiniMax M Plan Go (CN Annual) Night          CNY 40.833333333333336  MiniMax M4                     0.3254              0.01851   low
-372  MiMo Token Plan Lite (Day)                   $6 · CN ¥39             MiMo V2.6 Pro                  0.317               0.01893   medium
-373  MiMo Token Plan Lite (Day)                   $6 · CN ¥39             MiMo V2.5 Pro                  0.317               0.01893   medium
-374  OpenCode Go                                  USD 10                  DeepSeek V4 Pro                0.3142              0.03183   medium
-375  Kimi Moderato †                              $19 · CN ¥99            Kimi K2.7 Code                 0.314               0.06051   medium
-376  Step Plan Mini (Existing ¥49) Peak           CNY 49                  DeepSeek V4.1 Flash            0.3106              0.02327   medium
-377  GLM Coding Lite (v3 ¥118) Midpoint           CNY 118                 GLM 5.3                        0.309               0.05633   high
-378  GLM Coding Lite (v2 ¥49) Midpoint            CNY 49                  GLM 5.3                        0.309               0.02339   high
-379  Devin Pro                                    USD 20                  Claude Opus 5.5                0.293               0.06826   high
-380  Command Code GOAT                            USD 10                  Ergo 1.0                       0.2894              0.03455   medium
-381  Command Code GOAT                            USD 10                  MiniMax M2.7                   0.2789              0.03586   medium
-382  Command Code GOAT                            USD 10                  Hy4 Preview                    0.2699              0.03705   medium
-383  Command Code GOAT                            USD 10                  Hy4                            0.2699              0.03705   medium
-384  Command Code GOAT                            USD 10                  Qwen3.6 Plus                   0.2651              0.03772   medium
-385  Command Code GOAT                            USD 10                  Kimi K2.7 Code                 0.2631              0.03801   medium
-386  Ollama Pro                                   USD 20                  Kimi K2.7 Code                 0.2631              0.07602   medium
-387  OpenDesign Go                                USD 10                  Kimi K2.7 Code                 0.2631              0.03801   medium
-388  Command Code GOAT                            USD 10                  DeepSeek V4 Flash Fast         0.2574              0.03885   medium
-389  Ollama Pro                                   USD 20                  GLM 5.1                        0.2553              0.07834   medium
-390  Kimi Moderato †                              $19 · CN ¥99            Kimi K3.1 Pro                  0.255               0.07451   medium
-391  Command Code GOAT                            USD 10                  MiniMax M4                     0.2381              0.042     medium
-392  Alibaba Cloud CN Token Plan Essential (¥79)  CNY 79                  Qwen3.8 Max                    0.2326              0.0501    medium
-393  Command Code GOAT                            USD 10                  GLM 5.3 FlashX                 0.2266              0.04413   medium
-394  Command Code GOAT                            USD 10                  GLM 5.2                        0.2264              0.04417   medium
-395  Command Code GOAT                            USD 10                  GLM 5.3                        0.2264              0.04417   medium
-396  Alibaba Cloud CN Token Plan Lite (¥39)       CNY 39                  Qwen4 Max                      0.226               0.02546   medium
-397  Droid Pro                                    USD 20                  Claude Opus 5.5                0.215               0.09302   low
-398  Step Plan Mini (Existing ¥49) Peak           CNY 49                  Step 5                         0.2096              0.03449   medium
-399  GLM Coding Lite (v3 ¥118) Peak               CNY 118                 GLM 5.3                        0.206               0.0845    high
-400  GLM Coding Lite (v2 ¥49) Peak                CNY 49                  GLM 5.3                        0.206               0.03509   high
-401  Devin Pro                                    USD 20                  Muse Wonder                    0.205               0.09756   medium
-402  OpenCode Go                                  USD 10                  Kimi K3.1 Pro                  0.2041              0.049     medium
-403  Devin Pro                                    USD 20                  Gemini 4 Neon                  0.202               0.09901   medium
-404  Alibaba Cloud CN Coding Plan Pro             CNY 200                 Qwen3.7 Plus                   0.198               0.14901   medium
-405  Alibaba Cloud Coding Plan Pro                USD 50                  Qwen3.7 Plus                   0.198               0.25253   low
-406  Alibaba Cloud CN Token Plan Essential (¥79)  CNY 79                  GLM 5.3                        0.1974              0.05904   medium
-407  Kimi Plus †                                  $19 · CN ¥99            Kimi K3                        0.195               0.09744   medium
-408  Ollama Pro                                   USD 20                  GLM 5.3                        0.194               0.10309   medium
-409  Ollama Pro                                   USD 20                  GLM 5.2                        0.194               0.10309   medium
-410  Command Code GOAT                            USD 10                  Gemini 3.8 Flash               0.1814              0.05513   medium
-411  Command Code GOAT                            USD 10                  Gemini 3.7 Flash               0.1814              0.05513   medium
-412  OpenCode Go                                  USD 10                  MiniMax M4                     0.1786              0.05599   medium
-413  Command Code GOAT                            USD 10                  Inkling Small                  0.1732              0.05774   medium
-414  MiniMax M Plan Go (CN) Day                   CNY 49                  MiniMax M4                     0.1627              0.04443   low
-415  MiniMax M Plan Go (CN Annual) Day            CNY 40.833333333333336  MiniMax M4                     0.1627              0.03702   low
-416  ChatGPT Plus                                 USD 20                  GPT-6 Astra                    0.159               0.12579   high
-417  Command Code GOAT                            USD 10                  Kimi K2.5                      0.1575              0.06349   medium
-418  Kimi Plus †                                  $19 · CN ¥99            Kimi K2.7 Code                 0.157               0.12102   medium
-419  SuperGrok Lite                               USD 10                  Grok 4.6                       0.15                0.06667   low
-420  Command Code GOAT                            USD 10                  Step 5                         0.1476              0.06775   medium
-421  Devin Pro                                    USD 20                  Claude Fable 5.1               0.146               0.13699   medium
-422  Command Code GOAT                            USD 10                  Nemotron 3 Ultra               0.1395              0.07168   medium
-423  Ollama Pro                                   USD 20                  Kimi K3                        0.1361              0.14695   medium
-424  Command Code GOAT                            USD 10                  DeepSeek V4.1 Flash Ultrafast  0.1294              0.07728   medium
-425  Kimi Plus †                                  $19 · CN ¥99            Kimi K3.1 Pro                  0.127               0.14961   medium
-426  OpenCode Go                                  USD 10                  Qwen4 Max                      0.113               0.0885    medium
-427  Command Code GOAT                            USD 10                  Qwen4 Max                      0.113               0.0885    medium
-428  Google AI Pro                                USD 19.99               Gemini 4 Argon                 0.111               0.18009   low
-429  OpenCode Go                                  USD 10                  Step 5                         0.1107              0.09033   medium
-430  Alibaba Cloud CN Token Plan Lite (¥39)       CNY 39                  Qwen3.8 Max                    0.1034              0.05564   medium
-431  Command Code GOAT                            USD 10                  Muse Spark 1.3                 0.101               0.09901   medium
-432  Command Code GOAT                            USD 10                  Muse Spark 1.2                 0.101               0.09901   medium
-433  Command Code GOAT                            USD 10                  Kimi K2.6                      0.1005              0.0995    medium
-434  Command Code GOAT                            USD 10                  Inkling                        0.0952              0.10504   medium
-435  Alibaba Cloud CN Token Plan Lite (¥39)       CNY 39                  GLM 5.3                        0.0877              0.0656    medium
-436  Command Code GOAT                            USD 10                  GLM 5                          0.0851              0.11751   medium
-437  Kimi Andante (CN) (v1) †                     CNY 49                  Kimi K2.7 Code                 0.078               0.09267   medium
-438  Command Code GOAT                            USD 10                  GLM 5.1                        0.0647              0.15456   medium
-439  Command Code GOAT                            USD 10                  Qwen3.8 Max                    0.062               0.16129   medium
-440  Command Code GOAT                            USD 10                  Qwen3.8 Max 0902               0.062               0.16129   medium
-441  Command Code GOAT                            USD 10                  Qwen3.6 Max Preview            0.0618              0.16181   medium
-442  Command Code GOAT                            USD 10                  Qwen3.7 Max                    0.0564              0.1773    medium
-443  Command Code GOAT                            USD 10                  MiMo V2.6 Pro UltraSpeed       0.0534              0.18727   medium
-444  Command Code GOAT                            USD 10                  Claude Sonnet 5.5              0.0508              0.19685   medium
-445  OpenCode Go                                  USD 10                  GLM 5.4                        0.0485              0.20619   medium
-446  Command Code GOAT                            USD 10                  GLM 5.4                        0.0485              0.20619   medium
-447  OpenCode Go                                  USD 10                  Qwen3.8 Max                    0.0465              0.21505   medium
-448  Command Code GOAT                            USD 10                  Kimi K3                        0.0454              0.22026   medium
-449  Command Code GOAT                            USD 10                  Kimi K2.7 Code HighSpeed       0.0439              0.22779   medium
-450  OpenCode Go                                  USD 10                  Gemini 4 Argon Contributor     0.0381              0.26247   medium
-451  Command Code GOAT                            USD 10                  Grok 4.7                       0.0354              0.28249   medium
-452  Command Code GOAT                            USD 10                  Grok 4.5                       0.0354              0.28249   medium
-453  Command Code GOAT                            USD 10                  Grok 4.6                       0.0354              0.28249   medium
-454  OpenCode Go                                  USD 10                  Kimi K3                        0.034               0.29412   medium
-455  Command Code GOAT                            USD 10                  GLM 5.2 Fast                   0.0327              0.30581   medium
-456  OpenCode Go                                  USD 10                  Grok 4.7                       0.0265              0.37736   medium
-457  Command Code GOAT                            USD 10                  GPT 5.6 Sol                    0.0263              0.38023   medium
+155  ChatGPT Pro 20x                              USD 200                 GPT-6.2 Astra                  4.209               0.04752   low
+156  Step Plan Pro (¥199) Peak                    CNY 199                 Step 5                         4.1929              0.007     medium
+157  Ollama Max                                   USD 100                 MiniMax M2.7                   4.1841              0.0239    medium
+158  Devin Max                                    USD 200                 GPT-6.1 Sol                    4.061               0.04925   low
+159  Command Code GOAT                            USD 10                  MiMo V2.5                      3.9391              0.00254   medium
+160  MiniMax M Plan Build (CN) Night              CNY 469                 MiniMax M4                     3.9045              0.01772   medium
+161  MiniMax M Plan Build (CN Annual) Night       CNY 390.8333333333333   MiniMax M4                     3.9045              0.01477   high
+162  Ollama Pro                                   USD 20                  DeepSeek V4 Flash              3.8486              0.0052    medium
+163  MiniMax M Plan Explore (CN) Off-peak         CNY 119                 DeepSeek V4.1 Flash            3.8385              0.00457   low
+164  MiniMax M Plan Explore (CN Annual) Off-peak  CNY 99.16666666666667   DeepSeek V4.1 Flash            3.8385              0.00381   low
+165  Claude Pro                                   USD 20                  Claude Sonnet 5.5              3.826               0.00523   medium
+166  Claude Pro                                   USD 20                  Claude Sonnet 5.6              3.826               0.00523   low
+167  Kimi Allegro †                               $99 · CN ¥699           Kimi K3.1 Pro                  3.822               0.0259    medium
+168  Kimi Ultra †                                 $199 · CN ¥1399         Kimi K3.1 Pro                  3.822               0.05207   medium
+169  Devin Max                                    USD 200                 Claude Sonnet 5.5              3.819               0.05237   low
+170  ChatGPT Pro 20x                              USD 200                 GPT-6 Astra                    3.812               0.05247   medium
+171  Kimi Allegro †                               $99 · CN ¥699           Kimi K3                        3.795               0.02609   medium
+172  Kimi Ultra †                                 $199 · CN ¥1399         Kimi K3                        3.795               0.05244   medium
+173  Google AI Pro                                USD 19.99               Gemini 3.8 Flash               3.783               0.00528   high
+174  GLM Coding Pro (v3 ¥538) Peak                CNY 538                 GLM 5.3 Flash                  3.746               0.02119   high
+175  GLM Coding Pro (v2 ¥149) Peak                CNY 149                 GLM 5.3 Flash                  3.746               0.00587   high
+176  Command Code GOAT                            USD 10                  Muse Spark 1.3 Contributor     3.6765              0.00272   medium
+177  Command Code GOAT                            USD 10                  Muse Spark 1.2 Contributor     3.6765              0.00272   medium
+178  MiMo Token Plan Pro (Night 0.8x)             $50 · CN ¥329           MiMo V2.6 Pro                  3.675               0.01361   medium
+179  MiMo Token Plan Pro (Night 0.8x)             $50 · CN ¥329           MiMo V2.5 Pro                  3.675               0.01361   medium
+180  Alibaba Cloud CN Token Plan Essential (¥79)  CNY 79                  DeepSeek V4.1 Flash            3.4938              0.00334   medium
+181  Alibaba Cloud CN Token Plan Essential (¥79)  CNY 79                  Qwen3.8 Flash                  3.4483              0.00338   medium
+182  Step Plan Plus (¥99)                         CNY 99                  Step 3.7 Flash                 3.4353              0.00425   medium
+183  OpenDesign Go                                USD 10                  GLM 5.3 Flash                  3.3946              0.00295   medium
+184  Droid Max                                    USD 200                 Kimi K3                        3.368               0.05938   medium
+185  Devin Max                                    USD 200                 Gemini 4 Carbon                3.15                0.06349   medium
+186  OpenCode Go                                  USD 10                  LongCat 2.5                    3.1056              0.00322   medium
+187  Cursor Ultra (Fast)                          USD 200                 Grok 4.6                       3.074               0.06506   high
+188  Claude Pro                                   USD 20                  Claude Opus 5.5                3.046               0.00657   high
+189  Claude Pro                                   USD 20                  Claude Opus 5.6                3.046               0.00657   low
+190  MiMo Token Plan Pro (Day)                    $50 · CN ¥329           MiMo V2.6 Pro                  2.94                0.01701   medium
+191  MiMo Token Plan Pro (Day)                    $50 · CN ¥329           MiMo V2.5 Pro                  2.94                0.01701   medium
+192  GLM Coding Max (v3 ¥1078) Peak               CNY 1078                GLM 5.3                        2.884               0.05514   high
+193  GLM Coding Max (v2 ¥469) Peak                CNY 469                 GLM 5.3                        2.884               0.02399   high
+194  OpenDesign Go                                USD 10                  MiniMax M3.1 Flash             2.8169              0.00355   medium
+195  Command Code GOAT                            USD 10                  Qwen3.7 Flash                  2.7701              0.00361   medium
+196  Command Code GOAT                            USD 10                  DeepSeek V4.1 Flash Fast       2.6762              0.00374   medium
+197  Command Code GOAT                            USD 10                  MiMo V2.6 Flash                2.6261              0.00381   medium
+198  Claude Pro                                   USD 20                  Claude Opus 5                  2.589               0.00772   high
+199  Claude Pro                                   USD 20                  Claude Opus 4.8                2.589               0.00772   low
+200  Command Code GOAT                            USD 10                  LongCat 2.0                    2.588               0.00386   medium
+201  MiMo Token Plan Standard (Night 0.8x)        $16 · CN ¥99            MiMo V2.6 Flash                2.528               0.00633   medium
+202  MiMo Token Plan Standard (Night 0.8x)        $16 · CN ¥99            MiMo V2.5                      2.528               0.00633   medium
+203  Droid Max                                    USD 200                 Claude Opus 5.5                2.526               0.07918   medium
+204  Droid Max                                    USD 200                 GPT 5.6 Sol                    2.526               0.07918   medium
+205  Google AI Pro                                USD 19.99               Gemini 3.6 Flash               2.489               0.00803   medium
+206  Step Plan Plus (¥99) Off-peak                CNY 99                  DeepSeek V4.1 Flash            2.4845              0.00588   medium
+207  Command Code GOAT                            USD 10                  Hy4 Flash                      2.4732              0.00404   medium
+208  GLM Coding Pro (v3 ¥538) Off-peak            CNY 538                 GLM 5.3                        2.472               0.03211   high
+209  GLM Coding Pro (v2 ¥149) Off-peak            CNY 149                 GLM 5.3                        2.472               0.00889   high
+210  Kimi Pro †                                   $39 · CN ¥199           Kimi K3.2 Flash                2.426               0.01608   medium
+211  Kimi Max †                                   $99 · CN ¥699           Kimi K2.7 Code                 2.352               0.04209   medium
+212  SuperGrok Plus                               USD 100                 Grok 4.7                       2.29                0.04367   medium
+213  Alibaba Cloud CN Token Plan Pro (¥312)       CNY 312                 Qwen4 Max                      2.2599              0.02037   medium
+214  Command Code GOAT                            USD 10                  Muse Ember                     2.2523              0.00444   medium
+215  ChatGPT Pro 10x                              USD 100                 GPT-6.2 Astra                  2.104               0.04753   low
+216  Devin Max                                    USD 200                 Gemini 4 Neon                  2.1                 0.09524   low
+217  Ollama Max                                   USD 100                 MiniMax M3                     2.0921              0.0478    medium
+218  Command Code GOAT                            USD 10                  DeepSeek V4 Flash Vision Exp   2.0704              0.00483   medium
+219  Cursor Pro+                                  USD 60                  Grok 4.6                       2.0632              0.02908   medium
+220  SuperGrok Plus                               USD 100                 Grok 4.6                       2.06                0.04854   medium
+221  MiMo Token Plan Standard (Day)               $16 · CN ¥99            MiMo V2.6 Flash                2.022               0.00791   medium
+222  MiMo Token Plan Standard (Day)               $16 · CN ¥99            MiMo V2.5                      2.022               0.00791   medium
+223  Droid Max                                    USD 200                 Claude Opus 5                  2.0208              0.09897   medium
+224  Droid Max                                    USD 200                 Claude Opus 4.8                2.0208              0.09897   medium
+225  Command Code GOAT                            USD 10                  GLM 5.3 Flash                  1.9802              0.00505   medium
+226  OpenDesign Go                                USD 10                  MiMo V2.6 Flash                1.9695              0.00508   medium
+227  MiniMax M Plan Build (CN) Day                CNY 469                 MiniMax M4                     1.9522              0.03544   medium
+228  MiniMax M Plan Build (CN Annual) Day         CNY 390.8333333333333   MiniMax M4                     1.9522              0.02953   high
+229  Kimi Allegretto †                            $39 · CN ¥199           Kimi K3                        1.946               0.02004   medium
+230  OpenDesign Go                                USD 10                  DeepSeek V4 Flash              1.9243              0.0052    medium
+231  OpenDesign Go                                USD 10                  DeepSeek V4 Flash Vision Exp   1.9243              0.0052    medium
+232  MiniMax M Plan Explore (CN) Peak             CNY 119                 DeepSeek V4.1 Flash            1.9193              0.00915   low
+233  MiniMax M Plan Explore (CN Annual) Peak      CNY 99.16666666666667   DeepSeek V4.1 Flash            1.9193              0.00762   low
+234  Kimi Max †                                   $99 · CN ¥699           Kimi K3.1 Pro                  1.911               0.05181   medium
+235  Devin Max                                    USD 200                 Claude Opus 5.5                1.909               0.10477   low
+236  Kimi Max †                                   $99 · CN ¥699           Kimi K3                        1.898               0.05216   medium
+237  GLM Coding Pro (v3 ¥538) Midpoint            CNY 538                 GLM 5.3                        1.854               0.04281   high
+238  GLM Coding Pro (v2 ¥149) Midpoint            CNY 149                 GLM 5.3                        1.854               0.01186   high
+239  Cursor Pro+ (Composer Fast)                  USD 60                  Composer 2.5                   1.8358              0.03268   low
+240  ChatGPT Pro 10x                              USD 100                 GPT-6 Astra                    1.82                0.05495   low
+241  MiniMax Token Plan Max                       CNY 119                 MiniMax M3                     1.8                 0.00975   high
+242  MiniMax M Plan Explore (CN)                  CNY 119                 MiniMax M3.1 Flash             1.7735              0.0099    low
+243  MiniMax M Plan Explore (CN Annual)           CNY 99.16666666666667   MiniMax M3.1 Flash             1.7735              0.00825   low
+244  Command Code GOAT                            USD 10                  Hy3                            1.7348              0.00576   medium
+245  Step Plan Mini (Existing ¥49)                CNY 49                  Step 3.5 Flash                 1.7316              0.00417   medium
+246  Claude Max 20x (9/14+)                       USD 200                 Claude Fable 5.1               1.728               0.11574   medium
+247  MiniMax Token Plan Plus (Global)             USD 22                  MiniMax M3                     1.7                 0.01294   high
+248  MiniMax Token Plan Plus (Global)             USD 22                  MiniMax M2.7                   1.7                 0.01294   medium
+249  OpenCode Go                                  USD 10                  GLM 5.3 Flash                  1.6973              0.00589   medium
+250  Ollama Pro                                   USD 20                  GLM 5.3 Flash                  1.6973              0.01178   medium
+251  Step Plan Plus (¥99) Off-peak                CNY 99                  Step 5                         1.6771              0.00871   high
+252  MiniMax M Plan Go (CN)                       CNY 49.0                MiniMax M3.1 Flash Preview     1.598               0.00452   medium
+253  MiniMax M Plan Go (CN Annual)                CNY 40.833333333333336  MiniMax M3.1 Flash Preview     1.598               0.00377   low
+254  Kimi Allegretto †                            $39 · CN ¥199           Kimi K2.7 Code                 1.568               0.02487   medium
+255  Kimi Allegretto †                            $39 · CN ¥199           Kimi K2.8 Preview              1.565               0.02492   high
+256  Alibaba Cloud CN Token Plan Lite (¥39)       CNY 39                  DeepSeek V4.1 Flash            1.5528              0.00371   high
+257  Alibaba Cloud CN Token Plan Lite (¥39)       CNY 39                  Qwen3.8 Flash                  1.5326              0.00375   medium
+258  ChatGPT Plus                                 USD 20                  GPT-6.1 Sol                    1.516               0.01319   high
+259  Google AI Pro                                USD 19.99               Gemini 4 Helium                1.42                0.01408   low
+260  OpenCode Go                                  USD 10                  Qwen3.8 Flash                  1.3876              0.00721   medium
+261  Command Code GOAT                            USD 10                  GPT-6 Luna                     1.3605              0.00735   medium
+262  Command Code GOAT                            USD 10                  Claude Haiku 5.5               1.3605              0.00735   medium
+263  Ollama Max                                   USD 100                 Kimi K2.7 Code                 1.3155              0.07602   medium
+264  MiniMax M Plan Go (CN) Off-peak              CNY 49                  DeepSeek V4.1 Flash            1.2795              0.00565   low
+265  MiniMax M Plan Go (CN Annual) Off-peak       CNY 40.833333333333336  DeepSeek V4.1 Flash            1.2795              0.00471   low
+266  Ollama Max                                   USD 100                 GLM 5.1                        1.2766              0.07833   medium
+267  Kimi Allegretto †                            $39 · CN ¥199           Kimi K3.1 Pro                  1.274               0.03061   high
+268  Ollama Pro                                   USD 20                  DeepSeek V4 Pro                1.2568              0.01591   medium
+269  GLM Coding Lite (v3 ¥118) Off-peak           CNY 118                 GLM 5.3 Flash                  1.249               0.01394   high
+270  GLM Coding Lite (v2 ¥49) Off-peak            CNY 49                  GLM 5.3 Flash                  1.249               0.00579   high
+271  Step Plan Plus (¥99) Peak                    CNY 99                  DeepSeek V4.1 Flash            1.2422              0.01176   medium
+272  Devin Max                                    USD 200                 Claude Fable 5.2               1.242               0.16103   low
+273  GLM Coding Pro (v3 ¥538) Peak                CNY 538                 GLM 5.3                        1.236               0.06421   high
+274  GLM Coding Pro (v2 ¥149) Peak                CNY 149                 GLM 5.3                        1.236               0.01778   high
+275  Cursor Pro (Standard)                        USD 20                  Composer 2.5                   1.2126              0.01649   medium
+276  Claude Max 20x (9/14+)                       USD 200                 Claude Fable 5                 1.2077              0.1656    low
+277  ChatGPT Plus                                 USD 20                  GPT 5.6 Terra                  1.1915              0.01679   medium
+278  ChatGPT Plus                                 USD 20                  GPT-6 Sol                      1.1                 0.01818   high
+279  Command Code GOAT                            USD 10                  Qwen3.8 27B                    1.0972              0.00911   medium
+280  Command Code GOAT                            USD 10                  MiMo V2.5 Pro                  1.0685              0.00936   medium
+281  Command Code GOAT                            USD 10                  MiMo V2.6 Pro                  1.0685              0.00936   medium
+282  MiMo Token Plan Standard (Night 0.8x)        $16 · CN ¥99            MiMo V2.6 Pro                  1.064               0.01504   medium
+283  MiMo Token Plan Standard (Night 0.8x)        $16 · CN ¥99            MiMo V2.5 Pro                  1.064               0.01504   medium
+284  OpenCode Go                                  USD 10                  Qwen3.7 Plus                   1.0563              0.00947   medium
+285  Alibaba Cloud CN Token Plan Pro (¥312)       CNY 312                 Qwen3.8 Max                    1.0336              0.04453   medium
+286  OpenCode Go                                  USD 10                  Claude Haiku 5.5               1.0204              0.0098    medium
+287  OpenCode Go                                  USD 10                  GPT-6 Luna                     1.0204              0.0098    medium
+288  Droid Max                                    USD 200                 Claude Fable 5.1               1.0104              0.19794   medium
+289  Droid Max                                    USD 200                 Claude Fable 5                 1.0104              0.19794   medium
+290  Droid Max                                    USD 200                 GPT-6 Astra                    1.0104              0.19794   medium
+291  Command Code GOAT                            USD 10                  Ling 3.1 Flash                 0.9972              0.01003   medium
+292  Command Code GOAT                            USD 10                  Ling 3.1 Flash 1019            0.9972              0.01003   medium
+293  MiniMax M Plan Explore (CN) Night            CNY 119                 MiniMax M4                     0.9761              0.01798   low
+294  MiniMax M Plan Explore (CN Annual) Night     CNY 99.16666666666667   MiniMax M4                     0.9761              0.01499   low
+295  Kimi Pro †                                   $39 · CN ¥199           Kimi K3                        0.973               0.04008   medium
+296  Ollama Max                                   USD 100                 GLM 5.3                        0.9702              0.10307   medium
+297  Ollama Max                                   USD 100                 GLM 5.2                        0.9702              0.10307   medium
+298  Kimi Moderato †                              $19 · CN ¥99            Kimi K3.2 Flash                0.97                0.01959   medium
+299  MiMo Token Plan Lite (Night 0.8x)            $6 · CN ¥39             MiMo V2.6 Flash                0.942               0.00637   medium
+300  MiMo Token Plan Lite (Night 0.8x)            $6 · CN ¥39             MiMo V2.5                      0.942               0.00637   medium
+301  OpenCode Go                                  USD 10                  MiniMax M3.1 Flash             0.939               0.01065   medium
+302  GLM Coding Lite (v3 ¥118) Midpoint           CNY 118                 GLM 5.3 Flash                  0.936               0.0186    high
+303  GLM Coding Lite (v2 ¥49) Midpoint            CNY 49                  GLM 5.3 Flash                  0.936               0.00772   high
+304  Command Code GOAT                            USD 10                  Qwen3.8 Omni Flash             0.9251              0.01081   medium
+305  Claude Max 5x (9/14+)                        USD 100                 Claude Fable 5                 0.9235              0.10828   low
+306  Google AI Pro                                USD 19.99               Gemini 4 Neon                  0.923               0.02166   medium
+307  Command Code GOAT                            USD 10                  Qwen3.8 Flash                  0.9145              0.01093   medium
+308  Alibaba Cloud CN Token Plan Standard (¥139)  CNY 139                 Qwen4 Max                      0.904               0.02268   medium
+309  Cursor Ultra (Other Models)                  USD 200                 Claude Opus 5.5                0.896               0.22321   medium
+310  Alibaba Cloud CN Token Plan Pro (¥312)       CNY 312                 GLM 5.3                        0.8772              0.05247   medium
+311  Command Code GOAT                            USD 10                  Step 3.5 Flash                 0.8639              0.01158   medium
+312  Claude Max 5x (9/14+)                        USD 100                 Claude Fable 5.1               0.8639              0.11575   low
+313  Step Plan Mini (Existing ¥49)                CNY 49                  Step 3.7 Flash                 0.8588              0.00842   medium
+314  MiMo Token Plan Standard (Day)               $16 · CN ¥99            MiMo V2.6 Pro                  0.851               0.0188    medium
+315  MiMo Token Plan Standard (Day)               $16 · CN ¥99            MiMo V2.5 Pro                  0.851               0.0188    medium
+316  Step Plan Plus (¥99) Peak                    CNY 99                  Step 5                         0.8386              0.01742   high
+317  OpenCode Go                                  USD 10                  MiniMax M3                     0.8368              0.01195   medium
+318  Ollama Pro                                   USD 20                  MiniMax M2.7                   0.8368              0.0239    medium
+319  OpenCode Go                                  USD 10                  Hy4                            0.8098              0.01235   medium
+320  OpenDesign Go                                USD 10                  Hy4 Preview                    0.8098              0.01235   medium
+321  OpenDesign Go                                USD 10                  MiMo V2.6 Pro                  0.8014              0.01248   medium
+322  OpenCode Go                                  USD 10                  MiMo V2.5 Pro                  0.8004              0.01249   medium
+323  OpenCode Go                                  USD 10                  MiMo V2.6 Pro                  0.8004              0.01249   medium
+324  Kimi Pro †                                   $39 · CN ¥199           Kimi K2.7 Code                 0.784               0.04974   medium
+325  MiMo Token Plan Lite (Day)                   $6 · CN ¥39             MiMo V2.6 Flash                0.754               0.00796   medium
+326  MiMo Token Plan Lite (Day)                   $6 · CN ¥39             MiMo V2.5                      0.754               0.00796   medium
+327  Ollama Max                                   USD 100                 Kimi K3                        0.6803              0.14699   medium
+328  Command Code GOAT                            USD 10                  GPT 5.6 Luna                   0.6579              0.0152    medium
+329  Command Code GOAT                            USD 10                  MiniMax M3                     0.6555              0.01526   medium
+330  OpenCode Go                                  USD 10                  GLM 5.3                        0.6468              0.01546   medium
+331  Devin Pro                                    USD 20                  Claude Sonnet 5.5              0.644               0.03106   medium
+332  MiniMax M Plan Go (CN) Peak                  CNY 49                  DeepSeek V4.1 Flash            0.6398              0.0113    low
+333  MiniMax M Plan Go (CN Annual) Peak           CNY 40.833333333333336  DeepSeek V4.1 Flash            0.6398              0.00942   low
+334  Kimi Allegretto †                            $39 · CN ¥199           Kimi K3.1 Pro HighSpeed        0.637               0.06122   medium
+335  Kimi Pro †                                   $39 · CN ¥199           Kimi K3.1 Pro                  0.637               0.06122   medium
+336  ChatGPT Plus                                 USD 20                  GPT-6.3 Astra                  0.631               0.0317    high
+337  OpenDesign Go                                USD 10                  DeepSeek V4 Pro                0.6284              0.01591   medium
+338  GLM Coding Lite (v3 ¥118) Peak               CNY 118                 GLM 5.3 Flash                  0.624               0.0279    high
+339  GLM Coding Lite (v2 ¥49) Peak                CNY 49                  GLM 5.3 Flash                  0.624               0.01158   high
+340  Step Plan Mini (Existing ¥49) Off-peak       CNY 49                  DeepSeek V4.1 Flash            0.6211              0.01164   medium
+341  ChatGPT Plus                                 USD 20                  GPT 5.6 Sol                    0.616               0.03247   medium
+342  MiniMax Token Plan Plus                      CNY 49                  MiniMax M3                     0.6                 0.01205   high
+343  MiniMax Token Plan Plus                      CNY 49                  MiniMax M2.7                   0.6                 0.01205   medium
+344  MiniMax M Plan Go (CN)                       CNY 49                  MiniMax M3.1 Flash             0.5912              0.01223   low
+345  MiniMax M Plan Go (CN Annual)                CNY 40.833333333333336  MiniMax M3.1 Flash             0.5912              0.01019   low
+346  SuperGrok                                    USD 30                  Grok 4.7                       0.572               0.05245   medium
+347  Devin Max                                    USD 200                 GPT-6 Astra                    0.544               0.36765   low
+348  SuperGrok                                    USD 30                  Grok 4.6                       0.516               0.05814   high
+349  SuperGrok                                    USD 30                  Grok 4.5                       0.516               0.05814   medium
+350  Alibaba Cloud CN Token Plan Essential (¥79)  CNY 79                  Qwen4 Max                      0.5085              0.02292   medium
+351  OpenCode Go                                  USD 10                  GPT 5.6 Luna                   0.4934              0.02027   medium
+352  MiniMax M Plan Explore (CN) Day              CNY 119                 MiniMax M4                     0.4881              0.03597   low
+353  MiniMax M Plan Explore (CN Annual) Day       CNY 99.16666666666667   MiniMax M4                     0.4881              0.02997   low
+354  Kimi Plus †                                  $19 · CN ¥99            Kimi K3.2 Flash                0.485               0.03918   medium
+355  Command Code GOAT                            USD 10                  Inkling 2 Small                0.4808              0.0208    medium
+356  ChatGPT Plus                                 USD 20                  GPT 5.5                        0.4766              0.04196   medium
+357  Cursor Pro                                   USD 20                  Grok 4.6                       0.47                0.04255   medium
+358  Command Code GOAT                            USD 10                  MiniMax M2.5                   0.4695              0.0213    medium
+359  Step Plan Mini (Existing ¥49) Off-peak       CNY 49                  Step 5                         0.4193              0.01724   medium
+360  Command Code GOAT                            USD 10                  DeepSeek V4 Pro                0.4189              0.02387   medium
+361  Ollama Pro                                   USD 20                  MiniMax M3                     0.4184              0.0478    medium
+362  Cursor Pro (Composer Fast)                   USD 20                  Composer 2.5                   0.4182              0.04782   medium
+363  Alibaba Cloud CN Token Plan Standard (¥139)  CNY 139                 Qwen3.8 Max                    0.4134              0.0496    medium
+364  GLM Coding Lite (v3 ¥118) Off-peak           CNY 118                 GLM 5.3                        0.412               0.04225   high
+365  GLM Coding Lite (v2 ¥49) Off-peak            CNY 49                  GLM 5.3                        0.412               0.01754   high
+366  Command Code GOAT                            USD 10                  Step 3.7 Flash                 0.4036              0.02478   medium
+367  MiMo Token Plan Lite (Night 0.8x)            $6 · CN ¥39             MiMo V2.6 Pro                  0.397               0.01511   medium
+368  MiMo Token Plan Lite (Night 0.8x)            $6 · CN ¥39             MiMo V2.5 Pro                  0.397               0.01511   medium
+369  Kimi Moderato †                              $19 · CN ¥99            Kimi K3                        0.389               0.04884   medium
+370  Alibaba Cloud CN Token Plan Standard (¥139)  CNY 139                 GLM 5.3                        0.3509              0.05844   medium
+371  Command Code GOAT                            USD 10                  Qwen3.7 Plus                   0.3452              0.02897   medium
+372  MiniMax M Plan Go (CN) Night                 CNY 49                  MiniMax M4                     0.3254              0.02221   low
+373  MiniMax M Plan Go (CN Annual) Night          CNY 40.833333333333336  MiniMax M4                     0.3254              0.01851   low
+374  MiMo Token Plan Lite (Day)                   $6 · CN ¥39             MiMo V2.6 Pro                  0.317               0.01893   medium
+375  MiMo Token Plan Lite (Day)                   $6 · CN ¥39             MiMo V2.5 Pro                  0.317               0.01893   medium
+376  OpenCode Go                                  USD 10                  DeepSeek V4 Pro                0.3142              0.03183   medium
+377  Kimi Moderato †                              $19 · CN ¥99            Kimi K2.7 Code                 0.314               0.06051   medium
+378  Step Plan Mini (Existing ¥49) Peak           CNY 49                  DeepSeek V4.1 Flash            0.3106              0.02327   medium
+379  GLM Coding Lite (v3 ¥118) Midpoint           CNY 118                 GLM 5.3                        0.309               0.05633   high
+380  GLM Coding Lite (v2 ¥49) Midpoint            CNY 49                  GLM 5.3                        0.309               0.02339   high
+381  Devin Pro                                    USD 20                  Claude Opus 5.5                0.293               0.06826   high
+382  Command Code GOAT                            USD 10                  Ergo 1.0                       0.2894              0.03455   medium
+383  Command Code GOAT                            USD 10                  MiniMax M2.7                   0.2789              0.03586   medium
+384  Command Code GOAT                            USD 10                  Hy4 Preview                    0.2699              0.03705   medium
+385  Command Code GOAT                            USD 10                  Hy4                            0.2699              0.03705   medium
+386  Command Code GOAT                            USD 10                  Qwen3.6 Plus                   0.2651              0.03772   medium
+387  Command Code GOAT                            USD 10                  Kimi K2.7 Code                 0.2631              0.03801   medium
+388  Ollama Pro                                   USD 20                  Kimi K2.7 Code                 0.2631              0.07602   medium
+389  OpenDesign Go                                USD 10                  Kimi K2.7 Code                 0.2631              0.03801   medium
+390  Command Code GOAT                            USD 10                  DeepSeek V4 Flash Fast         0.2574              0.03885   medium
+391  Ollama Pro                                   USD 20                  GLM 5.1                        0.2553              0.07834   medium
+392  Kimi Moderato †                              $19 · CN ¥99            Kimi K3.1 Pro                  0.255               0.07451   medium
+393  Command Code GOAT                            USD 10                  MiniMax M4                     0.2381              0.042     medium
+394  Alibaba Cloud CN Token Plan Essential (¥79)  CNY 79                  Qwen3.8 Max                    0.2326              0.0501    medium
+395  Command Code GOAT                            USD 10                  GLM 5.3 FlashX                 0.2266              0.04413   medium
+396  Command Code GOAT                            USD 10                  GLM 5.2                        0.2264              0.04417   medium
+397  Command Code GOAT                            USD 10                  GLM 5.3                        0.2264              0.04417   medium
+398  Alibaba Cloud CN Token Plan Lite (¥39)       CNY 39                  Qwen4 Max                      0.226               0.02546   medium
+399  Droid Pro                                    USD 20                  Claude Opus 5.5                0.215               0.09302   low
+400  ChatGPT Plus                                 USD 20                  GPT-6.2 Astra                  0.21                0.09524   medium
+401  Step Plan Mini (Existing ¥49) Peak           CNY 49                  Step 5                         0.2096              0.03449   medium
+402  GLM Coding Lite (v3 ¥118) Peak               CNY 118                 GLM 5.3                        0.206               0.0845    high
+403  GLM Coding Lite (v2 ¥49) Peak                CNY 49                  GLM 5.3                        0.206               0.03509   high
+404  Devin Pro                                    USD 20                  Muse Wonder                    0.205               0.09756   medium
+405  OpenCode Go                                  USD 10                  Kimi K3.1 Pro                  0.2041              0.049     medium
+406  Devin Pro                                    USD 20                  Gemini 4 Neon                  0.202               0.09901   medium
+407  Alibaba Cloud CN Coding Plan Pro             CNY 200                 Qwen3.7 Plus                   0.198               0.14901   medium
+408  Alibaba Cloud Coding Plan Pro                USD 50                  Qwen3.7 Plus                   0.198               0.25253   low
+409  Alibaba Cloud CN Token Plan Essential (¥79)  CNY 79                  GLM 5.3                        0.1974              0.05904   medium
+410  Kimi Plus †                                  $19 · CN ¥99            Kimi K3                        0.195               0.09744   medium
+411  Ollama Pro                                   USD 20                  GLM 5.3                        0.194               0.10309   medium
+412  Ollama Pro                                   USD 20                  GLM 5.2                        0.194               0.10309   medium
+413  Command Code GOAT                            USD 10                  Gemini 3.8 Flash               0.1814              0.05513   medium
+414  Command Code GOAT                            USD 10                  Gemini 3.7 Flash               0.1814              0.05513   medium
+415  OpenCode Go                                  USD 10                  MiniMax M4                     0.1786              0.05599   medium
+416  Command Code GOAT                            USD 10                  Inkling Small                  0.1732              0.05774   medium
+417  MiniMax M Plan Go (CN) Day                   CNY 49                  MiniMax M4                     0.1627              0.04443   low
+418  MiniMax M Plan Go (CN Annual) Day            CNY 40.833333333333336  MiniMax M4                     0.1627              0.03702   low
+419  ChatGPT Plus                                 USD 20                  GPT-6 Astra                    0.159               0.12579   high
+420  Command Code GOAT                            USD 10                  Kimi K2.5                      0.1575              0.06349   medium
+421  Kimi Plus †                                  $19 · CN ¥99            Kimi K2.7 Code                 0.157               0.12102   medium
+422  SuperGrok Lite                               USD 10                  Grok 4.6                       0.15                0.06667   low
+423  Command Code GOAT                            USD 10                  Step 5                         0.1476              0.06775   medium
+424  Devin Pro                                    USD 20                  Claude Fable 5.1               0.146               0.13699   medium
+425  Command Code GOAT                            USD 10                  Nemotron 3 Ultra               0.1395              0.07168   medium
+426  Ollama Pro                                   USD 20                  Kimi K3                        0.1361              0.14695   medium
+427  Command Code GOAT                            USD 10                  DeepSeek V4.1 Flash Ultrafast  0.1294              0.07728   medium
+428  Kimi Plus †                                  $19 · CN ¥99            Kimi K3.1 Pro                  0.127               0.14961   medium
+429  OpenCode Go                                  USD 10                  Qwen4 Max                      0.113               0.0885    medium
+430  Command Code GOAT                            USD 10                  Qwen4 Max                      0.113               0.0885    medium
+431  Google AI Pro                                USD 19.99               Gemini 4 Argon                 0.111               0.18009   low
+432  OpenCode Go                                  USD 10                  Step 5                         0.1107              0.09033   medium
+433  Alibaba Cloud CN Token Plan Lite (¥39)       CNY 39                  Qwen3.8 Max                    0.1034              0.05564   medium
+434  Command Code GOAT                            USD 10                  Muse Spark 1.3                 0.101               0.09901   medium
+435  Command Code GOAT                            USD 10                  Muse Spark 1.2                 0.101               0.09901   medium
+436  Command Code GOAT                            USD 10                  Kimi K2.6                      0.1005              0.0995    medium
+437  Command Code GOAT                            USD 10                  Inkling                        0.0952              0.10504   medium
+438  Alibaba Cloud CN Token Plan Lite (¥39)       CNY 39                  GLM 5.3                        0.0877              0.0656    medium
+439  Command Code GOAT                            USD 10                  GLM 5                          0.0851              0.11751   medium
+440  Kimi Andante (CN) (v1) †                     CNY 49                  Kimi K2.7 Code                 0.078               0.09267   medium
+441  Command Code GOAT                            USD 10                  GLM 5.1                        0.0647              0.15456   medium
+442  Command Code GOAT                            USD 10                  Qwen3.8 Max                    0.062               0.16129   medium
+443  Command Code GOAT                            USD 10                  Qwen3.8 Max 0902               0.062               0.16129   medium
+444  Command Code GOAT                            USD 10                  Qwen3.6 Max Preview            0.0618              0.16181   medium
+445  Command Code GOAT                            USD 10                  Qwen3.7 Max                    0.0564              0.1773    medium
+446  Command Code GOAT                            USD 10                  MiMo V2.6 Pro UltraSpeed       0.0534              0.18727   medium
+447  Command Code GOAT                            USD 10                  Claude Sonnet 5.5              0.0508              0.19685   medium
+448  OpenCode Go                                  USD 10                  GLM 5.4                        0.0485              0.20619   medium
+449  Command Code GOAT                            USD 10                  GLM 5.4                        0.0485              0.20619   medium
+450  OpenCode Go                                  USD 10                  Qwen3.8 Max                    0.0465              0.21505   medium
+451  Command Code GOAT                            USD 10                  Kimi K3                        0.0454              0.22026   medium
+452  Command Code GOAT                            USD 10                  Kimi K2.7 Code HighSpeed       0.0439              0.22779   medium
+453  OpenCode Go                                  USD 10                  Gemini 4 Argon Contributor     0.0381              0.26247   medium
+454  Command Code GOAT                            USD 10                  Grok 4.7                       0.0354              0.28249   medium
+455  Command Code GOAT                            USD 10                  Grok 4.5                       0.0354              0.28249   medium
+456  Command Code GOAT                            USD 10                  Grok 4.6                       0.0354              0.28249   medium
+457  OpenCode Go                                  USD 10                  Kimi K3                        0.034               0.29412   medium
+458  Command Code GOAT                            USD 10                  GLM 5.2 Fast                   0.0327              0.30581   medium
+459  OpenCode Go                                  USD 10                  Grok 4.7                       0.0265              0.37736   medium
+460  Command Code GOAT                            USD 10                  GPT 5.6 Sol                    0.0263              0.38023   medium

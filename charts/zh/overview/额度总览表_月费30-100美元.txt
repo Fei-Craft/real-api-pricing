@@ -83,32 +83,33 @@
 73    Kimi Max 699 (v2) †                    ¥699（国际 $99）       Kimi K2.7 Code              23.52       0.04209  medium
 74    SuperGrok Plus                         USD 100                Grok 4.7                    22.9        0.04367  medium
 75    阿里云百炼 Token Plan Pro (¥312)       CNY 312                Qwen4 Max                   22.599      0.02037  medium
-76    Ollama Max                             USD 100                MiniMax M3                  20.921      0.0478   medium
-77    Cursor Pro+                            USD 60                 Grok 4.6                    20.632      0.02908  medium
-78    SuperGrok Plus                         USD 100                Grok 4.6                    20.6        0.04854  medium
-79    MiniMax M Plan Build (CN) 日间         CNY 469                MiniMax M4                  19.522      0.03544  medium
-80    MiniMax M Plan Build (CN Annual) 日间  CNY 390.8333333333333  MiniMax M4                  19.522      0.02953  high
-81    Kimi 会员 199 (v1) †                   ¥199（国际 $39）       Kimi K3                     19.46       0.02004  medium
-82    Kimi Max 699 (v2) †                    ¥699（国际 $99）       Kimi K3.1 Pro               19.11       0.05181  medium
-83    Kimi Max 699 (v2) †                    ¥699（国际 $99）       Kimi K3                     18.98       0.05216  medium
-84    GLM Coding Pro (v3 ¥538) 中间值        CNY 538                GLM 5.3                     18.54       0.04281  high
-85    Cursor Pro+ (Composer Fast)            USD 60                 Composer 2.5                18.358      0.03268  low
-86    ChatGPT Pro 10x                        USD 100                GPT-6 Astra                 18.2        0.05495  low
-87    Kimi 会员 199 (v1) †                   ¥199（国际 $39）       Kimi K2.7 Code              15.68       0.02487  medium
-88    Kimi 会员 199 (v1) †                   ¥199（国际 $39）       Kimi K2.8 Preview           15.65       0.02492  high
-89    Ollama Max                             USD 100                Kimi K2.7 Code              13.155      0.07602  medium
-90    Ollama Max                             USD 100                GLM 5.1                     12.766      0.07833  medium
-91    Kimi 会员 199 (v1) †                   ¥199（国际 $39）       Kimi K3.1 Pro               12.74       0.03061  high
-92    GLM Coding Pro (v3 ¥538) 忙时          CNY 538                GLM 5.3                     12.36       0.06421  high
-93    阿里云百炼 Token Plan Pro (¥312)       CNY 312                Qwen3.8 Max                 10.336      0.04453  medium
-94    Kimi Pro 199 (v2) †                    ¥199（国际 $39）       Kimi K3                     9.73        0.04008  medium
-95    Ollama Max                             USD 100                GLM 5.3                     9.702       0.10307  medium
-96    Ollama Max                             USD 100                GLM 5.2                     9.702       0.10307  medium
-97    Claude Max 5x (9/14+)                  USD 100                Claude Fable 5              9.235       0.10828  low
-98    阿里云百炼 Token Plan Pro (¥312)       CNY 312                GLM 5.3                     8.772       0.05247  medium
-99    Claude Max 5x (9/14+)                  USD 100                Claude Fable 5.1            8.639       0.11575  low
-100   Kimi Pro 199 (v2) †                    ¥199（国际 $39）       Kimi K2.7 Code              7.84        0.04974  medium
-101   Ollama Max                             USD 100                Kimi K3                     6.803       0.14699  medium
-102   Kimi 会员 199 (v1) †                   ¥199（国际 $39）       Kimi K3.1 Pro HighSpeed     6.37        0.06122  medium
-103   Kimi Pro 199 (v2) †                    ¥199（国际 $39）       Kimi K3.1 Pro               6.37        0.06122  medium
-104   Alibaba Cloud Coding Plan Pro          USD 50                 Qwen3.7 Plus                1.98        0.25253  low
+76    ChatGPT Pro 10x                        USD 100                GPT-6.2 Astra               21.04       0.04753  low
+77    Ollama Max                             USD 100                MiniMax M3                  20.921      0.0478   medium
+78    Cursor Pro+                            USD 60                 Grok 4.6                    20.632      0.02908  medium
+79    SuperGrok Plus                         USD 100                Grok 4.6                    20.6        0.04854  medium
+80    MiniMax M Plan Build (CN) 日间         CNY 469                MiniMax M4                  19.522      0.03544  medium
+81    MiniMax M Plan Build (CN Annual) 日间  CNY 390.8333333333333  MiniMax M4                  19.522      0.02953  high
+82    Kimi 会员 199 (v1) †                   ¥199（国际 $39）       Kimi K3                     19.46       0.02004  medium
+83    Kimi Max 699 (v2) †                    ¥699（国际 $99）       Kimi K3.1 Pro               19.11       0.05181  medium
+84    Kimi Max 699 (v2) †                    ¥699（国际 $99）       Kimi K3                     18.98       0.05216  medium
+85    GLM Coding Pro (v3 ¥538) 中间值        CNY 538                GLM 5.3                     18.54       0.04281  high
+86    Cursor Pro+ (Composer Fast)            USD 60                 Composer 2.5                18.358      0.03268  low
+87    ChatGPT Pro 10x                        USD 100                GPT-6 Astra                 18.2        0.05495  low
+88    Kimi 会员 199 (v1) †                   ¥199（国际 $39）       Kimi K2.7 Code              15.68       0.02487  medium
+89    Kimi 会员 199 (v1) †                   ¥199（国际 $39）       Kimi K2.8 Preview           15.65       0.02492  high
+90    Ollama Max                             USD 100                Kimi K2.7 Code              13.155      0.07602  medium
+91    Ollama Max                             USD 100                GLM 5.1                     12.766      0.07833  medium
+92    Kimi 会员 199 (v1) †                   ¥199（国际 $39）       Kimi K3.1 Pro               12.74       0.03061  high
+93    GLM Coding Pro (v3 ¥538) 忙时          CNY 538                GLM 5.3                     12.36       0.06421  high
+94    阿里云百炼 Token Plan Pro (¥312)       CNY 312                Qwen3.8 Max                 10.336      0.04453  medium
+95    Kimi Pro 199 (v2) †                    ¥199（国际 $39）       Kimi K3                     9.73        0.04008  medium
+96    Ollama Max                             USD 100                GLM 5.3                     9.702       0.10307  medium
+97    Ollama Max                             USD 100                GLM 5.2                     9.702       0.10307  medium
+98    Claude Max 5x (9/14+)                  USD 100                Claude Fable 5              9.235       0.10828  low
+99    阿里云百炼 Token Plan Pro (¥312)       CNY 312                GLM 5.3                     8.772       0.05247  medium
+100   Claude Max 5x (9/14+)                  USD 100                Claude Fable 5.1            8.639       0.11575  low
+101   Kimi Pro 199 (v2) †                    ¥199（国际 $39）       Kimi K2.7 Code              7.84        0.04974  medium
+102   Ollama Max                             USD 100                Kimi K3                     6.803       0.14699  medium
+103   Kimi 会员 199 (v1) †                   ¥199（国际 $39）       Kimi K3.1 Pro HighSpeed     6.37        0.06122  medium
+104   Kimi Pro 199 (v2) †                    ¥199（国际 $39）       Kimi K3.1 Pro               6.37        0.06122  medium
+105   Alibaba Cloud Coding Plan Pro          USD 50                 Qwen3.7 Plus                1.98        0.25253  low

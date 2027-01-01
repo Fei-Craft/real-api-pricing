@@ -83,32 +83,33 @@ No.  Plan                                       Monthly fee            Served mo
 73   Kimi Max †                                 $99 · CN ¥699          Kimi K2.7 Code              2.352               0.04209   medium
 74   SuperGrok Plus                             USD 100                Grok 4.7                    2.29                0.04367   medium
 75   Alibaba Cloud CN Token Plan Pro (¥312)     CNY 312                Qwen4 Max                   2.2599              0.02037   medium
-76   Ollama Max                                 USD 100                MiniMax M3                  2.0921              0.0478    medium
-77   Cursor Pro+                                USD 60                 Grok 4.6                    2.0632              0.02908   medium
-78   SuperGrok Plus                             USD 100                Grok 4.6                    2.06                0.04854   medium
-79   MiniMax M Plan Build (CN) Day              CNY 469                MiniMax M4                  1.9522              0.03544   medium
-80   MiniMax M Plan Build (CN Annual) Day       CNY 390.8333333333333  MiniMax M4                  1.9522              0.02953   high
-81   Kimi Allegretto †                          $39 · CN ¥199          Kimi K3                     1.946               0.02004   medium
-82   Kimi Max †                                 $99 · CN ¥699          Kimi K3.1 Pro               1.911               0.05181   medium
-83   Kimi Max †                                 $99 · CN ¥699          Kimi K3                     1.898               0.05216   medium
-84   GLM Coding Pro (v3 ¥538) Midpoint          CNY 538                GLM 5.3                     1.854               0.04281   high
-85   Cursor Pro+ (Composer Fast)                USD 60                 Composer 2.5                1.8358              0.03268   low
-86   ChatGPT Pro 10x                            USD 100                GPT-6 Astra                 1.82                0.05495   low
-87   Kimi Allegretto †                          $39 · CN ¥199          Kimi K2.7 Code              1.568               0.02487   medium
-88   Kimi Allegretto †                          $39 · CN ¥199          Kimi K2.8 Preview           1.565               0.02492   high
-89   Ollama Max                                 USD 100                Kimi K2.7 Code              1.3155              0.07602   medium
-90   Ollama Max                                 USD 100                GLM 5.1                     1.2766              0.07833   medium
-91   Kimi Allegretto †                          $39 · CN ¥199          Kimi K3.1 Pro               1.274               0.03061   high
-92   GLM Coding Pro (v3 ¥538) Peak              CNY 538                GLM 5.3                     1.236               0.06421   high
-93   Alibaba Cloud CN Token Plan Pro (¥312)     CNY 312                Qwen3.8 Max                 1.0336              0.04453   medium
-94   Kimi Pro †                                 $39 · CN ¥199          Kimi K3                     0.973               0.04008   medium
-95   Ollama Max                                 USD 100                GLM 5.3                     0.9702              0.10307   medium
-96   Ollama Max                                 USD 100                GLM 5.2                     0.9702              0.10307   medium
-97   Claude Max 5x (9/14+)                      USD 100                Claude Fable 5              0.9235              0.10828   low
-98   Alibaba Cloud CN Token Plan Pro (¥312)     CNY 312                GLM 5.3                     0.8772              0.05247   medium
-99   Claude Max 5x (9/14+)                      USD 100                Claude Fable 5.1            0.8639              0.11575   low
-100  Kimi Pro †                                 $39 · CN ¥199          Kimi K2.7 Code              0.784               0.04974   medium
-101  Ollama Max                                 USD 100                Kimi K3                     0.6803              0.14699   medium
-102  Kimi Allegretto †                          $39 · CN ¥199          Kimi K3.1 Pro HighSpeed     0.637               0.06122   medium
-103  Kimi Pro †                                 $39 · CN ¥199          Kimi K3.1 Pro               0.637               0.06122   medium
-104  Alibaba Cloud Coding Plan Pro              USD 50                 Qwen3.7 Plus                0.198               0.25253   low
+76   ChatGPT Pro 10x                            USD 100                GPT-6.2 Astra               2.104               0.04753   low
+77   Ollama Max                                 USD 100                MiniMax M3                  2.0921              0.0478    medium
+78   Cursor Pro+                                USD 60                 Grok 4.6                    2.0632              0.02908   medium
+79   SuperGrok Plus                             USD 100                Grok 4.6                    2.06                0.04854   medium
+80   MiniMax M Plan Build (CN) Day              CNY 469                MiniMax M4                  1.9522              0.03544   medium
+81   MiniMax M Plan Build (CN Annual) Day       CNY 390.8333333333333  MiniMax M4                  1.9522              0.02953   high
+82   Kimi Allegretto †                          $39 · CN ¥199          Kimi K3                     1.946               0.02004   medium
+83   Kimi Max †                                 $99 · CN ¥699          Kimi K3.1 Pro               1.911               0.05181   medium
+84   Kimi Max †                                 $99 · CN ¥699          Kimi K3                     1.898               0.05216   medium
+85   GLM Coding Pro (v3 ¥538) Midpoint          CNY 538                GLM 5.3                     1.854               0.04281   high
+86   Cursor Pro+ (Composer Fast)                USD 60                 Composer 2.5                1.8358              0.03268   low
+87   ChatGPT Pro 10x                            USD 100                GPT-6 Astra                 1.82                0.05495   low
+88   Kimi Allegretto †                          $39 · CN ¥199          Kimi K2.7 Code              1.568               0.02487   medium
+89   Kimi Allegretto †                          $39 · CN ¥199          Kimi K2.8 Preview           1.565               0.02492   high
+90   Ollama Max                                 USD 100                Kimi K2.7 Code              1.3155              0.07602   medium
+91   Ollama Max                                 USD 100                GLM 5.1                     1.2766              0.07833   medium
+92   Kimi Allegretto †                          $39 · CN ¥199          Kimi K3.1 Pro               1.274               0.03061   high
+93   GLM Coding Pro (v3 ¥538) Peak              CNY 538                GLM 5.3                     1.236               0.06421   high
+94   Alibaba Cloud CN Token Plan Pro (¥312)     CNY 312                Qwen3.8 Max                 1.0336              0.04453   medium
+95   Kimi Pro †                                 $39 · CN ¥199          Kimi K3                     0.973               0.04008   medium
+96   Ollama Max                                 USD 100                GLM 5.3                     0.9702              0.10307   medium
+97   Ollama Max                                 USD 100                GLM 5.2                     0.9702              0.10307   medium
+98   Claude Max 5x (9/14+)                      USD 100                Claude Fable 5              0.9235              0.10828   low
+99   Alibaba Cloud CN Token Plan Pro (¥312)     CNY 312                GLM 5.3                     0.8772              0.05247   medium
+100  Claude Max 5x (9/14+)                      USD 100                Claude Fable 5.1            0.8639              0.11575   low
+101  Kimi Pro †                                 $39 · CN ¥199          Kimi K2.7 Code              0.784               0.04974   medium
+102  Ollama Max                                 USD 100                Kimi K3                     0.6803              0.14699   medium
+103  Kimi Allegretto †                          $39 · CN ¥199          Kimi K3.1 Pro HighSpeed     0.637               0.06122   medium
+104  Kimi Pro †                                 $39 · CN ¥199          Kimi K3.1 Pro               0.637               0.06122   medium
+105  Alibaba Cloud Coding Plan Pro              USD 50                 Qwen3.7 Plus                0.198               0.25253   low
