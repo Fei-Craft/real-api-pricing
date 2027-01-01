@@ -163,6 +163,38 @@
       "en": "Added 18.727B (2027-01-01, standard workload, low): derived from the maintainer Plus GPT-6.2 Sol 13-run unrounded monthly pool ($184.46 / $0.197/MTok = 936.35M/month) using OpenAI's strict 20x subscription multiplier; derived from a 13pp partial-window medium anchor and not independently measured on a Pro 20x account, hence graded low."
     },
     {
+      "zh": "维护者本机 Codex CLI 0.179.0 单路串行 17 轮实测（409 次调用，覆盖 low–ultra 六档）：total 27,055,963 tokens（input 1,345,044 / cache_read 25,369,532 命中 94.97% / output 341,387 含 reasoning 185,594）= 7d 26%→39%（Δ13pp）/ 5h 0%→82%；chatgpt-gpt61terra-plus-maintainer-2027-01-02.json；list-prices-gpt61-terra-2027-01-02.json",
+      "en": "Maintainer local Codex CLI 0.179.0 single-stream serial 17-run measurement (409 calls across low-ultra tiers): total 27,055,963 tokens (input 1,345,044 / cache_read 25,369,532, 94.97% hit / output 341,387 incl. 185,594 reasoning) = 7d 26%->39% (delta 13pp) / 5h 0%->82%; chatgpt-gpt61terra-plus-maintainer-2027-01-02.json; list-prices-gpt61-terra-2027-01-02.json"
+    },
+    {
+      "zh": "新增13.50亿（2027-01-02 维护者 17 轮实测，标准档，medium）：段 worth $4.3205（cache 25.37M×$0.05＋入1.35M×$1＋出0.34M×$5，最大单次输入 135,459 未触发 >272K 长上下文）÷13%＝周 $33.23 ×4周＝月 $132.94 ÷标准档混合价 $0.0985/MTok＝13.50亿/月；周读数 13pp 四舍五入区间 12.5~13.5pp 对应 13.00~14.04亿（整点 12~14pp 对应 12.53~14.62亿），raw 口径 8.32亿留作对照。同号同周窗连续实测下周池约 $33.23/周（约为同窗 6.2 Sol $46.12/周的 0.72×），但因 Terra 标价为 Sol 半价，标准档月 token 为 6.2 Sol 的 1.44×；因本次为 13pp 部分周窗实测，标 medium。",
+      "en": "Added 1.350B (2027-01-02 maintainer 17-run measurement, standard workload, medium): segment list-worth $4.3205 (cache 25.37M*$0.05 + input 1.35M*$1 + output 0.34M*$5; max single-call input 135,459, no >272K long-context calls) / 13% = $33.23/wk * 4 wk = $132.94/mo / standard blend $0.0985/MTok = 1.350B/mo; weekly reading 13pp rounding band 12.5-13.5pp gives 1.300B-1.404B (integer 12-14pp gives 1.253B-1.462B), raw 832M kept for reference. Continuous measurement on the same account and weekly window yields ~$33.23/wk (~0.72x same-window 6.2 Sol at $46.12/wk), while Terra's half-price list rate gives 1.44x the standard-load monthly tokens of 6.2 Sol; graded medium as a 13pp partial-window sample."
+    },
+    {
+      "zh": "Plus GPT-6.1 Terra 实测 × 严格官方 10×；chatgpt-gpt61terra-plus-maintainer-2027-01-02.json；chatgpt-pro-10x-round1-2026-10-30.json",
+      "en": "Plus GPT-6.1 Terra measurement * strict official 10x; chatgpt-gpt61terra-plus-maintainer-2027-01-02.json; chatgpt-pro-10x-round1-2026-10-30.json"
+    },
+    {
+      "zh": "新增134.96亿（2027-01-02，标准档，low）：由维护者 Plus GPT-6.1 Terra 17 轮实测未舍入月池（$132.94 ÷ $0.0985/MTok = 13.4962亿/月）按 OpenAI 订阅严格 10× 倍率派生；锚点为 13pp 部分窗 medium 实测且非 Pro 10x 独立实测，故标 low。",
+      "en": "Added 13.496B (2027-01-02, standard workload, low): derived from the maintainer Plus GPT-6.1 Terra 17-run unrounded monthly pool ($132.94 / $0.0985/MTok = 1.34962B/month) using OpenAI's strict 10x subscription multiplier; derived from a 13pp partial-window medium anchor and not independently measured on a Pro 10x account, hence graded low."
+    },
+    {
+      "zh": "Plus GPT-6.1 Terra 实测 × 严格官方 20×；chatgpt-gpt61terra-plus-maintainer-2027-01-02.json",
+      "en": "Plus GPT-6.1 Terra measurement * strict official 20x; chatgpt-gpt61terra-plus-maintainer-2027-01-02.json"
+    },
+    {
+      "zh": "新增269.92亿（2027-01-02，标准档，low）：由维护者 Plus GPT-6.1 Terra 17 轮实测未舍入月池（$132.94 ÷ $0.0985/MTok = 13.4962亿/月）按 OpenAI 订阅严格 20× 倍率派生；锚点为 13pp 部分窗 medium 实测且非 Pro 20x 独立实测，故标 low。",
+      "en": "Added 26.992B (2027-01-02, standard workload, low): derived from the maintainer Plus GPT-6.1 Terra 17-run unrounded monthly pool ($132.94 / $0.0985/MTok = 1.34962B/month) using OpenAI's strict 20x subscription multiplier; derived from a 13pp partial-window medium anchor and not independently measured on a Pro 20x account, hence graded low."
+    },
+    {
+      "zh": "https://developers.openai.com/api/docs/models/gpt-6.1-terra.md；2027-01-02 核对官方短上下文（≤272K）标准标价 $0.05/$1/$5，30m 缓存写 $1.25 不进标准负载；list-prices-gpt61-terra-2027-01-02.json",
+      "en": "https://developers.openai.com/api/docs/models/gpt-6.1-terra.md; 2027-01-02 verified official short-context (<=272K) standard list prices $0.05/$1/$5, 30m cache write $1.25 excluded from standard workload; list-prices-gpt61-terra-2027-01-02.json"
+    },
+    {
+      "zh": "标价 cached 0.05/in 1.0/out 5.0 × 项目统一标准负载 97.0%/2.50%/0.50%",
+      "en": "List price cached 0.05 / input 1.0 / output 5.0 * project standard workload 97.0% / 2.50% / 0.50%"
+    },
+    {
       "zh": "由 Devin Max 共享周池 $200/周（月 $800，2026-11-21/24 维护者确认，锚点 gemini-4-carbon #251）按 GPT-6 Astra 标价 $1/$10/$50 折标准档；历史 2026-09-14 样本见 devin-usage-round4-2026-09-14.json；local-samples-round3-2026-11-21.json；https://docs.devin.ai/desktop/models；https://devin.ai/pricing",
       "en": "Derived from the Devin Max shared weekly pool $200/week ($800/month, maintainer-confirmed 2026-11-21/24, anchored on gemini-4-carbon #251) at GPT-6 Astra list prices $1/$10/$50 under standard workload; historical 2026-09-14 sample in devin-usage-round4-2026-09-14.json; local-samples-round3-2026-11-21.json; https://docs.devin.ai/desktop/models; https://devin.ai/pricing"
     },
