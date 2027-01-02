@@ -58,7 +58,7 @@
 <text x="66.000" y="469.000" font-size="12" fill="#697169" text-anchor="middle" font-weight="400" transform="rotate(-90 66 469.0)">Score %</text>
 <text x="720.000" y="775.000" font-size="13" fill="#5D655E" text-anchor="middle" font-weight="400" >Real price · USD per million tokens</text>
 <text x="1338.000" y="775.000" font-size="12" fill="#737B74" text-anchor="end" font-weight="400" >Cheaper →</text>
-<path id="frontier" d="M120.000,258.581 L404.605,258.581 L725.335,265.399 L814.131,300.590 L873.792,338.428 L1283.781,384.996 L1338.000,384.996" fill="none" stroke="#303630" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="frontier" d="M120.000,258.581 L404.605,258.581 L725.335,265.399 L814.131,300.590 L873.792,338.428 L909.992,349.137 L1283.781,384.996 L1338.000,384.996" fill="none" stroke="#303630" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.0021732044" data-score="25.1748" data-x="1000.034" data-y="471.896" transform="translate(1000.034 471.896)"><title>GPT-6 Luna · Plus · $0.00217/MTok · 25.1748 · highArtificial Analysis - GPT-6 Luna (max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#16A34A" opacity=".68"/>
 </g>
@@ -103,10 +103,16 @@
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.18009009" data-score="25.7076" data-x="389.135" data-y="467.151" transform="translate(389.135 467.151)"><title>Gemini 4 Argon · Google AI Pro · $0.18009/MTok · 25.7076 · lowArtificial Analysis - Gemini 4 Argon (high) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#84CC16" opacity=".68" stroke="#5A8B0F" stroke-width=".9"/>
 </g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.021657638" data-score="44.4105" data-x="682.065" data-y="300.590" transform="translate(682.065 300.590)"><title>Gemini 4 Neon · Google AI Pro · $0.02166/MTok · 44.4105 · mediumArtificial Analysis - Gemini 4 Neon (xhigh) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.015865079" data-score="44.4105" data-x="725.108" data-y="300.590" transform="translate(725.108 300.590)"><title>Gemini 4 Neon · Google AI Pro · $0.01587/MTok · 44.4105 · mediumArtificial Analysis - Gemini 4 Neon (xhigh) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#84CC16" opacity=".68" stroke="#5A8B0F" stroke-width=".9"/>
 </g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.014077465" data-score="40.1617" data-x="741.641" data-y="338.428" transform="translate(741.641 338.428)"><title>Gemini 4 Helium · Google AI Pro · $0.01408/MTok · 40.1617 · lowArtificial Analysis - Gemini Helium (xhigh) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.010309438" data-score="40.1617" data-x="784.723" data-y="338.428" transform="translate(784.723 338.428)"><title>Gemini 4 Helium · Google AI Pro · $0.01031/MTok · 40.1617 · mediumArtificial Analysis - Gemini Helium (xhigh) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#84CC16" opacity=".68" stroke="#5A8B0F" stroke-width=".9"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.063460317" data-score="40.5606" data-x="533.386" data-y="334.875" transform="translate(533.386 334.875)"><title>Gemini 4 Carbon · Google AI Pro · $0.06346/MTok · 40.5606 · mediumArtificial Analysis - Gemini 4 Carbon (high) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#84CC16" opacity=".68" stroke="#5A8B0F" stroke-width=".9"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0079325397" data-score="38.9592" data-x="820.969" data-y="349.137" transform="translate(820.969 349.137)"><title>Gemini 4 Hydrogen · Google AI Pro · $0.00793/MTok · 38.9592 · mediumArtificial Analysis - Gemini 4 Hydrogen (xhigh) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#84CC16" opacity=".68" stroke="#5A8B0F" stroke-width=".9"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.016788113" data-score="44.4105" data-x="717.287" data-y="300.590" transform="translate(717.287 300.590)"><title>Gemini 4 Neon · Google AI Ultra 5x · $0.01679/MTok · 44.4105 · highArtificial Analysis - Gemini 4 Neon (xhigh) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
@@ -115,11 +121,18 @@
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.010905224" data-score="40.1617" data-x="776.953" data-y="338.428" transform="translate(776.953 338.428)"><title>Gemini 4 Helium · Google AI Ultra 5x · $0.01091/MTok · 40.1617 · mediumArtificial Analysis - Gemini Helium (xhigh) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#84CC16" opacity=".68" stroke="#5A8B0F" stroke-width=".9"/>
 </g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0083940564" data-score="38.9592" data-x="813.148" data-y="349.137" transform="translate(813.148 349.137)"><title>Gemini 4 Hydrogen · Google AI Ultra 5x · $0.00839/MTok · 38.9592 · lowArtificial Analysis - Gemini 4 Hydrogen (xhigh) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#84CC16" opacity=".68" stroke="#5A8B0F" stroke-width=".9"/>
+</g>
 <g class="point" data-billing="subscription" data-frontier="true" data-price="0.0083346531" data-score="44.4105" data-x="814.131" data-y="300.590" transform="translate(814.131 300.590)"><title>Gemini 4 Neon · Google AI Ultra 20x · $0.00833/MTok · 44.4105 · highArtificial Analysis - Gemini 4 Neon (xhigh) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-11" y="-11" width="22" height="22" rx="6" fill="#FFF" stroke="#84CC16" stroke-width="1.35"/>
 <circle r="4" fill="#84CC16"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="true" data-price="0.0054142076" data-score="40.1617" data-x="873.792" data-y="338.428" transform="translate(873.792 338.428)"><title>Gemini 4 Helium · Google AI Ultra 20x · $0.00541/MTok · 40.1617 · mediumArtificial Analysis - Gemini Helium (xhigh) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<rect x="-11" y="-11" width="22" height="22" rx="6" fill="#FFF" stroke="#84CC16" stroke-width="1.35"/>
+<circle r="4" fill="#84CC16"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="true" data-price="0.0041673265" data-score="38.9592" data-x="909.992" data-y="349.137" transform="translate(909.992 349.137)"><title>Gemini 4 Hydrogen · Google AI Ultra 20x · $0.00417/MTok · 38.9592 · lowArtificial Analysis - Gemini 4 Hydrogen (xhigh) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-11" y="-11" width="22" height="22" rx="6" fill="#FFF" stroke="#84CC16" stroke-width="1.35"/>
 <circle r="4" fill="#84CC16"/>
 </g>
@@ -680,22 +693,28 @@
 <text x="404.605" y="416.581" font-size="14" fill="#566150" text-anchor="middle" font-weight="400" class="number">$0.16103</text>
 </g>
 <g class="front-label" data-model="gpt-6.3-astra">
-<path d="M740.295,264.306Q740.295,252.399 903.335,252.399" stroke="#C4CDC3" stroke-width=".8" fill="none"/>
-<text x="909.335" y="265.399" font-size="16" fill="#343C34" text-anchor="start" font-weight="400" class="label-name">Artificial Analysis (Stirrup) · GPT-6.3 Astra · max</text>
-<text x="909.335" y="285.399" font-size="11.5" fill="#8B9487" text-anchor="start" font-weight="400" >Pro 20x</text>
-<text x="909.335" y="305.399" font-size="14" fill="#566150" text-anchor="start" font-weight="400" class="number">$0.01584</text>
+<path d="M720.445,251.218Q720.445,236.399 715.335,236.399" stroke="#C4CDC3" stroke-width=".8" fill="none"/>
+<text x="709.335" y="217.399" font-size="16" fill="#343C34" text-anchor="end" font-weight="400" class="label-name">Artificial Analysis (Stirrup) · GPT-6.3 Astra · max</text>
+<text x="709.335" y="237.399" font-size="11.5" fill="#8B9487" text-anchor="end" font-weight="400" >Pro 20x</text>
+<text x="709.335" y="257.399" font-size="14" fill="#566150" text-anchor="end" font-weight="400" class="number">$0.01584</text>
 </g>
 <g class="front-label" data-model="gemini-4-neon">
-<path d="M815.239,285.630Q815.239,219.590 820.131,219.590" stroke="#C4CDC3" stroke-width=".8" fill="none"/>
-<text x="814.131" y="200.590" font-size="16" fill="#343C34" text-anchor="end" font-weight="400" class="label-name">Artificial Analysis (Stirrup) · Gemini 4 Neon · xhigh</text>
-<text x="814.131" y="220.590" font-size="11.5" fill="#8B9487" text-anchor="end" font-weight="400" >Google AI Ultra 20x</text>
-<text x="814.131" y="240.590" font-size="14" fill="#566150" text-anchor="end" font-weight="400" class="number">$0.00833</text>
+<path d="M825.849,291.225Q825.849,248.879 878.841,248.879" stroke="#C4CDC3" stroke-width=".8" fill="none"/>
+<text x="884.841" y="229.879" font-size="16" fill="#343C34" text-anchor="start" font-weight="400" class="label-name">Artificial Analysis (Stirrup) · Gemini 4 Neon · xhigh</text>
+<text x="884.841" y="249.879" font-size="11.5" fill="#8B9487" text-anchor="start" font-weight="400" >Google AI Ultra 20x</text>
+<text x="884.841" y="269.879" font-size="14" fill="#566150" text-anchor="start" font-weight="400" class="number">$0.00833</text>
 </g>
 <g class="front-label" data-model="gemini-4-helium">
-<path d="M873.037,323.447Q873.037,219.428 867.792,219.428" stroke="#C4CDC3" stroke-width=".8" fill="none"/>
-<text x="873.792" y="200.428" font-size="16" fill="#343C34" text-anchor="start" font-weight="400" class="label-name">Artificial Analysis (Stirrup) · Gemini 4 Helium · xhigh</text>
-<text x="873.792" y="220.428" font-size="11.5" fill="#8B9487" text-anchor="start" font-weight="400" >Google AI Ultra 20x</text>
-<text x="873.792" y="240.428" font-size="14" fill="#566150" text-anchor="start" font-weight="400" class="number">$0.00541</text>
+<path d="M873.792,323.428Q873.792,206.128 873.792,206.128" stroke="#C4CDC3" stroke-width=".8" fill="none"/>
+<text x="873.792" y="154.428" font-size="16" fill="#343C34" text-anchor="middle" font-weight="400" class="label-name">Artificial Analysis (Stirrup) · Gemini 4 Helium · xhigh</text>
+<text x="873.792" y="174.428" font-size="11.5" fill="#8B9487" text-anchor="middle" font-weight="400" >Google AI Ultra 20x</text>
+<text x="873.792" y="194.428" font-size="14" fill="#566150" text-anchor="middle" font-weight="400" class="number">$0.00541</text>
+</g>
+<g class="front-label" data-model="gemini-4-hydrogen">
+<path d="M914.882,334.956Q914.882,320.137 919.992,320.137" stroke="#C4CDC3" stroke-width=".8" fill="none"/>
+<text x="925.992" y="301.137" font-size="16" fill="#343C34" text-anchor="start" font-weight="400" class="label-name">Artificial Analysis (Stirrup) · Gemini 4 Hydrogen · xhigh</text>
+<text x="925.992" y="321.137" font-size="11.5" fill="#8B9487" text-anchor="start" font-weight="400" >Google AI Ultra 20x</text>
+<text x="925.992" y="341.137" font-size="14" fill="#566150" text-anchor="start" font-weight="400" class="number">$0.00417</text>
 </g>
 <g class="front-label" data-model="claude-haiku-5.5">
 <path d="M1287.035,399.639Q1287.035,411.996 1289.781,411.996" stroke="#C4CDC3" stroke-width=".8" fill="none"/>
@@ -742,7 +761,7 @@
 <path d="M435.71999999999997 849l5 5-5 5-5-5Z" fill="none" stroke="#8B958D" stroke-width="1.2"/>
 <text x="449.720" y="858.000" font-size="12" fill="#687168" text-anchor="start" font-weight="400" >Metered API</text>
 <text x="56.000" y="898.000" font-size="12" fill="#727B72" text-anchor="start" font-weight="400" >Default month = 4 weeks; Kimi pool = 5×, Droid = 2× weekly · Dollar/credit: 97% cache / 2.5% input / 0.5% output · Direct totals unchanged</text>
-<text x="1384.000" y="898.000" font-size="12" fill="#727B72" text-anchor="end" font-weight="400" >185 subscription positions / 18 API positions / 5 frontier positions</text>
+<text x="1384.000" y="898.000" font-size="12" fill="#727B72" text-anchor="end" font-weight="400" >189 subscription positions / 18 API positions / 6 frontier positions</text>
 <text x="56.000" y="922.000" font-size="11" fill="#929A90" text-anchor="start" font-weight="400" >Highest archived configuration reference; harness and effort shown. Product/quota alignment unverified, not channel measurements.</text>
 <text x="56.000" y="943.000" font-size="11" fill="#929A90" text-anchor="start" font-weight="400" >Subscriptions and metered APIs share one frontier; line segments are visual guides, not purchasable plans.</text>
 <text x="1384.000" y="943.000" font-size="11" fill="#929A90" text-anchor="end" font-weight="400" >artificialanalysis.ai/evaluations/frontiercode-2-0</text>
