@@ -22,6 +22,11 @@
   --accent-soft: #e7f4ee;
   --accent-line: #b6dccb;
   --focus: #0b7a55;
+  --focus-halo: var(--surface);
+  --focus-outline: 2px solid var(--focus);
+  --focus-offset: 2px;
+  --focus-ring: 0 0 0 2px var(--focus-halo);
+  --compare-dock-offset: 0px;
   --warn-bg: #fff8e8;
   --warn-line: #eedcae;
   --warn-ink: #7a5b12;
@@ -48,6 +53,7 @@
   --page-pad: 24px;
 
   color-scheme: light;
+  scroll-padding-bottom: var(--compare-dock-offset);
   font-family: var(--font-sans);
   font-size: 14px;
   line-height: 1.5;
@@ -73,6 +79,7 @@
   --accent-soft: #173027;
   --accent-line: #2f5a4a;
   --focus: #6fd3ad;
+  --focus-halo: var(--surface);
   --warn-bg: #2a2418;
   --warn-line: #5a4a2c;
   --warn-ink: #e6c98e;
@@ -175,8 +182,8 @@ button:disabled {
   cursor: not-allowed;
 }
 :focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 2px;
+  outline: var(--focus-outline);
+  outline-offset: var(--focus-offset);
 }
 input[type="checkbox"] {
   width: 16px;
@@ -680,8 +687,18 @@ button.header-contribute:hover {
     var(--surface-3) var(--pct, 97%),
     var(--surface-3) 100%
   );
-  outline: none;
   cursor: pointer;
+}
+.cache-range:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: 4px;
+  box-shadow: 0 0 0 4px var(--focus-halo);
+}
+.cache-range:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 2px var(--focus-halo), 0 0 0 4px var(--focus);
+}
+.cache-range:focus-visible::-moz-range-thumb {
+  box-shadow: 0 0 0 2px var(--focus-halo), 0 0 0 4px var(--focus);
 }
 .wb-cache.is-custom .cache-range {
   background: linear-gradient(
@@ -851,9 +868,13 @@ button.header-contribute:hover {
   background: var(--surface-2);
   color: var(--faint);
 }
-.wb-search:focus-within {
-  border-color: var(--line-strong);
+.wb-search:focus-within,
+.wb-search:has(:focus-visible) {
+  border-color: var(--focus);
   background: var(--surface);
+  outline: var(--focus-outline);
+  outline-offset: var(--focus-offset);
+  box-shadow: var(--focus-ring);
 }
 .wb-search input {
   flex: 1;
@@ -1764,9 +1785,12 @@ button.header-contribute:hover {
   background: var(--surface);
   color: var(--faint);
 }
-.chart-search:focus-within {
-  border-color: var(--line-strong);
-  box-shadow: 0 0 0 3px var(--surface-3);
+.chart-search:focus-within,
+.chart-search:has(:focus-visible) {
+  border-color: var(--focus);
+  outline: var(--focus-outline);
+  outline-offset: var(--focus-offset);
+  box-shadow: var(--focus-ring);
 }
 .chart-search input {
   width: 100%;
@@ -1897,6 +1921,7 @@ button.header-contribute:hover {
   scrollbar-gutter: stable;
   scrollbar-width: thin;
   scroll-padding-top: 48px;
+  scroll-padding-bottom: var(--compare-dock-offset);
 }
 .ranking-scroll {
   border: 1px solid var(--line-2);
@@ -2006,7 +2031,8 @@ button.header-contribute:hover {
 }
 .page:has(.compare-dock) .ranking-scroll,
 .page:has(.compare-dock) .table-scroll {
-  padding-bottom: 140px;
+  padding-bottom: var(--compare-dock-offset, 140px);
+  scroll-padding-bottom: var(--compare-dock-offset, 140px);
 }
 @keyframes dock-in {
   from {
@@ -3060,9 +3086,12 @@ div.sentinel-row {
   background: var(--surface);
   color: var(--faint);
 }
-.search:focus-within {
-  border-color: var(--line-strong);
-  box-shadow: 0 0 0 3px var(--surface-3);
+.search:focus-within,
+.search:has(:focus-visible) {
+  border-color: var(--focus);
+  outline: var(--focus-outline);
+  outline-offset: var(--focus-offset);
+  box-shadow: var(--focus-ring);
 }
 .search input {
   width: 100%;
@@ -3416,6 +3445,7 @@ tbody tr.sentinel-row {
   background: var(--surface);
   color: var(--ink);
   box-shadow: var(--shadow-3);
+  scroll-padding-top: var(--modal-head-offset, 80px);
 }
 .modal.wide {
   width: 780px;
@@ -3669,8 +3699,14 @@ tbody tr.sentinel-row {
 }
 .providers-form input:focus,
 .providers-form select:focus {
-  border-color: var(--line-strong);
-  outline: none;
+  border-color: var(--focus);
+}
+.providers-form input:focus-visible,
+.providers-form select:focus-visible {
+  border-color: var(--focus);
+  outline: var(--focus-outline);
+  outline-offset: var(--focus-offset);
+  box-shadow: var(--focus-ring);
 }
 .form-section {
   margin: 18px 0 10px;

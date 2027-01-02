@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef } from "react";
+import { useCallback, useEffect, useId, useRef } from "react";
 import { X } from "@phosphor-icons/react";
 export default function Modal({
   title,
@@ -17,6 +17,22 @@ export default function Modal({
   const headingId = useId();
   const close = useRef(onClose);
   close.current = onClose;
+  const headRef = useCallback((el: HTMLDivElement | null) => {
+    if (!el) return;
+    const update = () => {
+      const height = el.getBoundingClientRect().height || el.offsetHeight;
+      if (height > 0) {
+        dialog.current?.style.setProperty(
+          "--modal-head-offset",
+          `${Math.ceil(height + 12)}px`,
+        );
+      }
+    };
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
   useEffect(() => {
     const el = dialog.current;
     const previous = document.activeElement as HTMLElement | null;
@@ -51,7 +67,7 @@ export default function Modal({
       }}
       aria-labelledby={headingId}
     >
-      <div className="modal-head">
+      <div className="modal-head" ref={headRef}>
         <h2 id={headingId}>{title}</h2>
         <button
           className="icon-button"

@@ -63,6 +63,27 @@ export default memo(function SelectionCompareBar({
     setMode(view === "allowance" ? "allowance" : view === "table" ? "matrix" : "price");
   }, [view]);
 
+  const dockRef = useCallback((el: HTMLElement | null) => {
+    const root = document.documentElement;
+    if (!el) {
+      root.style.removeProperty("--compare-dock-offset");
+      return;
+    }
+    const update = () => {
+      const rect = el.getBoundingClientRect();
+      const bottomGap = parseFloat(getComputedStyle(el).bottom) || 16;
+      const offset = Math.ceil(rect.height + bottomGap + 16);
+      root.style.setProperty("--compare-dock-offset", `${offset}px`);
+    };
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => {
+      ro.disconnect();
+      root.style.removeProperty("--compare-dock-offset");
+    };
+  }, []);
+
   const plotRef = useCallback((el: HTMLDivElement | null) => {
     if (!el) {
       setPlotW(0);
@@ -395,6 +416,7 @@ export default memo(function SelectionCompareBar({
 
   return (
     <section
+      ref={dockRef}
       className={`compare-dock${expanded && canCompare ? " is-expanded" : ""}`}
       aria-label={zh ? "对比台" : "Comparison dock"}
     >
