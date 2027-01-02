@@ -18,86 +18,87 @@
 8     Claude Max 20x (9/14+)                 USD 200             Claude Sonnet 5.5    630.76      0.00317  low
 9     Step Plan Max (老客 ¥699) 闲时         CNY 699             DeepSeek V4.1 Flash  621.118     0.00166  medium
 10    Droid Max                              USD 200             GPT 5.6 Luna         505.2       0.00396  medium
-11    MiniMax M Plan Scale (CN) 闲时         CNY 1299            DeepSeek V4.1 Flash  422.236     0.00454  low
-12    MiniMax M Plan Scale (CN Annual) 闲时  CNY 1082.5          DeepSeek V4.1 Flash  422.236     0.00378  low
-13    Step Plan Max (老客 ¥699) 闲时         CNY 699             Step 5               419.287     0.00246  medium
-14    Claude Max 20x (9/14+)                 USD 200             Claude Sonnet 5      392.5       0.0051   medium
-15    Google AI Ultra 20x                    USD 199.99          Gemini 4 Helium      369.38      0.00541  medium
-16    Droid Max                              USD 200             DeepSeek V4.1 Flash  336.8       0.00594  medium
-17    Droid Max                              USD 200             MiniMax M3           336.8       0.00594  medium
-18    Claude Max 20x (9/14+)                 USD 200             Claude Opus 5.5      315.38      0.00634  medium
-19    Step Plan Max (老客 ¥699) 忙时         CNY 699             DeepSeek V4.1 Flash  310.559     0.00332  medium
-20    MiniMax M Plan Build (Global) 闲时     USD 132             DeepSeek V4.1 Flash  286.286     0.00461  high
-21    ChatGPT Pro 20x                        USD 200             GPT-6.1 Terra        269.92      0.00741  low
-22    ChatGPT Pro 20x                        USD 200             GPT 5.6 Terra        249.552     0.00801  medium
-23    Google AI Ultra 20x                    USD 199.99          Gemini 4 Neon        239.95      0.00833  high
-24    MiniMax M Plan Scale (CN) 忙时         CNY 1299            DeepSeek V4.1 Flash  211.118     0.00908  low
-25    MiniMax M Plan Scale (CN Annual) 忙时  CNY 1082.5          DeepSeek V4.1 Flash  211.118     0.00756  low
-26    Step Plan Max (老客 ¥699) 忙时         CNY 699             Step 5               209.644     0.00492  medium
-27    Cursor Ultra (Standard)                USD 200             Composer 2.5         199.608     0.01002  medium
-28    MiniMax M Plan Scale (CN)              CNY 1299            MiniMax M3.1 Flash   195.087     0.00982  low
-29    MiniMax M Plan Scale (CN Annual)       CNY 1082.5          MiniMax M3.1 Flash   195.087     0.00819  low
-30    ChatGPT Pro 20x                        USD 200             GPT-6.2 Sol          187.27      0.01068  low
-31    GLM Coding Max (v3 ¥1078) 闲时         CNY 1078            GLM 5.3 Flash        174.81      0.0091   high
-32    Droid Max                              USD 200             Nemotron 3 Ultra     168.4       0.01188  medium
-33    Claude Max 20x (9/14+)                 USD 200             Claude Opus 5        157         0.01274  medium
-34    Claude Max 20x (9/14+)                 USD 200             Claude Opus 4.8      157         0.01274  low
-35    MiniMax M Plan Build (Global) 忙时     USD 132             DeepSeek V4.1 Flash  143.143     0.00922  high
-36    Droid Max                              USD 200             Gemini 3.8 Flash     134.72      0.01485  medium
-37    Droid Max                              USD 200             Gemini 3.7 Flash     134.72      0.01485  medium
-38    GLM Coding Max (v3 ¥1078) 中间值       CNY 1078            GLM 5.3 Flash        131.11      0.01213  high
-39    ChatGPT Pro 20x                        USD 200             GPT 5.6 Sol          129.02      0.0155   high
-40    ChatGPT Pro 20x                        USD 200             GPT-6.3 Astra        126.27      0.01584  medium
-41    Claude Team Premium                    USD 125             Claude Opus 5.5      126.05      0.00992  low
-42    Kimi Ultra 1399 (v2) †                 ¥1399（国际 $199）  Kimi K3.2 Flash      116.46      0.01709  medium
-43    MiniMax M Plan Scale (CN) 夜间         CNY 1299            MiniMax M4           107.374     0.01785  low
-44    MiniMax M Plan Scale (CN Annual) 夜间  CNY 1082.5          MiniMax M4           107.374     0.01487  low
-45    Droid Max                              USD 200             Inkling              101.04      0.01979  medium
-46    ChatGPT Pro 20x                        USD 200             GPT 5.5              99.821      0.02004  medium
-47    MiniMax Token Plan Ultra (Global)      USD 132             MiniMax M3           98          0.01347  high
-48    GLM Coding Max (v3 ¥1078) 忙时         CNY 1078            GLM 5.3 Flash        87.4        0.0182   high
-49    Cursor Ultra                           USD 200             Grok 4.6             77.37       0.02585  medium
-50    Cursor Ultra                           USD 200             Grok 4.5             77.37       0.02585  medium
-51    Droid Max                              USD 200             GLM 5.3              72.171      0.02771  medium
-52    Droid Max                              USD 200             GLM 5.2              72.171      0.02771  medium
-53    Cursor Ultra (Composer Fast)           USD 200             Composer 2.5         68.841      0.02905  medium
-54    Droid Max                              USD 200             Mistral Medium 3.5   67.36       0.02969  medium
-55    GLM Coding Max (v3 ¥1078) 闲时         CNY 1078            GLM 5.3              57.69       0.02757  high
-56    SuperGrok Heavy                        USD 300             Grok 4.7             57.2        0.05245  medium
-57    MiniMax M Plan Scale (CN) 日间         CNY 1299            MiniMax M4           53.687      0.03569  low
-58    MiniMax M Plan Scale (CN Annual) 日间  CNY 1082.5          MiniMax M4           53.687      0.02974  low
-59    SuperGrok Heavy                        USD 300             Grok 4.6             51.6        0.05814  medium
-60    SuperGrok Heavy                        USD 300             Grok 4.5             51.6        0.05814  medium
-61    Droid Max                              USD 200             Claude Sonnet 5.5    50.52       0.03959  medium
-62    Droid Max                              USD 200             GPT-6 Sol            50.52       0.03959  medium
-63    Droid Max                              USD 200             GPT 5.6 Terra        50.52       0.03959  medium
-64    Droid Max                              USD 200             Grok 4.7             50.52       0.03959  medium
-65    Droid Max                              USD 200             Grok 4.6             50.52       0.03959  medium
-66    Droid Max                              USD 200             Qwen3.8 Max          50.52       0.03959  medium
-67    Droid Max                              USD 200             GLM 5.2 Fast         48.114      0.04157  medium
-68    Kimi Ultra 1399 (v2) †                 ¥1399（国际 $199）  Kimi K2.7 Code       47.04       0.0423   medium
-69    GLM Coding Max (v3 ¥1078) 中间值       CNY 1078            GLM 5.3              43.27       0.03675  high
-70    ChatGPT Pro 20x                        USD 200             GPT-6.2 Astra        42.09       0.04752  low
-71    Devin Max                              USD 200             GPT-6.1 Sol          40.61       0.04925  low
-72    Kimi Ultra 1399 (v2) †                 ¥1399（国际 $199）  Kimi K3.1 Pro        38.22       0.05207  medium
-73    Devin Max                              USD 200             Claude Sonnet 5.5    38.19       0.05237  low
-74    ChatGPT Pro 20x                        USD 200             GPT-6 Astra          38.12       0.05247  medium
-75    Kimi Ultra 1399 (v2) †                 ¥1399（国际 $199）  Kimi K3              37.95       0.05244  medium
-76    Droid Max                              USD 200             Kimi K3              33.68       0.05938  medium
-77    Devin Max                              USD 200             Gemini 4 Carbon      31.5        0.06349  medium
-78    Cursor Ultra (Fast)                    USD 200             Grok 4.6             30.74       0.06506  high
-79    GLM Coding Max (v3 ¥1078) 忙时         CNY 1078            GLM 5.3              28.84       0.05514  high
-80    Droid Max                              USD 200             Claude Opus 5.5      25.26       0.07918  medium
-81    Droid Max                              USD 200             GPT 5.6 Sol          25.26       0.07918  medium
-82    Devin Max                              USD 200             Gemini 4 Neon        21          0.09524  low
-83    Droid Max                              USD 200             Claude Opus 5        20.208      0.09897  medium
-84    Droid Max                              USD 200             Claude Opus 4.8      20.208      0.09897  medium
-85    Devin Max                              USD 200             Claude Opus 5.5      19.09       0.10477  low
-86    Claude Max 20x (9/14+)                 USD 200             Claude Fable 5.1     17.28       0.11574  medium
-87    Devin Max                              USD 200             Claude Fable 5.2     12.42       0.16103  low
-88    Claude Max 20x (9/14+)                 USD 200             Claude Fable 5       12.077      0.1656   low
-89    Droid Max                              USD 200             Claude Fable 5.1     10.104      0.19794  medium
-90    Droid Max                              USD 200             Claude Fable 5       10.104      0.19794  medium
-91    Droid Max                              USD 200             GPT-6 Astra          10.104      0.19794  medium
-92    Cursor Ultra (Other Models)            USD 200             Claude Opus 5.5      8.96        0.22321  medium
-93    Devin Max                              USD 200             GPT-6 Astra          5.44        0.36765  low
+11    Google AI Ultra 20x                    USD 199.99          Gemini 4 Hydrogen    479.9       0.00417  low
+12    MiniMax M Plan Scale (CN) 闲时         CNY 1299            DeepSeek V4.1 Flash  422.236     0.00454  low
+13    MiniMax M Plan Scale (CN Annual) 闲时  CNY 1082.5          DeepSeek V4.1 Flash  422.236     0.00378  low
+14    Step Plan Max (老客 ¥699) 闲时         CNY 699             Step 5               419.287     0.00246  medium
+15    Claude Max 20x (9/14+)                 USD 200             Claude Sonnet 5      392.5       0.0051   medium
+16    Google AI Ultra 20x                    USD 199.99          Gemini 4 Helium      369.38      0.00541  medium
+17    Droid Max                              USD 200             DeepSeek V4.1 Flash  336.8       0.00594  medium
+18    Droid Max                              USD 200             MiniMax M3           336.8       0.00594  medium
+19    Claude Max 20x (9/14+)                 USD 200             Claude Opus 5.5      315.38      0.00634  medium
+20    Step Plan Max (老客 ¥699) 忙时         CNY 699             DeepSeek V4.1 Flash  310.559     0.00332  medium
+21    MiniMax M Plan Build (Global) 闲时     USD 132             DeepSeek V4.1 Flash  286.286     0.00461  high
+22    ChatGPT Pro 20x                        USD 200             GPT-6.1 Terra        269.92      0.00741  low
+23    ChatGPT Pro 20x                        USD 200             GPT 5.6 Terra        249.552     0.00801  medium
+24    Google AI Ultra 20x                    USD 199.99          Gemini 4 Neon        239.95      0.00833  high
+25    MiniMax M Plan Scale (CN) 忙时         CNY 1299            DeepSeek V4.1 Flash  211.118     0.00908  low
+26    MiniMax M Plan Scale (CN Annual) 忙时  CNY 1082.5          DeepSeek V4.1 Flash  211.118     0.00756  low
+27    Step Plan Max (老客 ¥699) 忙时         CNY 699             Step 5               209.644     0.00492  medium
+28    Cursor Ultra (Standard)                USD 200             Composer 2.5         199.608     0.01002  medium
+29    MiniMax M Plan Scale (CN)              CNY 1299            MiniMax M3.1 Flash   195.087     0.00982  low
+30    MiniMax M Plan Scale (CN Annual)       CNY 1082.5          MiniMax M3.1 Flash   195.087     0.00819  low
+31    ChatGPT Pro 20x                        USD 200             GPT-6.2 Sol          187.27      0.01068  low
+32    GLM Coding Max (v3 ¥1078) 闲时         CNY 1078            GLM 5.3 Flash        174.81      0.0091   high
+33    Droid Max                              USD 200             Nemotron 3 Ultra     168.4       0.01188  medium
+34    Claude Max 20x (9/14+)                 USD 200             Claude Opus 5        157         0.01274  medium
+35    Claude Max 20x (9/14+)                 USD 200             Claude Opus 4.8      157         0.01274  low
+36    MiniMax M Plan Build (Global) 忙时     USD 132             DeepSeek V4.1 Flash  143.143     0.00922  high
+37    Droid Max                              USD 200             Gemini 3.8 Flash     134.72      0.01485  medium
+38    Droid Max                              USD 200             Gemini 3.7 Flash     134.72      0.01485  medium
+39    GLM Coding Max (v3 ¥1078) 中间值       CNY 1078            GLM 5.3 Flash        131.11      0.01213  high
+40    ChatGPT Pro 20x                        USD 200             GPT 5.6 Sol          129.02      0.0155   high
+41    ChatGPT Pro 20x                        USD 200             GPT-6.3 Astra        126.27      0.01584  medium
+42    Claude Team Premium                    USD 125             Claude Opus 5.5      126.05      0.00992  low
+43    Kimi Ultra 1399 (v2) †                 ¥1399（国际 $199）  Kimi K3.2 Flash      116.46      0.01709  medium
+44    MiniMax M Plan Scale (CN) 夜间         CNY 1299            MiniMax M4           107.374     0.01785  low
+45    MiniMax M Plan Scale (CN Annual) 夜间  CNY 1082.5          MiniMax M4           107.374     0.01487  low
+46    Droid Max                              USD 200             Inkling              101.04      0.01979  medium
+47    ChatGPT Pro 20x                        USD 200             GPT 5.5              99.821      0.02004  medium
+48    MiniMax Token Plan Ultra (Global)      USD 132             MiniMax M3           98          0.01347  high
+49    GLM Coding Max (v3 ¥1078) 忙时         CNY 1078            GLM 5.3 Flash        87.4        0.0182   high
+50    Cursor Ultra                           USD 200             Grok 4.6             77.37       0.02585  medium
+51    Cursor Ultra                           USD 200             Grok 4.5             77.37       0.02585  medium
+52    Droid Max                              USD 200             GLM 5.3              72.171      0.02771  medium
+53    Droid Max                              USD 200             GLM 5.2              72.171      0.02771  medium
+54    Cursor Ultra (Composer Fast)           USD 200             Composer 2.5         68.841      0.02905  medium
+55    Droid Max                              USD 200             Mistral Medium 3.5   67.36       0.02969  medium
+56    GLM Coding Max (v3 ¥1078) 闲时         CNY 1078            GLM 5.3              57.69       0.02757  high
+57    SuperGrok Heavy                        USD 300             Grok 4.7             57.2        0.05245  medium
+58    MiniMax M Plan Scale (CN) 日间         CNY 1299            MiniMax M4           53.687      0.03569  low
+59    MiniMax M Plan Scale (CN Annual) 日间  CNY 1082.5          MiniMax M4           53.687      0.02974  low
+60    SuperGrok Heavy                        USD 300             Grok 4.6             51.6        0.05814  medium
+61    SuperGrok Heavy                        USD 300             Grok 4.5             51.6        0.05814  medium
+62    Droid Max                              USD 200             Claude Sonnet 5.5    50.52       0.03959  medium
+63    Droid Max                              USD 200             GPT-6 Sol            50.52       0.03959  medium
+64    Droid Max                              USD 200             GPT 5.6 Terra        50.52       0.03959  medium
+65    Droid Max                              USD 200             Grok 4.7             50.52       0.03959  medium
+66    Droid Max                              USD 200             Grok 4.6             50.52       0.03959  medium
+67    Droid Max                              USD 200             Qwen3.8 Max          50.52       0.03959  medium
+68    Droid Max                              USD 200             GLM 5.2 Fast         48.114      0.04157  medium
+69    Kimi Ultra 1399 (v2) †                 ¥1399（国际 $199）  Kimi K2.7 Code       47.04       0.0423   medium
+70    GLM Coding Max (v3 ¥1078) 中间值       CNY 1078            GLM 5.3              43.27       0.03675  high
+71    ChatGPT Pro 20x                        USD 200             GPT-6.2 Astra        42.09       0.04752  low
+72    Devin Max                              USD 200             GPT-6.1 Sol          40.61       0.04925  low
+73    Kimi Ultra 1399 (v2) †                 ¥1399（国际 $199）  Kimi K3.1 Pro        38.22       0.05207  medium
+74    Devin Max                              USD 200             Claude Sonnet 5.5    38.19       0.05237  low
+75    ChatGPT Pro 20x                        USD 200             GPT-6 Astra          38.12       0.05247  medium
+76    Kimi Ultra 1399 (v2) †                 ¥1399（国际 $199）  Kimi K3              37.95       0.05244  medium
+77    Droid Max                              USD 200             Kimi K3              33.68       0.05938  medium
+78    Devin Max                              USD 200             Gemini 4 Carbon      31.5        0.06349  medium
+79    Cursor Ultra (Fast)                    USD 200             Grok 4.6             30.74       0.06506  high
+80    GLM Coding Max (v3 ¥1078) 忙时         CNY 1078            GLM 5.3              28.84       0.05514  high
+81    Droid Max                              USD 200             Claude Opus 5.5      25.26       0.07918  medium
+82    Droid Max                              USD 200             GPT 5.6 Sol          25.26       0.07918  medium
+83    Devin Max                              USD 200             Gemini 4 Neon        21          0.09524  low
+84    Droid Max                              USD 200             Claude Opus 5        20.208      0.09897  medium
+85    Droid Max                              USD 200             Claude Opus 4.8      20.208      0.09897  medium
+86    Devin Max                              USD 200             Claude Opus 5.5      19.09       0.10477  low
+87    Claude Max 20x (9/14+)                 USD 200             Claude Fable 5.1     17.28       0.11574  medium
+88    Devin Max                              USD 200             Claude Fable 5.2     12.42       0.16103  low
+89    Claude Max 20x (9/14+)                 USD 200             Claude Fable 5       12.077      0.1656   low
+90    Droid Max                              USD 200             Claude Fable 5.1     10.104      0.19794  medium
+91    Droid Max                              USD 200             Claude Fable 5       10.104      0.19794  medium
+92    Droid Max                              USD 200             GPT-6 Astra          10.104      0.19794  medium
+93    Cursor Ultra (Other Models)            USD 200             Claude Opus 5.5      8.96        0.22321  medium
+94    Devin Max                              USD 200             GPT-6 Astra          5.44        0.36765  low
