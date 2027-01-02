@@ -1,0 +1,175 @@
+{
+  "collectedAt": "2027-01-01",
+  "adoptionStatus": "research-only (unadopted) — held out of data/adopted.csv due to unisolatable concurrent same-pool traffic, bimodal backend oscillation (~0.5–0.6pp), and 9x inter-batch implied weekly pool variance ($232/wk to $2,066/wk).",
+  "scopeNote": "维护者本机 Google AI Ultra 20x 账号 agy CLI 1.6.6 于 2027-01-01T13:57Z–15:47Z 执行 4 批共 6 轮纯 gemini-4-carbon（2 轮 medium、2 轮 low、2 轮 high），并同步录制 258 条（20s/30s 混合）agy usage --json 额度时间线与批间空闲漂移审计。因存在不可剥离的同池背景消费与双峰模态漂移，暂仅归档为研究记录，不写入 adopted.csv。",
+  "pricesPerMtok": {
+    "model": "gemini-4-carbon",
+    "cachedInput": 0.2,
+    "input": 4.0,
+    "output": 20.0,
+    "note": "Standing Gemini 4 Carbon API prices since 2026-12-01 (list-prices-dec2026-round1-2026-12-02.json); agy output_tokens already includes thinking_tokens and input_tokens is already uncached."
+  },
+  "rounds": [
+    {
+      "batch": "b01-carbon-medium",
+      "round": "carbon-medium-r01",
+      "model": "gemini-4-carbon-medium",
+      "startUtc": "2027-01-01T13:57:46Z",
+      "endUtc": "2027-01-01T14:12:47Z",
+      "uncachedInput": 224921,
+      "cachedInput": 2273105,
+      "output": 68807,
+      "thinkingSubsetOfOutput": 27222,
+      "listWorthUsd": 2.730445
+    },
+    {
+      "batch": "b02-carbon-medium",
+      "round": "carbon-medium-r02",
+      "model": "gemini-4-carbon-medium",
+      "startUtc": "2027-01-01T14:27:12Z",
+      "endUtc": "2027-01-01T14:41:14Z",
+      "uncachedInput": 196995,
+      "cachedInput": 2106958,
+      "output": 64723,
+      "thinkingSubsetOfOutput": 27899,
+      "listWorthUsd": 2.503832
+    },
+    {
+      "batch": "b03-carbon-low",
+      "round": "carbon-low-r01",
+      "model": "gemini-4-carbon-low",
+      "startUtc": "2027-01-01T14:57:29Z",
+      "endUtc": "2027-01-01T15:06:37Z",
+      "uncachedInput": 175515,
+      "cachedInput": 2203011,
+      "output": 36522,
+      "thinkingSubsetOfOutput": 0,
+      "listWorthUsd": 1.873102
+    },
+    {
+      "batch": "b03-carbon-low",
+      "round": "carbon-low-r02",
+      "model": "gemini-4-carbon-low",
+      "startUtc": "2027-01-01T14:57:29Z",
+      "endUtc": "2027-01-01T15:10:31Z",
+      "uncachedInput": 195801,
+      "cachedInput": 3168754,
+      "output": 43995,
+      "thinkingSubsetOfOutput": 0,
+      "listWorthUsd": 2.296855
+    },
+    {
+      "batch": "b04-carbon-high",
+      "round": "carbon-high-r01",
+      "model": "gemini-4-carbon-high",
+      "startUtc": "2027-01-01T15:20:04Z",
+      "endUtc": "2027-01-01T15:46:48Z",
+      "uncachedInput": 285313,
+      "cachedInput": 6640310,
+      "output": 117878,
+      "thinkingSubsetOfOutput": 56232,
+      "listWorthUsd": 4.826874
+    },
+    {
+      "batch": "b04-carbon-high",
+      "round": "carbon-high-r02",
+      "model": "gemini-4-carbon-high",
+      "startUtc": "2027-01-01T15:20:04Z",
+      "endUtc": "2027-01-01T15:39:01Z",
+      "uncachedInput": 239095,
+      "cachedInput": 2921310,
+      "output": 102644,
+      "thinkingSubsetOfOutput": 53563,
+      "listWorthUsd": 3.593522
+    }
+  ],
+  "totals": {
+    "rounds": 6,
+    "uncachedInput": 1317640,
+    "cachedInput": 19313448,
+    "output": 434569,
+    "thinkingSubsetOfOutput": 164916,
+    "listWorthUsd": 17.82463
+  },
+  "batchPairingSummary": [
+    {
+      "batch": "b01-carbon-medium",
+      "listWorthUsd": 2.7304,
+      "weeklyDeltaPpTopTop": 0.341305,
+      "weeklyDeltaPpBottomBottom": null,
+      "weeklyStatus": "single-cluster",
+      "fiveHourDeltaPpTopTop": 2.365226,
+      "impliedWeeklyPoolUsdTopTop": 800.0,
+      "impliedFiveHourPoolUsdTopTop": 115.4,
+      "ratio5hToWeekly": 6.93
+    },
+    {
+      "batch": "b02-carbon-medium",
+      "listWorthUsd": 2.5038,
+      "weeklyDeltaPpTopTop": 1.079824,
+      "weeklyDeltaPpBottomBottom": 0.985905,
+      "weeklyStatus": "paired-inconsistent",
+      "fiveHourDeltaPpTopTop": 2.329063,
+      "fiveHourDeltaPpBottomBottom": 1.95339,
+      "impliedWeeklyPoolUsdTopTop": 231.9,
+      "impliedWeeklyPoolUsdBottomBottom": 254.0,
+      "impliedFiveHourPoolUsdTopTop": 107.5,
+      "ratio5hToWeekly": 2.16
+    },
+    {
+      "batch": "b03-carbon-low",
+      "listWorthUsd": 4.17,
+      "weeklyDeltaPpTopTop": 0.319413,
+      "weeklyDeltaPpBottomBottom": 0.20183,
+      "weeklyStatus": "paired-inconsistent",
+      "fiveHourDeltaPpTopTop": 2.27765,
+      "fiveHourDeltaPpBottomBottom": 1.807313,
+      "impliedWeeklyPoolUsdTopTop": 1305.5,
+      "impliedWeeklyPoolUsdBottomBottom": 2066.1,
+      "impliedFiveHourPoolUsdTopTop": 183.1,
+      "ratio5hToWeekly": 7.13
+    },
+    {
+      "batch": "b04-carbon-high",
+      "listWorthUsd": 8.4204,
+      "weeklyDeltaPpTopTop": 2.347356,
+      "weeklyDeltaPpBottomBottom": 2.006865,
+      "weeklyStatus": "paired-inconsistent",
+      "fiveHourStatus": "no-valid-pair (5h reset changed 15:23:50Z -> 20:23:50Z)",
+      "impliedWeeklyPoolUsdTopTop": 358.7,
+      "impliedWeeklyPoolUsdBottomBottom": 419.6
+    }
+  ],
+  "idleDriftAudit": [
+    {
+      "gap": "b01 -> b02 (14.4 min, 0 agy CLI processes)",
+      "highModeWeeklyChangePp": 0.207289,
+      "highMode5hChangePp": -0.933081,
+      "note": "Weekly bounced UP while 5h dropped nearly 1pp with no CLI activity."
+    },
+    {
+      "gap": "b02 -> b03 (16.3 min, 0 agy CLI processes)",
+      "highModeWeeklyChangePp": 0.0,
+      "highMode5hChangePp": -1.0,
+      "note": "5h dropped an exact -1.000000pp step on both modes (81.386%->80.386% and 81.187%->80.187%) with no CLI activity."
+    },
+    {
+      "gap": "b03 -> b04 (9.6 min, 0 agy CLI processes)",
+      "highModeWeeklyChangePp": 0.0,
+      "highMode5hChangePp": 0.0,
+      "note": "Cleanest idle gap; bimodal offset still ~0.43pp weekly."
+    },
+    {
+      "gap": "post-b04 (26.5 min, 0 agy CLI processes)",
+      "highModeWeeklyChangePp": 0.529173,
+      "highMode5hChangePp": 0.614544,
+      "note": "Both weekly (7.087%->7.616%->7.694%) and 5h (90.507%->91.121%->91.187%) bounced UP during idle."
+    }
+  ],
+  "whyNotAdopted": [
+    "9x inter-batch variance on the exact same model: b02 ($2.50 worth) dropped 3.16x more weekly quota than b01 ($2.73 worth) while having virtually identical 5h drop; implied weekly pool spans $231.9/wk (b02) to $2,066.1/wk (b03).",
+    "Confirmed external same-pool consumer outside agy CLI: 5h dropped -0.933pp and -1.000pp during idle intervals with zero CLI processes.",
+    "Persistent bimodal backend replica offset (~0.43–0.64pp weekly) caused all three multi-cluster batches to fail pairing consistency (paired-inconsistent), and post-b04 idle saw +0.529pp weekly / +0.615pp 5h non-monotonic rebound.",
+    "Aggregate 6-round net weekly drop (3.35pp post-rebound / 3.88pp immediate) implies $459–$532/wk, conflicting by 3–5x with both b03 ($1,306–$2,066/wk) and the known Ultra 20x Neon pool ($2,285.53/wk, 5h/weekly = 4.000x). Held research-only pending an isolated clean-pool run without concurrent desktop/IDE usage."
+  ]
+}

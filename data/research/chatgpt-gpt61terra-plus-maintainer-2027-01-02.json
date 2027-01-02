@@ -1,0 +1,124 @@
+{
+  "collectedAt": "2027-01-02",
+  "adoptionStatus": "Adopted 2027-01-02 into scripts/build_adopted.py: chatgpt_plus x gpt-6.1-terra (13.50 亿/月, medium, standard-load normalized from 17-run 13pp weekly / 82pp 5h measurement), chatgpt_pro_10x x gpt-6.1-terra (134.96 亿/月, low, strict official 10x), chatgpt_pro_20x x gpt-6.1-terra (269.92 亿/月, low, strict official 20x), and openai_terra61_api (metered $0.0985/MTok).",
+  "scopeNote": "维护者本机官方 ChatGPT Plus 账号 Codex CLI 0.179.0（独立隔离 CODEX_HOME，service_tier=default，紧接同周窗 gpt-6-astra 停在 7d=26% 之后，weekly reset 不变）于 2027-01-01T18:29Z–20:44Z（北京时间 2027-01-02 02:29–04:44）单路串行实测：7d 26%→39%（Δ13pp），5h 新窗 0%→82%（Δ82pp）。共 17 轮纯 gpt-6.1-terra，覆盖 low/medium/high/xhigh/max/ultra 六档思考强度（含 4 轮未达标但真实计费的轮次），全部 17 份原生 session-rollout.jsonl 核对零遗漏、exit_code 全 0，409 次调用最大单次输入 135,459 tokens（0 次超 272K）。",
+  "method": "CONVENTIONS.md §2.4：按 GPT-6.1 Terra 官方短上下文标价（≤272K：cached $0.05 / uncached input $1.00 / output $5.00 per MTok，见 https://developers.openai.com/api/docs/models/gpt-6.1-terra.md 与 list-prices-gpt61-terra-2027-01-02.json；30m 缓存写 $1.25 不进标准负载）折算段内 list-worth，÷ 周消耗 13pp → 周 worth × 4 周，再 ÷ 项目标准负载混合价 $0.0985/MTok（97%×$0.05 + 2.5%×$1 + 0.5%×$5）得月额度。",
+  "officialContext": {
+    "sources": [
+      "https://developers.openai.com/api/docs/models/gpt-6.1-terra.md",
+      "data/research/list-prices-gpt61-terra-2027-01-02.json",
+      "data/research/gpt61-terra-and-promos-x-2026-10-27.json"
+    ],
+    "note": "官方模型页确认短上下文（≤272K）标准价为 cached $0.05 / input $1.00 / output $5.00（与 2026-10-27 X 社区转述一致）；Pro 10x / Pro 20x 按 OpenAI 订阅严格 10× / 20× 倍率由 Plus 未舍入月池派生，因锚点为 13pp 部分周窗 medium 保守标 low。"
+  },
+  "sample": {
+    "id": "chatgpt-plus-gpt61terra-17runs-2027-01-02",
+    "planId": "chatgpt_plus",
+    "plan": "ChatGPT Plus",
+    "priceUsd": 20,
+    "model": "gpt-6.1-terra",
+    "serviceTier": "default",
+    "client": "Codex CLI 0.179.0",
+    "window": {
+      "startUtc": "2027-01-01T18:29:24Z",
+      "endUtc": "2027-01-01T20:44:04Z",
+      "weeklyResetUnix": 1799393444,
+      "fiveHourResetUnix": 1798846174,
+      "fiveHourUsedStartPct": 0,
+      "fiveHourUsedEndPct": 82,
+      "fiveHourDeltaPp": 82,
+      "weeklyUsedStartPct": 26,
+      "weeklyUsedEndPct": 39,
+      "weeklyDeltaPp": 13,
+      "weeklyDeltaPpRoundingHalf": [12.5, 13.5],
+      "weeklyDeltaPpInteger": [12, 14],
+      "observed5hTo7dRatio": 6.3077
+    },
+    "runs": [
+      {"run": 1, "effort": "medium", "exitCode": 0, "calls": 35, "uncachedInput": 66867, "cachedInput": 1675170, "output": 21102, "reasoningOutputSubset": 5124, "totalTokens": 1763139, "rateAfter": {"5h": 5, "7d": 27}},
+      {"run": 2, "effort": "high", "exitCode": 0, "calls": 17, "uncachedInput": 67645, "cachedInput": 767902, "output": 14337, "reasoningOutputSubset": 7595, "totalTokens": 849884, "rateAfter": {"5h": 8, "7d": 27}},
+      {"run": 3, "effort": "low", "exitCode": 0, "calls": 7, "uncachedInput": 25327, "cachedInput": 125538, "output": 4340, "reasoningOutputSubset": 858, "totalTokens": 155205, "rateAfter": {"5h": 9, "7d": 27}},
+      {"run": 4, "effort": "xhigh", "exitCode": 0, "calls": 28, "uncachedInput": 90956, "cachedInput": 1888003, "output": 21146, "reasoningOutputSubset": 12132, "totalTokens": 2000105, "rateAfter": {"5h": 15, "7d": 28}},
+      {"run": 5, "effort": "max", "exitCode": 0, "calls": 28, "uncachedInput": 109997, "cachedInput": 2095980, "output": 26779, "reasoningOutputSubset": 17413, "totalTokens": 2232756, "rateAfter": {"5h": 21, "7d": 29}},
+      {"run": 6, "effort": "ultra", "exitCode": 0, "calls": 26, "uncachedInput": 98793, "cachedInput": 1820770, "output": 25372, "reasoningOutputSubset": 16325, "totalTokens": 1944935, "rateAfter": {"5h": 27, "7d": 30}},
+      {"run": 7, "effort": "medium", "exitCode": 0, "calls": 24, "uncachedInput": 56151, "cachedInput": 952082, "output": 17439, "reasoningOutputSubset": 5498, "totalTokens": 1025672, "rateAfter": {"5h": 31, "7d": 31}},
+      {"run": 8, "effort": "high", "exitCode": 0, "calls": 31, "uncachedInput": 80648, "cachedInput": 1867967, "output": 17699, "reasoningOutputSubset": 8251, "totalTokens": 1966314, "rateAfter": {"5h": 36, "7d": 31}},
+      {"run": 9, "effort": "low", "exitCode": 0, "calls": 8, "uncachedInput": 26962, "cachedInput": 155515, "output": 5036, "reasoningOutputSubset": 991, "totalTokens": 187513, "rateAfter": {"5h": 37, "7d": 32}},
+      {"run": 10, "effort": "xhigh", "exitCode": 0, "calls": 29, "uncachedInput": 106306, "cachedInput": 2287768, "output": 24809, "reasoningOutputSubset": 15931, "totalTokens": 2418883, "rateAfter": {"5h": 44, "7d": 33}},
+      {"run": 11, "effort": "max", "exitCode": 0, "calls": 24, "uncachedInput": 135528, "cachedInput": 2357332, "output": 34934, "reasoningOutputSubset": 25014, "totalTokens": 2527794, "rateAfter": {"5h": 52, "7d": 34}},
+      {"run": 12, "effort": "ultra", "exitCode": 0, "calls": 24, "uncachedInput": 92527, "cachedInput": 1345407, "output": 25016, "reasoningOutputSubset": 15461, "totalTokens": 1462950, "rateAfter": {"5h": 57, "7d": 35}},
+      {"run": 13, "effort": "medium", "exitCode": 0, "calls": 37, "uncachedInput": 63098, "cachedInput": 1755962, "output": 18109, "reasoningOutputSubset": 4953, "totalTokens": 1837169, "rateAfter": {"5h": 62, "7d": 35}},
+      {"run": 14, "effort": "high", "exitCode": 0, "calls": 15, "uncachedInput": 81942, "cachedInput": 803143, "output": 15759, "reasoningOutputSubset": 9414, "totalTokens": 900844, "rateAfter": {"5h": 66, "7d": 36}},
+      {"run": 15, "effort": "low", "exitCode": 0, "calls": 12, "uncachedInput": 31424, "cachedInput": 275122, "output": 8139, "reasoningOutputSubset": 988, "totalTokens": 314685, "rateAfter": {"5h": 67, "7d": 36}},
+      {"run": 16, "effort": "xhigh", "exitCode": 0, "calls": 20, "uncachedInput": 83092, "cachedInput": 1051037, "output": 20112, "reasoningOutputSubset": 13111, "totalTokens": 1154241, "rateAfter": {"5h": 72, "7d": 37}},
+      {"run": 17, "effort": "max", "exitCode": 0, "calls": 44, "uncachedInput": 127781, "cachedInput": 4144834, "output": 41259, "reasoningOutputSubset": 26535, "totalTokens": 4313874, "rateAfter": {"5h": 82, "7d": 39}}
+    ],
+    "tokens": {
+      "runs": 17,
+      "calls": 409,
+      "maxSingleCallInputTokens": 135459,
+      "callsExceeding272k": 0,
+      "inputTotal": 26714576,
+      "uncachedInput": 1345044,
+      "cachedInput": 25369532,
+      "cacheWriteInput": 0,
+      "output": 341387,
+      "reasoningOutputSubsetOfOutput": 185594,
+      "total": 27055963,
+      "cacheHitRateOfInput": 0.949651,
+      "uncachedShareOfTotal": 0.049713,
+      "cachedShareOfTotal": 0.937669,
+      "outputShareOfTotal": 0.012618
+    },
+    "pricesPerMtok": {
+      "cachedInput": 0.05,
+      "input": 1.0,
+      "output": 5.0,
+      "standardBlend": 0.0985
+    },
+    "listWorthUsd": 4.320456,
+    "listWorthBreakdownUsd": {
+      "uncachedInput": 1.345044,
+      "cachedInput": 1.268477,
+      "output": 1.706935
+    },
+    "pools": {
+      "fiveHourWorthUsd": 5.268848,
+      "weeklyWorthUsd": 33.234274,
+      "weeklyWorthUsdRoundingHalf": [32.003375, 34.563645],
+      "weeklyWorthUsdInteger": [30.860397, 36.003797],
+      "monthlyWorthUsd4w": 132.937095
+    },
+    "standardLoad": {
+      "weeklyTokens": 337403795,
+      "weeklyYi": 3.374,
+      "monthlyTokensExact": 1349615182,
+      "monthlyYi": 13.5,
+      "monthlyYiRoundingHalf": [13.0, 14.04],
+      "monthlyYiInteger": [12.53, 14.62],
+      "realUsdPerMtok": 0.014814815,
+      "rawMonthlyYiForReference": 8.32
+    },
+    "crossChecks": {
+      "sameWeekPlusSol62WeeklyUsd": 46.12,
+      "sameWeekPlusAstra6WeeklyUsd": 61.23,
+      "note": "Measured on the exact same Plus account and weekly window (weeklyResetUnix 1799393444): gpt-6.1-terra weekly list-worth ($33.23/wk) is ~0.72x gpt-6.2-sol ($46.12/wk) and ~0.54x gpt-6-astra ($61.23/wk), while standard-load monthly tokens (13.50 亿/月) are 1.44x gpt-6.2-sol (9.36 亿/月) due to Terra's 50% lower API list prices ($0.0985 vs $0.197/MTok)."
+    },
+    "derivedTiers": {
+      "chatgpt_pro_10x": {
+        "multiplier": 10,
+        "priceUsd": 100,
+        "monthlyYi": 134.96,
+        "confidence": "low",
+        "basis": "Derived from unrounded Plus gpt-6.1-terra monthly pool (13.4962 亿/月, medium) × OpenAI subscription strict 10x multiplier; graded low as derived from a partial-window medium anchor."
+      },
+      "chatgpt_pro_20x": {
+        "multiplier": 20,
+        "priceUsd": 200,
+        "monthlyYi": 269.92,
+        "confidence": "low",
+        "basis": "Derived from unrounded Plus gpt-6.1-terra monthly pool (13.4962 亿/月, medium) × OpenAI subscription strict 20x multiplier; graded low as derived from a partial-window medium anchor."
+      }
+    }
+  }
+}

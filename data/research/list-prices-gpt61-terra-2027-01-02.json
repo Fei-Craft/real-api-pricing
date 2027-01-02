@@ -1,0 +1,18 @@
+{
+  "collectedAt": "2027-01-02",
+  "sourceType": "official pricing page",
+  "scope": "2027-01-02 核对 OpenAI 官方模型文档新增 GPT-6.1 Terra 短上下文（≤272K）标准标价（$0.05/$1/$5，标准负载混合价 $0.0985/MTok），供 build_adopted.py 按量基线与 compute.py 标价混合比使用。",
+  "models": [
+    {
+      "model": "gpt-6.1-terra",
+      "vendor": "OpenAI",
+      "input": 1.0,
+      "cachedInput": 0.05,
+      "output": 5.0,
+      "currency": "USD",
+      "source": "https://developers.openai.com/api/docs/models/gpt-6.1-terra.md",
+      "checkedAt": "2027-01-02",
+      "note": "GPT-6.1 Terra 短上下文（≤272K）标准速度官方标价：未命中输入 $1/M、缓存读 $0.05/M（输入的 5%）、输出 $5/M（30m 缓存写 $1.25/M、12h 缓存写 $2.50/M 不进标准负载；>272K 长上下文输入/缓存 2×、输出 1.5×；Fast 模式 2×；Batch/Flex 0.5×）。标准负载（97% 缓存 / 2.5% 输入 / 0.5% 输出）混合价 $0.0985/MTok。"
+    }
+  ]
+}
