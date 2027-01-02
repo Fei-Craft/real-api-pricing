@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 from palette import FALLBACK, channel_of, palette
@@ -199,6 +200,31 @@ draw();
 """
 
 
+_SCRIPT_JSON_ESCAPES = str.maketrans({
+    "<": r"\u003c",
+    ">": r"\u003e",
+    "&": r"\u0026",
+    "\u2028": r"\u2028",
+    "\u2029": r"\u2029",
+})
+
+
+def json_for_script(value: object) -> str:
+    return json.dumps(value, ensure_ascii=False).translate(_SCRIPT_JSON_ESCAPES)
+
+
+def render_html(data: object, colors: object) -> str:
+    replacements = {
+        "__DATA__": json_for_script(data),
+        "__COLORS__": json_for_script(colors),
+    }
+    return re.sub(
+        r"__DATA__|__COLORS__",
+        lambda match: replacements[match.group(0)],
+        TEMPLATE,
+    )
+
+
 def main() -> None:
     data = json.loads(POINTS.read_text(encoding="utf-8"))
     for point in data["points"]:
@@ -212,8 +238,7 @@ def main() -> None:
     colors = palette(["OpenAI", "Anthropic", "SpaceXAI", "Kimi", "Zhipu", "MiniMax", "Alibaba", "DeepSeek",
                       "Google", "Xiaomi", "Tencent", "Cursor", "OpenCode", "Command Code", "Ollama",
                       "StepFun", "Devin", "Factory", "OpenDesign"]) | {"other": FALLBACK}
-    OUT.write_text(TEMPLATE.replace("__DATA__", json.dumps(data, ensure_ascii=False))
-                   .replace("__COLORS__", json.dumps(colors, ensure_ascii=False)), encoding="utf-8")
+    OUT.write_text(render_html(data, colors), encoding="utf-8")
     print(f"-> {OUT} ({OUT.stat().st_size // 1024} KB)")
 
 
