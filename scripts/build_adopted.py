@@ -267,22 +267,50 @@ GOOGLE_PRO_ISSUE55_SEGMENT = {"cache_read": 78_320_000, "input": 14_950_000, "ou
 GOOGLE_PRO_ARGON_SEGMENT = {"cache_read": 955_000, "input": 109_000, "output": 75_100}
 GOOGLE_PRO_ARGON_WEEKLY_PP = 15.1
 GEMINI_ARGON_LIST = (0.10, 2.0, 10.0)  # Gemini 4 Argon 引入价至 2026-11-30（ai.google.dev pricing；输出含 thinking，缓存仅隐式读价），其后 $0.2/$4/$20 须复核
-# Gemini 4 Neon —— Google AI Pro 的 Gemini 周表，与 Ultra 5x、已采用 Argon 行分开（issue #248 + 社区 issue #279 两段按百分点合池，共 109pp）：
-#   1) #248 维护者本机（2026-11-20 7:51 AM–6:40 PM PT，37pp，277 次纯 Neon，raw 55,958,318，命中 88.04%，worth $31.631193 → 周 $85.49）；
-#   2) #279 社区样本（2026-12-01 21:31Z–12-03 01:00Z，周余 72%→0% = 72pp，881 次 Neon 占 raw 99.98%，raw 194,308,190，命中 95.87%，worth $64.171645 → 周 $89.13；起点 72%/71% 与 0% 截断留作敏感性）。
-#   两段合池 worth $95.802838 ÷ 109pp = $87.89251/周（与 Ultra 20x 实测 $1,751.72/周吻合至 19.93×）。
-GOOGLE_PRO_NEON_R2_SEGMENT = {"cache_read": 49_013_359, "input": 6_657_933, "output": 287_026}
-GOOGLE_PRO_NEON_R2_RAW_TOKENS = 55_958_318
-GOOGLE_PRO_NEON_R2_WEEKLY_PP = 37
-GOOGLE_PRO_NEON_ISSUE279_SEGMENT = {"cache_read": 185_496_966, "input": 7_985_105, "output": 826_119}
-GOOGLE_PRO_NEON_ISSUE279_RAW_TOKENS = 194_308_190
-GOOGLE_PRO_NEON_ISSUE279_WEEKLY_PP = 72
-GOOGLE_PRO_NEON_RAW_TOKENS = GOOGLE_PRO_NEON_R2_RAW_TOKENS + GOOGLE_PRO_NEON_ISSUE279_RAW_TOKENS
-GOOGLE_PRO_NEON_WEEKLY_PP = GOOGLE_PRO_NEON_R2_WEEKLY_PP + GOOGLE_PRO_NEON_ISSUE279_WEEKLY_PP
-GEMINI_NEON_LIST = (0.15, 3.0, 15.0)  # Gemini Developer API，2026-11-18：cache read $0.15 / input $3 / output $15；无显式 cache write，两段写 0
+# Google AI Pro × Gemini 4 Neon / Helium / Hydrogen / Carbon + 3P Claude Sonnet 5.5 ——
+#   2027-01-02 维护者受控隔离 Linux 主机 agy 1.6.7 双波零漂移单点串行实测（波一 9 次静置 + 波二 27 次静置全精确 0.0000000pp 漂移，未跨重置点）：
+#   - 2026-12-05 前旧 Pro Neon（#248 37pp + #279 72pp = 109pp → $87.89251/周 → 9.23 亿）留作历史不与 12-05 后新池混池（同 Ultra 5x/20x 换池口径）；
+#   1) gemini-4-neon（波二 4 轮 medium/high/xhigh/low，59 次调用，含 4 步 >200K 最大 238,411 证实无 >200K 加价）：
+#      in 678,985 / cache_read 6,497,668 / out 267,286（含 thinking 86,510）= 7,443,939 raw，
+#      按 $0.15/$3/$15 折 worth $7.020895，消耗 7d 5.850699pp / 5h 23.402816pp（4.000003×）→ 四轮锁死 $120.0007–$120.0021（合池 $120.0010/周、$30.0002/5h）；
+#   2) gemini-4-helium（波二 4 轮 medium/high/xhigh/low，76 次调用，含 12 步 >200K 最大 244,759 证实无 >200K 加价，实测缓存占比 90.31% 吻合 90% 档）：
+#      in 788,290 / cache_read 9,645,752 / out 247,179（含 thinking 88,425）= 10,681,221 raw，
+#      按 $0.075/$1.50/$7.50（精确 1:2 Neon）折 worth $3.759709，消耗 7d 3.133013pp / 5h 12.532094pp（4.000013×）→ 四轮锁死 $120.0020–$120.0061（合池 $120.0030/周、$30.0006/5h）；
+#   3) gemini-4-hydrogen（波一 2 轮 high + 波二 2 轮 medium/low 共 4 轮 ≤200K 干净实测，55 次调用，max ctx 151,512）：
+#      in 497,268 / cache_read 4,599,482 / out 146,085（含 thinking 69,959）= 5,242,835 raw，
+#      按 $0.075/$1.50/$7.50 折 worth $2.186501，消耗 7d 1.822037pp / 5h 7.288140pp（3.999996×）→ 四轮锁死 $120.0021–$120.0074（合池 $120.0031/周、$30.0008/5h）；
+#      另波二 hydrogen-r01（xhigh，24 次调用，max ctx 213,445，含 8 步 cache_read >200K）消耗 7d 1.265193pp，扁平 worth $1.413112 较 $120/周多扣 +$0.105119（+7.44%），
+#      精确对应 8 步 cache_read>200K 按 1.5× 加收（+$0.105183 → 还原 $120.0050/周）；5 轮全并扁平敏感性 $116.60/周（24.48 亿）留作披露不改主值；
+#   4) gemini-4-carbon（波一 low/medium + 波二 high 共 3 轮，44 次调用，max ctx 184,912 ≤200K）：
+#      in 529,572 / cache_read 4,913,582 / out 189,827（含 thinking 62,507）= 5,632,981 raw，
+#      按 2026-12-01 起常设价 $0.20/$4.00/$20.00 折 worth $6.897544，消耗 7d 17.243833pp / 5h 68.975303pp（3.999998×）→ 三轮锁死 $40.0000–$40.0001（合池 $40.0001/周、$10.0000/5h），
+#      全三档实锤 Carbon 相对 $120/周共享池精确 3.0000× 内部加权；
+#   5) 独立 3P 池 claude-sonnet-5.5（波二 sonnet-r01 medium，11 次调用，9/9 通过无 429，gemini 池 0.0000000pp 变动）：
+#      in 51,667 / cache_read 333,650 / out 16,293 = 401,610 raw，消耗 3p-weekly 6.409985pp / 3p-5h 12.819980pp（精确 2.000002×）；
+#      agy 未拆分 cache_create，仿 devin_pro×sonnet-5.5 口径非缓存输入按 5m 写价 $2.50 计 worth $0.325462 → $5.0774/周（base $4.67 / 1h $6.29 留敏感性），标 low；
+#      同池 opus-r01 触 5h 429 截断（3p-5h→0%、3p-weekly→50%）且反推 $6.00–$9.22/周高出 Sonnet 32%–47%，仅归档研究档不入采用表。
+GEMINI_NEON_LIST = (0.15, 3.0, 15.0)  # Gemini Developer API，2026-11-18：cache read $0.15 / input $3 / output $15；无显式 cache write，写 0
 GEMINI_HELIUM_LIST = (0.075, 1.5, 7.5)  # Gemini 4 Helium 扁平 1M 单价：cache read $0.075 / input $1.5 / output $7.5（恰好为 Neon 1:2；local-samples-round7-2026-12-19.json）
-assert sum(GOOGLE_PRO_NEON_R2_SEGMENT.values()) == GOOGLE_PRO_NEON_R2_RAW_TOKENS
-assert sum(GOOGLE_PRO_NEON_ISSUE279_SEGMENT.values()) == GOOGLE_PRO_NEON_ISSUE279_RAW_TOKENS
+GOOGLE_PRO_NEON_SEGMENT = {"cache_read": 6_497_668, "input": 678_985, "output": 267_286}
+GOOGLE_PRO_NEON_RAW_TOKENS = 7_443_939
+GOOGLE_PRO_NEON_WEEKLY_PP = 5.850699
+GOOGLE_PRO_HELIUM_SEGMENT = {"cache_read": 9_645_752, "input": 788_290, "output": 247_179}
+GOOGLE_PRO_HELIUM_RAW_TOKENS = 10_681_221
+GOOGLE_PRO_HELIUM_WEEKLY_PP = 3.133013
+GOOGLE_PRO_HYDROGEN_SEGMENT = {"cache_read": 4_599_482, "input": 497_268, "output": 146_085}
+GOOGLE_PRO_HYDROGEN_RAW_TOKENS = 5_242_835
+GOOGLE_PRO_HYDROGEN_WEEKLY_PP = 1.822037
+GOOGLE_PRO_CARBON_SEGMENT = {"cache_read": 4_913_582, "input": 529_572, "output": 189_827}
+GOOGLE_PRO_CARBON_RAW_TOKENS = 5_632_981
+GOOGLE_PRO_CARBON_WEEKLY_PP = 17.243833
+GOOGLE_PRO_3P_SONNET55_SEGMENT = {"cache_read": 333_650, "input": 51_667, "output": 16_293}
+GOOGLE_PRO_3P_SONNET55_RAW_TOKENS = 401_610
+GOOGLE_PRO_3P_SONNET55_WEEKLY_PP = 6.409985
+assert sum(GOOGLE_PRO_NEON_SEGMENT.values()) == GOOGLE_PRO_NEON_RAW_TOKENS
+assert sum(GOOGLE_PRO_HELIUM_SEGMENT.values()) == GOOGLE_PRO_HELIUM_RAW_TOKENS
+assert sum(GOOGLE_PRO_HYDROGEN_SEGMENT.values()) == GOOGLE_PRO_HYDROGEN_RAW_TOKENS
+assert sum(GOOGLE_PRO_CARBON_SEGMENT.values()) == GOOGLE_PRO_CARBON_RAW_TOKENS
+assert sum(GOOGLE_PRO_3P_SONNET55_SEGMENT.values()) == GOOGLE_PRO_3P_SONNET55_RAW_TOKENS
 # Google AI Ultra 5x × Gemini 4 Neon —— 2026-12-05 换池后维护者本机四段独立完成周窗按百分点合池（共 352.392972pp，跨 2 个独立 Ultra 5x 账号，纯本地订阅）：
 #   1) Account B W1（2026-12-05 19:44–12-07 11:22 PT，HTTP 429 周打空 100pp，7,494 次，raw 1,627,820,493，命中 95.65%，worth $570.501138）；
 #   2) Account A W1（2026-12-08 08:20–12-12 15:50 PT，HTTP 429 周打空 100pp，7,148 次，raw 1,673,722,687，命中 95.99%，worth $557.310277）；
@@ -976,30 +1004,22 @@ def google_ai_pro_argon_monthly_yi() -> float:
     )
 
 
-def google_ai_pro_neon_r2_worth_usd() -> float:
-    return worth_usd(GOOGLE_PRO_NEON_R2_SEGMENT, GEMINI_NEON_LIST)
-
-
-def google_ai_pro_neon_issue279_worth_usd() -> float:
-    return worth_usd(GOOGLE_PRO_NEON_ISSUE279_SEGMENT, GEMINI_NEON_LIST)
-
-
 def google_ai_pro_neon_worth_usd() -> float:
-    return google_ai_pro_neon_r2_worth_usd() + google_ai_pro_neon_issue279_worth_usd()
+    return worth_usd(GOOGLE_PRO_NEON_SEGMENT, GEMINI_NEON_LIST)
 
 
 def google_ai_pro_neon_weekly_worth_usd() -> float:
-    # 两段合池 worth $95.802838 ÷109pp → $87.89251/周。
+    # 2027-01-02 波二 4 轮零漂移实测 worth $7.020895 ÷ 5.850699pp → $120.000964/周（$30.0002/5h）。
     return google_ai_pro_neon_worth_usd() / GOOGLE_PRO_NEON_WEEKLY_PP * 100
 
 
 def google_ai_pro_neon_weekly_tokens() -> int:
-    # 未舍入周美元 ÷ Gemini 94% 负载混合价 $0.381/MTok，四舍五入（≈230,689,007 token；×4 = 9.228 亿 → 9.23 亿）。
+    # 未舍入周美元 ÷ Gemini 94% 负载混合价 $0.381/MTok，四舍五入（≈314,963,160 token；×4 = 12.599 亿 → 12.60 亿）。
     return round(google_ai_pro_neon_weekly_worth_usd() / blended_gemini(*GEMINI_NEON_LIST) * 1e6)
 
 
 def google_ai_pro_neon_monthly_yi() -> float:
-    # 未舍入周 worth ×4周 ÷ Gemini 94% 负载档 $0.381/MTok（#248 37pp + #279 72pp 合池 109pp → 9.23 亿）。
+    # 未舍入周 worth ×4周 ÷ Gemini 94% 负载档 $0.381/MTok → 12.60 亿。
     return round(
         google_ai_pro_neon_weekly_worth_usd() * MONTH_WEEKS
         / blended_gemini(*GEMINI_NEON_LIST) * 1e6 / YI,
@@ -1009,6 +1029,10 @@ def google_ai_pro_neon_monthly_yi() -> float:
 
 def google_ai_pro_neon_raw_week_tokens() -> int:
     return round(GOOGLE_PRO_NEON_RAW_TOKENS / GOOGLE_PRO_NEON_WEEKLY_PP * 100)
+
+
+def google_ai_pro_neon_raw_monthly_yi() -> float:
+    return round(GOOGLE_PRO_NEON_RAW_TOKENS / GOOGLE_PRO_NEON_WEEKLY_PP * 100 * MONTH_WEEKS / YI, 2)
 
 
 def google_ai_ultra_5x_neon_worth_usd() -> float:
@@ -1087,23 +1111,36 @@ def google_ai_ultra_20x_neon_raw_week_tokens() -> int:
     return round(GOOGLE_ULTRA20X_NEON_RAW_TOKENS / GOOGLE_ULTRA20X_NEON_WEEKLY_PP * 100)
 
 
-# Gemini 4 Helium 派生值：同池 1:2 官方标价（round7 Ultra 5x Sample C + round8 Ultra 5x/20x 同步 25m 精确增量验证），独立 90% 负载档 $0.2475/MTok。
+# Gemini 4 Helium：Pro 由 2027-01-02 4 轮零漂移直测采用（$120.0030/周），Ultra 5x / 20x 沿用 12-05 后 Neon 基准按 1:2 官方标价与独立 90% 负载档 $0.2475/MTok 派生。
+
+
+def google_ai_pro_helium_worth_usd() -> float:
+    return worth_usd(GOOGLE_PRO_HELIUM_SEGMENT, GEMINI_HELIUM_LIST)
+
+
+def google_ai_pro_helium_weekly_worth_usd() -> float:
+    # 2027-01-02 波二 4 轮零漂移实测 worth $3.759709 ÷ 3.133013pp → $120.002978/周（$30.0006/5h）。
+    return google_ai_pro_helium_worth_usd() / GOOGLE_PRO_HELIUM_WEEKLY_PP * 100
 
 
 def google_ai_pro_helium_weekly_tokens() -> int:
-    return round(google_ai_pro_neon_weekly_worth_usd() / blended_gemini_helium(*GEMINI_HELIUM_LIST) * 1e6)
+    return round(google_ai_pro_helium_weekly_worth_usd() / blended_gemini_helium(*GEMINI_HELIUM_LIST) * 1e6)
 
 
 def google_ai_pro_helium_monthly_tokens() -> int:
-    return round(google_ai_pro_neon_weekly_worth_usd() * MONTH_WEEKS / blended_gemini_helium(*GEMINI_HELIUM_LIST) * 1e6)
+    return round(google_ai_pro_helium_weekly_worth_usd() * MONTH_WEEKS / blended_gemini_helium(*GEMINI_HELIUM_LIST) * 1e6)
 
 
 def google_ai_pro_helium_monthly_yi() -> float:
     return round(
-        google_ai_pro_neon_weekly_worth_usd() * MONTH_WEEKS
+        google_ai_pro_helium_weekly_worth_usd() * MONTH_WEEKS
         / blended_gemini_helium(*GEMINI_HELIUM_LIST) * 1e6 / YI,
         2,
     )
+
+
+def google_ai_pro_helium_raw_monthly_yi() -> float:
+    return round(GOOGLE_PRO_HELIUM_RAW_TOKENS / GOOGLE_PRO_HELIUM_WEEKLY_PP * 100 * MONTH_WEEKS / YI, 2)
 
 
 def google_ai_ultra_5x_helium_weekly_tokens() -> int:
@@ -1138,6 +1175,122 @@ def google_ai_ultra_20x_helium_monthly_yi() -> float:
     )
 
 
+def google_ai_pro_hydrogen_worth_usd() -> float:
+    return worth_usd(GOOGLE_PRO_HYDROGEN_SEGMENT, GEMINI_HYDROGEN_LIST)
+
+
+def google_ai_pro_hydrogen_weekly_worth_usd() -> float:
+    # 2 轮零漂移实测 worth $1.579157 ÷ 1.315933pp → $120.002855/周（$30.0007/5h）。
+    return google_ai_pro_hydrogen_worth_usd() / GOOGLE_PRO_HYDROGEN_WEEKLY_PP * 100
+
+
+def google_ai_pro_hydrogen_weekly_tokens() -> int:
+    return round(google_ai_pro_hydrogen_weekly_worth_usd() / blended_gemini(*GEMINI_HYDROGEN_LIST) * 1e6)
+
+
+def google_ai_pro_hydrogen_monthly_tokens() -> int:
+    return round(google_ai_pro_hydrogen_weekly_worth_usd() * MONTH_WEEKS / blended_gemini(*GEMINI_HYDROGEN_LIST) * 1e6)
+
+
+def google_ai_pro_hydrogen_monthly_yi() -> float:
+    # 未舍入周 worth ×4周 ÷ Gemini 94% 负载档 $0.1905/MTok → 25.197 亿 → 25.20 亿。
+    return round(
+        google_ai_pro_hydrogen_weekly_worth_usd() * MONTH_WEEKS
+        / blended_gemini(*GEMINI_HYDROGEN_LIST) * 1e6 / YI,
+        2,
+    )
+
+
+def google_ai_pro_hydrogen_raw_monthly_yi() -> float:
+    return round(GOOGLE_PRO_HYDROGEN_RAW_TOKENS / GOOGLE_PRO_HYDROGEN_WEEKLY_PP * 100 * MONTH_WEEKS / YI, 2)
+
+
+def google_ai_pro_carbon_worth_usd() -> float:
+    return worth_usd(GOOGLE_PRO_CARBON_SEGMENT, GEMINI_CARBON_REG_LIST)
+
+
+def google_ai_pro_carbon_weekly_worth_usd() -> float:
+    # 2 轮零漂移实测 worth $4.034816 ÷ 10.087017pp → $40.000093/周（$10.0000/5h，较同池 Hydrogen 精确 1/3）。
+    return google_ai_pro_carbon_worth_usd() / GOOGLE_PRO_CARBON_WEEKLY_PP * 100
+
+
+def google_ai_pro_carbon_weekly_tokens() -> int:
+    return round(google_ai_pro_carbon_weekly_worth_usd() / blended_gemini(*GEMINI_CARBON_REG_LIST) * 1e6)
+
+
+def google_ai_pro_carbon_monthly_tokens() -> int:
+    return round(google_ai_pro_carbon_weekly_worth_usd() * MONTH_WEEKS / blended_gemini(*GEMINI_CARBON_REG_LIST) * 1e6)
+
+
+def google_ai_pro_carbon_monthly_yi() -> float:
+    # 未舍入周 worth ×4周 ÷ Gemini 94% 负载档 $0.508/MTok → 3.150 亿 → 3.15 亿。
+    return round(
+        google_ai_pro_carbon_weekly_worth_usd() * MONTH_WEEKS
+        / blended_gemini(*GEMINI_CARBON_REG_LIST) * 1e6 / YI,
+        2,
+    )
+
+
+def google_ai_pro_carbon_raw_monthly_yi() -> float:
+    return round(GOOGLE_PRO_CARBON_RAW_TOKENS / GOOGLE_PRO_CARBON_WEEKLY_PP * 100 * MONTH_WEEKS / YI, 2)
+
+
+def google_ai_pro_3p_sonnet55_worth_usd(input_price: float | None = None) -> float:
+    # 独立 3P 池：agy 未单列 cache_create，仿 devin_pro×sonnet-5.5 口径默认按 5 分钟缓存写价 $2.50 计非缓存输入。
+    s = GOOGLE_PRO_3P_SONNET55_SEGMENT
+    inp = ANTHROPIC_CACHE_WRITE_5M["claude-sonnet-5.5"] if input_price is None else input_price
+    return (s["cache_read"] * SONNET55_LIST[0] + s["input"] * inp + s["output"] * SONNET55_LIST[2]) / 1e6
+
+
+def google_ai_pro_3p_sonnet55_weekly_worth_usd(input_price: float | None = None) -> float:
+    return google_ai_pro_3p_sonnet55_worth_usd(input_price) / GOOGLE_PRO_3P_SONNET55_WEEKLY_PP * 100
+
+
+def google_ai_pro_3p_sonnet55_monthly_yi(input_price: float | None = None) -> float:
+    return round(
+        google_ai_pro_3p_sonnet55_weekly_worth_usd(input_price) * MONTH_WEEKS
+        / blended_anthropic(SONNET55_LIST[0], ANTHROPIC_CACHE_WRITE_5M["claude-sonnet-5.5"], SONNET55_LIST[2]) / 100,
+        2,
+    )
+
+
+def google_ai_pro_3p_sonnet55_raw_monthly_yi() -> float:
+    return round(GOOGLE_PRO_3P_SONNET55_RAW_TOKENS / GOOGLE_PRO_3P_SONNET55_WEEKLY_PP * 100 * MONTH_WEEKS / YI, 2)
+
+
+# Gemini 4 Hydrogen Ultra 5x / 20x 派生值：由已核验 12-05 后 Ultra Neon 周池（high）按 Hydrogen 同池 1:1 标价（Pro 实测 $120.00/周 证实）与 Gemini 94% 负载档 $0.1905/MTok 派生（low）。
+def google_ai_ultra_5x_hydrogen_weekly_tokens() -> int:
+    return round(google_ai_ultra_5x_neon_weekly_worth_usd() / blended_gemini(*GEMINI_HYDROGEN_LIST) * 1e6)
+
+
+def google_ai_ultra_5x_hydrogen_monthly_tokens() -> int:
+    return round(google_ai_ultra_5x_neon_weekly_worth_usd() * MONTH_WEEKS / blended_gemini(*GEMINI_HYDROGEN_LIST) * 1e6)
+
+
+def google_ai_ultra_5x_hydrogen_monthly_yi() -> float:
+    return round(
+        google_ai_ultra_5x_neon_weekly_worth_usd() * MONTH_WEEKS
+        / blended_gemini(*GEMINI_HYDROGEN_LIST) * 1e6 / YI,
+        2,
+    )
+
+
+def google_ai_ultra_20x_hydrogen_weekly_tokens() -> int:
+    return round(google_ai_ultra_20x_neon_weekly_worth_usd() / blended_gemini(*GEMINI_HYDROGEN_LIST) * 1e6)
+
+
+def google_ai_ultra_20x_hydrogen_monthly_tokens() -> int:
+    return round(google_ai_ultra_20x_neon_weekly_worth_usd() * MONTH_WEEKS / blended_gemini(*GEMINI_HYDROGEN_LIST) * 1e6)
+
+
+def google_ai_ultra_20x_hydrogen_monthly_yi() -> float:
+    return round(
+        google_ai_ultra_20x_neon_weekly_worth_usd() * MONTH_WEEKS
+        / blended_gemini(*GEMINI_HYDROGEN_LIST) * 1e6 / YI,
+        2,
+    )
+
+
 def devin_max_pool_monthly_yi(blend_usd_per_mtok: float) -> float:
     # Devin Max $200/周 × 4 周 = $800/月 ÷ 各模型所属负载档混合价，round(..., 2) 存亿。
     return round(DEVIN_MAX_WEEKLY_USD * MONTH_WEEKS / blend_usd_per_mtok * 1e6 / YI, 2)
@@ -1161,16 +1314,23 @@ def devin_max_carbon_monthly_yi() -> float:
 assert round(blended_gemini(*GEMINI_FLASH_LIST), 6) == 0.1305
 assert round(blended_gemini(*GEMINI_CARBON_LIST), 6) == 0.254
 assert round(blended_gemini(*GEMINI_NEON_LIST), 6) == 0.381
+assert round(blended_gemini(*GEMINI_HYDROGEN_LIST), 6) == 0.1905
+assert round(blended_gemini(*GEMINI_CARBON_REG_LIST), 6) == 0.508
 assert round(blended_gemini_helium(*GEMINI_HELIUM_LIST), 6) == 0.2475
 assert google_ai_pro_monthly_yi() == 37.83
 assert google_ai_pro_36_monthly_yi() == 24.89
 assert google_ai_pro_argon_monthly_yi() == 1.11
-assert google_ai_pro_neon_monthly_yi() == 9.23
+assert google_ai_pro_neon_monthly_yi() == 12.6
+assert google_ai_pro_carbon_monthly_yi() == 3.15
+assert google_ai_pro_hydrogen_monthly_yi() == 25.2
+assert google_ai_pro_3p_sonnet55_monthly_yi() == 0.97
 assert google_ai_ultra_5x_neon_monthly_yi() == 59.56
 assert google_ai_ultra_20x_neon_monthly_yi() == 239.95
-assert google_ai_pro_helium_monthly_yi() == 14.2
+assert google_ai_pro_helium_monthly_yi() == 19.39
 assert google_ai_ultra_5x_helium_monthly_yi() == 91.69
 assert google_ai_ultra_20x_helium_monthly_yi() == 369.38
+assert google_ai_ultra_5x_hydrogen_monthly_yi() == 119.12
+assert google_ai_ultra_20x_hydrogen_monthly_yi() == 479.9
 assert devin_max_carbon_weekly_tokens() == 787_401_575
 assert devin_max_carbon_monthly_tokens() == 3_149_606_299
 assert devin_max_carbon_monthly_yi() == 31.5
@@ -2358,11 +2518,20 @@ SUBS = [
     # Gemini 4 Argon —— Pro 独立 weekly-only 周池的首个采用点；官方确认不与 3.8 Flash 合池（2026-10-15 论坛回复）
     ("google_ai_pro_us", "Google AI Pro", 19.99, "USD", "gemini-4-argon", google_ai_pro_argon_monthly_yi(), "low", "X @leo114119 推文截图（维护者提供）：第三方网关面板 Gemini 4 Argon·7天 已用 15.1%，网关统计 23 次调用（输入 109K／输出 75.1K 含推理 28K／缓存读 955K，命中率 90%）；gemini-argon-round1-2026-10-16.json；gemini-token-mix-round2-2026-11-27.json", f"0.85→{google_ai_pro_argon_monthly_yi():g}亿（2026-11-27/12-05 上调至 Gemini 94% 负载档，混合价 ${blended_gemini(*GEMINI_ARGON_LIST):.3f}/MTok；原 90% 档 0.85亿与低缓存 85% 档 0.66亿留作对照）：首个 Gemini 4 Argon 采用点。段 worth ${worth_usd(GOOGLE_PRO_ARGON_SEGMENT, GEMINI_ARGON_LIST):.4f}（cache 0.955M×$0.10＋入 0.109M×$2＋出 0.0751M×$10；引入价至 2026-11-30，其后 $0.2/$4/$20 须复核，输出含 thinking 与面板「推理计入输出」一致）÷15.1pp＝$0.0705/pp，周 worth $7.05×{MONTH_WEEKS:g}周 ÷ Gemini 94% 负载档混合价 ${blended_gemini(*GEMINI_ARGON_LIST):.3f}/MTok。官方论坛 2026-10-15 确认 Argon 为 Pro 独立 weekly-only 周池（无 5 小时条），不与 Gemini 3.8 Flash 合池；面板其余各池均 0%，23 次调用用量归 Argon 为推断。帖主反推周限约 $10 为取整上界——若推理 28K 在输出外另计则周 $8.90（1.40亿）。raw 口径 0.30亿、标准档口径 1.43亿留作对照不采；同套餐 Gemini 合池周 worth $123.42 的 1/17，与「少的可怜」一致。样本 15.1pp、单一推文、第三方网关面板 → low，待第二样本复核。证据：gemini-argon-round1-2026-10-16.json；gemini-token-mix-round2-2026-11-27.json。"),
     ("google_ai_pro_us", "Google AI Pro", 19.99, "USD", "gemini-4-neon", google_ai_pro_neon_monthly_yi(), "medium",
-     "两段独立账号 Antigravity 实测按百分点合池（共 109pp、1,158 次调用、raw 250,266,508）：(1) 维护者本机 #248（2026-11-20 7:51 AM–6:40 PM PT，周剩 100%→63% = 37pp，277 次纯 Neon，入 6,657,933 / 出 287,026 / 缓存读 49,013,359 / 写 0，raw 55,958,318，命中 88.04%，worth $31.63）；(2) 社区样本 #279（some-du6e，2026-12-01 21:31Z–12-03 01:00Z，agy /quota 周剩 72%→0% = 72pp，881 次 Neon 占 raw 99.98%，入 7,985,105 / 出 826,119 / 缓存读 185,496,966 / 写 0，raw 194,308,190，命中 95.87%，worth $64.17）；issue #248；issue #279；local-samples-round2-2026-11-20.json；google-ai-pro-neon-community-issue279-2026-12-02.json；gemini-token-mix-round2-2026-11-27.json",
-     f"8.98→{google_ai_pro_neon_monthly_yi():g}亿（2026-12-07 合并社区样本 #279 72pp 与维护者 #248 37pp 至 109pp，Gemini 94% 负载档，medium；原 #248 单段 94% 档 8.98亿、90% 档 6.91亿与低缓存 85% 档 5.36亿留作历史）：两段独立账号按百分点合池，总 worth ${google_ai_pro_neon_worth_usd():.6f}（#248 37pp ${google_ai_pro_neon_r2_worth_usd():.6f} → 周 ${google_ai_pro_neon_r2_worth_usd()/GOOGLE_PRO_NEON_R2_WEEKLY_PP*100:.2f}；#279 72pp ${google_ai_pro_neon_issue279_worth_usd():.6f} → 周 ${google_ai_pro_neon_issue279_worth_usd()/GOOGLE_PRO_NEON_ISSUE279_WEEKLY_PP*100:.2f}，差 4.2%）÷{GOOGLE_PRO_NEON_WEEKLY_PP:g}pp＝${google_ai_pro_neon_weekly_worth_usd():.5f}/周（与 2026-12-05 前同口径 Ultra 20x #258 实测 $1,751.72/周吻合至 19.93×、Ultra 5x 208pp $536.15/周为 6.10×；12-05 后 Ultra 5x/20x 切至新池 ${google_ai_ultra_5x_neon_weekly_worth_usd():.2f} / ${google_ai_ultra_20x_neon_weekly_worth_usd():,.2f}/周，Pro 尚无 12-05 后新样本，先维持原值待复核）。Gemini 94% 负载档混合价 ${blended_gemini(*GEMINI_NEON_LIST):.3f}/MTok（{GEMINI_MIX['cache']:.2f}×$0.15＋{GEMINI_MIX['input']:.3f}×$3＋{GEMINI_MIX['output']:.3f}×$15；High 与 XHigh 同价，缓存写 0）。周 {google_ai_pro_neon_weekly_tokens():,} token（{google_ai_pro_neon_weekly_tokens()/YI:.3f}亿）×{MONTH_WEEKS:g}周＝{round(google_ai_pro_neon_weekly_worth_usd()*MONTH_WEEKS/blended_gemini(*GEMINI_NEON_LIST)*1e6):,} token，未舍入 {google_ai_pro_neon_weekly_worth_usd()*MONTH_WEEKS/blended_gemini(*GEMINI_NEON_LIST)*1e6/YI:.3f}亿，round(..., 2) 存 {google_ai_pro_neon_monthly_yi():g}亿。单段对照：仅 #248 为 8.98亿、仅 #279 为 9.36亿；#279 起点两次读数 72%/71%（按 71pp 合池 108pp 为 {google_ai_pro_neon_worth_usd()/108*100*MONTH_WEEKS/blended_gemini(*GEMINI_NEON_LIST)*1e6/YI:.2f}亿），合池 ±1pp 对应 {google_ai_pro_neon_worth_usd()/110*100*MONTH_WEEKS/blended_gemini(*GEMINI_NEON_LIST)*1e6/YI:.2f}~{google_ai_pro_neon_worth_usd()/108*100*MONTH_WEEKS/blended_gemini(*GEMINI_NEON_LIST)*1e6/YI:.2f}亿。不替换 google_ai_pro_us × gemini-4-argon（{google_ai_pro_argon_monthly_yi():g}亿）。Ultra 5x × Neon（round8 352.39pp）与 Ultra 20x × Neon（round8 200pp）均另由独立实测采用。raw 周 {google_ai_pro_neon_raw_week_tokens():,}（月 {google_ai_pro_neon_raw_week_tokens()*MONTH_WEEKS/YI:.2f}亿）留作对照不采。50% 周帽不套。#279 终点跑至 0%（在途请求可能略抬高 token）、无中间轮询曲线且无截图入库 → 维持 medium。证据：local-samples-round2-2026-11-20.json；google-ai-pro-neon-community-issue279-2026-12-02.json；gemini-token-mix-round2-2026-11-27.json；local-samples-round8-2026-12-20.json；issue #248；issue #279。"),
-    ("google_ai_pro_us", "Google AI Pro", 19.99, "USD", "gemini-4-helium", google_ai_pro_helium_monthly_yi(), "low",
-     "由同套餐 google_ai_pro_us × gemini-4-neon 周基准（109pp 合池 $87.89/周）按同池 1:2 官方标价与独立 Gemini Helium 90% 负载档派生；同池机制与缓存档依据维护者本机脱敏核验（Sample C 5h 干净窗 W2a $138.27 vs 纯 Neon W1a $137.65，全周 52.39% 推 $580.13/周，全量 Antigravity 1,794 次 Helium 缓存占比 90.29%）；local-samples-round7-2026-12-19.json；local-samples-round2-2026-11-20.json；google-ai-pro-neon-community-issue279-2026-12-02.json",
-     f"新增 {google_ai_pro_helium_monthly_yi():.2f}亿（2026-12-19 派生，独立 Gemini Helium 90% 负载档，low）：沿用 google_ai_pro_us × gemini-4-neon 已采用 109pp 周池 ${google_ai_pro_neon_weekly_worth_usd():.5f}/周 × {MONTH_WEEKS:g}周 ÷ Gemini Helium 90% 负载档混合价 ${blended_gemini_helium(*GEMINI_HELIUM_LIST):.4f}/MTok（{GEMINI_HELIUM_MIX['cache']:.2f}×$0.075＋{GEMINI_HELIUM_MIX['input']:.3f}×$1.5＋{GEMINI_HELIUM_MIX['output']:.3f}×$7.5；扁平 1M 上下文无 >200k 2× 倍率，恰好为 Neon 官方价 1:2）。周 {google_ai_pro_helium_weekly_tokens():,} token（{google_ai_pro_helium_weekly_tokens()/YI:.3f}亿）×{MONTH_WEEKS:g}周＝{google_ai_pro_helium_monthly_tokens():,} token，未舍入 {google_ai_pro_helium_monthly_tokens()/YI:.3f}亿，round(..., 2) 存 {google_ai_pro_helium_monthly_yi():.2f}亿。与 Neon 94% 档（{google_ai_pro_neon_monthly_yi():.2f}亿，${blended_gemini(*GEMINI_NEON_LIST):.3f}/MTok）实际倍率 {blended_gemini(*GEMINI_NEON_LIST)/blended_gemini_helium(*GEMINI_HELIUM_LIST):.2f}×（而非标价 2.00×）。同套餐各模型共用 Gemini 周池不可相加；非 Pro 档 Helium 独立实测 → low。证据：local-samples-round7-2026-12-19.json。"),
+     "维护者隔离单机 Antigravity CLI（agy 1.6.7）2026-12-05 换池后零漂移单路串行实测（4 轮 medium/high/xhigh/low、59 次调用，含 4 步 >200K 最大 238,411）：total 7,443,939 tokens（input 678,985 / cache_read 6,497,668 命中 90.54% / output 267,286 含 thinking 86,510）= 周 5.850699pp / 5h 23.402816pp（精确 4.000003×，27 次静置 0.0000000pp 漂移）；google-ai-pro-round2-maintainer-2027-01-02.json；list-prices-nov2026-round1-2026-11-21.json",
+     f"9.23→{google_ai_pro_neon_monthly_yi():.2f}亿（2027-01-02 切换至 2026-12-05 换池后维护者 4 轮零漂移直测，Gemini 94% 负载档，medium；12-05 前旧池 109pp #248+#279 $87.89/周 9.23亿留作历史不混池）：4 轮纯 Neon（medium/high/xhigh/low）按官方扁平标价 $0.15/$3/$15 折 worth ${google_ai_pro_neon_worth_usd():.6f}（r01 $1.024537 ÷ 0.853770pp → 周 $120.0015；r02 $2.254190 ÷ 1.878480pp → 周 $120.0008；r03 xhigh 含 4 步 >200K $3.092526 ÷ 2.577090pp → 周 $120.0007，证实无 >200K 加价；r04 $0.649642 ÷ 0.541359pp → 周 $120.0021，四轮极差 0.0012%）÷ 5.850699pp＝周 ${google_ai_pro_neon_weekly_worth_usd():.4f}（5h $30.0002）×{MONTH_WEEKS:g}周＝月 ${google_ai_pro_neon_weekly_worth_usd()*MONTH_WEEKS:.2f} ÷ Gemini 94% 负载档混合价 ${blended_gemini(*GEMINI_NEON_LIST):.3f}/MTok（{GEMINI_MIX['cache']:.2f}×$0.15＋{GEMINI_MIX['input']:.3f}×$3＋{GEMINI_MIX['output']:.3f}×$15）＝{google_ai_pro_neon_monthly_yi():.2f}亿/月（raw 口径 {google_ai_pro_neon_raw_monthly_yi():.2f}亿留作对照）。实锤 Pro 随 2026-12-05 换池由旧池 $87.89/周上调 +36.5% 至精确 $120.00/周，与同期 Ultra 5x（~$600/周）及 Ultra 20x（~$2,400/周）对齐为 1/5 与 1/20，且与同号同批 Helium（$120.0030/周）、Hydrogen（$120.0031/周）、Carbon（$40.0001/周＝1/3）四模型完全闭合。不替换 google_ai_pro_us × gemini-4-argon（{google_ai_pro_argon_monthly_yi():g}亿）。单账号 5.85pp 部分周窗（7 位小数零漂移、四轮 0.0012% 收敛）→ medium；同套餐各模型共用 Gemini 周池不可相加。证据：google-ai-pro-round2-maintainer-2027-01-02.json；google-ai-pro-carbon-hydrogen-maintainer-2027-01-02.json；local-samples-round8-2026-12-20.json。"),
+    ("google_ai_pro_us", "Google AI Pro", 19.99, "USD", "gemini-4-helium", google_ai_pro_helium_monthly_yi(), "medium",
+     "维护者隔离单机 Antigravity CLI（agy 1.6.7）2026-12-05 换池后零漂移单路串行实测（4 轮 medium/high/xhigh/low、76 次调用，含 12 步 >200K 最大 244,759，实测缓存占比 90.31% 印证 90% 档）：total 10,681,221 tokens（input 788,290 / cache_read 9,645,752 命中 92.45% / output 247,179 含 thinking 88,425）= 周 3.133013pp / 5h 12.532094pp（精确 4.000013×，27 次静置 0.0000000pp 漂移）；google-ai-pro-round2-maintainer-2027-01-02.json；list-prices-dec2026-helium-2026-12-19.json",
+     f"14.20→{google_ai_pro_helium_monthly_yi():.2f}亿（2027-01-02 由 12-05 前派生 14.20亿升级为换池后维护者 4 轮零漂移直测，独立 Gemini Helium 90% 负载档，low→medium）：4 轮纯 Helium（medium/high/xhigh/low）按 1:2 扁平标价 $0.075/$1.50/$7.50 折 worth ${google_ai_pro_helium_worth_usd():.6f}（r01 $0.540687 ÷ 0.450550pp → 周 $120.0061；r02 $1.134094 ÷ 0.945063pp → 周 $120.0020；r03 xhigh 含 12 步 >200K $1.861623 ÷ 1.551320pp → 周 $120.0025，证实无 >200K 加价；r04 $0.223304 ÷ 0.186080pp → 周 $120.0045，四轮极差 0.0034%）÷ 3.133013pp＝周 ${google_ai_pro_helium_weekly_worth_usd():.4f}（5h $30.0006）×{MONTH_WEEKS:g}周＝月 ${google_ai_pro_helium_weekly_worth_usd()*MONTH_WEEKS:.2f} ÷ Gemini Helium 90% 负载档混合价 ${blended_gemini_helium(*GEMINI_HELIUM_LIST):.4f}/MTok（{GEMINI_HELIUM_MIX['cache']:.2f}×$0.075＋{GEMINI_HELIUM_MIX['input']:.3f}×$1.5＋{GEMINI_HELIUM_MIX['output']:.3f}×$7.5）＝{google_ai_pro_helium_monthly_yi():.2f}亿/月（raw 口径 {google_ai_pro_helium_raw_monthly_yi():.2f}亿留作对照）。本机 Pro Helium 实测缓存占比 90.31%（9.65M / 10.68M）直接印证 geminiHeliumTokenMix 90% 档设置；与同号 Neon 94% 档（{google_ai_pro_neon_monthly_yi():.2f}亿）实际倍率 {blended_gemini(*GEMINI_NEON_LIST)/blended_gemini_helium(*GEMINI_HELIUM_LIST):.2f}×。现已有 Pro 本档 4 轮 3.13pp 零漂移直接实测，由 derived/low 升至 sample/medium；同套餐各模型共用 Gemini 周池不可相加。证据：google-ai-pro-round2-maintainer-2027-01-02.json；local-samples-round7-2026-12-19.json。"),
+    ("google_ai_pro_us", "Google AI Pro", 19.99, "USD", "gemini-4-carbon", google_ai_pro_carbon_monthly_yi(), "medium",
+     "维护者隔离单机 Antigravity CLI（agy 1.6.7）双波零漂移单路串行实测（波一 low/medium + 波二 high 共 3 轮、44 次调用，最大单步上下文 184,912 ≤200K）：total 5,632,981 tokens（input 529,572 / cache_read 4,913,582 命中 90.27% / output 189,827 含 thinking 62,507）= 周 17.243833pp / 5h 68.975303pp（精确 3.999998×，36 次静置全 0.0000000pp 漂移）；google-ai-pro-carbon-hydrogen-maintainer-2027-01-02.json；google-ai-pro-round2-maintainer-2027-01-02.json；list-prices-dec2026-round1-2026-12-02.json",
+     f"新增{google_ai_pro_carbon_monthly_yi():.2f}亿（2027-01-02 维护者双波 3 轮零漂移实测，Gemini 94% 负载档，medium）：波一 low/medium + 波二 high 共 3 轮纯 Carbon 按 2026-12-01 起常设官价 $0.20/$4/$20 折 worth ${google_ai_pro_carbon_worth_usd():.6f}（w1-r01 low $1.730680 ÷ 4.326687pp → 周 $40.0001；w1-r02 medium $2.304136 ÷ 5.760330pp → 周 $40.0001；w2-r01 high $2.862728 ÷ 7.156816pp → 周 $40.0000，三轮极差 0.0003%）÷ 17.243833pp＝周 ${google_ai_pro_carbon_weekly_worth_usd():.4f}（5h $10.0000）×{MONTH_WEEKS:g}周＝月 ${google_ai_pro_carbon_weekly_worth_usd()*MONTH_WEEKS:.2f} ÷ Gemini 94% 档混合价 ${blended_gemini(*GEMINI_CARBON_REG_LIST):.3f}/MTok＝{google_ai_pro_carbon_monthly_yi():.2f}亿/月（raw 口径 {google_ai_pro_carbon_raw_monthly_yi():.2f}亿留作对照）。关键发现：同账号同 Gemini 周池与 Neon（$120.0010/周）、Helium（$120.0030/周）、Hydrogen（$120.0031/周）对照，Carbon 全三档（low/medium/high）反推周池均精确锁死 1/3（内部按官价 3.0000× 扣池），故不按 1:1 派生 Ultra 5x / Ultra 20x × Carbon，待干净池 Ultra Carbon 实测后再定（参考：2027-01-01 Ultra 20x 探针唯一单簇批 b01 反推 $800.0/周＝$2,400÷3，仅作旁证不入表）。单账号 17.24pp 部分周窗实测 → medium；同套餐各模型共用 Gemini 周池不可相加。证据：google-ai-pro-carbon-hydrogen-maintainer-2027-01-02.json；google-ai-pro-round2-maintainer-2027-01-02.json。"),
+    ("google_ai_pro_us", "Google AI Pro", 19.99, "USD", "gemini-4-hydrogen", google_ai_pro_hydrogen_monthly_yi(), "medium",
+     "维护者隔离单机 Antigravity CLI（agy 1.6.7）双波零漂移单路串行实测（4 轮 ≤200K 标准段：波一 2×high + 波二 medium/low，55 次调用，max ctx 151,512；另波二 1 轮 xhigh 含 8 步 cache_read>200K 单独披露）：4 轮 ≤200K 合计 5,242,835 tokens（input 497,268 / cache_read 4,599,482 命中 90.24% / output 146,085 含 thinking 69,959）= 周 1.822037pp / 5h 7.288140pp（精确 3.999996×）；google-ai-pro-carbon-hydrogen-maintainer-2027-01-02.json；google-ai-pro-round2-maintainer-2027-01-02.json；list-prices-nov2026-round1-2026-11-21.json",
+     f"新增{google_ai_pro_hydrogen_monthly_yi():.2f}亿（2027-01-02 维护者双波零漂移实测，Gemini 94% 负载档，medium）：4 轮 ≤200K 纯 Hydrogen（w1 2×high + w2 medium/low）按官方常设付费价 $0.075/$1.50/$7.50 折 worth ${google_ai_pro_hydrogen_worth_usd():.6f}（四轮分别 $120.0025 / $120.0033 / $120.0021 / $120.0074，极差 0.004%）÷ 1.822037pp＝周 ${google_ai_pro_hydrogen_weekly_worth_usd():.4f}（5h $30.0008）×{MONTH_WEEKS:g}周＝月 ${google_ai_pro_hydrogen_weekly_worth_usd()*MONTH_WEEKS:.2f} ÷ Gemini 94% 档混合价 ${blended_gemini(*GEMINI_HYDROGEN_LIST):.4f}/MTok＝{google_ai_pro_hydrogen_monthly_yi():.2f}亿/月（raw 口径 {google_ai_pro_hydrogen_raw_monthly_yi():.2f}亿留作对照）。与同号同批 Pro Neon（$120.0010/周）和 Pro Helium（$120.0030/周）精确闭合，证实 ≤200K 下 Hydrogen 按 1.0000× 官价扣池。长上下文异常披露：波二第 5 轮 hydrogen-r01（xhigh，24 次调用，raw 4,168,506，Δ7d 1.265193pp，max ctx 213,445，含 8 步 cache_read>200K）扁平 worth $1.413112 较 $120/周多扣 +$0.105119（+7.44%），精确对应 8 步 cache_read>200K 按 1.5× 加收（+$0.105183，还原 $120.0050/周），而同批 neon-r03（4 步 >200K）与 helium-r03（12 步 >200K）均 0% 加价；若 5 轮合计按扁平价算得 $116.60/周（24.48亿，-2.8%）作敏感性留注。单账号 1.82pp（含 xhigh 共 3.09pp）零漂移实测 → medium；同套餐共用 Gemini 周池不可相加。证据：google-ai-pro-carbon-hydrogen-maintainer-2027-01-02.json；google-ai-pro-round2-maintainer-2027-01-02.json。"),
+    ("google_ai_pro_us", "Google AI Pro", 19.99, "USD", "claude-sonnet-5.5", google_ai_pro_3p_sonnet55_monthly_yi(), "low",
+     "维护者隔离单机 Antigravity CLI（agy 1.6.7）独立 3P 池零漂移单路实测（sonnet-r01 medium，11 次调用，9/9 通过无 429，gemini 池 0.0000000pp 变动）：total 401,610 tokens（原生 input_tokens 51,667 未拆 cache_write / cache_read 333,650 命中 86.59% / output 16,293）= 3p-weekly 6.409985pp / 3p-5h 12.819980pp（精确 2.000002×）；google-ai-pro-round2-maintainer-2027-01-02.json；list-prices-claude55-round1-2026-10-08.json",
+     f"新增{google_ai_pro_3p_sonnet55_monthly_yi():.2f}亿（2027-01-02 维护者零漂移实测，Google AI Pro 独立 3P 池，Anthropic 档，low）：实测证实 Antigravity 第三方模型（Claude）走完全独立于 Gemini 池的 3P 池（gemini-weekly/5h 变动 0.0000000pp），且 5h:周比为精确 2.0000×（1 个 5h 窗＝周池 50%，区别于 Gemini 池 4.0000×）。因 agy 日志未拆分 Anthropic cache_create 与普通输入，仿 devin_pro × claude-sonnet-5.5 口径将非缓存输入 51,667 按 5 分钟缓存写价 $2.50 计，段 worth ${google_ai_pro_3p_sonnet55_worth_usd():.6f}（cache读 333,650×$0.10＋入 51,667×$2.50＋出 16,293×$10）÷ 6.409985pp＝周 ${google_ai_pro_3p_sonnet55_weekly_worth_usd():.4f}（5h ${google_ai_pro_3p_sonnet55_worth_usd()/0.1281998:.4f}）×{MONTH_WEEKS:g}周＝月 ${google_ai_pro_3p_sonnet55_weekly_worth_usd()*MONTH_WEEKS:.2f} ÷ Anthropic 档混合价 ${blended_anthropic(SONNET55_LIST[0], ANTHROPIC_CACHE_WRITE_5M['claude-sonnet-5.5'], SONNET55_LIST[2]):.4f}/MTok＝{google_ai_pro_3p_sonnet55_monthly_yi():.2f}亿/月（约等于标价按量水平）。敏感性区间：若输入全按基础价 $2.00 计得周 $4.67（{google_ai_pro_3p_sonnet55_monthly_yi(SONNET55_LIST[1]):.2f}亿），若全按 1h 写价 $4.00 计得周 $6.29（{google_ai_pro_3p_sonnet55_monthly_yi(4.0):.2f}亿），raw 口径 {google_ai_pro_3p_sonnet55_raw_monthly_yi():.2f}亿留作对照（~81% 5m 写 + 19% 基础输入恰落精确 $5.00/周＝$2.50/5h＝月 $20）。同池紧接实测的 opus-r01（claude-opus-5.5）触 5h 429 截断（3p-5h 87.18%→0%、3p-weekly 93.59%→50%）且反推周池 $6.00–$9.22 高出 Sonnet 32%–47%，暂仅留档不入表待无 429 干净复测。单轮 n=1、缺缓存写分拆且待与 Opus 池重对账 → low；3P 池与 Gemini 池独立，但 3P 池内 Claude 模型共享额度不可相加。证据：google-ai-pro-round2-maintainer-2027-01-02.json。"),
     ("google_ai_ultra_5x_us", "Google AI Ultra 5x", 99.99, "USD", "gemini-3.8-flash", round(google_ai_pro_monthly_yi() * 5, 2), "low", "官方：Ultra $100 = 5× Pro token worth（antigravity.google/blog 2026-05-19）；gemini-token-mix-round2-2026-11-27.json", f"156.7→{google_ai_pro_monthly_yi()*5:g}亿（2026-11-27/12-05 随 Pro 3.8 Flash 上调至 Gemini 94% 负载档 31.34→{google_ai_pro_monthly_yi():g}亿联动）：Pro采用值×官方worth倍率5；LLMDevs Ultra~5.0B/周同量级旁证；非独立实测"),
     ("google_ai_ultra_5x_us", "Google AI Ultra 5x", 99.99, "USD", "gemini-4-neon", google_ai_ultra_5x_neon_monthly_yi(), "high",
      "维护者本机 2026-12-05 换池后四段独立完成周窗按百分点合池（共 352.39pp、23,376 次调用、raw 5,078,414,811，跨两个独立 Google AI Ultra 5x $99.99/月账号，纯本地订阅经维护者确认，与 Pro #248 及 Ultra 20x 分开）：(1) Account B W1（12-05 19:44–12-07 11:22 PT，HTTP 429 周打空 100pp，7,494 次，raw 1,627,820,493，命中 95.65%，worth $570.50）；(2) Account A W1（12-08 08:20–12-12 15:50 PT，HTTP 429 周打空 100pp，7,148 次，raw 1,673,722,687，命中 95.99%，worth $557.31）；(3) Account B W2（round7 Sample C，12-12 19:44–12-19 09:38 PT，API 精确 52.392972pp，3,747 次含 467 次 Helium，raw 737,383,023，命中 93.91%，worth $303.95 → 周 $580.13）；(4) Account A W2（12-14 03:52–12-19 19:25 PT，HTTP 429 周打空 100pp 且 12-20 00:30 PT 面板剩 0%，4,987 次含 173 次 Helium 与 19 次 Hydrogen，raw 1,039,488,608，命中 90.60%，worth $567.47）；local-samples-round8-2026-12-20.json；local-samples-round7-2026-12-19.json；gemini-token-mix-round2-2026-11-27.json",
@@ -2370,13 +2539,19 @@ SUBS = [
     ("google_ai_ultra_5x_us", "Google AI Ultra 5x", 99.99, "USD", "gemini-4-helium", google_ai_ultra_5x_helium_monthly_yi(), "medium",
      "由同套餐 google_ai_ultra_5x_us × gemini-4-neon 换池后周基准（352.39pp 合池 $567.33/周，high）按同池 1:2 官方标价与独立 Gemini Helium 90% 负载档派生，并经维护者本机双轮脱敏核验：(1) round7 Sample C W2a 90% Helium 5h 干净窗 12.31% 推 $138.27/5h vs 纯 Neon W1a $137.65/5h；(2) round8 12-20 同步 25 分钟精确浮点增量（69.6% Helium 价值，274 次零报错，5h +12.669504pp / Weekly +3.167379pp = 精确 4.000000×）推 $148.25/5h / $592.98/周，完整 5h（62.3% Helium）推 $148.47/5h / $593.90/周；(3) 分会话长度缓存审计（2,908 次 Helium / 481.7M raw 总缓存 90.50%，≥80 次长会话 91.35% vs Neon 95.82%）；local-samples-round8-2026-12-20.json；local-samples-round7-2026-12-19.json",
      f"86.65→{google_ai_ultra_5x_helium_monthly_yi():.2f}亿（2026-12-20 随 Ultra 5x × Neon 12-05 换池后 352.39pp 基准联动，独立 Gemini Helium 90% 负载档，medium；原 12-05 前 208pp 86.65亿留作历史）：沿用 google_ai_ultra_5x_us × gemini-4-neon 已采用 352.39pp 周池 ${google_ai_ultra_5x_neon_weekly_worth_usd():.5f}/周 × {MONTH_WEEKS:g}周 ÷ Gemini Helium 90% 负载档混合价 ${blended_gemini_helium(*GEMINI_HELIUM_LIST):.4f}/MTok（{GEMINI_HELIUM_MIX['cache']:.2f}×$0.075＋{GEMINI_HELIUM_MIX['input']:.3f}×$1.5＋{GEMINI_HELIUM_MIX['output']:.3f}×$7.5）。周 {google_ai_ultra_5x_helium_weekly_tokens():,} token（{google_ai_ultra_5x_helium_weekly_tokens()/YI:.3f}亿）×{MONTH_WEEKS:g}周＝{google_ai_ultra_5x_helium_monthly_tokens():,} token，未舍入 {google_ai_ultra_5x_helium_monthly_tokens()/YI:.3f}亿，round(..., 2) 存 {google_ai_ultra_5x_helium_monthly_yi():.2f}亿（与 Neon 94% 档 {google_ai_ultra_5x_neon_monthly_yi():.2f}亿 实际倍率 {blended_gemini(*GEMINI_NEON_LIST)/blended_gemini_helium(*GEMINI_HELIUM_LIST):.2f}×）。同池反事实双重检验：round7 W2a 90% Helium 扁平 1× 得 $138.27/5h（vs Neon 1:1 $262.80、>200k 2× $209.11）；round8 25 分钟 69.6% Helium 零报错增量扁平 1× 得 $592.98/周（vs Neon 1:1 $1,005.63、>200k 2× $904.22），均证伪 1:1 与 >200k 倍率。分会话长度审计确认 Helium 90% 档非短会话伪影（全部 90.50%、≥10M raw 会话 90.89%、≥80 次长会话 91.35% vs Neon 95.82%）。单看 Sample C 全周（$580.13/周）为 93.76亿/月，并入 W3 进行中为 91.84亿/月（留作对照不单采）。因尚缺纯 Helium 大样本整周打空复核，维持 medium。同套餐各模型共用 Gemini 周池不可相加。证据：local-samples-round8-2026-12-20.json；local-samples-round7-2026-12-19.json。"),
+    ("google_ai_ultra_5x_us", "Google AI Ultra 5x", 99.99, "USD", "gemini-4-hydrogen", google_ai_ultra_5x_hydrogen_monthly_yi(), "low",
+     "由同套餐 google_ai_ultra_5x_us × gemini-4-neon 换池后周基准（352.39pp 合池 $567.33/周，high）按 Hydrogen 同池 1:1 官方标价（$0.075/$1.50/$7.50，经 2027-01-02 Pro 零漂移实测 $120.00/周 证实）与 Gemini 94% 负载档派生；local-samples-round8-2026-12-20.json；google-ai-pro-carbon-hydrogen-maintainer-2027-01-02.json",
+     f"新增{google_ai_ultra_5x_hydrogen_monthly_yi():.2f}亿（2027-01-02 派生，Gemini 94% 负载档，low）：沿用 google_ai_ultra_5x_us × gemini-4-neon 已采用 352.39pp 周池 ${google_ai_ultra_5x_neon_weekly_worth_usd():.5f}/周 × {MONTH_WEEKS:g}周 ÷ Gemini 94% 负载档混合价 ${blended_gemini(*GEMINI_HYDROGEN_LIST):.4f}/MTok（{GEMINI_MIX['cache']:.2f}×$0.075＋{GEMINI_MIX['input']:.3f}×$1.5＋{GEMINI_MIX['output']:.3f}×$7.5；与 Neon 标价精确 1:2）。周 {google_ai_ultra_5x_hydrogen_weekly_tokens():,} token（{google_ai_ultra_5x_hydrogen_weekly_tokens()/YI:.3f}亿）×{MONTH_WEEKS:g}周＝{google_ai_ultra_5x_hydrogen_monthly_tokens():,} token，未舍入 {google_ai_ultra_5x_hydrogen_monthly_tokens()/YI:.3f}亿，round(..., 2) 存 {google_ai_ultra_5x_hydrogen_monthly_yi():.2f}亿。Pro 实测证实 Hydrogen 按 1.0000× 官价扣池（$120.00/周 = 1/5 Ultra 5x $600 标称池），但尚缺 Ultra 5x 本档独立纯 Hydrogen 实测，故保守标 low；同套餐各模型共用 Gemini 周池不可相加。证据：local-samples-round8-2026-12-20.json；google-ai-pro-carbon-hydrogen-maintainer-2027-01-02.json。"),
     ("google_ai_ultra_20x_us", "Google AI Ultra 20x", 199.99, "USD", "gemini-3.8-flash", round(google_ai_pro_monthly_yi() * 20, 2), "low", "官方：Ultra $200 = 20× Pro token worth（antigravity.google/blog 2026-05-19）；gemini-token-mix-round2-2026-11-27.json", f"626.8→{google_ai_pro_monthly_yi()*20:g}亿（2026-11-27/12-05 随 Pro 3.8 Flash 上调至 Gemini 94% 负载档 31.34→{google_ai_pro_monthly_yi():g}亿联动）：Pro采用值×官方worth倍率20；非独立实测"),
     ("google_ai_ultra_20x_us", "Google AI Ultra 20x", 199.99, "USD", "gemini-4-neon", google_ai_ultra_20x_neon_monthly_yi(), "high",
      "维护者本机 2026-12-05 换池后连续两整周 100% 打空实测按百分点合池（共 200pp、54,207 次调用、raw 12,733,442,256，单一 Google AI Ultra 20x $199.99/月账号，覆盖全部本地 Antigravity 数据根并按 response ID 全局去重，纯本地订阅经维护者确认）：(1) Account E W1（12-05 13:52–12-10 19:21 PT，HTTP 429 周打空 100pp，24,774 次，raw 6,157,979,176，命中 94.98%，worth $2,244.71，Neon 占 99.92%）；(2) Account E W2（12-12 13:52–12-19 07:27 PT，HTTP 429 周打空 100pp 且维护者确认烧空，29,433 次，raw 6,575,463,080，命中 95.45%，worth $2,326.36，Neon 占 97.50%、Helium 2.33%、Hydrogen 0.17%）；另附 12-20 00:04:51–00:29:51 PT 同步 25 分钟精确浮点增量（5h +3.830540pp / Weekly +0.957638pp = 精确 4.0000×，推 $586.78/5h / $2,347.10/周）及 00:30 PT 面板截图（周剩 92% / 5h 剩 95%）；local-samples-round8-2026-12-20.json；gemini-token-mix-round2-2026-11-27.json",
-     f"183.91→{google_ai_ultra_20x_neon_monthly_yi():.2f}亿（2026-12-20 切换至 2026-12-05 换池后连续两整周 100% 打空 200pp 实测，Gemini 94% 负载档，medium→high；12-05 前 #258 39pp 旧池 94% 档 183.91亿与 90% 档 141.55亿留作历史）：12-05 换池后 Ultra 20x 由 #258 旧池 $1,751.72 显著跃升 +30.5% 至 $2,285.53/周，与同期 Ultra 5x $567.33/周之比由旧池 3.27× 精准回归官方 4.03×，故不与 12-05 前 #258 及 round6 样本混池。两整周 100% 打空合池，总 worth ${google_ai_ultra_20x_neon_worth_usd():,.6f}（W1 100pp $2,244.707304；W2 100pp $2,326.357730，两周差 3.6%；Neon 占 98.69%、Helium 1.18%、Hydrogen 0.12%、Carbon 与 3.5 Flash-Lite 合计 <0.01%）÷{GOOGLE_ULTRA20X_NEON_WEEKLY_PP:g}pp＝${google_ai_ultra_20x_neon_weekly_worth_usd():,.5f}/周（{google_ai_ultra_20x_neon_weekly_worth_usd()/google_ai_ultra_5x_neon_weekly_worth_usd():.2f}× 同期 Ultra 5x 周 ${google_ai_ultra_5x_neon_weekly_worth_usd():.2f}，{google_ai_ultra_20x_neon_weekly_worth_usd()/google_ai_pro_neon_weekly_worth_usd():.2f}× 12-05 前 Pro Neon 周 ${google_ai_pro_neon_weekly_worth_usd():.2f}）。Gemini 94% 负载档混合价 ${blended_gemini(*GEMINI_NEON_LIST):.3f}/MTok（{GEMINI_MIX['cache']:.2f}×$0.15＋{GEMINI_MIX['input']:.3f}×$3＋{GEMINI_MIX['output']:.3f}×$15）。周 {google_ai_ultra_20x_neon_weekly_tokens():,} token（{google_ai_ultra_20x_neon_weekly_tokens()/YI:.3f}亿）×{MONTH_WEEKS:g}周＝{google_ai_ultra_20x_neon_monthly_tokens():,} token，未舍入 {google_ai_ultra_20x_neon_monthly_tokens()/YI:.3f}亿，round(..., 2) 存 {google_ai_ultra_20x_neon_monthly_yi():.2f}亿。精确浮点 API 同步旁证（12-20 00:04:51–00:29:51 PT，25 分钟零报错 227 次调用 $22.48 含 27.4% Helium）：5h +3.830540pp / Weekly +0.957638pp（精确 3.999987×）推 $586.78/5h / $2,347.10/周（同期 Ultra 5x $592.98/周的 3.96×），完整 5h 4.934388pp 推 $589.74/5h / $2,358.95/周。敏感性对照不采：并入 W3 进行中 8.140147pp（208.14pp，前段因 voice_chat 及 33 次未入 gen_metadata 的流式请求少记约 $23）238.99亿、剔除报错调用（696 次 / $57.67）236.92亿、计入 W2 429 尾单（97 次 / $13.51）240.66亿、raw 周 {google_ai_ultra_20x_neon_raw_week_tokens():,}（月 {google_ai_ultra_20x_neon_raw_week_tokens()*MONTH_WEEKS/YI:.2f}亿）。连续两整周 100% HTTP 429 打空（200pp、54,207 次调用、127.3亿 raw，两周差 3.6%），辅以精确浮点 API 增量及与 Ultra 5x 精确 4.0× 闭合 → high。证据：local-samples-round8-2026-12-20.json；gemini-token-mix-round2-2026-11-27.json。"),
+     f"183.91→{google_ai_ultra_20x_neon_monthly_yi():.2f}亿（2026-12-20 切换至 2026-12-05 换池后连续两整周 100% 打空 200pp 实测，Gemini 94% 负载档，medium→high；12-05 前 #258 39pp 旧池 94% 档 183.91亿与 90% 档 141.55亿留作历史）：12-05 换池后 Ultra 20x 由 #258 旧池 $1,751.72 显著跃升 +30.5% 至 $2,285.53/周，与同期 Ultra 5x $567.33/周之比由旧池 3.27× 精准回归官方 4.03×，故不与 12-05 前 #258 及 round6 样本混池。两整周 100% 打空合池，总 worth ${google_ai_ultra_20x_neon_worth_usd():,.6f}（W1 100pp $2,244.707304；W2 100pp $2,326.357730，两周差 3.6%；Neon 占 98.69%、Helium 1.18%、Hydrogen 0.12%、Carbon 与 3.5 Flash-Lite 合计 <0.01%）÷{GOOGLE_ULTRA20X_NEON_WEEKLY_PP:g}pp＝${google_ai_ultra_20x_neon_weekly_worth_usd():,.5f}/周（{google_ai_ultra_20x_neon_weekly_worth_usd()/google_ai_ultra_5x_neon_weekly_worth_usd():.2f}× 同期 Ultra 5x 周 ${google_ai_ultra_5x_neon_weekly_worth_usd():.2f}，26.00× 12-05 前 Pro Neon 周 $87.89）。Gemini 94% 负载档混合价 ${blended_gemini(*GEMINI_NEON_LIST):.3f}/MTok（{GEMINI_MIX['cache']:.2f}×$0.15＋{GEMINI_MIX['input']:.3f}×$3＋{GEMINI_MIX['output']:.3f}×$15）。周 {google_ai_ultra_20x_neon_weekly_tokens():,} token（{google_ai_ultra_20x_neon_weekly_tokens()/YI:.3f}亿）×{MONTH_WEEKS:g}周＝{google_ai_ultra_20x_neon_monthly_tokens():,} token，未舍入 {google_ai_ultra_20x_neon_monthly_tokens()/YI:.3f}亿，round(..., 2) 存 {google_ai_ultra_20x_neon_monthly_yi():.2f}亿。精确浮点 API 同步旁证（12-20 00:04:51–00:29:51 PT，25 分钟零报错 227 次调用 $22.48 含 27.4% Helium）：5h +3.830540pp / Weekly +0.957638pp（精确 3.999987×）推 $586.78/5h / $2,347.10/周（同期 Ultra 5x $592.98/周的 3.96×），完整 5h 4.934388pp 推 $589.74/5h / $2,358.95/周。敏感性对照不采：并入 W3 进行中 8.140147pp（208.14pp，前段因 voice_chat 及 33 次未入 gen_metadata 的流式请求少记约 $23）238.99亿、剔除报错调用（696 次 / $57.67）236.92亿、计入 W2 429 尾单（97 次 / $13.51）240.66亿、raw 周 {google_ai_ultra_20x_neon_raw_week_tokens():,}（月 {google_ai_ultra_20x_neon_raw_week_tokens()*MONTH_WEEKS/YI:.2f}亿）。连续两整周 100% HTTP 429 打空（200pp、54,207 次调用、127.3亿 raw，两周差 3.6%），辅以精确浮点 API 增量及与 Ultra 5x 精确 4.0× 闭合 → high。证据：local-samples-round8-2026-12-20.json；gemini-token-mix-round2-2026-11-27.json。"),
     ("google_ai_ultra_20x_us", "Google AI Ultra 20x", 199.99, "USD", "gemini-4-helium", google_ai_ultra_20x_helium_monthly_yi(), "medium",
      "由同套餐 google_ai_ultra_20x_us × gemini-4-neon 换池后周基准（200pp 合池 $2,285.53/周，high）按同池 1:2 官方标价与独立 Gemini Helium 90% 负载档派生，并经本档实测直接核验（round8 12-20 同步 25 分钟精确浮点增量：27.4% Helium 价值，227 次零报错，5h +3.830540pp / Weekly +0.957638pp = 精确 3.999987×，推 $586.78/5h / $2,347.10/周；完整 5h 24.4% Helium 推 $589.74/5h / $2,358.95/周；W2 含 1,192 次 Helium $54.09；全量分会话长度审计 2,908 次 Helium 缓存 90.50%）；local-samples-round8-2026-12-20.json；local-samples-round7-2026-12-19.json",
      f"283.11→{google_ai_ultra_20x_helium_monthly_yi():.2f}亿（2026-12-20 随 Ultra 20x × Neon 12-05 换池后 200pp 基准联动并补齐本档 Helium 同池实测核验，独立 Gemini Helium 90% 负载档，low→medium；原 12-05 前 39pp 283.11亿留作历史）：沿用 google_ai_ultra_20x_us × gemini-4-neon 已采用 200pp 周池 ${google_ai_ultra_20x_neon_weekly_worth_usd():,.5f}/周 × {MONTH_WEEKS:g}周 ÷ Gemini Helium 90% 负载档混合价 ${blended_gemini_helium(*GEMINI_HELIUM_LIST):.4f}/MTok（{GEMINI_HELIUM_MIX['cache']:.2f}×$0.075＋{GEMINI_HELIUM_MIX['input']:.3f}×$1.5＋{GEMINI_HELIUM_MIX['output']:.3f}×$7.5；扁平 1M 上下文无 >200k 2× 倍率，恰好为 Neon 官方价 1:2）。周 {google_ai_ultra_20x_helium_weekly_tokens():,} token（{google_ai_ultra_20x_helium_weekly_tokens()/YI:.3f}亿）×{MONTH_WEEKS:g}周＝{google_ai_ultra_20x_helium_monthly_tokens():,} token，未舍入 {google_ai_ultra_20x_helium_monthly_tokens()/YI:.3f}亿，round(..., 2) 存 {google_ai_ultra_20x_helium_monthly_yi():.2f}亿（与 Neon 94% 档 {google_ai_ultra_20x_neon_monthly_yi():.2f}亿 实际倍率 {blended_gemini(*GEMINI_NEON_LIST)/blended_gemini_helium(*GEMINI_HELIUM_LIST):.2f}×）。本档直接同池反事实检验（12-20 25 分钟 27.4% Helium 零报错精确增量）：扁平 1× Helium 价得 $586.78/5h / $2,347.10/周（完整 5h 24.4% Helium $2,358.95/周），与两整周池 $2,285.53/周一致；若按 Neon 1:1 计达 $2,990.35/周、按 >200k 2× 计达 $2,855.99/周，均显著偏离。敏感性对照不采：并入 W3 进行中 367.89亿、剔除报错调用 364.72亿。现已有 Ultra 20x 本档直接 Helium 同池增量实测与两整周 high 基准，但尚缺纯 Helium 整周打空复核，故升至 medium（与 Ultra 5x × Helium 对齐）。同套餐各模型共用 Gemini 周池不可相加。证据：local-samples-round8-2026-12-20.json；local-samples-round7-2026-12-19.json。"),
+    ("google_ai_ultra_20x_us", "Google AI Ultra 20x", 199.99, "USD", "gemini-4-hydrogen", google_ai_ultra_20x_hydrogen_monthly_yi(), "low",
+     "由同套餐 google_ai_ultra_20x_us × gemini-4-neon 换池后周基准（200pp 合池 $2,285.53/周，high）按 Hydrogen 同池 1:1 官方标价（$0.075/$1.50/$7.50，经 2027-01-02 Pro 零漂移实测 $120.00/周 证实）与 Gemini 94% 负载档派生；local-samples-round8-2026-12-20.json；google-ai-pro-carbon-hydrogen-maintainer-2027-01-02.json",
+     f"新增{google_ai_ultra_20x_hydrogen_monthly_yi():.2f}亿（2027-01-02 派生，Gemini 94% 负载档，low）：沿用 google_ai_ultra_20x_us × gemini-4-neon 已采用 200pp 周池 ${google_ai_ultra_20x_neon_weekly_worth_usd():,.5f}/周 × {MONTH_WEEKS:g}周 ÷ Gemini 94% 负载档混合价 ${blended_gemini(*GEMINI_HYDROGEN_LIST):.4f}/MTok（{GEMINI_MIX['cache']:.2f}×$0.075＋{GEMINI_MIX['input']:.3f}×$1.5＋{GEMINI_MIX['output']:.3f}×$7.5；与 Neon 标价精确 1:2）。周 {google_ai_ultra_20x_hydrogen_weekly_tokens():,} token（{google_ai_ultra_20x_hydrogen_weekly_tokens()/YI:.3f}亿）×{MONTH_WEEKS:g}周＝{google_ai_ultra_20x_hydrogen_monthly_tokens():,} token，未舍入 {google_ai_ultra_20x_hydrogen_monthly_tokens()/YI:.3f}亿，round(..., 2) 存 {google_ai_ultra_20x_hydrogen_monthly_yi():.2f}亿。Pro 实测证实 Hydrogen 按 1.0000× 官价扣池（$120.00/周 = 1/20 Ultra 20x $2,400 标称池），但尚缺 Ultra 20x 本档独立纯 Hydrogen 实测，故保守标 low；同套餐各模型共用 Gemini 周池不可相加。证据：local-samples-round8-2026-12-20.json；google-ai-pro-carbon-hydrogen-maintainer-2027-01-02.json。"),
     # Anthropic —— Pro采用shownotover面板截图反推Opus5周池；Max采用9/14永久口径估算157亿，非当期boost或纯Opus5硬上限
     #   5x/20x是5h窗口倍率；已确认20x周池仅为5x的2倍，旧2.25周池比例不再采用；Pro无独立Opus周池（官方文档），7% all-models周读数即绑定约束
     ("claude_pro", "Claude Pro", 20, "USD", "claude-opus-5", claude_pro_opus5_monthly_yi(), "high", "issue #53（NTRYourWaifu）：两个 Pro 账号 9/14~9/22 轮询 /api/oauth/usage seven_day %、按 message.id 去重，Opus 5 共 1,022.02M raw = 周 +148pp；community-issues-round1-2026-09-29.json；旧源 X @shownotover Pro /usage 面板 32.87M = 周池7%（claude-adoption-round8-2026-09-20.json）不再入权；workload-conversion-round1-2026-09-30.json", f"27.62→{claude_pro_opus5_monthly_yi():g}亿（2026-09-30 裁定带分项实测统一折算，Anthropic 档）：段 worth ${CLAUDE_PRO_OPUS5_ISSUE53_WORTH_USD:g}（读1,004.96M×$0.5＋1h写12.99M×$10＋入0.01M×$5＋出4.06M×$25）＝每1% $4.96 → 周$495.9×4周 ÷ Anthropic 档混合价${blended_anthropic(0.5, ANTHROPIC_CACHE_WRITE_5M['claude-opus-5'], 25.0):.5f}/MTok；raw 口径 {claude_pro_opus5_raw_monthly_yi():g} 留作对照。以下为 issue #53 采用决策——{claude_pro_opus5_panel_monthly_yi():g}→{claude_pro_opus5_raw_monthly_yi():g}亿，2026-09-30 裁定改用 issue #53：两个 Pro 账号、全部在 9/14 永久 +25% 之后，1,022.02M raw（读1,004.96M/1h写12.99M/入0.01M/出4.06M）＝周 +148 个百分点 → 6.906M/pp ×100 ×{MONTH_WEEKS:g}周；两个整周分别 24.60/28.96 亿；按标价每 1% worth $4.96。旧面板样本每 1% $3.67（7% 整数读数，区间 17.53~20.23 亿），高出 35%/47% 与 +25% 调整幅度相近，疑为 9/14 前测得，故不与之合并（合并为 27.22 亿不采）；Anthropic 档 worth 口径 25.89 亿（2026-09-30 起改判为采用，见首行）。张力：与 Max 20x 采用值 157 的比从 8.35× 变为 5.68×，与 Opus 5.5 的 301.7/30.54≈9.9× 不一致，指向 Max 20x 侧口径或 5.5/5 池权重（#52/#53 推约 0.843），待裁定。以下为旧 18.78 决策原文——Opus4.8历史15.88亿→Opus5面板反推{claude_pro_opus5_panel_monthly_yi():g}亿：32,868,513 total（opus5 32.85M + haiku 23k）÷7%×{MONTH_WEEKS:g}周；周池4.70亿、5h池56.7M，周池为绑定约束；周%取整区间约17.5~20.2亿；单会话n=1初定medium；round5候选Opus5约1.9亿（假定周消息数）被面板直测推翻作废；标价闭合校验$25.68吻合；2026-09-21裁定Opus4.8旧测不入权——round8曾按基准期读法×1.25=19.85亿作互证，但round6记录该值含+50%活动期boost，忠实映射为÷1.5×1.25=13.23亿且与面板矛盾，故仅面板单源；round9同作者第二条40M=周13%记为张力：新周读法12.3亿/续周读法26.7亿/下限读法不约束，基线不可考不入权；2026-09-21裁定升high：面板级形式+价格闭合校验+下调后口径+与Max20x周池比8.35×自洽；#3新周读法12.3亿与Max池比将失衡（$20得$100档的相对池份额异常），反证18.78侧。注：曾引'8.28窗/周与Max同构'为旁证，round9检查点反推Max档5h池~7.1亿（非4.74亿满窗读法）后该互证撤回——Max周满窗数~5.5非8.3"),
@@ -2772,15 +2947,21 @@ DATA_DATES = {
     ("google_ai_pro_us", "gemini-3.8-flash"): ("2026-09-12~2026-09-27", "sample"),
     ("google_ai_pro_us", "gemini-3.6-flash"): ("2026-09-13~2026-09-27", "sample"),
     ("google_ai_pro_us", "gemini-4-argon"): ("2026-10-16", "sample"),
-    ("google_ai_pro_us", "gemini-4-neon"): ("2026-11-20~2026-12-03", "sample"),
-    ("google_ai_pro_us", "gemini-4-helium"): ("2026-11-20~2026-12-19", "derived",
-                                               "Google AI Pro · gemini-4-neon；Helium 同池 1:2 与 90% 缓存核验 2026-12-19"),
+    ("google_ai_pro_us", "gemini-4-neon"): ("2027-01-02", "sample"),
+    ("google_ai_pro_us", "gemini-4-helium"): ("2027-01-02", "sample"),
+    ("google_ai_pro_us", "gemini-4-carbon"): ("2027-01-02", "sample"),
+    ("google_ai_pro_us", "gemini-4-hydrogen"): ("2027-01-02", "sample"),
+    ("google_ai_pro_us", "claude-sonnet-5.5"): ("2027-01-02", "sample"),
     ("google_ai_ultra_5x_us", "gemini-4-neon"): ("2026-12-05~2026-12-19", "sample"),
     ("google_ai_ultra_5x_us", "gemini-4-helium"): ("2026-12-05~2026-12-20", "derived",
                                                     "Google AI Ultra 5x · gemini-4-neon；Helium 同池 1:2 与 90% 缓存核验 2026-12-19~2026-12-20"),
+    ("google_ai_ultra_5x_us", "gemini-4-hydrogen"): ("2026-12-05~2027-01-02", "derived",
+                                                      "Google AI Ultra 5x · gemini-4-neon；Pro Hydrogen 同池 1:1 核验 2027-01-02"),
     ("google_ai_ultra_20x_us", "gemini-4-neon"): ("2026-12-05~2026-12-19", "sample"),
     ("google_ai_ultra_20x_us", "gemini-4-helium"): ("2026-12-05~2026-12-20", "derived",
                                                      "Google AI Ultra 20x · gemini-4-neon；Helium 同池 1:2 与 90% 缓存核验 2026-12-20"),
+    ("google_ai_ultra_20x_us", "gemini-4-hydrogen"): ("2026-12-05~2027-01-02", "derived",
+                                                       "Google AI Ultra 20x · gemini-4-neon；Pro Hydrogen 同池 1:1 核验 2027-01-02"),
     ("claude_pro", "claude-opus-5"): ("2026-09-14~2026-09-22", "sample"),
     ("claude_max_20x", "claude-opus-5"): ("2026-08", "sample"),
     ("claude_max_20x", "claude-fable-5.1"): ("2026-09-04~2026-09-05", "sample"),
@@ -3012,7 +3193,8 @@ def workload_of(pid: str, billing: str, model: str = "") -> str:
                                 ("devin_max", "claude-opus-5.5"), ("devin_max", "claude-sonnet-5.5"),
                                 ("devin_max", "claude-fable-5.2"),
                                 ("devin_pro", "claude-sonnet-5.5"), ("devin_pro", "claude-haiku-5.5"),
-                                ("devin_pro", "claude-fable-5.1"), ("devin_pro", "claude-opus-5.5")):
+                                ("devin_pro", "claude-fable-5.1"), ("devin_pro", "claude-opus-5.5"),
+                                ("google_ai_pro_us", "claude-sonnet-5.5")):
         return "anthropic"
     if pid.startswith("stepfun_") and model in ("step-5", "deepseek-v4.1-flash"):
         return "standard"

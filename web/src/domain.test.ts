@@ -163,7 +163,8 @@ test("Gemini Helium workload line applies independent 90% cache mix", () => {
   assert.equal(ultraHelium?.confidence, "medium");
   const proHelium = data.points.find((q) => q.id === "google_ai_pro_us::gemini-4-helium")!;
   assert.equal(proHelium.workload, "geminiHelium");
-  assert.equal(proHelium.monthly_yi, 14.2);
+  assert.equal(proHelium.monthly_yi, 19.39);
+  assert.equal(proHelium.confidence, "medium");
   assert.deepEqual(proHelium.list_price, {
     cached: 0.075,
     input: 1.5,
