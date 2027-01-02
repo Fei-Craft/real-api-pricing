@@ -4,7 +4,7 @@ import type { Point, Row, State } from "./types";
 import ProviderLogo from "./ProviderLogo";
 import PlanModelPicker, { planOptions } from "./PlanModelPicker";
 import { useTheme } from "./theme";
-import { dotColors, mix } from "./palette";
+import { dotColors, mix, readableInk } from "./palette";
 import {
   COMPARE_MAX,
   PLAN_SLOT,
@@ -298,7 +298,7 @@ export default function AllowanceCompare({
                 onClick={() => onSelect([rowFor(p)])}
               />
             ))}
-            {items.map(({ p, slot, value }, i) => {
+            {items.map(({ p, slot, fill, value }, i) => {
               const pct = axis.pct(value);
               // Near the right edge the tag moves inside the bar so it can
               // never overflow the card — either when the bar crosses 80% of
@@ -312,6 +312,7 @@ export default function AllowanceCompare({
                   style={{
                     left: `${pct}%`,
                     top: i * LANE_STEP + LANE_H / 2,
+                    ...(inside ? { color: readableInk(fill) } : {}),
                   }}
                 >
                   <small>{LETTERS[slot]}</small>

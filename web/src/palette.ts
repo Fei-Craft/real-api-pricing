@@ -27,10 +27,24 @@ export function luminance(color: string): number {
 }
 
 const contrast = (a: number, b: number) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
-/** Ink (near-black or white) with the higher WCAG contrast on `background`. */
+/** WCAG 2.2 contrast ratio between two hex colors. */
+export function contrastRatio(a: string, b: string): number {
+  return contrast(luminance(a), luminance(b));
+}
+/**
+ * Ink (near-black, pure black, or white) with at least 4.5:1 WCAG contrast on
+ * `background`. Uses `#16191d` or `#ffffff` when at least one meets 4.5:1, and
+ * falls back to `#000000` on mid-luminance fills (such as Anthropic `#CC5A2E`
+ * or DeepSeek `#4D6BFE`) where `#16191d` and `#ffffff` both drop below 4.5:1.
+ */
 export function readableInk(background: string): string {
   const l = luminance(background);
-  return contrast(l, luminance("#16191d")) >= contrast(l, 1) ? "#16191d" : "#ffffff";
+  const darkContrast = contrast(l, luminance("#16191d"));
+  const whiteContrast = contrast(l, 1);
+  if (Math.max(darkContrast, whiteContrast) >= 4.5) {
+    return darkContrast >= whiteContrast ? "#16191d" : "#ffffff";
+  }
+  return contrast(l, 0) >= whiteContrast ? "#000000" : "#ffffff";
 }
 
 /**

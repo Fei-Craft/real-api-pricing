@@ -55,7 +55,7 @@
   width: 100%;
   min-height: 34px;
   padding: 7px 11px;
-  border: 1px solid var(--line-2);
+  border: 1px solid var(--line-control);
   border-radius: var(--radius-s);
   background: var(--surface);
   color: var(--ink-2);
@@ -66,7 +66,7 @@
 }
 .gs-trigger:hover:not(:disabled) {
   background: var(--surface-3);
-  border-color: var(--line-strong);
+  border-color: var(--muted);
 }
 .gs-trigger:disabled {
   opacity: 0.55;
@@ -101,13 +101,17 @@
   align-items: center;
   width: 100%;
   min-height: 34px;
-  border: 1px solid var(--line-2);
+  border: 1px solid var(--line-control);
   border-radius: var(--radius-s);
   background: var(--surface);
   transition: border-color 0.15s var(--ease);
 }
 .gs-field:focus-within {
-  border-color: var(--line-strong);
+  border-color: var(--focus);
+}
+.gs-field:has(:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
 }
 .gs-field input {
   flex: 1;
@@ -387,7 +391,7 @@
   flex-shrink: 0;
   width: 15px;
   height: 15px;
-  border: 1.5px solid var(--line-strong);
+  border: 1.5px solid var(--line-control);
   border-radius: 4px;
   background: var(--lg-pill-bg);
   color: var(--primary-ink);
