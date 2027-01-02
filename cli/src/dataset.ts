@@ -2,19 +2,20 @@ import { randomUUID } from "node:crypto";
 import { mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import envPaths from "env-paths";
-import { EnvHttpProxyAgent } from "undici";
-import { z } from "zod";
+import type { EnvHttpProxyAgent } from "undici";
 import { unpackData } from "../../web/src/loadData.js";
 import { CliError, type DatasetContext } from "./types.js";
 
-const nonempty = z.string().min(1);
-const finite = z.number().finite();
-const nonnegative = finite.nonnegative();
-const nullableNumber = nonnegative.nullable();
-const date = z.iso.date();
+async function buildSchemas() {
+  const { z } = await import("zod");
 
-const pointSchema = z.object({
+  const nonempty = z.string().min(1);
+  const finite = z.number().finite();
+  const nonnegative = finite.nonnegative();
+  const nullableNumber = nonnegative.nullable();
+  const date = z.iso.date();
+
+  const pointSchema = z.object({
   id: nonempty,
   plan_id: nonempty,
   plan: nonempty,
@@ -192,14 +193,24 @@ const snapshotSchema = z.object({
   });
 });
 
+  const cacheSchema = z.object({
+    etag: z.string().regex(/^[^\r\n]*$/).nullable(),
+    snapshot: z.unknown(),
+  });
+
+  return { snapshotSchema, cacheSchema };
+}
+
+let schemasPromise: ReturnType<typeof buildSchemas> | undefined;
+function getSchemas() {
+  return schemasPromise ??= buildSchemas();
+}
+
 export const DATASET_URL = "https://realapipricing.com/data/site.json";
 const bundledPath = fileURLToPath(new URL("../data/site.json", import.meta.url));
-const cacheSchema = z.object({
-  etag: z.string().regex(/^[^\r\n]*$/).nullable(),
-  snapshot: z.unknown(),
-});
 
-function parseSnapshot(raw: unknown, location: string): DatasetContext["data"] {
+async function parseSnapshot(raw: unknown, location: string): Promise<DatasetContext["data"]> {
+  const { snapshotSchema } = await getSchemas();
   const parsed = snapshotSchema.safeParse(raw);
   if (!parsed.success) {
     const details = parsed.error.issues.slice(0, 5).map((issue) =>
@@ -223,8 +234,10 @@ async function loadFile(filename: string): Promise<DatasetContext["data"]> {
 
 async function readCache(filename: string) {
   try {
-    const cached = cacheSchema.parse(JSON.parse(await readFile(filename, "utf8")));
-    return { etag: cached.etag, data: parseSnapshot(cached.snapshot, filename) };
+    const raw: unknown = JSON.parse(await readFile(filename, "utf8"));
+    const { cacheSchema } = await getSchemas();
+    const cached = cacheSchema.parse(raw);
+    return { etag: cached.etag, data: await parseSnapshot(cached.snapshot, filename) };
   } catch {
     return null;
   }
@@ -258,11 +271,12 @@ export async function loadDataset(file?: string, options: LoadOptions = {}): Pro
     const filename = path.resolve(file);
     return { data: await loadFile(filename), source: "file", sourcePath: filename };
   }
-  const cachePath = options.cachePath ?? path.join(envPaths("real-api-pricing", { suffix: "" }).cache, "site.json");
+  const cachePath = options.cachePath ?? path.join((await import("env-paths")).default("real-api-pricing", { suffix: "" }).cache, "site.json");
   const cached = await readCache(cachePath);
   let dispatcher: EnvHttpProxyAgent | undefined;
   try {
     if (process.env.HTTPS_PROXY || process.env.https_proxy || process.env.HTTP_PROXY || process.env.http_proxy) {
+      const { EnvHttpProxyAgent } = await import("undici");
       dispatcher = new EnvHttpProxyAgent();
     }
     const request = options.fetch ?? globalThis.fetch;
@@ -280,7 +294,7 @@ export async function loadDataset(file?: string, options: LoadOptions = {}): Pro
     }
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const snapshot: unknown = await response.json();
-    const data = parseSnapshot(snapshot, DATASET_URL);
+    const data = await parseSnapshot(snapshot, DATASET_URL);
     await saveCache(cachePath, snapshot, response.headers.get("etag"));
     return { data, source: "remote", sourcePath: null };
   } catch {

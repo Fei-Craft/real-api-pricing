@@ -253,3 +253,42 @@ test("explicit local data bypasses the transport and cache", async () => {
   } });
   assert.equal(context.source, "file");
 });
+
+test("proxy environment variables lazily create and destroy EnvHttpProxyAgent", async () => {
+  const proxyKeys = ["HTTP_PROXY", "http_proxy", "HTTPS_PROXY", "https_proxy"] as const;
+  const saved = Object.fromEntries(proxyKeys.map((key) => [key, process.env[key]]));
+  try {
+    for (const key of proxyKeys) delete process.env[key];
+    let seenDispatcher: unknown = "unset";
+    await withCache(async (cachePath) => {
+      await loadDataset(undefined, {
+        cachePath,
+        fetch: async (_url, init) => {
+          seenDispatcher = (init as RequestInit & { dispatcher?: unknown })?.dispatcher;
+          return new Response(snapshotText);
+        },
+      });
+    });
+    assert.equal(seenDispatcher, undefined);
+
+    process.env.HTTPS_PROXY = "http://127.0.0.1:9";
+    let proxyDispatcher: { constructor?: { name?: string }; destroyed?: boolean } | undefined;
+    await withCache(async (cachePath) => {
+      await loadDataset(undefined, {
+        cachePath,
+        fetch: async (_url, init) => {
+          proxyDispatcher = (init as RequestInit & { dispatcher?: typeof proxyDispatcher })?.dispatcher;
+          return new Response(snapshotText);
+        },
+      });
+    });
+    assert.ok(proxyDispatcher, "expected EnvHttpProxyAgent dispatcher when HTTPS_PROXY is set");
+    assert.equal(proxyDispatcher.constructor?.name, "EnvHttpProxyAgent");
+    assert.equal(proxyDispatcher.destroyed, true);
+  } finally {
+    for (const key of proxyKeys) {
+      if (saved[key] === undefined) delete process.env[key];
+      else process.env[key] = saved[key];
+    }
+  }
+});

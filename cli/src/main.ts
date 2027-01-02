@@ -1,9 +1,7 @@
 #!/usr/bin/env node
 import { Command, CommanderError, InvalidArgumentError, Option } from "commander";
-import { loadDataset } from "./dataset.js";
-import { renderResult } from "./output.js";
-import { executeCompare, executeInfo, executeList, executeQuery, executeShow } from "./query.js";
-import { CliError, type Format, type ListOptions, type QueryOptions, type Resource, type Result, type View } from "./types.js";
+import type * as QueryModule from "./query.js";
+import { CliError, type DatasetContext, type Format, type ListOptions, type QueryOptions, type Resource, type Result, type View } from "./types.js";
 import packageInfo from "../package.json";
 
 const collect = (value: string, previous: string[] = []) => [...previous, value];
@@ -30,13 +28,32 @@ const program = new Command()
 
 // Commander handles global options before and after subcommands by default.
 // Validate format only for data actions so help/version never load data.
-async function output(command: Command, run: (context: Awaited<ReturnType<typeof loadDataset>>) => Result, displayOptions?: QueryOptions) {
+async function output(
+  command: Command,
+  run: (context: DatasetContext, query: typeof QueryModule) => Result,
+  displayOptions?: QueryOptions,
+) {
   const options = command.optsWithGlobals();
   if (!["table", "json", "csv"].includes(options.format)) {
     throw new CliError(`Unknown output format "${options.format}". Use table, json or csv.`);
   }
+  const [{ loadDataset }, query] = await Promise.all([
+    import("./dataset.js"),
+    import("./query.js"),
+  ]);
   const context = await loadDataset(options.data);
-  const rendered = renderResult(run(context), options.format as Format, context, displayOptions);
+  const result = run(context, query);
+  const format = options.format as Format;
+  let rendered: { stdout: string; stderr: string };
+  if (format === "json") {
+    rendered = { stdout: JSON.stringify(result, null, 2) + "\n", stderr: "" };
+  } else if (format === "csv") {
+    const { renderCsv } = await import("./output-csv.js");
+    rendered = renderCsv(result, displayOptions);
+  } else {
+    const { renderTable } = await import("./output-table.js");
+    rendered = renderTable(result, context, displayOptions);
+  }
   await new Promise<void>((resolve, reject) => {
     process.stdout.write(rendered.stdout, error => {
       if ((error as NodeJS.ErrnoException | null)?.code === "EPIPE") process.exit(0);
@@ -109,7 +126,7 @@ for (const view of ["price", "allowance"] as const) {
   command.addHelpText("after", "\nGlobal options: --data <site.json> --format table|json|csv --version\nUse query --view table for custom sorting, score filters and configuration expansion.");
   command.action(async (_options, cmd: Command) => {
     const options = queryOptions(cmd, view);
-    await output(cmd, context => executeQuery(context, options), options);
+    await output(cmd, (context, query) => query.executeQuery(context, options), options);
   });
 }
 
@@ -123,7 +140,7 @@ const query = filters(program.command("query").description("Query price points; 
   .option("--sort <key[:direction]>", "Table view only: price | fee | allowance | score | model | plan; asc | desc", "price:asc");
 query.action(async (_options, cmd: Command) => {
   const options = queryOptions(cmd, cmd.opts().view);
-  await output(cmd, context => executeQuery(context, options), options);
+  await output(cmd, (context, query) => query.executeQuery(context, options), options);
 });
 
 const list = program.command("list").description("Discover exact model, company, channel, plan and board IDs.");
@@ -141,7 +158,7 @@ for (const resource of ["models", "companies", "channels", "plans", "boards"] as
   command.action(async (_options, cmd: Command) => {
     const o = cmd.opts();
     const options: ListOptions = { companies: [...(o.company ?? []), ...(o.vendor ?? [])], channels: o.channel ?? [], search: o.search, limit: o.limit };
-    await output(cmd, context => executeList(context, resource, options));
+    await output(cmd, (context, query) => query.executeList(context, resource, options));
   });
 }
 list.action(() => list.outputHelp());
@@ -149,16 +166,16 @@ list.action(() => list.outputHelp());
 program.command("show <point-id>").description("Show price, allowance, evidence and all mapped benchmark configurations.")
   .option("--board <id>", "Restrict configurations to this independent board")
   .action(async (id: string, _options, cmd: Command) => {
-    await output(cmd, context => executeShow(context, id, cmd.opts().board));
+    await output(cmd, (context, query) => query.executeShow(context, id, cmd.opts().board));
   });
 program.command("compare <point-ids...>").description("Compare at least two distinct price points, in input order.")
   .option("--board <id>", "Include this board's highest configuration per point")
   .action(async (ids: string[], _options, cmd: Command) => {
     if (ids.length < 2) throw new CliError("compare requires at least two distinct point IDs.");
-    await output(cmd, context => executeCompare(context, ids, cmd.opts().board));
+    await output(cmd, (context, query) => query.executeCompare(context, ids, cmd.opts().board));
   });
 program.command("info").description("Show snapshot, coverage and calculation conventions.")
-  .action(async (_options, cmd: Command) => output(cmd, executeInfo));
+  .action(async (_options, cmd: Command) => output(cmd, (context, query) => query.executeInfo(context)));
 
 program.addHelpText("after", `\nExamples:\n  rap price --company Anthropic\n  rap allowance --company Anthropic --fee-band 0-30\n  rap list models --search claude\n  rap query --board aa_intelligence_index --frontier --format json\n\nRun rap <command> --help for command-specific options.`);
 program.action(() => program.outputHelp());
