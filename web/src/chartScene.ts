@@ -111,6 +111,19 @@ export function panBy(v: View, b: Box, dx: number, dy: number): View {
   return { xl: v.xl + sx, xr: v.xr + sx, yb: v.yb + sy, yt: v.yt + sy };
 }
 
+/** Center the window on a data point while preserving the current zoom span. */
+export function centerOn(v: View, plotPrice: number, score: number): View {
+  const halfX = (v.xl - v.xr) / 2;
+  const halfY = (v.yt - v.yb) / 2;
+  const lx = Math.log10(plotPrice);
+  return {
+    xl: lx + halfX,
+    xr: lx - halfX,
+    yb: score - halfY,
+    yt: score + halfY,
+  };
+}
+
 /** Window covering a dragged pixel rectangle. */
 export function boxToView(
   v: View,
