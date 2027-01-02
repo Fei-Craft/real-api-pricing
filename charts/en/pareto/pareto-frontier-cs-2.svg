@@ -67,7 +67,7 @@
 <text x="720.000" y="775.000" font-size="13" fill="#5D655E" text-anchor="middle" font-weight="400" >Real price · USD per million tokens</text>
 <text x="1338.000" y="775.000" font-size="12" fill="#737B74" text-anchor="end" font-weight="400" >Cheaper →</text>
 <path id="frontier" d="M120.000,258.216 L826.059,258.216 L929.127,314.468 L997.192,332.573 L998.378,340.978 L1108.461,344.858 L1275.066,380.419 L1338.000,380.419" fill="none" stroke="#303630" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.12578616" data-score="53.3" data-x="493.429" data-y="353.910" transform="translate(493.429 353.910)"><title>GPT-6 Astra · Plus · $0.12579/MTok · 53.3 · highCodex CLI - GPT-6 Astra · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.11976048" data-score="53.3" data-x="501.309" data-y="353.910" transform="translate(501.309 353.910)"><title>GPT-6 Astra · Plus · $0.11976/MTok · 53.3 · mediumCodex CLI - GPT-6 Astra · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#16A34A" opacity=".68"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.013192612" data-score="46.1" data-x="855.407" data-y="400.463" transform="translate(855.407 400.463)"><title>GPT-6.1 Sol · Plus · $0.01319/MTok · 46.1 · highCodex CLI - GPT-6.1 Sol · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
@@ -93,6 +93,21 @@
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#16A34A" opacity=".68"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.047517225" data-score="64.7" data-x="649.701" data-y="280.200" transform="translate(649.701 280.200)"><title>GPT-6.2 Astra · Pro 20x · $0.04752/MTok · 64.7 · lowCodex CLI - GPT-6.2 Astra · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#16A34A" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.021367521" data-score="55.9" data-x="777.998" data-y="337.099" transform="translate(777.998 337.099)"><title>GPT-6.2 Sol · Plus · $0.02137/MTok · 55.9 · mediumCodex CLI - GPT-6.2 Sol · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#16A34A" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.010679197" data-score="55.9" data-x="889.336" data-y="337.099" transform="translate(889.336 337.099)"><title>GPT-6.2 Sol · Pro 10x · $0.01068/MTok · 55.9 · lowCodex CLI - GPT-6.2 Sol · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#16A34A" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.010679767" data-score="55.9" data-x="889.327" data-y="337.099" transform="translate(889.327 337.099)"><title>GPT-6.2 Sol · Pro 20x · $0.01068/MTok · 55.9 · lowCodex CLI - GPT-6.2 Sol · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#16A34A" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.014814815" data-score="46.8" data-x="836.791" data-y="395.937" transform="translate(836.791 395.937)"><title>GPT-6.1 Terra · Plus · $0.01481/MTok · 46.8 · mediumCodex CLI - GPT-6.1 Terra · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#16A34A" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0074096028" data-score="46.8" data-x="948.012" data-y="395.937" transform="translate(948.012 395.937)"><title>GPT-6.1 Terra · Pro 10x / GPT-6.1 Terra · Pro 20x · $0.00741/MTok · 46.8 · lowCodex CLI - GPT-6.1 Terra · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel. / Codex CLI - GPT-6.1 Terra · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#16A34A" opacity=".68"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.36764706" data-score="53.3" data-x="321.257" data-y="353.910" transform="translate(321.257 353.910)"><title>GPT-6 Astra · Devin Max · $0.36765/MTok · 53.3 · lowCodex CLI - GPT-6 Astra · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
@@ -724,6 +739,9 @@
 <g class="point" data-billing="metered" data-frontier="false" data-price="0.197" data-score="55.9" data-x="421.413" data-y="337.099" transform="translate(421.413 337.099)"><title>GPT-6.2 Sol · GPT-6.2 Sol API · $0.197/MTok · 55.9 · highCodex CLI - GPT-6.2 Sol · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <path d="M0 -5.5L5.5 0 0 5.5 -5.5 0Z" fill="white" stroke="#16A34A" stroke-width="1.5" opacity=".68"/>
 </g>
+<g class="point" data-billing="metered" data-frontier="false" data-price="0.0985" data-score="46.8" data-x="532.683" data-y="395.937" transform="translate(532.683 395.937)"><title>GPT-6.1 Terra · GPT-6.1 Terra API · $0.0985/MTok · 46.8 · highCodex CLI - GPT-6.1 Terra · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<path d="M0 -5.5L5.5 0 0 5.5 -5.5 0Z" fill="white" stroke="#16A34A" stroke-width="1.5" opacity=".68"/>
+</g>
 <g class="point" data-billing="metered" data-frontier="false" data-price="0.394" data-score="55.9" data-x="310.144" data-y="337.099" transform="translate(310.144 337.099)"><title>Gemini 4 Carbon · Gemini 4 Carbon API · $0.394/MTok · 55.9 · highAntigravity - Gemini 4 Carbon · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <path d="M0 -5.5L5.5 0 0 5.5 -5.5 0Z" fill="white" stroke="#84CC16" stroke-width="1.5" opacity=".68"/>
 </g>
@@ -752,34 +770,34 @@
 <text x="754.059" y="242.216" font-size="14" fill="#566150" text-anchor="end" font-weight="400" class="number">$0.01584</text>
 </g>
 <g class="front-label" data-model="gemini-4-neon">
-<path d="M929.127,299.468Q929.127,217.676 929.127,217.676" stroke="#C4CDC3" stroke-width=".8" fill="none"/>
-<text x="780.634" y="165.976" font-size="16" fill="#343C34" text-anchor="start" font-weight="400" class="label-name">Antigravity · Gemini 4 Neon</text>
-<text x="780.634" y="185.976" font-size="11.5" fill="#8B9487" text-anchor="start" font-weight="400" >Google AI Ultra 20x</text>
-<text x="780.634" y="205.976" font-size="14" fill="#566150" text-anchor="start" font-weight="400" class="number">$0.00833</text>
+<path d="M928.019,299.509Q928.019,233.468 923.127,233.468" stroke="#C4CDC3" stroke-width=".8" fill="none"/>
+<text x="929.127" y="214.468" font-size="16" fill="#343C34" text-anchor="start" font-weight="400" class="label-name">Antigravity · Gemini 4 Neon</text>
+<text x="929.127" y="234.468" font-size="11.5" fill="#8B9487" text-anchor="start" font-weight="400" >Google AI Ultra 20x</text>
+<text x="929.127" y="254.468" font-size="14" fill="#566150" text-anchor="start" font-weight="400" class="number">$0.00833</text>
 </g>
 <g class="front-label" data-model="claude-opus-5.5">
-<path d="M997.192,347.573Q997.192,382.023 997.192,382.023" stroke="#C4CDC3" stroke-width=".8" fill="none"/>
-<text x="1067.903" y="403.283" font-size="16" fill="#343C34" text-anchor="middle" font-weight="400" class="label-name">Claude Code · Claude Opus 5.5</text>
-<text x="1067.903" y="423.283" font-size="11.5" fill="#8B9487" text-anchor="middle" font-weight="400" >Max 5x · from Sep 14</text>
-<text x="1067.903" y="443.283" font-size="14" fill="#566150" text-anchor="middle" font-weight="400" class="number">$0.00545</text>
+<path d="M997.192,347.573Q997.192,383.313 997.192,383.313" stroke="#C4CDC3" stroke-width=".8" fill="none"/>
+<text x="957.192" y="404.573" font-size="16" fill="#343C34" text-anchor="start" font-weight="400" class="label-name">Claude Code · Claude Opus 5.5</text>
+<text x="957.192" y="424.573" font-size="11.5" fill="#8B9487" text-anchor="start" font-weight="400" >Max 5x · from Sep 14</text>
+<text x="957.192" y="444.573" font-size="14" fill="#566150" text-anchor="start" font-weight="400" class="number">$0.00545</text>
 </g>
 <g class="front-label" data-model="gemini-4-helium">
-<path d="M998.378,325.978Q998.378,262.570 998.378,262.570" stroke="#C4CDC3" stroke-width=".8" fill="none"/>
-<text x="1128.485" y="210.870" font-size="16" fill="#343C34" text-anchor="middle" font-weight="400" class="label-name">Antigravity · Gemini 4 Helium</text>
-<text x="1128.485" y="230.870" font-size="11.5" fill="#8B9487" text-anchor="middle" font-weight="400" >Google AI Ultra 20x</text>
-<text x="1128.485" y="250.870" font-size="14" fill="#566150" text-anchor="middle" font-weight="400" class="number">$0.00541</text>
+<path d="M1009.762,331.210Q1009.762,262.397 1089.958,262.397" stroke="#C4CDC3" stroke-width=".8" fill="none"/>
+<text x="1095.958" y="243.397" font-size="16" fill="#343C34" text-anchor="start" font-weight="400" class="label-name">Antigravity · Gemini 4 Helium</text>
+<text x="1095.958" y="263.397" font-size="11.5" fill="#8B9487" text-anchor="start" font-weight="400" >Google AI Ultra 20x</text>
+<text x="1095.958" y="283.397" font-size="14" fill="#566150" text-anchor="start" font-weight="400" class="number">$0.00541</text>
 </g>
 <g class="front-label" data-model="claude-sonnet-5.5">
-<path d="M1108.461,344.168Q1108.461,343.708 1108.461,343.708" stroke="#C4CDC3" stroke-width=".8" fill="none"/>
-<text x="1164.461" y="296.858" font-size="16" fill="#343C34" text-anchor="middle" font-weight="400" class="label-name">Claude Code · Claude Sonnet 5.5</text>
-<text x="1164.461" y="316.858" font-size="11.5" fill="#8B9487" text-anchor="middle" font-weight="400" >Max 5x · from Sep 14</text>
-<text x="1164.461" y="336.858" font-size="14" fill="#566150" text-anchor="middle" font-weight="400" class="number">$0.00273</text>
+<path d="M1121.107,336.790Q1121.107,307.858 1166.461,307.858" stroke="#C4CDC3" stroke-width=".8" fill="none"/>
+<text x="1172.461" y="288.858" font-size="16" fill="#343C34" text-anchor="start" font-weight="400" class="label-name">Claude Code · Claude Sonnet 5.5</text>
+<text x="1172.461" y="308.858" font-size="11.5" fill="#8B9487" text-anchor="start" font-weight="400" >Max 5x · from Sep 14</text>
+<text x="1172.461" y="328.858" font-size="14" fill="#566150" text-anchor="start" font-weight="400" class="number">$0.00273</text>
 </g>
 <g class="front-label" data-model="deepseek-v4.1-flash">
-<path d="M1275.922,395.395Q1275.922,485.419 1281.066,485.419" stroke="#C4CDC3" stroke-width=".8" fill="none"/>
-<text x="1275.066" y="498.419" font-size="16" fill="#343C34" text-anchor="end" font-weight="400" class="label-name">DeepSeek Harness · DeepSeek V4.1 Flash</text>
-<text x="1275.066" y="518.419" font-size="11.5" fill="#8B9487" text-anchor="end" font-weight="400" >OpenCode Go</text>
-<text x="1275.066" y="538.419" font-size="14" fill="#566150" text-anchor="end" font-weight="400" class="number">$0.00097</text>
+<path d="M1275.066,395.419Q1275.066,431.159 1275.066,431.159" stroke="#C4CDC3" stroke-width=".8" fill="none"/>
+<text x="1219.066" y="452.419" font-size="16" fill="#343C34" text-anchor="middle" font-weight="400" class="label-name">DeepSeek Harness · DeepSeek V4.1 Flash</text>
+<text x="1219.066" y="472.419" font-size="11.5" fill="#8B9487" text-anchor="middle" font-weight="400" >OpenCode Go</text>
+<text x="1219.066" y="492.419" font-size="14" fill="#566150" text-anchor="middle" font-weight="400" class="number">$0.00097</text>
 </g>
 <rect x="57" y="826" width="8" height="8" fill="#16A34A"/>
 <text x="74.000" y="834.000" font-size="12" fill="#687168" text-anchor="start" font-weight="400" >OpenAI</text>
@@ -818,7 +836,7 @@
 <path d="M344.0 849l5 5-5 5-5-5Z" fill="none" stroke="#8B958D" stroke-width="1.2"/>
 <text x="358.000" y="858.000" font-size="12" fill="#687168" text-anchor="start" font-weight="400" >Metered API</text>
 <text x="56.000" y="898.000" font-size="12" fill="#727B72" text-anchor="start" font-weight="400" >Default month = 4 weeks; Kimi pool = 5×, Droid = 2× weekly · Dollar/credit: 97% cache / 2.5% input / 0.5% output · Direct totals unchanged</text>
-<text x="1384.000" y="898.000" font-size="12" fill="#727B72" text-anchor="end" font-weight="400" >208 subscription positions / 16 API positions / 6 frontier positions</text>
+<text x="1384.000" y="898.000" font-size="12" fill="#727B72" text-anchor="end" font-weight="400" >213 subscription positions / 17 API positions / 6 frontier positions</text>
 <text x="56.000" y="922.000" font-size="11" fill="#929A90" text-anchor="start" font-weight="400" >Highest archived configuration reference; harness and effort shown. Product/quota alignment unverified, not channel measurements.</text>
 <text x="56.000" y="943.000" font-size="11" fill="#929A90" text-anchor="start" font-weight="400" >Subscriptions and metered APIs share one frontier; line segments are visual guides, not purchasable plans.</text>
 <text x="1384.000" y="943.000" font-size="11" fill="#929A90" text-anchor="end" font-weight="400" >frontier-cs.org/</text>
