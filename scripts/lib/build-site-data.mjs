@@ -72,6 +72,55 @@ export async function buildSiteData({ repo, parseCsv }) {
   const channelPrefixes = channelColors.channels;
   const channel = (p) =>
     channelPrefixes.find(([prefix]) => p.id.startsWith(prefix))?.[1] || p.vendor;
+  const MAPPING_HOIST_FIELDS = [
+    "mapping_kind",
+    "mapping_confidence",
+    "mapping_note",
+    "quota_effort_matched",
+  ];
+  const mappingsByConfig = new Map();
+  for (const m of mappings) {
+    let list = mappingsByConfig.get(m.configuration_id);
+    if (!list) {
+      list = [];
+      mappingsByConfig.set(m.configuration_id, list);
+    }
+    list.push(m);
+  }
+  const builtConfigurations = configurations.map(({ raw_record, ...c }) => {
+    const out = { ...c };
+    if ("source" in c) out.source_en = enOf(c.source);
+    if (raw_record?.variantLabel) out.board_label = raw_record.variantLabel;
+    const note = raw_record?.note;
+    if (note) {
+      if (CJK.test(note)) {
+        out.record_note_zh = note;
+        out.record_note_en = enOf(note);
+      } else {
+        out.record_note_en = note;
+        out.record_note_zh = zhOf(note);
+      }
+    }
+    if (c.archive) {
+      if (!evidenceFiles.includes(c.archive))
+        throw new Error(`Archive file missing from data/research: ${c.archive}`);
+      evidenceToCopy.add(c.archive);
+      out.archive_url = `/data/evidence/${c.archive}`;
+    }
+    const configMappings = mappingsByConfig.get(c.configuration_id);
+    if (configMappings?.length) {
+      for (const field of MAPPING_HOIST_FIELDS) {
+        const first = configMappings[0][field];
+        if (configMappings.every((m) => m[field] === first)) {
+          out[field] = first;
+        }
+      }
+    }
+    return out;
+  });
+  const builtConfigById = new Map(
+    builtConfigurations.map((c) => [c.configuration_id, c]),
+  );
   const data = {
     version: 1,
     generatedAt: points.generatedAt,
@@ -103,7 +152,11 @@ export async function buildSiteData({ repo, parseCsv }) {
       const base = Object.fromEntries(
         Object.entries(p).filter(([key]) => !key.includes("__")),
       );
-      return {
+      if (base.note === a.decision_note) delete base.note;
+      const decisionNoteEn = enOf(a.decision_note);
+      const noteEn =
+        p.note === a.decision_note ? decisionNoteEn : enOf(p.note);
+      const out = {
         ...base,
         plan_id: a.plan_id,
         channel: channel(p),
@@ -112,35 +165,15 @@ export async function buildSiteData({ repo, parseCsv }) {
         monthly_tokens: a.monthly_tokens === "" ? null : Number(a.monthly_tokens),
         decision_note: a.decision_note,
         source_en: enOf(p.source),
-        decision_note_en: enOf(a.decision_note),
-        note_en: enOf(p.note),
+        decision_note_en: decisionNoteEn,
         evidence: [...urls, ...evidence],
       };
-    }),
-    configurations: configurations.map(({ raw_record, ...c }) => {
-      const out = { ...c };
-      if ("source" in c) out.source_en = enOf(c.source);
-      if (raw_record?.variantLabel) out.board_label = raw_record.variantLabel;
-      const note = raw_record?.note;
-      if (note) {
-        if (CJK.test(note)) {
-          out.record_note_zh = note;
-          out.record_note_en = enOf(note);
-        } else {
-          out.record_note_en = note;
-          out.record_note_zh = zhOf(note);
-        }
-      }
-      if (c.archive) {
-        if (!evidenceFiles.includes(c.archive))
-          throw new Error(`Archive file missing from data/research: ${c.archive}`);
-        evidenceToCopy.add(c.archive);
-        out.archive_url = `/data/evidence/${c.archive}`;
-      }
+      if (noteEn !== decisionNoteEn) out.note_en = noteEn;
       return out;
     }),
+    configurations: builtConfigurations,
     mappings: mappings.map((m) => {
-      const config = configById.get(m.configuration_id);
+      const config = builtConfigById.get(m.configuration_id);
       const rec = Object.fromEntries(Object.entries(m).filter(([key, value]) =>
         key === "configuration_id" || !(key in config) || config[key] !== value,
       ));
@@ -151,4 +184,63 @@ export async function buildSiteData({ repo, parseCsv }) {
     }),
   };
   return { data, evidenceToCopy };
+}
+
+const POINT_DETAIL_FIELDS = new Set([
+  "source",
+  "source_en",
+  "decision_note",
+  "decision_note_en",
+  "note",
+  "note_en",
+  "evidence",
+]);
+
+const CONFIG_DETAIL_FIELDS = new Set([
+  "source",
+  "source_en",
+  "record_note_zh",
+  "record_note_en",
+  "mapping_note",
+  "archive",
+  "archive_url",
+  "checked_at",
+]);
+
+function partitionRecord(record, detailFields) {
+  const core = {};
+  const detail = {};
+  for (const [key, value] of Object.entries(record)) {
+    if (detailFields.has(key)) detail[key] = value;
+    else core[key] = value;
+  }
+  return { core, detail };
+}
+
+export function splitSiteData(data) {
+  const pointDetails = {};
+  const corePoints = data.points.map((p) => {
+    const { core, detail } = partitionRecord(p, POINT_DETAIL_FIELDS);
+    pointDetails[p.id] = detail;
+    return core;
+  });
+  const configDetails = {};
+  const coreConfigurations = data.configurations.map((c) => {
+    const { core, detail } = partitionRecord(c, CONFIG_DETAIL_FIELDS);
+    configDetails[c.configuration_id] = detail;
+    return core;
+  });
+  return {
+    core: {
+      ...data,
+      points: corePoints,
+      configurations: coreConfigurations,
+    },
+    details: {
+      version: data.version,
+      generatedAt: data.generatedAt,
+      points: pointDetails,
+      configurations: configDetails,
+    },
+  };
 }

@@ -45,7 +45,7 @@
             .setAttribute("content", "#0f1113");
       } catch (e) {}
       // Start the dataset download in parallel with the JavaScript bundle.
-      window.__siteData = fetch("/data/site.json").then(function (r) {
+      window.__siteData = fetch("/data/site-core.json").then(function (r) {
         if (!r.ok) throw new Error("HTTP " + r.status);
         return r.json();
       });
