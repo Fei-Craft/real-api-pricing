@@ -10,10 +10,10 @@ import { createPortal, flushSync } from "react-dom";
 import { createRoot } from "react-dom/client";
 import {
   ArrowCounterClockwise,
-  ArrowsOutCardinal,
-  MagnifyingGlassMinus,
-  MagnifyingGlassPlus,
-  SelectionPlus,
+  Hand,
+  Minus,
+  Plus,
+  Selection,
 } from "@phosphor-icons/react";
 import dmSansUrl from "@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2?url";
 import type { Group, Row, State, SiteData } from "./types";
@@ -118,7 +118,7 @@ interface SceneProps {
  */
 function ChartScene(p: SceneProps) {
   const { box, view, colors: c } = p;
-  const font = p.mobile ? 10 : 11;
+  const font = p.mobile ? 10 : 12.5;
   // Legend hover isolates a channel; an active search softly recedes the rest.
   const fade = (g: Group) =>
     p.highlight !== null
@@ -185,7 +185,7 @@ function ChartScene(p: SceneProps) {
       <g>
         {/* grid */}
         {yTicks.map((t, i) => (
-          <line key={`gy${i}`} x1={box.left} x2={box.right} y1={t.pos} y2={t.pos} stroke={c.grid} />
+          <line key={`gy${i}`} x1={box.left} x2={box.right} y1={t.pos} y2={t.pos} stroke={c.grid} strokeDasharray="4 4" />
         ))}
         {xTicks.map((t) => (
           <line
@@ -209,7 +209,7 @@ function ChartScene(p: SceneProps) {
           />
         )}
         {/* tick labels */}
-        <g fontSize={p.mobile ? 10.5 : 11.5} fill={c.text} style={{ fontVariantNumeric: "tabular-nums" }}>
+        <g fontSize={p.mobile ? 10.5 : 12.5} fill={c.text} style={{ fontVariantNumeric: "tabular-nums" }}>
           {yTicks.map((t, i) =>
             t.pos >= box.top - 1 && t.pos <= box.bottom + 1 ? (
               <text key={`ty${i}`} x={box.left - 10} y={t.pos} textAnchor="end" dominantBaseline="central">
@@ -265,7 +265,7 @@ function ChartScene(p: SceneProps) {
                 cy={y.toFixed(1)}
                 r={isolated ? 4.4 : 3.8}
                 fill={col.fill}
-                fillOpacity={isolated ? 0.9 : (p.dark ? 0.55 : 0.48) * f}
+                fillOpacity={isolated ? 0.9 : 0.8 * f}
                 stroke={col.stroke}
                 strokeOpacity={isolated ? 1 : (p.dark ? 0.6 : 0.55) * f}
                 strokeWidth={0.9}
@@ -331,13 +331,13 @@ function ChartScene(p: SceneProps) {
                   y={-h + 0.5}
                   width={LOGO_SIZE - 1}
                   height={LOGO_SIZE - 1}
-                  rx={7}
+                  rx={h}
                   fill={c.badgeBg}
                   stroke={hit ? hitColor : c.badgeStroke}
                   strokeWidth={hit ? 1.6 : 1}
                 />
                 {logo ? (
-                  <image href={logo} x={-10} y={-10} width={20} height={20} preserveAspectRatio="xMidYMid meet" />
+                  <image href={logo} x={-9} y={-9} width={18} height={18} preserveAspectRatio="xMidYMid meet" />
                 ) : (
                   <text textAnchor="middle" dominantBaseline="central" fontSize={9} fontWeight={600} fill={c.text}>
                     {provider.slice(0, 2)}
@@ -381,7 +381,7 @@ function ChartScene(p: SceneProps) {
                 height={rect.bottom - rect.top - 1}
                 rx={5}
                 fill={c.labelBg}
-                stroke={hit ? hitColor : front ? c.frontierLabel : p.hoverKey === pl.key ? c.labelHover : c.labelBorder}
+                stroke={hit ? hitColor : front ? "none" : p.hoverKey === pl.key ? c.labelHover : c.labelBorder}
               />
               {makerLogo && (
                 <image
@@ -399,6 +399,7 @@ function ChartScene(p: SceneProps) {
                 textAnchor={makerLogo ? "start" : "middle"}
                 dominantBaseline="central"
                 fontSize={font}
+                fontWeight={600}
                 fill={c.ink}
               >
                 {fitLabel(pl.label, p.mobile, makerLogo !== undefined)}
@@ -496,7 +497,7 @@ function textWidth(text: string, size: number) {
 function marginsFor(v: View, height: number, lang: string, mobile: boolean) {
   const probe = makeBox(600, height, { l: 60, r: 20, t: 20, b: 60 });
   const widest = Math.max(
-    ...scoreTicks(v, probe, lang).map((t) => textWidth(t.label, mobile ? 10.5 : 11.5)),
+    ...scoreTicks(v, probe, lang).map((t) => textWidth(t.label, mobile ? 10.5 : 12.5)),
     16,
   );
   return {
@@ -559,6 +560,7 @@ export default function Chart({
   onSelect,
   onSearch,
   handle,
+  legend,
   toolsSlot = null,
 }: {
   rows: Row[];
@@ -569,6 +571,7 @@ export default function Chart({
   onSelect: (rows: Row[]) => void;
   onSearch: (find: string, lock: Lock | null) => void;
   handle: React.RefObject<ChartHandle | null>;
+  legend: React.ReactNode;
   /** Toolbar element that hosts the navigation controls; inline when absent. */
   toolsSlot?: HTMLElement | null;
 }) {
@@ -578,9 +581,8 @@ export default function Chart({
   const clipId = useId().replace(/:/g, "");
   const shell = useRef<HTMLDivElement>(null);
   const svgWrap = useRef<HTMLDivElement>(null);
-  const [width, setWidth] = useState(0);
+  const [{ width, height }, setSize] = useState({ width: 0, height: 470 });
   const mobile = width > 0 && width < 600;
-  const height = mobile ? 430 : Math.round(Math.min(600, Math.max(470, width * 0.44)));
 
   const gs = useMemo(() => groups(rows), [rows]);
   const front = useMemo(() => pareto(gs), [gs]);
@@ -635,7 +637,7 @@ export default function Chart({
   useLayoutEffect(() => {
     const el = shell.current;
     if (!el) return;
-    const measure = () => setWidth(Math.round(el.clientWidth));
+    const measure = () => setSize({ width: el.clientWidth, height: el.clientHeight });
     measure();
     const ro = new ResizeObserver(measure);
     ro.observe(el);
@@ -1022,28 +1024,28 @@ export default function Chart({
           title={zh ? "拖拽平移 · 滚轮缩放 · 双击复位" : "Drag to pan · scroll to zoom · double-click to reset"}
           onClick={() => setDragMode("pan")}
         >
-          <ArrowsOutCardinal size={15} />
-          <span>{zh ? "平移" : "Pan"}</span>
+          <Hand size={18} />
+          <span className="sr-only">{zh ? "平移" : "Pan"}</span>
         </button>
         <button
           aria-pressed={dragMode === "zoom"}
           title={zh ? "拖出矩形放大 · 双击复位" : "Drag a box to zoom in · double-click to reset"}
           onClick={() => setDragMode("zoom")}
         >
-          <SelectionPlus size={15} />
-          <span>{zh ? "框选缩放" : "Box zoom"}</span>
+          <Selection size={18} />
+          <span className="sr-only">{zh ? "框选缩放" : "Box zoom"}</span>
         </button>
       </div>
       <div className="segmented" role="group" aria-label={zh ? "缩放" : "Zoom"}>
-        <button aria-label={zh ? "放大" : "Zoom in"} title={zh ? "放大" : "Zoom in"} onClick={() => zoomBy(0.8)}>
-          <MagnifyingGlassPlus size={15} />
-        </button>
         <button aria-label={zh ? "缩小" : "Zoom out"} title={zh ? "缩小" : "Zoom out"} onClick={() => zoomBy(1.25)}>
-          <MagnifyingGlassMinus size={15} />
+          <Minus size={18} />
+        </button>
+        <button aria-label={zh ? "放大" : "Zoom in"} title={zh ? "放大" : "Zoom in"} onClick={() => zoomBy(0.8)}>
+          <Plus size={18} />
         </button>
         <button onClick={reset} disabled={!zoomed} title={zh ? "重置视图（双击图表）" : "Reset view (double-click the plot)"}>
-          <ArrowCounterClockwise size={15} />
-          <span>{zh ? "重置" : "Reset"}</span>
+          <ArrowCounterClockwise size={18} />
+          <span className="sr-only">{zh ? "重置" : "Reset"}</span>
         </button>
       </div>
       <div className="chart-search-slot">
@@ -1066,7 +1068,6 @@ export default function Chart({
         <div
           ref={svgWrap}
           className={`plot${dragMode === "zoom" ? " is-zoom" : ""}${grabbing ? " is-grabbing" : ""}${hoverKey ? " is-over-point" : ""}`}
-          style={{ height }}
           tabIndex={0}
           aria-describedby="chart-help"
           onPointerDown={onPointerDown}
@@ -1135,9 +1136,11 @@ export default function Chart({
           </div>
         )}
       </div>
+      {legend}
       {cardList.length > 0 && (
-        <div className="point-key" aria-label={zh ? "前沿与标注模型" : "Frontier and marked models"}>
-          <div>
+        <details className="point-key" open={hits.keys.size > 0 || undefined} key={hits.keys.size > 0 ? "hits" : "key"}>
+          <summary>{zh ? "前沿与标注模型" : "Frontier and marked models"} · {cardList.length}</summary>
+          <div className="key-cards" aria-label={zh ? "前沿与标注模型" : "Frontier and marked models"}>
             {cardList.map((g, i) => (
               <button
                 key={g.key}
@@ -1173,7 +1176,7 @@ export default function Chart({
               </button>
             ))}
           </div>
-        </div>
+        </details>
       )}
     </>
   );

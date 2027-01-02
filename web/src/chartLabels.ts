@@ -165,7 +165,7 @@ export function clearLabelSizeCache() {
  */
 export function measureLabel(label: string, mobile: boolean, logo = false) {
   const cap = mobile ? 168 : 224;
-  const font = mobile ? 10 : 11;
+  const font = mobile ? 10 : 12.5;
   const padX = mobile ? 6 : 7;
   const padY = mobile ? 2 : 3;
   const cacheKey = `${mobile ? 1 : 0}|${logo ? 1 : 0}|${label}`;
@@ -178,7 +178,7 @@ export function measureLabel(label: string, mobile: boolean, logo = false) {
         : null;
   let text: number;
   if (measureCtx) {
-    measureCtx.font = `${font}px ${LABEL_FONT}`;
+    measureCtx.font = `600 ${font}px ${LABEL_FONT}`;
     text = measureCtx.measureText(label).width;
   } else {
     text = [...label].reduce(

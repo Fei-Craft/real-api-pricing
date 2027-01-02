@@ -406,14 +406,14 @@ export default memo(function SelectionCompareBar({
           </span>
           <div className="pick-bar-pills">
             {items.map(({ p, fill }) => (
-              <span key={p.id} className="pick-pill">
+              <span key={p.id} className="pick-pill" title={`${p.model_display} · ${displayPlan(p.plan, lang)}`}>
                 <i className="vendor-dot" style={{ background: fill }} />
                 <span>
                   {p.model_display} · {displayPlan(p.plan, lang)}
                 </span>
                 <button
                   type="button"
-                  aria-label={zh ? `移出 ${p.model_display}` : `Remove ${p.model_display}`}
+                  aria-label={`${zh ? "移出" : "Remove"} ${p.model_display} · ${displayPlan(p.plan, lang)}`}
                   onClick={() => onRemove(p.id)}
                 >
                   <X size={11} weight="bold" />
