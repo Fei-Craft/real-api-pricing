@@ -81,11 +81,33 @@ function width(): number {
     : 180;
 }
 
+const TERMINAL_ESCAPE_RE =
+  /(?:\u001b\]|\u009d)[^\u0007\u001b\u009c]*(?:\u0007|\u001b\\|\u009c)?|(?:\u001b[PX^_]|[\u0090\u0098\u009e\u009f])[^\u001b\u009c]*(?:\u001b\\|\u009c)?|(?:\u001b\[|\u009b)[0-?]*[ -/]*[@-~]|\u001b[ -/]*[0-~]/g;
+const UNSAFE_MULTILINE_CONTROL_RE = /[\u0000-\u0009\u000b-\u001f\u007f-\u009f]/g;
+const UNSAFE_SINGLELINE_CONTROL_RE = /[\u0000-\u001f\u007f-\u009f]/g;
+
+/** Strip ANSI/OSC escape sequences and unsafe C0/C1 control bytes while preserving intentional newlines. */
+export function sanitizeTerminalText(value: string): string {
+  return value
+    .replace(TERMINAL_ESCAPE_RE, "")
+    .replace(/\r\n/g, "\n")
+    .replace(/\t/g, " ")
+    .replace(UNSAFE_MULTILINE_CONTROL_RE, "");
+}
+
+/** Strip terminal escape sequences and control bytes for single-line diagnostics and headings. */
+export function sanitizeTerminalLine(value: string): string {
+  return value
+    .replace(TERMINAL_ESCAPE_RE, "")
+    .replace(/\r\n|[\r\n\t]/g, " ")
+    .replace(UNSAFE_SINGLELINE_CONTROL_RE, "");
+}
+
 const lineWidth = (value: string): number =>
-  Math.max(...value.split("\n").map((line) => stringWidth(line)));
+  Math.max(...sanitizeTerminalText(value).split("\n").map((line) => stringWidth(line)));
 
 const wrapCell = (value: Cell, available: number): string =>
-  wrapAnsi(text(value), Math.max(1, available), { hard: true, wordWrap: false, trim: false });
+  wrapAnsi(sanitizeTerminalText(text(value)), Math.max(1, available), { hard: true, wordWrap: false, trim: false });
 
 function cellWidths(headers: string[], rows: Cell[][], available = width()): number[] {
   const natural = headers.map((header, column) => Math.min(48, Math.max(
@@ -191,10 +213,10 @@ function evidence(p: PublicPoint): string {
   const decisionNote = englishText(p.decision_note_en, p.decision_note);
   const note = englishText(p.note_en, p.note);
   const blocks = [
-    `Source:\n${englishText(p.source_en, p.source) || "N/A"}`,
-    `Decision note:\n${decisionNote || "N/A"}`,
+    `Source:\n${sanitizeTerminalText(englishText(p.source_en, p.source) || "N/A")}`,
+    `Decision note:\n${sanitizeTerminalText(decisionNote || "N/A")}`,
   ];
-  if (note && note !== decisionNote) blocks.push(`Note:\n${note}`);
+  if (note && note !== decisionNote) blocks.push(`Note:\n${sanitizeTerminalText(note)}`);
   if (p.evidence.length) blocks.push(table(["Evidence", "URL"], p.evidence.map((item) => [item.label, item.url])));
   return blocks.join("\n\n");
 }
@@ -254,7 +276,7 @@ function showTable(result: Result, context?: DatasetContext): string {
     confidenceLabel(b.mapping_confidence), nullableBoolean(b.quota_effort_matched),
   ])));
   for (const b of row.benchmarks) {
-    blocks.push(`Configuration ID: ${b.configuration_id}\n` + table(["Field", "Value"], benchmarkCells(b)));
+    blocks.push(`Configuration ID: ${sanitizeTerminalLine(b.configuration_id)}\n` + table(["Field", "Value"], benchmarkCells(b)));
   }
   return blocks.join("\n\n");
 }
@@ -280,7 +302,7 @@ function compareTable(result: Result, context?: DatasetContext): string {
     ["Field", ...rows.map((row) => row.point.plan_display)],
     fields.map((field) => [field, ...pointDetails.map((entry) => entry.get(field))]),
   )];
-  for (const row of rows) blocks.push(`Point ID: ${row.point.id}\n\n${evidence(row.point)}`);
+  for (const row of rows) blocks.push(`Point ID: ${sanitizeTerminalLine(row.point.id)}\n\n${evidence(row.point)}`);
   return blocks.join("\n\n");
 }
 
@@ -393,7 +415,7 @@ function summary(result: Result, exportedRows?: number, options?: DisplayOptions
   for (const warning of meta.warnings) {
     lines.push(warning.point_id ? `${warning.message} [${warning.point_id}]` : warning.message);
   }
-  return lines.join("\n") + "\n";
+  return lines.map((line) => sanitizeTerminalLine(line)).join("\n") + "\n";
 }
 
 /** Render without writing streams; data and diagnostic channels stay separate. */

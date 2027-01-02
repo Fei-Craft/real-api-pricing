@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { parse } from "csv-parse/sync";
 import stringWidth from "string-width";
-import { renderResult } from "../src/output.js";
+import { renderResult, sanitizeTerminalLine, sanitizeTerminalText } from "../src/output.js";
 import type { Benchmark, DatasetContext, Metadata, PublicPoint, Result } from "../src/types.js";
 
 const point: PublicPoint = {
@@ -422,4 +422,117 @@ test("Unicode comparison headers and detail benchmark cells retain every charact
     assert.ok(!out.includes("…"), out);
     assert.ok(out.split("\n").every((line) => stringWidth(line) <= 180));
   }
+});
+
+const UNSAFE_CONTROL_RE = /[\u0000-\u0009\u000b-\u001f\u007f-\u009f]/;
+
+test("terminal sanitizers strip CSI, OSC (BEL and ST), 2-byte ESC, and C0/C1 controls while preserving Unicode", () => {
+  const payload = [
+    "\u001b[31mMARKER_ANSI\u001b[0m",
+    "\u001b[2J\u001b[1;1HCLEAR",
+    "\u009b32mC1_CSI\u009b0m",
+    "\u001b]0;TITLE_BEL\u0007BEL_TEXT",
+    "\u001b]8;;https://evil.example\u001b\\LINK_ST\u001b]8;;\u001b\\",
+    "\u009d0;C1_OSC\u009cC1_TEXT",
+    "\u001bc\u001b7\u001b(BESC2",
+    "CTRL\u0000\u0007\u0008\u000b\u000c\u007f\u0085END",
+    "中文 ¥199 — │─",
+  ].join(" ");
+  const multi = sanitizeTerminalText(`${payload}\r\n第二行\t列`);
+  assert.equal(UNSAFE_CONTROL_RE.test(multi), false, multi);
+  assert.equal(multi, "MARKER_ANSI CLEAR C1_CSI BEL_TEXT LINK_ST C1_TEXT ESC2 CTRLEND 中文 ¥199 — │─\n第二行 列");
+  assert.ok(!multi.includes("TITLE_BEL"));
+  assert.ok(!multi.includes("https://evil.example"));
+  assert.ok(!multi.includes("C1_OSC"));
+
+  const single = sanitizeTerminalLine("line1\r\nline2\rline3\nline4\u001b[31m!\u001b[0m");
+  assert.equal(/[\u0000-\u001f\u007f-\u009f]/.test(single), false, single);
+  assert.equal(single, "line1 line2 line3 line4!");
+});
+
+test("table views and stderr summaries strip terminal escape sequences while JSON and CSV stdout stay raw", () => {
+  const maliciousPoint: PublicPoint = {
+    ...point,
+    id: "demo-plan-\u001b[31mSTDERR_MARKER\u001b[0m::model",
+    plan_id: "demo-plan-\u001b[31mSTDERR_MARKER\u001b[0m",
+    plan: "Plan \u001b]0;TITLE\u0007Name",
+    plan_display: "Plan \u001b]0;TITLE\u0007Name",
+    model_display: "\u001b[31mMARKER_ANSI\u001b[0m",
+    company_display: "Co\u0007mp\u0008any",
+    channel: "Chan\u001b[2Jnel",
+    currency: "CNY",
+    original_price: 199,
+    source: "\u001b]0;MARKER_OSC\u0007SourceText\nSecondLine",
+    decision_note: "\u001b]8;;https://evil.example\u001b\\DecisionLink\u001b]8;;\u001b\\\nNoteLine2",
+    note: "Extra\u001bc\u0085Note",
+    evidence: [{ label: "\u001b[33mEvLabel\u001b[0m", url: "https://example.com/\u001b]0;EV\u0007" }],
+  };
+  const maliciousBenchmark: Benchmark = {
+    ...benchmark,
+    point_id: maliciousPoint.id,
+    configuration_id: "board:\u001b[31mCFG\u001b[0m\nINJECTED",
+    variant: "Var\u009b31mRed\u009b0m",
+    source: "Bench\u001b]0;B\u0007Source",
+  };
+  const warningMeta: Partial<Metadata> = {
+    snapshot: "2026-10-01\u001b[31m",
+    source: "file",
+    sourcePath: "/tmp/snap\u001b]0;PATH\u0007\nnext.json",
+    warnings: [{ code: "expired_promotion", message: "Promo expired\r\nfor plan", point_id: maliciousPoint.id }],
+  };
+
+  const cases: Result[] = [
+    result([{ rank: 1, point: maliciousPoint, benchmark: null }], { ...warningMeta, command: "price", view: "price" }),
+    result([{ rank: 1, point: maliciousPoint, benchmark: null }], { ...warningMeta, command: "allowance", view: "allowance" }),
+    result([{ point: maliciousPoint, benchmark: maliciousBenchmark }], {
+      ...warningMeta, command: "query", view: "table", board: maliciousBenchmark.board, boardSnapshot: "2026-09-22\u0007",
+    }),
+    result([{ point: maliciousPoint, benchmarks: [maliciousBenchmark] }], { ...warningMeta, command: "show", view: null }),
+    result([
+      { point: maliciousPoint, benchmark: maliciousBenchmark },
+      { point: { ...maliciousPoint, id: "other\u001b[31m::id" }, benchmark: maliciousBenchmark },
+    ], { ...warningMeta, command: "compare", view: null, board: maliciousBenchmark.board }),
+    result([{
+      model: maliciousPoint.model, model_display: maliciousPoint.model_display,
+      company: maliciousPoint.company, company_display: maliciousPoint.company_display,
+      plans: 1, channels: 1, points: 1,
+    }], { ...warningMeta, command: "list", resource: "models", view: null }),
+    result([{
+      snapshot: "2026-10-01\u001b[31m", source: "file", source_path: "/tmp/bad\u001b]0;INFO\u0007.json", datasetVersion: 1,
+      counts: { points: 1, models: 1, companies: 1, channels: 1, plans: 1, boards: 1, configurations: 1, mappings: 1 },
+      conventions: { ...context.data.conventions, subscriptionPriceAssumption: "Full\u001b[31m use\u001b[0m" },
+    }], { ...warningMeta, command: "info", view: null }),
+  ];
+
+  for (const r of cases) {
+    const tableOut = renderResult(r, "table", context);
+    assert.equal(UNSAFE_CONTROL_RE.test(tableOut.stdout), false, `${r.meta.command} stdout: ${JSON.stringify(tableOut.stdout)}`);
+    assert.equal(UNSAFE_CONTROL_RE.test(tableOut.stderr), false, `${r.meta.command} stderr: ${JSON.stringify(tableOut.stderr)}`);
+    assert.ok(!tableOut.stdout.includes("MARKER_OSC"), r.meta.command);
+    assert.ok(!tableOut.stderr.includes("\r"), r.meta.command);
+  }
+
+  const priceOut = renderResult(cases[0]!, "table", context);
+  assert.ok(priceOut.stdout.includes("MARKER_ANSI"));
+  assert.ok(priceOut.stdout.includes("¥199"));
+  assert.ok(priceOut.stderr.includes("Promo expired for plan [demo-plan-STDERR_MARKER::model]"));
+  assert.ok(priceOut.stderr.includes("Source: file: /tmp/snap next.json"));
+
+  const showOut = renderResult(cases[3]!, "table", context);
+  assert.ok(showOut.stdout.includes("Source:\nSourceText\nSecondLine"));
+  assert.ok(showOut.stdout.includes("Decision note:\nDecisionLink\nNoteLine2"));
+  assert.ok(showOut.stdout.includes("Note:\nExtraNote"));
+  assert.ok(showOut.stdout.includes("Configuration ID: board:CFG INJECTED\n"));
+
+  const jsonOut = renderResult(cases[0]!, "json", context);
+  assert.equal(JSON.parse(jsonOut.stdout).rows[0].point.model_display, maliciousPoint.model_display);
+  assert.equal(JSON.parse(jsonOut.stdout).rows[0].point.source, maliciousPoint.source);
+  assert.equal(jsonOut.stderr, "");
+
+  const csvOut = renderResult(cases[0]!, "csv", context);
+  const [csvRow] = csvRecords(csvOut.stdout);
+  assert.equal(csvRow!.model_display, maliciousPoint.model_display);
+  assert.equal(csvRow!.source, maliciousPoint.source);
+  assert.equal(UNSAFE_CONTROL_RE.test(csvOut.stderr), false);
+  assert.ok(csvOut.stderr.includes("STDERR_MARKER"));
 });

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { Command, CommanderError, InvalidArgumentError, Option } from "commander";
 import { loadDataset } from "./dataset.js";
-import { renderResult } from "./output.js";
+import { renderResult, sanitizeTerminalLine, sanitizeTerminalText } from "./output.js";
 import { executeCompare, executeInfo, executeList, executeQuery, executeShow } from "./query.js";
 import { CliError, type Format, type ListOptions, type QueryOptions, type Resource, type Result, type View } from "./types.js";
 import packageInfo from "../package.json";
@@ -26,7 +26,7 @@ const program = new Command()
   .configureHelp({ showGlobalOptions: true })
   .showHelpAfterError()
   .exitOverride()
-  .configureOutput({ outputError: (message, write) => write(message) });
+  .configureOutput({ outputError: (message, write) => write(sanitizeTerminalText(message)) });
 
 // Commander handles global options before and after subcommands by default.
 // Validate format only for data actions so help/version never load data.
@@ -178,7 +178,7 @@ try {
     // Commander has already emitted diagnostics; argument errors use our public exit code.
     process.exitCode = error.exitCode === 0 ? 0 : 2;
   } else {
-    process.stderr.write(`error: ${error instanceof Error ? error.message : String(error)}\n`);
+    process.stderr.write(`error: ${sanitizeTerminalLine(error instanceof Error ? error.message : String(error))}\n`);
     process.exitCode = error instanceof CliError ? error.exitCode : 1;
   }
 }
