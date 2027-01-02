@@ -89,7 +89,7 @@
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.0014168019" data-score="17.58" data-x="1078.776" data-y="592.567" transform="translate(1078.776 592.567)"><title>GPT 5.6 Luna · Pro 20x · $0.00142/MTok · 17.58 · mediumCodex - GPT-5.6 Luna (max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#16A34A" opacity=".68"/>
 </g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.12578616" data-score="60.3" data-x="501.913" data-y="334.056" transform="translate(501.913 334.056)"><title>GPT-6 Astra · Plus · $0.12579/MTok · 60.3 · highCodex - GPT-6 Astra (max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.11976048" data-score="60.3" data-x="508.225" data-y="334.056" transform="translate(508.225 334.056)"><title>GPT-6 Astra · Plus · $0.11976/MTok · 60.3 · mediumCodex - GPT-6 Astra (max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#16A34A" opacity=".68"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.018181818" data-score="50.3" data-x="750.620" data-y="394.569" transform="translate(750.620 394.569)"><title>GPT-6 Sol · Plus · $0.01818/MTok · 50.3 · highCodex - GPT-6 Sol (max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
@@ -120,6 +120,21 @@
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#16A34A" opacity=".68"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.047517225" data-score="62.12" data-x="627.091" data-y="323.043" transform="translate(627.091 323.043)"><title>GPT-6.2 Astra · Pro 20x · $0.04752/MTok · 62.12 · lowCodex - GPT-6.2 Astra (max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#16A34A" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.021367521" data-score="61.52" data-x="729.860" data-y="326.674" transform="translate(729.860 326.674)"><title>GPT-6.2 Sol · Plus · $0.02137/MTok · 61.52 · mediumCodex - GPT-6.2 Sol (max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#16A34A" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.010679197" data-score="61.52" data-x="819.044" data-y="326.674" transform="translate(819.044 326.674)"><title>GPT-6.2 Sol · Pro 10x · $0.01068/MTok · 61.52 · lowCodex - GPT-6.2 Sol (max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#16A34A" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.010679767" data-score="61.52" data-x="819.037" data-y="326.674" transform="translate(819.037 326.674)"><title>GPT-6.2 Sol · Pro 20x · $0.01068/MTok · 61.52 · lowCodex - GPT-6.2 Sol (max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#16A34A" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.014814815" data-score="53.33" data-x="776.954" data-y="376.234" transform="translate(776.954 376.234)"><title>GPT-6.1 Terra · Plus · $0.01481/MTok · 53.33 · mediumCodex - GPT-6.1 Terra (max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#16A34A" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0074096028" data-score="53.33" data-x="866.045" data-y="376.234" transform="translate(866.045 376.234)"><title>GPT-6.1 Terra · Pro 10x / GPT-6.1 Terra · Pro 20x · $0.00741/MTok · 53.33 · lowCodex - GPT-6.1 Terra (max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel. / Codex - GPT-6.1 Terra (max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#16A34A" opacity=".68"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.36764706" data-score="60.3" data-x="363.998" data-y="334.056" transform="translate(363.998 334.056)"><title>GPT-6 Astra · Devin Max · $0.36765/MTok · 60.3 · lowCodex - GPT-6 Astra (max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
@@ -964,6 +979,9 @@
 <g class="point" data-billing="metered" data-frontier="false" data-price="0.197" data-score="61.52" data-x="444.226" data-y="326.674" transform="translate(444.226 326.674)"><title>GPT-6.2 Sol · GPT-6.2 Sol API · $0.197/MTok · 61.52 · highCodex - GPT-6.2 Sol (max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <path d="M0 -5.5L5.5 0 0 5.5 -5.5 0Z" fill="white" stroke="#16A34A" stroke-width="1.5" opacity=".68"/>
 </g>
+<g class="point" data-billing="metered" data-frontier="false" data-price="0.0985" data-score="53.33" data-x="533.355" data-y="376.234" transform="translate(533.355 376.234)"><title>GPT-6.1 Terra · GPT-6.1 Terra API · $0.0985/MTok · 53.33 · highCodex - GPT-6.1 Terra (max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<path d="M0 -5.5L5.5 0 0 5.5 -5.5 0Z" fill="white" stroke="#16A34A" stroke-width="1.5" opacity=".68"/>
+</g>
 <g class="point" data-billing="metered" data-frontier="false" data-price="0.304" data-score="21.52" data-x="388.442" data-y="568.725" transform="translate(388.442 568.725)"><title>GPT 5.6 Terra · GPT-5.6 Terra API · $0.304/MTok · 21.52 · highCodex - GPT-5.6 Terra (max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <path d="M0 -5.5L5.5 0 0 5.5 -5.5 0Z" fill="white" stroke="#16A34A" stroke-width="1.5" opacity=".68"/>
 </g>
@@ -1056,7 +1074,7 @@
 <path d="M469.12 849l5 5-5 5-5-5Z" fill="none" stroke="#8B958D" stroke-width="1.2"/>
 <text x="483.120" y="858.000" font-size="12" fill="#687168" text-anchor="start" font-weight="400" >按量 API</text>
 <text x="56.000" y="898.000" font-size="12" fill="#727B72" text-anchor="start" font-weight="400" >默认月=4周；Kimi月池=周池×5，Droid月=周×2 · 美元/credits换算：缓存97% / 输入2.5% / 输出0.5% · 直接total实测不重算</text>
-<text x="1384.000" y="898.000" font-size="12" fill="#727B72" text-anchor="end" font-weight="400" >274 个订阅位置 / 29 个 API 位置 / 5 个前沿位置</text>
+<text x="1384.000" y="898.000" font-size="12" fill="#727B72" text-anchor="end" font-weight="400" >279 个订阅位置 / 30 个 API 位置 / 5 个前沿位置</text>
 <text x="56.000" y="922.000" font-size="11" fill="#929A90" text-anchor="start" font-weight="400" >最高存档配置参考；标注harness与effort。产品/额度实测配置未对齐，不代表各渠道的实测成绩。</text>
 <text x="56.000" y="943.000" font-size="11" fill="#929A90" text-anchor="start" font-weight="400" >订阅与按量API共同参与前沿；连线中间不代表可购套餐。完整出处与假设见项目核对报告。</text>
 <text x="1384.000" y="943.000" font-size="11" fill="#929A90" text-anchor="end" font-weight="400" >www.tbench.ai/leaderboard</text>
